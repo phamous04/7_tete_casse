@@ -1,5 +1,5 @@
 
-public class Tete_casse_application {
+public class AppPrincipale7 {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
