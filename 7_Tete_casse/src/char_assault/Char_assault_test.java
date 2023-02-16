@@ -10,7 +10,7 @@ import javax.swing.border.EmptyBorder;
 public class Char_assault_test extends JFrame {
 
 	private JPanel contentPane;
-
+	private Char_assault char_assault = new Char_assault();
 	/**
 	 * Launch the application.
 	 */
@@ -20,6 +20,7 @@ public class Char_assault_test extends JFrame {
 				try {
 					Char_assault_test frame = new Char_assault_test();
 					frame.setVisible(true);
+					frame.char_assault.requestFocusInWindow();
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
@@ -38,7 +39,6 @@ public class Char_assault_test extends JFrame {
 		contentPane.setLayout(new BorderLayout(0, 0));
 		setContentPane(contentPane);
 		
-		Char_assault char_assault = new Char_assault();
 		contentPane.add(char_assault, BorderLayout.CENTER);
 	}
 
