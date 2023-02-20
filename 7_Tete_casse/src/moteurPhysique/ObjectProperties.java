@@ -1,0 +1,99 @@
+package moteurPhysique;
+
+/**
+ * Classe qui sera héritée par tous les objets possédant une vitesse, une
+ * position (x et y), une accélération, une masse et des forces appliquées sur
+ * celles-ci. Celle-ci incluera toutes ces propriétés. Cette classe simplifiera
+ * l'implémentation de l'algorithme RK4.
+ * 
+ * @author Ismaïl Boukari
+ *
+ */
+public abstract class ObjectProperties {
+
+	SVector3d vitesse;
+	SVector3d acceleration;
+	SVector3d sommeDesForce;
+	SVector3d position;
+
+	/**
+	 * 
+	 * Retourne la vitesse de déplacement de l'objet.
+	 * 
+	 * @return La vitesse de déplacement de l'objet.
+	 */
+	public SVector3d getVitesse() {
+		return vitesse;
+	}
+
+	/**
+	 * 
+	 * Retourne l'accélération de l'objet.
+	 * 
+	 * @return L'accélération de l'objet.
+	 */
+	public SVector3d getAcceleration() {
+		return acceleration;
+	}
+
+	/**
+	 * 
+	 * Retourne la somme des forces appliquées sur l'objet.
+	 * 
+	 * @return La somme des forces appliquées sur l'objet.
+	 */
+	public SVector3d getSommeDesForce() {
+		return sommeDesForce;
+	}
+
+	/**
+	 * 
+	 * Retourne la position de cet objet dans l'espace.
+	 * 
+	 * @return La position de cet objet dans l'espace.
+	 */
+	public SVector3d getPosition() {
+		return position;
+	}
+
+	/**
+	 * 
+	 * Définit la vitesse de déplacement de l'objet.
+	 * 
+	 * @param vitesse La nouvelle vitesse de déplacement de l'objet.
+	 */
+	public void setVitesse(SVector3d vitesse) {
+		this.vitesse = vitesse;
+	}
+
+	/**
+	 * 
+	 * Définit l'accélération de l'objet.
+	 * 
+	 * @param acceleration La nouvelle accélération de l'objet.
+	 */
+	public void setAcceleration(SVector3d acceleration) {
+		this.acceleration = acceleration;
+	}
+
+	/**
+	 * 
+	 * Définit la somme des forces appliquées sur l'objet.
+	 * 
+	 * @param sommeDesForce La nouvelle somme des forces appliquées sur l'objet.
+	 */
+	public void setSommeDesForce(SVector3d sommeDesForce) {
+		this.sommeDesForce = sommeDesForce;
+	}
+
+	/**
+	 * 
+	 * Définit la position de cet objet dans l'espace.
+	 * 
+	 * @param position La nouvelle position de cet objet dans l'espace.
+	 */
+	public void setPosition(SVector3d position) {
+		this.position = position;
+	}
+
+}
