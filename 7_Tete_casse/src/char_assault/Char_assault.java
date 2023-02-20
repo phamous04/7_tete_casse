@@ -18,6 +18,7 @@ import java.awt.event.KeyEvent;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu Char_assault.
+ * 
  * @author Michel Vuu
  *
  */
@@ -36,6 +37,8 @@ public class Char_assault extends JPanel {
 	int deplacement = 5;
 	private double pixelsParUniteY;
 	private double pixelsParUniteX;
+	private Rectangle2D.Double rect;
+	private int nbRect = 100000;
 
 	/**
 	 * Création du panneau.
@@ -73,6 +76,7 @@ public class Char_assault extends JPanel {
 		mat.scale(1, -1);
 
 		creerApproxCourbe();
+		creerRect(g2d, mat);
 		y_terrain = getHeight() - 20;
 		y_char = (int) 420;
 		terrain_plat = new Rectangle2D.Double(0, y_terrain, getWidth(), getHeight() - 20);
@@ -140,5 +144,20 @@ public class Char_assault extends JPanel {
 
 		} // fin for
 
+	}
+
+	private void creerRect(Graphics2D g2d, AffineTransform mat) {
+		double largeur = (xMax - xMin) / this.nbRect;
+		double hauteur;
+
+		for (double i = (xMin + largeur / 2); i < (xMax); i += largeur) {
+			hauteur = evalFonction(i);
+			if (hauteur > 0) {
+				rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, hauteur);
+				//g2d.setColor(Color.white);
+				//g2d.fill(mat.createTransformedShape(rect));
+				g2d.draw(mat.createTransformedShape(rect));
+			}
+		} // fin methode
 	}
 }
