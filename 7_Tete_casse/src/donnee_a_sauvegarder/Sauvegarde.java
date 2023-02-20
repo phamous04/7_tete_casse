@@ -1,6 +1,8 @@
 package donnee_a_sauvegarder;
 
-public class Sauvegarde {
+import java.io.Serializable;
+
+public class Sauvegarde implements Serializable{
     
 
 }
