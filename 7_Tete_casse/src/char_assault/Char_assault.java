@@ -31,10 +31,11 @@ public class Char_assault extends JPanel {
 	private double xMax = 75;
 	private double yMin = 20;
 	private double yMax = 0;
-	int x = 1;
-	int y_terrain;
-	int y_char;
-	int deplacement = 5;
+	private int x = 1;
+	private int y_terrain;
+	private int y_char;
+	private int deplacement = 5;
+	
 	private double pixelsParUniteY;
 	private double pixelsParUniteX;
 	private Rectangle2D.Double rect;
@@ -160,4 +161,5 @@ public class Char_assault extends JPanel {
 			}
 		} // fin methode
 	}
+	
 }
