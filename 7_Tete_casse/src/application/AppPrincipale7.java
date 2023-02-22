@@ -142,7 +142,7 @@ public class AppPrincipale7 extends JFrame {
 		JButton btnTestSauvegardes = new JButton("Bouton test des sauvegardes");
 		btnTestSauvegardes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-
+				sauvegarderPartie();
 			}
 		});
 		btnTestSauvegardes.setBounds(10, 589, 233, 64);
@@ -167,7 +167,7 @@ public class AppPrincipale7 extends JFrame {
 	}
 
 	/**
-	 * Méthode qui permet si le chargement de fichier fonctionne avec un fichier de sauvegarde test
+	 * Méthode qui permet de vérifier si le chargement de fichier fonctionne avec un fichier de sauvegarde test
 	 */
 	// Par Liangchen Liu
 	private void sauvegarderPartie() {
