@@ -1,8 +1,8 @@
-package donnee_a_sauvegarder;
+package GestionDesFichiers;
 
 import java.io.Serializable;
 
 public class Sauvegarde implements Serializable{
-    
+    int a = 10;
 
 }
