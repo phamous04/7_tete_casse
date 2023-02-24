@@ -2,6 +2,7 @@ package application;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
@@ -19,16 +20,24 @@ import javax.swing.UIManager;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.awt.event.ActionEvent;
+
+import menu.*;
 
 /**
  * Classe représentant l'interface principale du jeu.
  * 
  * @author Ismaïl Boukari
+ * @author Jason Yin
  *
  */
 public class AppPrincipale7 extends JFrame {
 	
 	private JPanel contentPane; 
+	private Reglage reglage;
 	private JLabel titreMenuPrincipal;
 	private int largeurTitreMenuPrincipal = 458;
 	private int hauteurTitreMenuPrincipal = 64;
@@ -87,6 +96,24 @@ public class AppPrincipale7 extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
+		contentPane.setVisible(true);
+		
+		reglage= new Reglage();
+		contentPane.add(reglage);
+		reglage.setLayout(null);
+		
+		reglage.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				if  (evt.getPropertyName().equals("retourMenuPrin")) {
+					reglage.setVisible(false);
+					contentPane.setVisible(true);
+					setContentPane(contentPane);
+					System.out.println("allo");
+				}
+			}
+		});
+	
+		
 		
 		titreMenuPrincipal = new JLabel("Tête-Cassée");
 		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
@@ -115,6 +142,11 @@ public class AppPrincipale7 extends JFrame {
 		contentPane.add(btnBadges);
 		
 		btnSettings = new JButton("Settings");
+		btnSettings.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				settings();
+			}
+		});
 		btnSettings.setBounds(getWidth()-largeurBoutonSettings-espacementBoutonSettings, espacementBoutonSettings, largeurBoutonSettings, largeurBoutonSettings);
 		settingsIcon = new ImageIcon(OutilsImage.lireImageEtRedimensionner("settings.png", largeurBoutonSettings,largeurBoutonSettings));
 		btnSettings.setIcon(settingsIcon);
@@ -154,7 +186,10 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode ouvrant le menu des paramètres. 
 	 */
+	//Jason Yin
 	private void settings() {
-		// À faire
+		reglage.setVisible(true);
+		contentPane.setVisible(false);
+		setContentPane(reglage);
 	}
 }
