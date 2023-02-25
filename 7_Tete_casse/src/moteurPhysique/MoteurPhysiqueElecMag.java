@@ -17,10 +17,10 @@ public class MoteurPhysiqueElecMag {
 	/**
 	 * Calcul et retourne la vitesse d'une particule entre deux plaques chargés électriquement et 
 	 * un champ magnétique
-	 * @param champMag le champs magnétique en Z
-	 * @param champElec le champ magnétiqeu en Y
-	 * @param charge charge de la particule
-	 * @return la vitesse de la particule
+	 * @param champMag Le champs magnétique en Z
+	 * @param champElec Le champ magnétiqeu en Y
+	 * @param charge Charge de la particule
+	 * @return La vitesse de la particule
 	 */
 	public static SVector3d calculSelecteurDeVitesse(SVector3d champMag,SVector3d champElec,double charge) {
 		SVector3d vitesse;
@@ -35,16 +35,30 @@ public class MoteurPhysiqueElecMag {
 		
 	}
 	
-	public static double calculResSerie() {
-		return 0;
+	/**
+	 * Calcul et retourne la résistance équivalente de plusieurs résisteurs identiques
+	 * @param nbRes Le nombre de résisteurs identiques
+	 * @param resistance Valeur de la résistance 
+	 * @return La résistance équivalente
+	 */
+	public static double calculResSerie(double nbRes, double resistance) {
+		return nbRes*resistance;
 	}
-	public static double calculAmpereCircuit() {
-		return 0;
+	/**
+	 * Calcul et retourne le courant qui traverse le circuit en série
+	 * @param voltSource L'électromotance de la source
+	 * @param resEq Résistance équivalente du circuit
+	 * @return Le courant qui traverse le circuit
+	 */
+	public static double calculAmpereCircuit(double voltSource,double resEq) {
+		return voltSource/resEq;
 	}
-	public static double calculVoltCircuit() {
-		return 0;
-	}
-	
+	/**
+	 * Calcul et retourne la force magnétique sur un objet 
+	 * @param aimant Aimant qui exerce une force sur un objet
+	 * @param objet L'objet qui reçoit la force
+	 * @return La force magnétique sur un objet
+	 */
 	public static SVector3d calculAttractMagnetique(Aimant aimant, ObjetAttirable objet) {
 		return((objet.getVitesseInit().cross(aimant.getChampMag()).multiply(objet.getCharge())));
 	}
