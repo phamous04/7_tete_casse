@@ -11,6 +11,7 @@ import javax.swing.border.EmptyBorder;
 import com.formdev.flatlaf.FlatLightLaf;
 
 import outils.OutilsImage;
+import selecteur_niveau.SelecteurDeNiveau;
 
 import javax.swing.JLabel;
 import java.awt.Font;
@@ -19,6 +20,10 @@ import javax.swing.UIManager;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.awt.event.ActionEvent;
 
 /**
  * Classe représentant l'interface principale du jeu.
@@ -28,7 +33,8 @@ import javax.swing.JButton;
  */
 public class AppPrincipale7 extends JFrame {
 	
-	private JPanel contentPane; 
+	private JPanel contentPane;
+	private SelecteurDeNiveau niveaux;
 	private JLabel titreMenuPrincipal;
 	private int largeurTitreMenuPrincipal = 458;
 	private int hauteurTitreMenuPrincipal = 64;
@@ -45,6 +51,7 @@ public class AppPrincipale7 extends JFrame {
 	private ImageIcon settingsIcon;
 	private int largeurBoutonSettings = 80;
 	private int espacementBoutonSettings = 10;
+	
 
 	
 	/**
@@ -76,6 +83,7 @@ public class AppPrincipale7 extends JFrame {
 	 * Création de la fenêtre
 	 */
 	public AppPrincipale7() {
+		setResizable(false);
 		initialiserLesComposants();
 	}
 	
@@ -95,6 +103,11 @@ public class AppPrincipale7 extends JFrame {
 		contentPane.add(titreMenuPrincipal);
 		
 		btnNouvellePartie = new JButton("Nouvelle partie");
+		btnNouvellePartie.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				nouvellePartie();
+			}
+		});
 		btnNouvellePartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnNouvellePartie.setBounds(508, posYInitBoutons, largeurBoutons, hauteurBoutons);
 		contentPane.add(btnNouvellePartie);
@@ -114,8 +127,8 @@ public class AppPrincipale7 extends JFrame {
 		btnBadges.setBounds(508, posYInitBoutons+3*hauteurBoutons+3*espacementBoutons, largeurBoutons, hauteurBoutons);
 		contentPane.add(btnBadges);
 		
-		btnSettings = new JButton("Settings");
-		btnSettings.setBounds(getWidth()-largeurBoutonSettings-espacementBoutonSettings, espacementBoutonSettings, largeurBoutonSettings, largeurBoutonSettings);
+		btnSettings = new JButton("");
+		btnSettings.setBounds(1194, 11, largeurBoutonSettings, largeurBoutonSettings);
 		settingsIcon = new ImageIcon(OutilsImage.lireImageEtRedimensionner("settings.png", largeurBoutonSettings,largeurBoutonSettings));
 		btnSettings.setIcon(settingsIcon);
 		btnSettings.setBackground(new Color(0,0,0,0));
@@ -127,9 +140,23 @@ public class AppPrincipale7 extends JFrame {
 	 * Méthode qui lance une nouvelle partie.
 	 */
 	private void nouvellePartie() {
-		// À faire
+			contentPane.setVisible(false);
+			niveaux = new SelecteurDeNiveau();
+			niveaux.addPropertyChangeListener(new PropertyChangeListener() {
+
+				@Override
+				public void propertyChange(PropertyChangeEvent evt) {
+					if (evt.getPropertyName() == "return") {
+						niveaux.setVisible(false);
+						contentPane.setVisible(true);
+						setContentPane(contentPane);
+					}
+				}
+				
+			});			
+			niveaux.setVisible(true);
+			setContentPane(niveaux);
 	}
-	
 	/**
 	 * Méthode qui ouvre un menu permettant de selectioner une partie sauvegardée à continuer.
 	 */
