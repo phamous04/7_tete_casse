@@ -44,7 +44,6 @@ public class AppPrincipale7 extends JFrame {
 	private JPanel contentPane;
 	private SelecteurDeNiveau niveaux;
 
-	private JPanel contentPane;
 	private JLabel titreMenuPrincipal;
 	private int largeurTitreMenuPrincipal = 458;
 	private int hauteurTitreMenuPrincipal = 64;
