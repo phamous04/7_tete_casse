@@ -11,6 +11,7 @@ import javax.swing.border.EmptyBorder;
 import com.formdev.flatlaf.FlatLightLaf;
 
 import GestionDesFichiers.ChargerLesFichiers;
+import GestionDesFichiers.Sauvegarde;
 import outils.OutilsImage;
 
 import javax.swing.JLabel;
@@ -20,6 +21,8 @@ import javax.swing.UIManager;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.ActionListener;
@@ -167,12 +170,16 @@ public class AppPrincipale7 extends JFrame {
 	}
 
 	/**
-	 * Méthode qui permet de vérifier si le chargement de fichier fonctionne avec un fichier de sauvegarde test
+	 * Méthode qui permet de vérifier si le chargement de fichier fonctionne avec un
+	 * fichier de sauvegarde test
 	 */
 	// Par Liangchen Liu
 	private void sauvegarderPartie() {
 		ChargerLesFichiers testSauv = new ChargerLesFichiers();
+		int a = 4;
+		testSauv.setNiveau(a);
 		testSauv.sauvegarder();
+
 	}
 
 	/**

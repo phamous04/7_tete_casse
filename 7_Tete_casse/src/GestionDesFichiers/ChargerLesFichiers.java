@@ -31,16 +31,24 @@ public class ChargerLesFichiers extends JFrame {
     private String sousDossierSurBureau = "Tête cassée";
     //Variable aec le nom du fichier binaire (objet)
     private String nomFichBin = "Sauv.dat";
-    //Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en 1 u 0
+    //Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en 1 ou 0
     private int reponse;
 
+    private int niveau = 0;
+
+    public int getNiveau() {
+        return niveau;
+    }
+
+    public void setNiveau(int niveau) {
+        this.niveau = niveau;
+    }
 
     /**
      * Méthode pour charger les fichiers binaires
      */
     public void chargerLesFichiers() {
         JFileChooser fileChooser = new JFileChooser();
-        fileChooser.showOpenDialog(null);
 
         reponse = fileChooser.showOpenDialog(null);
 
@@ -61,7 +69,8 @@ public class ChargerLesFichiers extends JFrame {
                 Sauvegarde sauvegarde = new Sauvegarde();
                 sauvegarde = (Sauvegarde) ois.readObject();
 
-                //Switch case pour les différents cas (tanks, cricuits ou autres)
+                //Switch case pour les différents cas (tanks, circuits ou autres)
+                System.out.println(sauvegarde.getA());
 
             }
 
@@ -117,11 +126,12 @@ public class ChargerLesFichiers extends JFrame {
 			oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
 			Sauvegarde sauvegarde = new Sauvegarde();
-
-			// on �crit chacun des objets
+            sauvegarde.setNiveau(niveau);
+            System.out.println(sauvegarde.getNiveau());
+            sauvegarde.determinerNiveau();
 			oos.writeObject(sauvegarde);
 
-			System.out.println("\nLes informations sur deux etudiants ont ete ecrites avec succes. \nLe fichier "
+			System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
 					+ fichierDeTravail.toString() + " est pret pour la lecture!");
 
 		} catch (IOException e) {
