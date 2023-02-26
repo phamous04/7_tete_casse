@@ -2,14 +2,25 @@ package GestionDesFichiers;
 
 import java.io.Serializable;
 
+import char_assault.Char_assault;
+
 /**
  * Classe de sauvegarde des données
  * 
  * @author Liangchen Liu
  */
 public class Sauvegarde implements Serializable {
+
     private int niveau = 0;
-    private String a = "nop";
+
+    //Variables pour le jeu de circuits
+
+    //Variables pour le jeu de curling
+
+    //Variables pour le jeu de pêche
+
+    //Variables pour le jeu de char d'assault
+    private int positionXTank;
 
     public void determinerNiveau() {
         switch (niveau) {
@@ -24,7 +35,7 @@ public class Sauvegarde implements Serializable {
             case 3:
                 sauvPeche();
                 break;
-                
+
             case 4:
                 sauvTank();
                 break;
@@ -33,20 +44,21 @@ public class Sauvegarde implements Serializable {
     }
 
     public void sauvCircuit() {
-        System.out.println(a);
+
     }
 
     public void sauvCurling() {
-        System.out.println(a);
+
     }
 
     public void sauvPeche() {
-        System.out.println(a);
+
     }
 
     public void sauvTank() {
-        this.a = "allo";
-        System.out.println(a);
+        Char_assault tank = new Char_assault();
+        this.positionXTank = tank.getX();
+
     }
 
     public int getNiveau() {
@@ -57,12 +69,11 @@ public class Sauvegarde implements Serializable {
         this.niveau = niveau;
     }
 
-
-    public String getA() {
-        return a;
+    public int getPositionXTank() {
+        return positionXTank;
     }
 
-    public void setA(String a) {
-        this.a = a;
+    public void setPositionXTank(int positionXTank) {
+        this.positionXTank = positionXTank;
     }
 }

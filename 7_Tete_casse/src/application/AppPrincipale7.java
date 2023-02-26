@@ -12,6 +12,7 @@ import com.formdev.flatlaf.FlatLightLaf;
 
 import GestionDesFichiers.ChargerLesFichiers;
 import GestionDesFichiers.Sauvegarde;
+import char_assault.Char_assault_test;
 import outils.OutilsImage;
 
 import javax.swing.JLabel;
@@ -25,6 +26,8 @@ import javax.swing.JFileChooser;
 
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
@@ -34,7 +37,7 @@ import java.awt.event.ActionEvent;
  * @author Ismaïl Boukari
  *
  */
-public class AppPrincipale7 extends JFrame {
+public class AppPrincipale7 extends JPanel {
 
 	private JPanel contentPane;
 	private JLabel titreMenuPrincipal;
@@ -54,29 +57,39 @@ public class AppPrincipale7 extends JFrame {
 	private int largeurBoutonSettings = 80;
 	private int espacementBoutonSettings = 10;
 
+	// Le support pour lancer des evenements de type PropertyChange
+	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
 	/**
 	 * Lancement de l'application
 	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					try {
-						UIManager.setLookAndFeel(new FlatLightLaf());
-						UIManager.put("Button.arc", 15);
-						UIManager.put("Component.arc", 15);
-						UIManager.put("CheckBox.arc", 15);
-						UIManager.put("ProgressBar.arc", 15);
-					} catch (Exception ex) {
-						System.err.println("Failed to initialize LaF");
-					}
-					AppPrincipale7 frame = new AppPrincipale7();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
+	// public static void main(String[] args) {
+	// 	EventQueue.invokeLater(new Runnable() {
+	// 		public void run() {
+	// 			try {
+	// 				try {
+	// 					UIManager.setLookAndFeel(new FlatLightLaf());
+	// 					UIManager.put("Button.arc", 15);
+	// 					UIManager.put("Component.arc", 15);
+	// 					UIManager.put("CheckBox.arc", 15);
+	// 					UIManager.put("ProgressBar.arc", 15);
+	// 				} catch (Exception ex) {
+	// 					System.err.println("Failed to initialize LaF");
+	// 				}
+	// 				AppPrincipale7 frame = new AppPrincipale7();
+	// 				frame.setVisible(true);
+	// 			} catch (Exception e) {
+	// 				e.printStackTrace();
+	// 			}
+	// 		}
+	// 	});
+	// }
+
+	/**
+	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
+	 */
+	public void addPropertyChangeListener(PropertyChangeListener listener) {
+		pcs.addPropertyChangeListener(listener);
 	}
 
 	/**
@@ -87,25 +100,34 @@ public class AppPrincipale7 extends JFrame {
 	}
 
 	private void initialiserLesComposants() {
-		setTitle("Tête-Cassée");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 1300, 700);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		// setTitle("Tête-Cassée");
+		// setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setLayout(null);
+		// contentPane = new JPanel();
+		// contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		// setContentPane(contentPane);
+		// contentPane.setLayout(null);
+		
+
+		
 
 		titreMenuPrincipal = new JLabel("Tête-Cassée");
 		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
 		titreMenuPrincipal.setFont(new Font("Arial Black", Font.PLAIN, 65));
 		titreMenuPrincipal.setBounds(getWidth() / 2 - largeurTitreMenuPrincipal / 2, posYTitreMenuPrincipal,
 				largeurTitreMenuPrincipal, hauteurTitreMenuPrincipal);
-		contentPane.add(titreMenuPrincipal);
+		add(titreMenuPrincipal);
 
 		btnNouvellePartie = new JButton("Nouvelle partie");
+		btnNouvellePartie.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				nouvellePartie();
+			}
+		});
 		btnNouvellePartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnNouvellePartie.setBounds(508, posYInitBoutons, largeurBoutons, hauteurBoutons);
-		contentPane.add(btnNouvellePartie);
+		add(btnNouvellePartie);
 
 		btnContinuerPartie = new JButton("Continuer une partie");
 		btnContinuerPartie.addMouseListener(new MouseAdapter() {
@@ -118,19 +140,19 @@ public class AppPrincipale7 extends JFrame {
 		btnContinuerPartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnContinuerPartie.setBounds(508, posYInitBoutons + hauteurBoutons + espacementBoutons, largeurBoutons,
 				hauteurBoutons);
-		contentPane.add(btnContinuerPartie);
+		add(btnContinuerPartie);
 
 		btnClassement = new JButton("Classement");
 		btnClassement.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnClassement.setBounds(508, posYInitBoutons + 2 * hauteurBoutons + 2 * espacementBoutons, largeurBoutons,
 				hauteurBoutons);
-		contentPane.add(btnClassement);
+		add(btnClassement);
 
 		btnBadges = new JButton("Badges");
 		btnBadges.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnBadges.setBounds(508, posYInitBoutons + 3 * hauteurBoutons + 3 * espacementBoutons, largeurBoutons,
 				hauteurBoutons);
-		contentPane.add(btnBadges);
+		add(btnBadges);
 
 		btnSettings = new JButton("Settings");
 		btnSettings.setBounds(getWidth() - largeurBoutonSettings - espacementBoutonSettings, espacementBoutonSettings,
@@ -140,7 +162,7 @@ public class AppPrincipale7 extends JFrame {
 		btnSettings.setIcon(settingsIcon);
 		btnSettings.setBackground(new Color(0, 0, 0, 0));
 		btnSettings.setBorder(null);
-		contentPane.add(btnSettings);
+		add(btnSettings);
 
 		JButton btnTestSauvegardes = new JButton("Bouton test des sauvegardes");
 		btnTestSauvegardes.addActionListener(new ActionListener() {
@@ -149,14 +171,16 @@ public class AppPrincipale7 extends JFrame {
 			}
 		});
 		btnTestSauvegardes.setBounds(10, 589, 233, 64);
-		contentPane.add(btnTestSauvegardes);
+		add(btnTestSauvegardes);
 	}
 
 	/**
 	 * Méthode qui lance une nouvelle partie.
 	 */
 	private void nouvellePartie() {
-		// À faire
+		Char_assault_test test = new Char_assault_test();
+		test.setVisible(true);
+		pcs.firePropertyChange("nouvellePartie", 0, -1);
 	}
 
 	/**
@@ -177,7 +201,7 @@ public class AppPrincipale7 extends JFrame {
 	private void sauvegarderPartie() {
 		ChargerLesFichiers testSauv = new ChargerLesFichiers();
 		int a = 4;
-		testSauv.setNiveau(a);
+		testSauv.setNiveauSauvegarde(a);
 		testSauv.sauvegarder();
 
 	}

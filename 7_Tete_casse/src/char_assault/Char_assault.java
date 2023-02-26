@@ -10,6 +10,8 @@ import java.awt.geom.Area;
 import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
@@ -20,6 +22,7 @@ import java.awt.event.KeyEvent;
  * Classe qui représente le panneau de jeu pour le jeu Char_assault.
  * 
  * @author Michel Vuu
+ * @author Liangchen Liu
  *
  */
 public class Char_assault extends JPanel {
@@ -32,10 +35,11 @@ public class Char_assault extends JPanel {
 	private double yMin = 20;
 	private double yMax = 0;
 	private int x = 1;
+
 	private int y_terrain;
 	private int y_char;
 	private int deplacement = 5;
-	
+
 	private double pixelsParUniteY;
 	private double pixelsParUniteX;
 	private Rectangle2D.Double rect;
@@ -57,8 +61,9 @@ public class Char_assault extends JPanel {
 		setPreferredSize(new Dimension(1000, 400));
 		terrain_plat = new Rectangle2D.Double();
 		bloc_test = new Rectangle2D.Double();
-	}
 
+	}
+	
 	/**
 	 * On redéfinit la methode de dessin
 	 * 
@@ -99,12 +104,14 @@ public class Char_assault extends JPanel {
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
-		case KeyEvent.VK_RIGHT:
-			x += deplacement;
-			break;
-		case KeyEvent.VK_LEFT:
-			x -= deplacement;
-			break;
+			case KeyEvent.VK_RIGHT:
+				x += deplacement;
+
+				break;
+			case KeyEvent.VK_LEFT:
+				x -= deplacement;
+
+				break;
 		}
 	}
 
@@ -155,11 +162,19 @@ public class Char_assault extends JPanel {
 			hauteur = evalFonction(i);
 			if (hauteur > 0) {
 				rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, hauteur);
-				//g2d.setColor(Color.white);
-				//g2d.fill(mat.createTransformedShape(rect));
+				// g2d.setColor(Color.white);
+				// g2d.fill(mat.createTransformedShape(rect));
 				g2d.draw(mat.createTransformedShape(rect));
 			}
 		} // fin methode
 	}
-	
+
+	public int getX() {
+		return x;
+	}
+
+	public void setX(int x) {
+		this.x = x;
+	}
+
 }
