@@ -31,41 +31,31 @@ import javax.swing.JFileChooser;
  * @author Liangchen Liu
  */
 public class ChargerLesFichiers extends JFrame {
-    // variable offrant le nom du dossier sur le bureau
+    /** Instance JFileChooser */
+    private JFileChooser fileChooser;
+
+    /** Variable offrant le nom du dossier sur le bureau */
     private String sousDossierSurBureau = "Tête cassée";
-    // Variable aec le nom du fichier binaire (objet)
+    /** Variable avec le nom du fichier binaire (objet) */
     private String nomFichBin = "Sauv.dat";
-    // Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en
-    // 1 ou 0
+
+    /** Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en 1 ou 0 */
     private int reponse;
-
+    /** Variable indiquant à quel niveau la sauvegarde a été faite */
     private int niveauSauvegarde = 0;
-
-    public int getNiveauSauvegarde() {
-        return niveauSauvegarde;
-    }
-
-    public void setNiveauSauvegarde(int niveau) {
-        this.niveauSauvegarde = niveau;
-    }
 
     /**
      * Méthode pour charger les fichiers binaires
      */
+    //Par Liangchen Liu et Caroline Houle
     public void chargerLesFichiers() {
-        JFileChooser fileChooser = new JFileChooser();
+        fileChooser = new JFileChooser();
 
         reponse = fileChooser.showOpenDialog(null);
 
         // Vérifier si l'utilisateur a cliqué sur le bouton ouvrir
         if (reponse == JFileChooser.APPROVE_OPTION) {
-            // fichier = new File(fileChooser.getSelectedFile().getAbsolutePath());
-
             ObjectInputStream ois = null;
-
-            // chemin d'acces au fichier de travail, qui sera sur le Bureau
-            // File fichierDeTravail = new File(System.getProperty("user.home"),
-            // "Desktop" + "\\" + sousDossierSurBureau + "\\" + nomFichBinEtud);
 
             File fichierDeTravail = new File(fileChooser.getSelectedFile().getAbsolutePath());
 
@@ -74,8 +64,7 @@ public class ChargerLesFichiers extends JFrame {
                 Sauvegarde sauvegarde = new Sauvegarde();
                 sauvegarde = (Sauvegarde) ois.readObject();
 
-                // Switch case pour les différents cas (tanks, circuits ou autres)
-
+                // Switch pour déterminer quels donnés charger(tanks, circuits ou autres)
                 switch (sauvegarde.getNiveau()) {
                     case 1:
 
@@ -97,53 +86,55 @@ public class ChargerLesFichiers extends JFrame {
 
                         break;
 
-                }
+                }//fin switch
 
-            }
+            }//fin try
 
             catch (ClassNotFoundException e) {
                 JOptionPane.showMessageDialog(null, "L'objet lu est d'une classe inconnue");
                 e.printStackTrace();
-            }
+            }// fin catch
 
             catch (InvalidClassException e) {
                 JOptionPane.showMessageDialog(null, "Les classes utilis�es pour l'ecriture et la lecture different!");
                 e.printStackTrace();
-            }
+            }// fin catch
 
             catch (FileNotFoundException e) {
                 JOptionPane.showMessageDialog(null, "Fichier  " + fichierDeTravail.toString() + "  introuvable!");
                 e.printStackTrace();
-            }
+            }// fin catch
 
             catch (IOException e) {
                 JOptionPane.showMessageDialog(null, "Erreur rencontree lors de la lecture");
                 e.printStackTrace();
-            }
+            }// fin catch
 
             finally {
-                // on exécutera toujours ceci, erreur ou pas
                 try {
                     ois.close();
+
                 } catch (IOException e) {
                     JOptionPane.showMessageDialog(null, "Erreur rencontr�e lors de la fermeture!");
                     e.printStackTrace();
-                }
+
+                }//fin try catch
             } // fin finally
 
-        }
+        }//fin if
 
     }// fin de la méthode
 
+    /**
+     * Méthode pour créer une sauvegarde avec des fichiers binaires
+     */
+    //Par Liangchen Liu et Caroline Houle
     public void sauvegarder() {
-
-        // AnimationTest animT = new AnimationTest();
-
         File dossier = new File(System.getProperty("user.home"), "Desktop" + "\\" + sousDossierSurBureau);
 
         if (dossier.mkdir()) {
             System.out.println("\nLe dossier " + dossier.toString() + " a ete cree car il n'existait pas...");
-        }
+        }//fin if
 
         File fichierDeTravail = new File(dossier + "\\" + nomFichBin);
 
@@ -164,20 +155,35 @@ public class ChargerLesFichiers extends JFrame {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Erreur � l'ecriture:");
             e.printStackTrace();
-        }
+        }//fin try catch
 
         finally {
-            // on ex�cutera toujours ceci, erreur ou pas
             try {
                 oos.close();
             } catch (IOException e) {
                 JOptionPane.showMessageDialog(null, "Erreur rencontree lors de la fermeture!");
                 e.printStackTrace();
-            }
+            }//fin try catch
         } // fin finally
 
     }//fin de la méthode
 
-    
+    /**
+     * Méthode pour obtenir le niveau de sauvegarde
+     * @return le niveau de sauvegarde en int
+     */
+    //Par Liangchen Liu
+    public int getNiveauSauvegarde() {
+        return niveauSauvegarde;
+    }//fin méthode
 
-}// fin de la classe
+    /**
+     * Méthode pour définir le niveau de sauvegarde
+     * @param niveau le niveau de sauvegarde en int
+     */
+    //Par Liangchen Liu
+    public void setNiveauSauvegarde(int niveau) {
+        this.niveauSauvegarde = niveau;
+    }//fin méthode
+
+}// fin classe

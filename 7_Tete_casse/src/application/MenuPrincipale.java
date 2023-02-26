@@ -48,9 +48,9 @@ import java.awt.event.ActionEvent;
  */
 public class MenuPrincipale extends JPanel {
 
-	private JPanel contentPane;
-	private SelecteurDeNiveau niveaux;
+	/** Instance de la classe chargerLesFichiers */
 	private ChargerLesFichiers chargerLesFichiers;
+	/** Instance de la classe chargerLesFichiers */
 	private ChargerLesFichiers testSauv;
 
 	private JLabel titreMenuPrincipal;

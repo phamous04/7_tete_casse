@@ -22,11 +22,11 @@ import selecteur_niveau.SelecteurDeNiveau;
  */
 public class AppPrincipale7 extends JFrame {
 
-	/**Instance du menu principale */
+	/** Instance du menu principale */
 	private MenuPrincipale menuAccueil;
-	/**Instance du menu de sélecteur de niveaux */
+	/** Instance du menu de sélecteur de niveaux */
 	private SelecteurDeNiveau selecNiveau;
-	/**Instance du menu des paramètres */
+	/** Instance du menu des paramètres */
 	private Parametres params;
 
 	/**
