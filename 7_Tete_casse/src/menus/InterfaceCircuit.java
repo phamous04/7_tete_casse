@@ -22,7 +22,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 /**
- * Classe représentant l'interface principale des jeux.
+ * Classe représentant l'interface du jeux des circuits.
  * 
  * @author Liangchen Liu
  */
@@ -35,16 +35,21 @@ public class InterfaceCircuit extends JPanel {
 	private ImageIcon iconeReinitialiser;
 	private ImageIcon iconeExProf;
 	private ImageIcon iconeSupprimer;
+	private JSeparator separatorVerticale;
+	private JSeparator separatorHoriontale;
+	private JButton btnSuppComp;
+	private JButton btnExProf;
+	private JButton btnReinitialiser;
+	private JButton btnAide;
+	private JButton btnInformations;
+	private JButton btnSauvegarder;
 	private JButton btnReturn;
-	JSeparator separatorVerticale;
-
-	private final JSeparator separatorHoriontale = new JSeparator();
 
 	/** Le support pour lancer des evenements de type PropertyChange */
 	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
 	/**
-	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
+	 * La méthode qui permettra de s'ajouter en tant qu'ecouteur
 	 */
 	public void addPropertyChangeListener(PropertyChangeListener listener) {
 		pcs.addPropertyChangeListener(listener);
@@ -63,6 +68,7 @@ public class InterfaceCircuit extends JPanel {
 		separatorVerticale.setBounds(1050, 0, 2, 700);
 		add(separatorVerticale);
 
+		separatorHoriontale = new JSeparator();
 		separatorHoriontale.setBackground(Color.BLACK);
 		separatorHoriontale.setForeground(Color.BLACK);
 		separatorHoriontale.setBounds(0, 500, 1050, 2);
@@ -72,8 +78,8 @@ public class InterfaceCircuit extends JPanel {
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				pcs.firePropertyChange("selecNiveau", -1, 1);
-			}
-		});
+			}//fin méthode 
+		});//fin listener
 
 		btnReturn.setBounds(40, 25, 45, 45);
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46, 46));
@@ -82,7 +88,7 @@ public class InterfaceCircuit extends JPanel {
 		btnReturn.setBorder(null);
 		add(btnReturn);
 
-		JButton btnSauvegarder = new JButton("");
+		btnSauvegarder = new JButton("");
 		btnSauvegarder.setBounds(40, 81, 45, 45);
 		iconeSauvegarder = new ImageIcon(OutilsImage.lireImageEtRedimensionner("sauvegarde_icone.png", 46, 46));
 		btnSauvegarder.setIcon(iconeSauvegarder);
@@ -90,7 +96,7 @@ public class InterfaceCircuit extends JPanel {
 		btnSauvegarder.setBorder(null);
 		add(btnSauvegarder);
 
-		JButton btnInformations = new JButton("");
+		btnInformations = new JButton("");
 		btnInformations.setBorder(null);
 		iconeInformations = new ImageIcon(OutilsImage.lireImageEtRedimensionner("information.png", 46, 46));
 		btnInformations.setIcon(iconeInformations);
@@ -98,7 +104,7 @@ public class InterfaceCircuit extends JPanel {
 		btnInformations.setBackground(new Color(0, 0, 0, 0));
 		add(btnInformations);
 
-		JButton btnAide = new JButton("");
+		btnAide = new JButton("");
 		btnAide.setBorder(null);
 		iconeAide = new ImageIcon(OutilsImage.lireImageEtRedimensionner("aide.png", 46, 46));
 		btnAide.setIcon(iconeAide);
@@ -106,7 +112,7 @@ public class InterfaceCircuit extends JPanel {
 		btnAide.setBounds(40, 444, 45, 45);
 		add(btnAide);
 
-		JButton btnReinitialiser = new JButton("");
+		btnReinitialiser = new JButton("");
 		btnReinitialiser.setBorder(null);
 		iconeReinitialiser = new ImageIcon(OutilsImage.lireImageEtRedimensionner("reinitialiser.png", 46, 46));
 		btnReinitialiser.setIcon(iconeReinitialiser);
@@ -114,7 +120,7 @@ public class InterfaceCircuit extends JPanel {
 		btnReinitialiser.setBounds(95, 444, 45, 45);
 		add(btnReinitialiser);
 
-		JButton btnExProf = new JButton("");
+		btnExProf = new JButton("");
 		btnExProf.setBounds(150, 444, 45, 45);
 		iconeExProf = new ImageIcon(OutilsImage.lireImageEtRedimensionner("professeur.png", 60, 60));
 		btnExProf.setIcon(iconeExProf);
@@ -122,7 +128,7 @@ public class InterfaceCircuit extends JPanel {
 		btnExProf.setBorder(null);
 		add(btnExProf);
 
-		JButton btnSuppComp = new JButton("");
+		btnSuppComp = new JButton("");
 		btnSuppComp.setBorder(null);
 		iconeSupprimer = new ImageIcon(OutilsImage.lireImageEtRedimensionner("poubelle.png", 46, 46));
 		btnSuppComp.setIcon(iconeSupprimer);
@@ -131,4 +137,5 @@ public class InterfaceCircuit extends JPanel {
 		add(btnSuppComp);
 
 	}// fin constructeur
+	
 }// fin classe
