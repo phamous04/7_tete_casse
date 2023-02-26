@@ -50,50 +50,62 @@ public class MenuPrincipale extends JPanel {
 
 	private JPanel contentPane;
 	private SelecteurDeNiveau niveaux;
+	private ChargerLesFichiers chargerLesFichiers;
+	private ChargerLesFichiers testSauv;
 
 	private JLabel titreMenuPrincipal;
-	private int largeurTitreMenuPrincipal = 458;
-	private int hauteurTitreMenuPrincipal = 64;
-	private int posYTitreMenuPrincipal = 100;
 	private JButton btnNouvellePartie;
 	private JButton btnContinuerPartie;
 	private JButton btnClassement;
 	private JButton btnBadges;
-	private int largeurBoutons = 300;
-	private int hauteurBoutons = 75;
-	private int posYInitBoutons = 220;
-	private int espacementBoutons = 20;
 	private JButton btnSettings;
 	private ImageIcon settingsIcon;
+
+	/** Variable pour la largeur du titre */
+	private int largeurTitreMenuPrincipal = 458;
+	/** Variable pour la hauteur du titre */
+	private int hauteurTitreMenuPrincipal = 64;
+	/** Variable pour la postion y du titre */
+	private int posYTitreMenuPrincipal = 100;
+
+	/** Variable pour la largeur des boutons */
+	private int largeurBoutons = 300;
+	/** Variable pour la hauteur des boutons */
+	private int hauteurBoutons = 75;
+	/** Variable pour la postion y des boutons */
+	private int posYInitBoutons = 220;
+	/** Variable pour l'espacement entre les boutons */
+	private int espacementBoutons = 20;
+	/** Variable pour la largeur du bouton des paramètres */
 	private int largeurBoutonSettings = 80;
+	/** Variable pour l'espacement du bouton des paramètres */
 	private int espacementBoutonSettings = 10;
 
-	// Le support pour lancer des evenements de type PropertyChange
+	/** Le support pour lancer des evenements de type PropertyChange */
 	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
 	/**
 	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
 	 */
+	//Par Liangchen Liu
 	public void addPropertyChangeListener(PropertyChangeListener listener) {
 		pcs.addPropertyChangeListener(listener);
-	}
+	}//fin méthode 
 
 	/**
-	 * Création de la fenêtre
+	 * Constructeur de la scène
 	 */
 	public MenuPrincipale() {
-
 		initialiserLesComposants();
-	}
 
+	}//fin du constructeur
+
+	/**
+	 * Méthode qui initialise les composants de la scène
+	 */
+	//Par Ismaïl Boukari
 	private void initialiserLesComposants() {
-		// setTitle("Tête-Cassée");
-		// setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLayout(null);
-		// contentPane = new JPanel();
-		// contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		// setContentPane(contentPane);
-		// contentPane.setLayout(null);
 
 		titreMenuPrincipal = new JLabel("Tête-Cassée");
 		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
@@ -107,8 +119,9 @@ public class MenuPrincipale extends JPanel {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				nouvellePartie();
-			}
-		});
+
+			}//fin méthode  
+		});//fin listener
 		btnNouvellePartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnNouvellePartie.setBounds(508, posYInitBoutons, largeurBoutons, hauteurBoutons);
 		add(btnNouvellePartie);
@@ -119,8 +132,8 @@ public class MenuPrincipale extends JPanel {
 			public void mousePressed(MouseEvent e) {
 				continuerPartie();
 
-			}
-		});
+			}//fin méthode 
+		});//fin listener
 		btnContinuerPartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnContinuerPartie.setBounds(508, posYInitBoutons + hauteurBoutons + espacementBoutons, largeurBoutons,
 				hauteurBoutons);
@@ -155,19 +168,22 @@ public class MenuPrincipale extends JPanel {
 		btnSettings.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				settings();
-			}
-		});
+
+			}//fin méthode 
+		});//fin listener
 		add(btnSettings);
 
 		JButton btnTestSauvegardes = new JButton("Bouton test des sauvegardes");
 		btnTestSauvegardes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				sauvegarderPartie();
-			}
-		});
+			
+			}//fin méthode 
+		});//fin listener
 		btnTestSauvegardes.setBounds(10, 589, 233, 64);
 		add(btnTestSauvegardes);
-	}
+
+	}//fin méthode 
 
 	/**
 	 * Méthode qui lance une nouvelle partie.
@@ -176,7 +192,7 @@ public class MenuPrincipale extends JPanel {
 	private void nouvellePartie() {
 		pcs.firePropertyChange("nouvellePartie", 0, -1);
 
-	}
+	}//fin méthode 
 
 	/**
 	 * Méthode qui ouvre un menu permettant de selectioner une partie sauvegardée à
@@ -184,60 +200,46 @@ public class MenuPrincipale extends JPanel {
 	 */
 	// Par Liangchen Liu
 	private void continuerPartie() {
-		ChargerLesFichiers chargerLesFichiers = new ChargerLesFichiers();
+		chargerLesFichiers = new ChargerLesFichiers();
 		chargerLesFichiers.chargerLesFichiers();
-	}
+
+	}//fin méthode 
 
 	/**
-	 * Méthode qui permet de vérifier si le chargement de fichier fonctionne avec un
+	 * Méthode temporaire qui permet de vérifier si le chargement de fichier fonctionne avec un
 	 * fichier de sauvegarde test
 	 */
 	// Par Liangchen Liu
 	private void sauvegarderPartie() {
-		ChargerLesFichiers testSauv = new ChargerLesFichiers();
+		testSauv = new ChargerLesFichiers();
 		int a = 4;
 		testSauv.setNiveauSauvegarde(a);
 		testSauv.sauvegarder();
 
-	}
+	}//fin méthode 
 
 	/**
 	 * Méthode ouvrant un menu qui montre le classement des joueurs.
 	 */
 	private void classement() {
 		// À faire
-	}
+	}//fin méthode 
 
 	/**
 	 * Méthode ouvrant un menu montrant les badges amassés par le joueur.
 	 */
 	private void badges() {
 		// À faire
-	}
+	}//fin méthode 
 
-	// /**
-	//  * Méthode vérifiant si l'utiulisateur a cliqué sur l'image des réglages.
-	//  */
-	// public void mousePressed(MouseEvent e) {
-	// 	if (zoneCliquable.contains(e.getX(), e.getY())) {
-	// 		settings();
-	// 	}
-	// }
 	/**
 	 * Méthode ouvrant le menu des paramètres.
 	 */
+	//Par Liangchen Liu
 	private void settings() {
 		pcs.firePropertyChange("settings", 0, -1);
-	}
-	// /**
-	//  * On redéfinit la methode de dessin
-	//  * 
-	//  * @param g Le contexte graphique
-	//  */
-	// @Override
-	// public void paintComponent(Graphics g) {
-	// 	zoneCliquable = new Rectangle2D.Double(1194, 11, largeurBoutonSettings, largeurBoutonSettings);
 
-	// }
+	}//fin méthode 
 
-}
+
+}//fin classe
