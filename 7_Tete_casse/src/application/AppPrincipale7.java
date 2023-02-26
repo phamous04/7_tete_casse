@@ -12,6 +12,7 @@ import char_assault.Char_assault;
 import parametres.Parametres;
 import selecteur_niveau.SelecteurDeNiveau;
 
+
 /**
  * Classe qui gère le changement de panel.
  * 
@@ -21,7 +22,12 @@ import selecteur_niveau.SelecteurDeNiveau;
  */
 public class AppPrincipale7 extends JFrame {
 
-	private JPanel contentPane;
+	/**Instance du menu principale */
+	private MenuPrincipale menuAccueil;
+	/**Instance du menu de sélecteur de niveaux */
+	private SelecteurDeNiveau selecNiveau;
+	/**Instance du menu des paramètres */
+	private Parametres params;
 
 	/**
 	 * Lancer l'application.
@@ -34,27 +40,37 @@ public class AppPrincipale7 extends JFrame {
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
-				}
-			}
+				}//fin try catch
+			}//fin run
 		});
-	}
+	}//fin du main
 
 	/**
-	 * Create the frame.
+	 * Créer l'interface.
 	 */
 	public AppPrincipale7() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
 		setTitle("Tête-Cassée");
 
-		MenuPrincipale menuAccueil = new MenuPrincipale();
-		SelecteurDeNiveau selecNiveau = new SelecteurDeNiveau();
-		Parametres params = new Parametres();
+		menuAccueil = new MenuPrincipale();
+		selecNiveau = new SelecteurDeNiveau();
+		params = new Parametres();
 
 		setResizable(false);
 		setContentPane(menuAccueil);
 		menuAccueil.setLayout(null);
 
+		menuAccueilPropChange();
+		selecNiveauPropChange();
+
+	}//fin constructeur
+
+	/**
+	 * Méthode qui permet de changer de panel dans le menu principal
+	 */
+	//Par Liangchen Liu
+	private void menuAccueilPropChange(){
 		menuAccueil.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
@@ -70,10 +86,17 @@ public class AppPrincipale7 extends JFrame {
 						params.setVisible(true);
 						setContentPane(params);
 						break;
-				}
-			}
+				}//fin switch
+			}//fin propertyChange
 		});
 
+	}//fin méthode
+
+	/**
+	 * Méthode qui permet de changer de panel dans le selecteur de niveau
+	 */
+	//Par Liangchen Liu
+	private void selecNiveauPropChange(){
 		selecNiveau.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
@@ -84,12 +107,10 @@ public class AppPrincipale7 extends JFrame {
 
 						break;
 
-
-				}
-			}
+				}//fin switch
+			}//fin propertyChange
 		});
 
-	}
+	}//fin méthode
 
-
-}
+}//fin classe
