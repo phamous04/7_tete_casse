@@ -15,6 +15,16 @@ public abstract class ObjectProperties {
 	SVector3d acceleration;
 	SVector3d sommeDesForce;
 	SVector3d position;
+	float masse;
+
+	/**
+
+	Renvoie la masse de l'objet en kilogrammes.
+	@return la masse de l'objet en kilogrammes
+	*/
+	public float getMasse() {
+		return masse;
+	}
 
 	/**
 	 * 
@@ -94,6 +104,15 @@ public abstract class ObjectProperties {
 	 */
 	public void setPosition(SVector3d position) {
 		this.position = position;
+	}
+	
+	/**
+
+	Définit la masse de l'objet en utilisant une valeur en kilogrammes.
+	@param masse la nouvelle masse de l'objet en kilogrammes
+	*/
+	public void setMasse(float masse) {
+		this.masse = masse;
 	}
 
 }

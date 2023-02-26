@@ -14,6 +14,7 @@ import GestionDesFichiers.ChargerLesFichiers;
 import GestionDesFichiers.Sauvegarde;
 import char_assault.Char_assault_test;
 import outils.OutilsImage;
+import selecteur_niveau.SelecteurDeNiveau;
 
 import javax.swing.JLabel;
 import java.awt.Font;
@@ -22,6 +23,10 @@ import javax.swing.UIManager;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.awt.event.ActionEvent;
 import javax.swing.JFileChooser;
 
 import java.awt.event.MouseAdapter;
@@ -40,6 +45,8 @@ import java.awt.event.ActionEvent;
 public class AppPrincipale7 extends JPanel {
 
 	private JPanel contentPane;
+	private SelecteurDeNiveau niveaux;
+
 	private JLabel titreMenuPrincipal;
 	private int largeurTitreMenuPrincipal = 458;
 	private int hauteurTitreMenuPrincipal = 64;
@@ -96,6 +103,7 @@ public class AppPrincipale7 extends JPanel {
 	 * Création de la fenêtre
 	 */
 	public AppPrincipale7() {
+		setResizable(false);
 		initialiserLesComposants();
 	}
 
@@ -159,6 +167,11 @@ public class AppPrincipale7 extends JPanel {
 				largeurBoutonSettings, largeurBoutonSettings);
 		settingsIcon = new ImageIcon(
 				OutilsImage.lireImageEtRedimensionner("settings.png", largeurBoutonSettings, largeurBoutonSettings));
+		contentPane.add(btnBadges);
+		
+		btnSettings = new JButton("");
+		btnSettings.setBounds(1194, 11, largeurBoutonSettings, largeurBoutonSettings);
+		settingsIcon = new ImageIcon(OutilsImage.lireImageEtRedimensionner("settings.png", largeurBoutonSettings,largeurBoutonSettings));
 		btnSettings.setIcon(settingsIcon);
 		btnSettings.setBackground(new Color(0, 0, 0, 0));
 		btnSettings.setBorder(null);
