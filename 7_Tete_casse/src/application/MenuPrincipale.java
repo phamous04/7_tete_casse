@@ -68,8 +68,6 @@ public class MenuPrincipale extends JPanel {
 	private int largeurBoutonSettings = 80;
 	private int espacementBoutonSettings = 10;
 
-	private Rectangle2D.Double zoneCliquable;
-
 	// Le support pour lancer des evenements de type PropertyChange
 	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
