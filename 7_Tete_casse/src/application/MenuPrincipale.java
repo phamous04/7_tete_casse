@@ -95,6 +95,7 @@ public class MenuPrincipale extends JPanel {
 	/**
 	 * Constructeur de la scène
 	 */
+	//Par Ismaïl Boukari
 	public MenuPrincipale() {
 		initialiserLesComposants();
 

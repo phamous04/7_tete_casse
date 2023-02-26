@@ -9,9 +9,10 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import char_assault.Char_assault;
+import menus.InterfaceCircuit;
+import menus.InterfaceTank;
 import parametres.Parametres;
 import selecteur_niveau.SelecteurDeNiveau;
-
 
 /**
  * Classe qui gère le changement de panel.
@@ -22,6 +23,9 @@ import selecteur_niveau.SelecteurDeNiveau;
  */
 public class AppPrincipale7 extends JFrame {
 
+	private InterfaceCircuit interfaceCircuitTest;
+	private InterfaceTank interfaceTankTest;
+	
 	/** Instance du menu principale */
 	private MenuPrincipale menuAccueil;
 	/** Instance du menu de sélecteur de niveaux */
@@ -40,10 +44,10 @@ public class AppPrincipale7 extends JFrame {
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
-				}//fin try catch
-			}//fin run
+				} // fin try catch
+			}// fin run
 		});
-	}//fin du main
+	}// fin du main
 
 	/**
 	 * Créer l'interface.
@@ -54,8 +58,12 @@ public class AppPrincipale7 extends JFrame {
 		setTitle("Tête-Cassée");
 
 		menuAccueil = new MenuPrincipale();
-		selecNiveau = new SelecteurDeNiveau();
 		params = new Parametres();
+
+		selecNiveau = new SelecteurDeNiveau();
+
+		interfaceCircuitTest = new InterfaceCircuit();
+		interfaceTankTest = new InterfaceTank();
 
 		setResizable(false);
 		setContentPane(menuAccueil);
@@ -64,13 +72,16 @@ public class AppPrincipale7 extends JFrame {
 		menuAccueilPropChange();
 		selecNiveauPropChange();
 
-	}//fin constructeur
+		circuitPropChange();
+		tankPropChange();
+
+	}// fin constructeur
 
 	/**
 	 * Méthode qui permet de changer de panel dans le menu principal
 	 */
-	//Par Liangchen Liu
-	private void menuAccueilPropChange(){
+	// Par Liangchen Liu
+	private void menuAccueilPropChange() {
 		menuAccueil.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
@@ -86,17 +97,17 @@ public class AppPrincipale7 extends JFrame {
 						params.setVisible(true);
 						setContentPane(params);
 						break;
-				}//fin switch
-			}//fin propertyChange
+				}// fin switch
+			}// fin propertyChange
 		});
 
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Méthode qui permet de changer de panel dans le selecteur de niveau
 	 */
-	//Par Liangchen Liu
-	private void selecNiveauPropChange(){
+	// Par Liangchen Liu
+	private void selecNiveauPropChange() {
 		selecNiveau.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
@@ -107,10 +118,132 @@ public class AppPrincipale7 extends JFrame {
 
 						break;
 
-				}//fin switch
-			}//fin propertyChange
+					case "circuit":
+						selecNiveau.setVisible(false);
+						interfaceCircuitTest.setVisible(true);
+						setContentPane(interfaceCircuitTest);
+
+						break;
+
+					case "curling":
+						selecNiveau.setVisible(false);
+						interfaceTankTest.setVisible(true);
+						setContentPane(interfaceTankTest);
+
+						break;
+
+					case "peche":
+
+						break;
+
+					case "tank":
+						Char_assault tank = new Char_assault();
+						selecNiveau.setVisible(false);
+						tank.setVisible(true);
+						setContentPane(tank);
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
 		});
 
-	}//fin méthode
+	}// fin méthode
 
-}//fin classe
+	/**
+	 * Méthode qui permet de changer de panel dans le jeu des circuits
+	 */
+	// Par Liangchen Liu
+	private void circuitPropChange() {
+		interfaceCircuitTest.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "selecNiveau":
+						interfaceCircuitTest.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
+
+						break;
+
+					case "sauvegarder":
+
+						break;
+
+					case "informations":
+					
+						break;
+
+					case "aide":
+						
+
+						break;
+
+					case "reinitialiser":
+
+						break;
+
+					case "exProf":
+
+						break;
+
+					case "suppComp":
+
+						break;
+
+					
+
+				}// fin switch
+			}// fin propertyChange
+		});
+
+	}// fin méthode
+
+	/**
+	 * Méthode qui permet de changer de panel dans le jeu des chars d'assault
+	 */
+	// Par Liangchen Liu
+	private void tankPropChange() {
+		interfaceTankTest.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "selecNiveau":
+						interfaceTankTest.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
+
+						break;
+
+					case "sauvegarder":
+
+						break;
+
+					case "informations":
+					
+						break;
+
+					case "aide":
+						
+
+						break;
+
+					case "reinitialiser":
+
+						break;
+
+					case "exProf":
+
+						break;
+
+					case "prochImg":
+
+						break;
+
+					
+
+				}// fin switch
+			}// fin propertyChange
+		});
+
+	}// fin méthode
+
+}// fin classe

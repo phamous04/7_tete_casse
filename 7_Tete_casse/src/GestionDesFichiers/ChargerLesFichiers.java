@@ -25,7 +25,7 @@ import char_assault.Char_assault_test;
 import javax.swing.JFileChooser;
 
 /**
- * Classe offrant une méthode pour charge les données d'un fichier binaire
+ * Classe offrant une méthode pour charge les données d'un fichier binaire et une méthode pour sauvegarder les données dans un fichier binaire.
  * 
  * @author Caroline Houle
  * @author Liangchen Liu

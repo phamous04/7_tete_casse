@@ -5,7 +5,7 @@ import java.io.Serializable;
 import char_assault.Char_assault;
 
 /**
- * Classe de sauvegarde des données
+ * Classe avec les données des jeux
  * 
  * @author Liangchen Liu
  */
@@ -28,7 +28,6 @@ public class Sauvegarde implements Serializable {
 
     /**
      * Méthode pour déterminer le niveau à sauvegarder 
-     * 
      */
     public void determinerNiveau() {
         switch (niveau) {

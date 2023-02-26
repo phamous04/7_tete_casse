@@ -19,6 +19,8 @@ import outils.OutilsImage;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class SelecteurDeNiveau extends JPanel {
 
@@ -45,7 +47,7 @@ public class SelecteurDeNiveau extends JPanel {
 	private ImageIcon iconeReturn;
 	private JButton btnReturn;
 
-	// Le support pour lancer des evenements de type PropertyChange
+	/** Le support pour lancer des evenements de type PropertyChange*/
 	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
 	/**
@@ -85,6 +87,46 @@ public class SelecteurDeNiveau extends JPanel {
 		btnReturn.setBackground(new Color(0,0,0,0));
 		btnReturn.setBorder(null);
 		add(btnReturn);
+		
+		JButton btnCircuit = new JButton("Circuit");
+		btnCircuit.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				pcs.firePropertyChange("circuit",1,-1);
+			}
+		});
+		btnCircuit.setBounds(espacementHorizontalRectangle+50, espacementVerticalRectangle, 89, 23);
+		add(btnCircuit);
+		
+		JButton btnCurling = new JButton("Curling");
+		btnCurling.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				pcs.firePropertyChange("curling",1,-1);
+			}
+		});
+		btnCurling.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, 89, 23);
+		add(btnCurling);
+		
+		JButton btnPeche = new JButton("Pêche");
+		btnPeche.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				pcs.firePropertyChange("peche",1,-1);
+			}
+		});
+		btnPeche.setBounds(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
+		add(btnPeche);
+		
+		JButton btnTank = new JButton("Char d'assault");
+		btnTank.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				pcs.firePropertyChange("tank",1,-1);
+			}
+		});
+		btnTank.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
+		add(btnTank);
 		
 		
 		rectangleCircuit = new RectangleNiveau(largeurDuRectangle, hauteurDuRectangle);
