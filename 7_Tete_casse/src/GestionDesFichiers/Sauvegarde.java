@@ -10,6 +10,7 @@ import char_assault.Char_assault;
  * @author Liangchen Liu
  */
 public class Sauvegarde implements Serializable {
+    private static final long serialVersionUID = 100L;
 
     private int niveau = 0;
 

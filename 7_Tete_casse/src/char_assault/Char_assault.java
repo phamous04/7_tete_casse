@@ -63,7 +63,7 @@ public class Char_assault extends JPanel {
 		bloc_test = new Rectangle2D.Double();
 
 	}
-	
+
 	/**
 	 * On redéfinit la methode de dessin
 	 * 
@@ -111,7 +111,7 @@ public class Char_assault extends JPanel {
 			case KeyEvent.VK_LEFT:
 				x -= deplacement;
 
-				break;
+				break; 
 		}
 	}
 

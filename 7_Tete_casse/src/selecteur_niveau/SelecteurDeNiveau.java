@@ -4,6 +4,8 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.geom.RoundRectangle2D;
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 
 import javax.swing.JPanel;
 import javax.swing.ImageIcon;
@@ -43,6 +45,15 @@ public class SelecteurDeNiveau extends JPanel {
 	private ImageIcon iconeReturn;
 	private JButton btnReturn;
 
+	// Le support pour lancer des evenements de type PropertyChange
+	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
+	/**
+	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
+	 */
+	public void addPropertyChangeListener(PropertyChangeListener listener) {
+		pcs.addPropertyChangeListener(listener);
+	}
 
 	/**
 	 * Create the panel.
@@ -65,7 +76,7 @@ public class SelecteurDeNiveau extends JPanel {
 		btnReturn = new JButton("");
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				firePropertyChange("return",1,-1);
+				pcs.firePropertyChange("menuAccueil",1,-1);
 			}
 		});
 		btnReturn.setBounds(40, 25, 45, 45);

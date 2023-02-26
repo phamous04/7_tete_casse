@@ -7,7 +7,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-public class Mini_jeux_Interface extends JFrame {
+public class Mini_jeux_interface extends JFrame {
 
 	private JPanel contentPane;
 
@@ -18,7 +18,7 @@ public class Mini_jeux_Interface extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					Mini_jeux_Interface frame = new Mini_jeux_Interface();
+					Mini_jeux_interface frame = new Mini_jeux_interface();
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -30,7 +30,7 @@ public class Mini_jeux_Interface extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public Mini_jeux_Interface() {
+	public Mini_jeux_interface() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 751, 482);
 		contentPane = new JPanel();

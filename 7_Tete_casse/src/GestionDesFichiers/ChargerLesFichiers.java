@@ -18,6 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import application.MenuPrincipale;
 import char_assault.Char_assault;
 import char_assault.Char_assault_test;
 
@@ -92,8 +93,7 @@ public class ChargerLesFichiers extends JFrame {
                         Char_assault tank = new Char_assault();
                         tank.setX(sauvegarde.getPositionXTank());
 
-                        Char_assault_test test = new Char_assault_test();
-                        test.setVisible(true);
+                        //La position du tank est quand meme 1
 
                         break;
 
