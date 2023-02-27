@@ -2,7 +2,7 @@ package moteurPhysique;
 
 /**
  * 
- * Classe représentant l'implémentation de l'algorithme Runge-Kutta d’ordre 4 (RK4)
+ * Classe représentant l'implémentation de l'algorithme Runge-Kutta d’ordre 4 (RK4).
  * @author Ismaïl Boukari
  *
  */
