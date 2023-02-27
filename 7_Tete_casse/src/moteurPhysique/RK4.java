@@ -59,6 +59,7 @@ public class RK4 extends ObjectProperties{
 		}
 		
 		public SVector3d f(double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration) {
+			
 			return calculAccel(this.sommeDesForces, this.masse);
 		}
 		
@@ -80,5 +81,7 @@ public class RK4 extends ObjectProperties{
 			this.position = this.position.add(vitesse.multiply(dt));
 			
 		}
+		
+		
 		
 }
