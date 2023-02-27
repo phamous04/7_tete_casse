@@ -13,7 +13,7 @@ public abstract class ObjectProperties {
 
 	SVector3d vitesse;
 	SVector3d acceleration;
-	SVector3d sommeDesForce;
+	SVector3d sommeDesForces;
 	SVector3d position;
 	float masse;
 
@@ -53,7 +53,7 @@ public abstract class ObjectProperties {
 	 * @return La somme des forces appliquées sur l'objet.
 	 */
 	public SVector3d getSommeDesForce() {
-		return sommeDesForce;
+		return sommeDesForces;
 	}
 
 	/**
@@ -93,7 +93,7 @@ public abstract class ObjectProperties {
 	 * @param sommeDesForce La nouvelle somme des forces appliquées sur l'objet.
 	 */
 	public void setSommeDesForce(SVector3d sommeDesForce) {
-		this.sommeDesForce = sommeDesForce;
+		this.sommeDesForces = sommeDesForce;
 	}
 
 	/**
