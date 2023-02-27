@@ -106,6 +106,7 @@ public class AppPrincipale7 extends JFrame {
 					} catch (Exception ex) {
 						System.err.println("Failed to initialize LaF");
 					}**/
+					
 					AppPrincipale7 frame = new AppPrincipale7();
 					frame.setVisible(true);
 				} catch (Exception e) {
@@ -194,14 +195,14 @@ public class AppPrincipale7 extends JFrame {
 		JButton btnTestSauvegardes = new JButton("Bouton test des sauvegardes");
 		btnTestSauvegardes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				sauvegarderPartie();
+				//sauvegarderPartie();
 			}
 		});
 		btnTestSauvegardes.setBounds(10, 589, 233, 64);
 		contentPane.add(btnTestSauvegardes);
 	}
 
-	}// fin constructeur
+	// fin constructeur
 
 
 	/**

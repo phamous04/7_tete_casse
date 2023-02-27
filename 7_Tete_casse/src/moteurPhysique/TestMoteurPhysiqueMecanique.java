@@ -9,6 +9,7 @@ public class TestMoteurPhysiqueMecanique {
 		double tempsTotal;
 		int nbIteration;
 		
+		SVector3d projectile;
 
 	}
 
