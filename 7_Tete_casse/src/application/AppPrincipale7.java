@@ -43,15 +43,6 @@ public class AppPrincipale7 extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					try {
-						UIManager.setLookAndFeel(new FlatLightLaf());
-						UIManager.put("Button.arc", 15);
-						UIManager.put("Component.arc", 15);
-						UIManager.put("CheckBox.arc", 15);
-						UIManager.put("ProgressBar.arc", 15);
-					} catch (Exception ex) {
-						System.err.println("Failed to initialize LaF");
-					}
 					AppPrincipale7 frame = new AppPrincipale7();
 					frame.setVisible(true);
 				} catch (Exception e) {
@@ -59,6 +50,7 @@ public class AppPrincipale7 extends JFrame {
 				}
 			}
 		});
+	}
 
 	/**
 	 * Créer l'interface.
