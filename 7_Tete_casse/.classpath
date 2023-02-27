@@ -13,7 +13,6 @@
 	<classpathentry kind="lib" path="javafx.fxml.jar"/>
 	<classpathentry kind="lib" path="javafx.graphics.jar"/>
 	<classpathentry kind="lib" path="javafx.media.jar"/>
-	<classpathentry kind="lib" path="javafx.properties"/>
 	<classpathentry kind="lib" path="javafx.swing.jar"/>
 	<classpathentry kind="lib" path="javafx.web.jar"/>
 	<classpathentry kind="lib" path="javafx-swt.jar"/>
