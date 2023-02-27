@@ -25,8 +25,7 @@ import java.awt.event.KeyEvent;
  * @author Liangchen Liu
  *
  */
-public class Char_assault extends JPanel {
-	private Rectangle2D.Double terrain_plat;
+public class Char_assault extends JPanel implements Runnable{
 	private Rectangle2D.Double bloc_test;
 	private Path2D.Double ligneBrisee;
 	private int nbSegmentsPourApproximer = 300;
@@ -44,6 +43,11 @@ public class Char_assault extends JPanel {
 	private double pixelsParUniteX;
 	private Rectangle2D.Double rect;
 	private int nbRect = 100000;
+	private boolean premiereFois=true;
+	private double tempsTotalEcoule = 0;
+	private int tempsDuSleep = 50;
+	private boolean enCoursDAnimation= false;
+	private double deltaT = 0.015;
 
 	/**
 	 * Création du panneau.
@@ -59,7 +63,7 @@ public class Char_assault extends JPanel {
 		});
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1000, 400));
-		terrain_plat = new Rectangle2D.Double();
+		new Rectangle2D.Double();
 		bloc_test = new Rectangle2D.Double();
 
 	}
@@ -85,7 +89,7 @@ public class Char_assault extends JPanel {
 		creerRect(g2d, mat);
 		y_terrain = getHeight() - 20;
 		y_char = (int) 420;
-		terrain_plat = new Rectangle2D.Double(0, y_terrain, getWidth(), getHeight() - 20);
+		new Rectangle2D.Double(0, y_terrain, getWidth(), getHeight() - 20);
 		bloc_test = new Rectangle2D.Double(x, y_char, 50, 30);
 		g2d.setColor(Color.black);
 		g2d.setStroke(new BasicStroke(4));
@@ -106,11 +110,11 @@ public class Char_assault extends JPanel {
 		switch (code) {
 			case KeyEvent.VK_RIGHT:
 				x += deplacement;
-
+				
 				break;
 			case KeyEvent.VK_LEFT:
 				x -= deplacement;
-
+				
 				break; 
 		}
 	}
@@ -177,4 +181,22 @@ public class Char_assault extends JPanel {
 		this.x = x;
 	}
 
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		while (enCoursDAnimation) {	
+			System.out.println("Un tour de run...on avance de " + deltaT + " secondes");
+			calculerUneIterationPhysique(deltaT);
+			repaint();
+			try {
+				Thread.sleep(tempsDuSleep);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+		}//fin while
+		System.out.println("Le thread est mort...!");
+	}
+	private void calculerUneIterationPhysique(double deltaT) {
+	
+	}
 }
