@@ -56,7 +56,7 @@ public class Char_assault extends JPanel implements Runnable {
 
 		});
 		setBackground(Color.white);
-		setPreferredSize(new Dimension(1000, 400));
+		setPreferredSize(new Dimension(1300, 700));
 		new Rectangle2D.Double();
 		bloc_test = new Rectangle2D.Double();
 
