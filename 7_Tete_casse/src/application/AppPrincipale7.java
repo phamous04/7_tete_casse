@@ -78,8 +78,6 @@ public class AppPrincipale7 extends JFrame {
 	private ImageIcon settingsIcon;
 	private int largeurBoutonSettings = 80;
 	private int espacementBoutonSettings = 10;
-	
-public class AppPrincipale7 extends JFrame {
 
 	private InterfaceCircuit interfaceCircuitTest;
 	private InterfaceTank interfaceTankTest;
@@ -179,7 +177,7 @@ public class AppPrincipale7 extends JFrame {
 
 		btnSettings.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				settings();
+				
 			}
 		});
 		btnSettings.setBounds(getWidth()-largeurBoutonSettings-espacementBoutonSettings, espacementBoutonSettings, largeurBoutonSettings, largeurBoutonSettings);
@@ -276,7 +274,6 @@ public class AppPrincipale7 extends JFrame {
 				}// fin switch
 			}// fin propertyChange
 		});
-
 	}// fin méthode
 
 	/**
@@ -340,15 +337,7 @@ public class AppPrincipale7 extends JFrame {
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
 
-	/**
-	 * Méthode ouvrant le menu des paramètres.
-	 */
-	//Jason Yin
-	private void settings() {
-		reglage.setVisible(true);
-		contentPane.setVisible(false);
-		setContentPane(reglage);
-	}
+
 						break;
 
 					case "sauvegarder":
