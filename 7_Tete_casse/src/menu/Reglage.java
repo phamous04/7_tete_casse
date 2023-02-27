@@ -9,13 +9,20 @@ import javax.swing.JFrame;
 
 import java.awt.Font;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ChangeEvent;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import java.io.File;
 import java.awt.event.ActionEvent;
+import javax.swing.JToggleButton;
 
 public class Reglage extends JPanel {
 	/**
@@ -37,6 +44,19 @@ public class Reglage extends JPanel {
 	private JLabel lblTitreMusique;
 	private JButton btnRetour;
 	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+	private Clip leClipMusique=null;
+	private Clip leClipAmbient=null;
+	private Clip leClipProjectile=null;
+	
+	private final String NOM_FICHIER_MUSIQUE = "musique.wav"; 
+	private final String NOM_FICHIER_AMBIENT = "ambient.wav";
+	private final String NOM_FICHIER_PROJECTILE = "projectile.wav";
+	private AudioInputStream audioStr;
+	private	String pathDeFichierMusique=null;
+	private	String pathDeFichierAmbient=null;
+	private	String pathDeFichierProjectile=null;
+	private File objetFichier=null;
+	private double volumeEntre0Et1= 1.0;
 
 	/**
 	 * Classe qui créer un menu des réglages
@@ -84,6 +104,8 @@ public class Reglage extends JPanel {
 		sldMusique.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				lblNiveauMusique.setText(sldMusique.getValue()+"");
+				//if(sldMusique.getValue()==0) modifierVolume(0);
+				//modifierVolume((sldMusique.getValue()/100)+0.15);
 			}
 		});
 		sldMusique.setBounds(130, 400, 900, 60);
@@ -131,13 +153,152 @@ public class Reglage extends JPanel {
 		btnRetour = new JButton("Retour");
 		btnRetour.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				System.out.println("AlloRegle");
 				pcs.firePropertyChange("retourMenuPrin",null,null);
 			}
 		});
 		btnRetour.setBounds(35, 37, 85, 21);
 		add(btnRetour);
+		
+		JButton btnMusiqueTest = new JButton("MusiqueTest");
+		btnMusiqueTest.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (leClipMusique!=null) leClipMusique.close();
+				chargerMusique();
+				leClipMusique.start();
+			}
+		});
+		btnMusiqueTest.setBounds(836, 561, 135, 54);
+		add(btnMusiqueTest);
+		
+		JToggleButton tglbtnAmbientTest = new JToggleButton("Ambient Test");
+		tglbtnAmbientTest.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (leClipAmbient!=null) leClipAmbient.close();
+				chargerAmbient();
+				leClipAmbient.start();
+				if (leClipAmbient!=null && !tglbtnAmbientTest.isSelected()) leClipAmbient.stop();
+			}
+		});
+		tglbtnAmbientTest.setBounds(981, 564, 115, 21);
+		add(tglbtnAmbientTest);
+		
+		JToggleButton tglbtnProjectileTest = new JToggleButton("Projectile Test");
+		tglbtnProjectileTest.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (leClipProjectile!=null) leClipProjectile.close();
+				chargerProjectile();
+				leClipProjectile.start();
+				if (leClipProjectile!=null && !tglbtnProjectileTest.isSelected()) leClipProjectile.stop();
+			}
+		});
+		tglbtnProjectileTest.setBounds(981, 595, 115, 21);
+		add(tglbtnProjectileTest);
+		
+		JToggleButton tglbtnMusiqueTest = new JToggleButton("Musique Test");
+		tglbtnMusiqueTest.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (leClipMusique!=null) leClipMusique.close();
+				chargerMusique();
+				leClipMusique.start();
+				if (leClipMusique!=null && !tglbtnMusiqueTest.isSelected()) leClipMusique.stop();
+
+			}
+		});
+		tglbtnMusiqueTest.setBounds(981, 533, 115, 21);
+		add(tglbtnMusiqueTest);
 		this.setVisible(false);
 		
+	}
+	
+	private void chargerMusique() {
+
+		try {
+			//si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque (consomme du temps)
+			if (audioStr==null) {
+				pathDeFichierMusique = getClass().getClassLoader().getResource(NOM_FICHIER_MUSIQUE).getFile();
+				objetFichier = new File(pathDeFichierMusique);
+				System.out.println("allo");
+			}
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
+			e.printStackTrace();
+			return;
+		}
+		try {
+			audioStr = AudioSystem.getAudioInputStream(objetFichier);
+			leClipMusique = AudioSystem.getClip();
+			leClipMusique.open(audioStr);
+			
+			//ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
+			FloatControl volume = (FloatControl) leClipMusique.getControl(FloatControl.Type.MASTER_GAIN);
+			volume.setValue(20f* (float) Math.log10((float) volumeEntre0Et1));
+			
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
+			e.printStackTrace();
+			return;
+		}
+
+	}// fin methode
+	
+	private void chargerAmbient() {
+
+		try {
+			//si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque (consomme du temps)
+			if (audioStr==null) {
+				pathDeFichierAmbient = getClass().getClassLoader().getResource(NOM_FICHIER_AMBIENT).getFile();
+				objetFichier = new File(pathDeFichierAmbient);
+				System.out.println("allo");
+			}
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
+			e.printStackTrace();
+			return;
+		}
+		try {
+			audioStr = AudioSystem.getAudioInputStream(objetFichier);
+			leClipAmbient = AudioSystem.getClip();
+			leClipAmbient.open(audioStr);
+			
+			//ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
+			FloatControl volume = (FloatControl) leClipAmbient.getControl(FloatControl.Type.MASTER_GAIN);
+			volume.setValue(20f* (float) Math.log10((float) volumeEntre0Et1));
+			
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
+			e.printStackTrace();
+			return;
+		}
+
+	}
+	private void chargerProjectile() {
+
+		try {
+			//si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque (consomme du temps)
+			if (audioStr==null) {
+				pathDeFichierProjectile = getClass().getClassLoader().getResource(NOM_FICHIER_PROJECTILE).getFile();
+				objetFichier = new File(pathDeFichierProjectile);
+				System.out.println("allo");
+			}
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
+			e.printStackTrace();
+			return;
+		}
+		try {
+			audioStr = AudioSystem.getAudioInputStream(objetFichier);
+			leClipProjectile = AudioSystem.getClip();
+			leClipProjectile.open(audioStr);
+			
+			//ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
+			FloatControl volume = (FloatControl) leClipProjectile.getControl(FloatControl.Type.MASTER_GAIN);
+			volume.setValue(20f* (float) Math.log10((float) volumeEntre0Et1));
+			
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
+			e.printStackTrace();
+			return;
+		}
+
 	}
 }

@@ -4,12 +4,14 @@ import java.awt.BorderLayout;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
-import javax.swing.JFileChooser;
 
 public class Menu extends JFrame {
 
@@ -54,4 +56,5 @@ public class Menu extends JFrame {
 		btnSauvegarderLtat.setBounds(29, 61, 299, 44);
 		contentPane.add(btnSauvegarderLtat);
 	}
+
 }

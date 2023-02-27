@@ -2,6 +2,8 @@ package testsPourMenu;
 
 import javax.swing.JPanel;
 
+import GestionDesFichiers.ChargerLesFichiers;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Ellipse2D;
@@ -43,7 +45,7 @@ public class AnimationTest extends JPanel implements Runnable, Serializable {
 			}
 		});
 
-		Load animationDuCercle = new Load();
+		ChargerLesFichiers animationDuCercle = new ChargerLesFichiers();
 		animationDuCercle.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
