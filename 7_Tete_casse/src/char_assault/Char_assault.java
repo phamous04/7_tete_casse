@@ -6,12 +6,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Area;
-import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
-import java.awt.geom.Path2D.Double;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
 import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
@@ -25,7 +20,7 @@ import java.awt.event.KeyEvent;
  * @author Liangchen Liu
  *
  */
-public class Char_assault extends JPanel implements Runnable{
+public class Char_assault extends JPanel implements Runnable {
 	private Rectangle2D.Double bloc_test;
 	private Path2D.Double ligneBrisee;
 	private int nbSegmentsPourApproximer = 300;
@@ -43,10 +38,9 @@ public class Char_assault extends JPanel implements Runnable{
 	private double pixelsParUniteX;
 	private Rectangle2D.Double rect;
 	private int nbRect = 100000;
-	private boolean premiereFois=true;
 	private double tempsTotalEcoule = 0;
 	private int tempsDuSleep = 50;
-	private boolean enCoursDAnimation= false;
+	private boolean enCoursDAnimation = false;
 	private double deltaT = 0.015;
 
 	/**
@@ -108,14 +102,14 @@ public class Char_assault extends JPanel implements Runnable{
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
-			case KeyEvent.VK_RIGHT:
-				x += deplacement;
-				
-				break;
-			case KeyEvent.VK_LEFT:
-				x -= deplacement;
-				
-				break; 
+		case KeyEvent.VK_RIGHT:
+			x += deplacement;
+
+			break;
+		case KeyEvent.VK_LEFT:
+			x -= deplacement;
+
+			break;
 		}
 	}
 
@@ -158,6 +152,12 @@ public class Char_assault extends JPanel implements Runnable{
 
 	}
 
+	/**
+	 * Méthode qui dessine des rectangles sous la courbe
+	 * 
+	 * @param g2d Le contexte graphique
+	 * @param mat La matrice où que tous les transformations ont lieu
+	 */
 	private void creerRect(Graphics2D g2d, AffineTransform mat) {
 		double largeur = (xMax - xMin) / this.nbRect;
 		double hauteur;
@@ -166,8 +166,8 @@ public class Char_assault extends JPanel implements Runnable{
 			hauteur = evalFonction(i);
 			if (hauteur > 0) {
 				rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, hauteur);
-				// g2d.setColor(Color.white);
-				// g2d.fill(mat.createTransformedShape(rect));
+				g2d.setColor(Color.white);
+				g2d.fill(mat.createTransformedShape(rect));
 				g2d.draw(mat.createTransformedShape(rect));
 			}
 		} // fin methode
@@ -184,8 +184,7 @@ public class Char_assault extends JPanel implements Runnable{
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
-		while (enCoursDAnimation) {	
-			System.out.println("Un tour de run...on avance de " + deltaT + " secondes");
+		while (enCoursDAnimation) {
 			calculerUneIterationPhysique(deltaT);
 			repaint();
 			try {
@@ -193,10 +192,16 @@ public class Char_assault extends JPanel implements Runnable{
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-		}//fin while
+		} // fin while
 		System.out.println("Le thread est mort...!");
 	}
+
+	/**
+	 * Calcul des nouvelles positions pour tous les objets de la scène
+	 * 
+	 * @param deltaT 
+	 */
 	private void calculerUneIterationPhysique(double deltaT) {
-	
+
 	}
 }

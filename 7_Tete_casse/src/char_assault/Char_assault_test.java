@@ -7,6 +7,12 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+/**
+ * Classe qui contient le jeu de char d'assault
+ * 
+ * @author Michel Vuu
+ *
+ */
 public class Char_assault_test extends JFrame {
 
 	private JPanel contentPane;
@@ -33,7 +39,7 @@ public class Char_assault_test extends JFrame {
 	 */
 	public Char_assault_test() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 832, 592);
+		setBounds(100, 100, 1511, 594);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(new BorderLayout(0, 0));
