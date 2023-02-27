@@ -179,6 +179,7 @@ public class Char_assault extends JPanel implements Runnable {
 
 	public void setX(int x) {
 		this.x = x;
+		repaint();
 	}
 
 	@Override

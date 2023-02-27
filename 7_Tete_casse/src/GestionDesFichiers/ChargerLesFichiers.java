@@ -25,7 +25,8 @@ import char_assault.Char_assault_test;
 import javax.swing.JFileChooser;
 
 /**
- * Classe offrant une méthode pour charge les données d'un fichier binaire et une méthode pour sauvegarder les données dans un fichier binaire.
+ * Classe offrant une méthode pour charge les données d'un fichier binaire et
+ * une méthode pour sauvegarder les données dans un fichier binaire.
  * 
  * @author Caroline Houle
  * @author Liangchen Liu
@@ -39,7 +40,10 @@ public class ChargerLesFichiers extends JFrame {
     /** Variable avec le nom du fichier binaire (objet) */
     private String nomFichBin = "Sauv.dat";
 
-    /** Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en 1 ou 0 */
+    /**
+     * Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en
+     * 1 ou 0
+     */
     private int reponse;
     /** Variable indiquant à quel niveau la sauvegarde a été faite */
     private int niveauSauvegarde = 0;
@@ -47,7 +51,7 @@ public class ChargerLesFichiers extends JFrame {
     /**
      * Méthode pour charger les fichiers binaires
      */
-    //Par Liangchen Liu et Caroline Houle
+    // Par Liangchen Liu et Caroline Houle
     public void chargerLesFichiers() {
         fileChooser = new JFileChooser();
 
@@ -81,34 +85,34 @@ public class ChargerLesFichiers extends JFrame {
                     case 4:
                         Char_assault tank = new Char_assault();
                         tank.setX(sauvegarde.getPositionXTank());
-
-                        //La position du tank est quand meme 1
+                        
+                        // La position du tank est quand meme 1
 
                         break;
 
-                }//fin switch
+                }// fin switch
 
-            }//fin try
+            } // fin try
 
             catch (ClassNotFoundException e) {
                 JOptionPane.showMessageDialog(null, "L'objet lu est d'une classe inconnue");
                 e.printStackTrace();
-            }// fin catch
+            } // fin catch
 
             catch (InvalidClassException e) {
                 JOptionPane.showMessageDialog(null, "Les classes utilis�es pour l'ecriture et la lecture different!");
                 e.printStackTrace();
-            }// fin catch
+            } // fin catch
 
             catch (FileNotFoundException e) {
                 JOptionPane.showMessageDialog(null, "Fichier  " + fichierDeTravail.toString() + "  introuvable!");
                 e.printStackTrace();
-            }// fin catch
+            } // fin catch
 
             catch (IOException e) {
                 JOptionPane.showMessageDialog(null, "Erreur rencontree lors de la lecture");
                 e.printStackTrace();
-            }// fin catch
+            } // fin catch
 
             finally {
                 try {
@@ -118,23 +122,23 @@ public class ChargerLesFichiers extends JFrame {
                     JOptionPane.showMessageDialog(null, "Erreur rencontr�e lors de la fermeture!");
                     e.printStackTrace();
 
-                }//fin try catch
+                } // fin try catch
             } // fin finally
 
-        }//fin if
+        } // fin if
 
     }// fin de la méthode
 
     /**
      * Méthode pour créer une sauvegarde avec des fichiers binaires
      */
-    //Par Liangchen Liu et Caroline Houle
+    // Par Liangchen Liu et Caroline Houle
     public void sauvegarder() {
         File dossier = new File(System.getProperty("user.home"), "Desktop" + "\\" + sousDossierSurBureau);
 
         if (dossier.mkdir()) {
             System.out.println("\nLe dossier " + dossier.toString() + " a ete cree car il n'existait pas...");
-        }//fin if
+        } // fin if
 
         File fichierDeTravail = new File(dossier + "\\" + nomFichBin);
 
@@ -155,7 +159,7 @@ public class ChargerLesFichiers extends JFrame {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Erreur � l'ecriture:");
             e.printStackTrace();
-        }//fin try catch
+        } // fin try catch
 
         finally {
             try {
@@ -163,27 +167,29 @@ public class ChargerLesFichiers extends JFrame {
             } catch (IOException e) {
                 JOptionPane.showMessageDialog(null, "Erreur rencontree lors de la fermeture!");
                 e.printStackTrace();
-            }//fin try catch
+            } // fin try catch
         } // fin finally
 
-    }//fin de la méthode
+    }// fin de la méthode
 
     /**
      * Méthode pour obtenir le niveau de sauvegarde
+     * 
      * @return le niveau de sauvegarde en int
      */
-    //Par Liangchen Liu
+    // Par Liangchen Liu
     public int getNiveauSauvegarde() {
         return niveauSauvegarde;
-    }//fin méthode
+    }// fin méthode
 
     /**
      * Méthode pour définir le niveau de sauvegarde
+     * 
      * @param niveau le niveau de sauvegarde en int
      */
-    //Par Liangchen Liu
+    // Par Liangchen Liu
     public void setNiveauSauvegarde(int niveau) {
         this.niveauSauvegarde = niveau;
-    }//fin méthode
+    }// fin méthode
 
 }// fin classe
