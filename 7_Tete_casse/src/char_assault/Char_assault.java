@@ -6,10 +6,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Area;
-import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
-import java.awt.geom.Path2D.Double;
 import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
@@ -20,10 +17,10 @@ import java.awt.event.KeyEvent;
  * Classe qui représente le panneau de jeu pour le jeu Char_assault.
  * 
  * @author Michel Vuu
+ * @author Liangchen Liu
  *
  */
-public class Char_assault extends JPanel {
-	private Rectangle2D.Double terrain_plat;
+public class Char_assault extends JPanel implements Runnable {
 	private Rectangle2D.Double bloc_test;
 	private Path2D.Double ligneBrisee;
 	private int nbSegmentsPourApproximer = 300;
@@ -32,14 +29,19 @@ public class Char_assault extends JPanel {
 	private double yMin = 20;
 	private double yMax = 0;
 	private int x = 1;
+
 	private int y_terrain;
 	private int y_char;
 	private int deplacement = 5;
-	
+
 	private double pixelsParUniteY;
 	private double pixelsParUniteX;
 	private Rectangle2D.Double rect;
 	private int nbRect = 100000;
+	private double tempsTotalEcoule = 0;
+	private int tempsDuSleep = 50;
+	private boolean enCoursDAnimation = false;
+	private double deltaT = 0.015;
 
 	/**
 	 * Création du panneau.
@@ -55,8 +57,9 @@ public class Char_assault extends JPanel {
 		});
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1000, 400));
-		terrain_plat = new Rectangle2D.Double();
+		new Rectangle2D.Double();
 		bloc_test = new Rectangle2D.Double();
+
 	}
 
 	/**
@@ -80,7 +83,7 @@ public class Char_assault extends JPanel {
 		creerRect(g2d, mat);
 		y_terrain = getHeight() - 20;
 		y_char = (int) 420;
-		terrain_plat = new Rectangle2D.Double(0, y_terrain, getWidth(), getHeight() - 20);
+		new Rectangle2D.Double(0, y_terrain, getWidth(), getHeight() - 20);
 		bloc_test = new Rectangle2D.Double(x, y_char, 50, 30);
 		g2d.setColor(Color.black);
 		g2d.setStroke(new BasicStroke(4));
@@ -101,9 +104,11 @@ public class Char_assault extends JPanel {
 		switch (code) {
 		case KeyEvent.VK_RIGHT:
 			x += deplacement;
+
 			break;
 		case KeyEvent.VK_LEFT:
 			x -= deplacement;
+
 			break;
 		}
 	}
@@ -147,6 +152,12 @@ public class Char_assault extends JPanel {
 
 	}
 
+	/**
+	 * Méthode qui dessine des rectangles sous la courbe
+	 * 
+	 * @param g2d Le contexte graphique
+	 * @param mat La matrice où que tous les transformations ont lieu
+	 */
 	private void creerRect(Graphics2D g2d, AffineTransform mat) {
 		double largeur = (xMax - xMin) / this.nbRect;
 		double hauteur;
@@ -155,11 +166,42 @@ public class Char_assault extends JPanel {
 			hauteur = evalFonction(i);
 			if (hauteur > 0) {
 				rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, hauteur);
-				//g2d.setColor(Color.white);
-				//g2d.fill(mat.createTransformedShape(rect));
+				g2d.setColor(Color.white);
+				g2d.fill(mat.createTransformedShape(rect));
 				g2d.draw(mat.createTransformedShape(rect));
 			}
 		} // fin methode
 	}
-	
+
+	public int getX() {
+		return x;
+	}
+
+	public void setX(int x) {
+		this.x = x;
+	}
+
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		while (enCoursDAnimation) {
+			calculerUneIterationPhysique(deltaT);
+			repaint();
+			try {
+				Thread.sleep(tempsDuSleep);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+		} // fin while
+		System.out.println("Le thread est mort...!");
+	}
+
+	/**
+	 * Calcul des nouvelles positions pour tous les objets de la scène
+	 * 
+	 * @param deltaT 
+	 */
+	private void calculerUneIterationPhysique(double deltaT) {
+
+	}
 }

@@ -1,13 +1,18 @@
 package application;
 
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
+
 import java.awt.EventQueue;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
 
 import com.formdev.flatlaf.FlatLightLaf;
 
@@ -32,13 +37,26 @@ import java.awt.event.MouseEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
+import char_assault.Char_assault;
+import menus.InterfaceCircuit;
+import menus.InterfaceTank;
+import parametres.Parametres;
+import selecteur_niveau.SelecteurDeNiveau;
+
 /**
- * Classe représentant l'interface principale du jeu.
+ * Classe qui gère le changement de panel.
  * 
+<<<<<<< HEAD
  * @author Ismaïl Boukari
  * @author Jason Yin
  *
+=======
+ * @author Caroline Houle
+ * @author Liangchen Liu
+ * 
+>>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
  */
+
 public class AppPrincipale7 extends JFrame {
 	
 	private JPanel contentPane; 
@@ -60,14 +78,27 @@ public class AppPrincipale7 extends JFrame {
 	private ImageIcon settingsIcon;
 	private int largeurBoutonSettings = 80;
 	private int espacementBoutonSettings = 10;
+	
+public class AppPrincipale7 extends JFrame {
+
+	private InterfaceCircuit interfaceCircuitTest;
+	private InterfaceTank interfaceTankTest;
+	
+	/** Instance du menu principale */
+	private MenuPrincipale menuAccueil;
+	/** Instance du menu de sélecteur de niveaux */
+	private SelecteurDeNiveau selecNiveau;
+	/** Instance du menu des paramètres */
+	private Parametres params;
 
 	/**
-	 * Lancement de l'application
+	 * Lancer l'application.
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
+
 					/**try {
 						UIManager.setLookAndFeel(new FlatLightLaf());
 						UIManager.put("Button.arc", 15);
@@ -81,22 +112,18 @@ public class AppPrincipale7 extends JFrame {
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
-				}
-			}
+				} // fin try catch
+			}// fin run
 		});
-	}
+	}// fin du main
 
 	/**
-	 * Création de la fenêtre
+	 * Créer l'interface.
 	 */
 	public AppPrincipale7() {
-		initialiserLesComposants();
-	}
-
-	private void initialiserLesComposants() {
-		setTitle("Tête-Cassée");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
+
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -127,35 +154,26 @@ public class AppPrincipale7 extends JFrame {
 				largeurTitreMenuPrincipal, hauteurTitreMenuPrincipal);
 		contentPane.add(titreMenuPrincipal);
 
-		btnNouvellePartie = new JButton("Nouvelle partie");
-		btnNouvellePartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnNouvellePartie.setBounds(508, posYInitBoutons, largeurBoutons, hauteurBoutons);
-		contentPane.add(btnNouvellePartie);
+		setTitle("Tête-Cassée");
 
-		btnContinuerPartie = new JButton("Continuer une partie");
-		btnContinuerPartie.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				continuerPartie();
+		menuAccueil = new MenuPrincipale();
+		params = new Parametres();
 
-			}
-		});
-		btnContinuerPartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnContinuerPartie.setBounds(508, posYInitBoutons + hauteurBoutons + espacementBoutons, largeurBoutons,
-				hauteurBoutons);
-		contentPane.add(btnContinuerPartie);
 
-		btnClassement = new JButton("Classement");
-		btnClassement.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnClassement.setBounds(508, posYInitBoutons + 2 * hauteurBoutons + 2 * espacementBoutons, largeurBoutons,
-				hauteurBoutons);
-		contentPane.add(btnClassement);
+		selecNiveau = new SelecteurDeNiveau();
 
-		btnBadges = new JButton("Badges");
-		btnBadges.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnBadges.setBounds(508, posYInitBoutons + 3 * hauteurBoutons + 3 * espacementBoutons, largeurBoutons,
-				hauteurBoutons);
-		contentPane.add(btnBadges);
+		interfaceCircuitTest = new InterfaceCircuit();
+		interfaceTankTest = new InterfaceTank();
+
+		setResizable(false);
+		setContentPane(menuAccueil);
+		menuAccueil.setLayout(null);
+
+		menuAccueilPropChange();
+		selecNiveauPropChange();
+
+		circuitPropChange();
+		tankPropChange();
 
 		btnSettings = new JButton("Settings");
 
@@ -185,45 +203,142 @@ public class AppPrincipale7 extends JFrame {
 		contentPane.add(btnTestSauvegardes);
 	}
 
-	/**
-	 * Méthode qui lance une nouvelle partie.
-	 */
-	private void nouvellePartie() {
-		// À faire
-	}
+	}// fin constructeur
+
 
 	/**
-	 * Méthode qui ouvre un menu permettant de selectioner une partie sauvegardée à
-	 * continuer.
+	 * Méthode qui permet de changer de panel dans le menu principal
 	 */
 	// Par Liangchen Liu
-	private void continuerPartie() {
-		ChargerLesFichiers chargerLesFichiers = new ChargerLesFichiers();
-		chargerLesFichiers.chargerLesFichiers();
-	}
+	private void menuAccueilPropChange() {
+		menuAccueil.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "nouvellePartie":
+						menuAccueil.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
+
+						break;
+
+					case "settings":
+						menuAccueil.setVisible(false);
+						params.setVisible(true);
+						setContentPane(params);
+						break;
+				}// fin switch
+			}// fin propertyChange
+		});
+
+	}// fin méthode
 
 	/**
-	 * Méthode qui permet de vérifier si le chargement de fichier fonctionne avec un fichier de sauvegarde test
+	 * Méthode qui permet de changer de panel dans le selecteur de niveau
 	 */
 	// Par Liangchen Liu
-	private void sauvegarderPartie() {
-		ChargerLesFichiers testSauv = new ChargerLesFichiers();
-		testSauv.sauvegarder();
-	}
+	private void selecNiveauPropChange() {
+		selecNiveau.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "menuAccueil":
+						selecNiveau.setVisible(false);
+						menuAccueil.setVisible(true);
+						setContentPane(menuAccueil);
+
+						break;
+
+					case "circuit":
+						selecNiveau.setVisible(false);
+						interfaceCircuitTest.setVisible(true);
+						setContentPane(interfaceCircuitTest);
+
+						break;
+
+					case "curling":
+						selecNiveau.setVisible(false);
+						interfaceTankTest.setVisible(true);
+						setContentPane(interfaceTankTest);
+
+						break;
+
+					case "peche":
+
+						break;
+
+					case "tank":
+						Char_assault tank = new Char_assault();
+						selecNiveau.setVisible(false);
+						tank.setVisible(true);
+						setContentPane(tank);
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
+		});
+
+	}// fin méthode
 
 	/**
-	 * Méthode ouvrant un menu qui montre le classement des joueurs.
+	 * Méthode qui permet de changer de panel dans le jeu des circuits
 	 */
-	private void classement() {
-		// À faire
-	}
+	// Par Liangchen Liu
+	private void circuitPropChange() {
+		interfaceCircuitTest.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "selecNiveau":
+						interfaceCircuitTest.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
+
+						break;
+
+					case "sauvegarder":
+
+						break;
+
+					case "informations":
+					
+						break;
+
+					case "aide":
+						
+
+						break;
+
+					case "reinitialiser":
+
+						break;
+
+					case "exProf":
+
+						break;
+
+					case "suppComp":
+
+						break;
+
+					
+
+				}// fin switch
+			}// fin propertyChange
+		});
+
+	}// fin méthode
 
 	/**
-	 * Méthode ouvrant un menu montrant les badges amassés par le joueur.
+	 * Méthode qui permet de changer de panel dans le jeu des chars d'assault
 	 */
-	private void badges() {
-		// À faire
-	}
+	// Par Liangchen Liu
+	private void tankPropChange() {
+		interfaceTankTest.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "selecNiveau":
+						interfaceTankTest.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
 
 	/**
 	 * Méthode ouvrant le menu des paramètres.
@@ -234,5 +349,39 @@ public class AppPrincipale7 extends JFrame {
 		contentPane.setVisible(false);
 		setContentPane(reglage);
 	}
+						break;
 
-}
+					case "sauvegarder":
+
+						break;
+
+					case "informations":
+					
+						break;
+
+					case "aide":
+						
+
+						break;
+
+					case "reinitialiser":
+
+						break;
+
+					case "exProf":
+
+						break;
+
+					case "prochImg":
+
+						break;
+
+					
+
+				}// fin switch
+			}// fin propertyChange
+		});
+
+	}// fin méthode
+
+}// fin classe
