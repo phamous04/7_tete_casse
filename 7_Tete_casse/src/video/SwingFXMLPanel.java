@@ -12,6 +12,8 @@ import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javafx.application.Platform;
+import javafx.beans.InvalidationListener;
+import javafx.beans.Observable;
 import javafx.scene.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -31,13 +33,6 @@ import javafx.util.Duration;
 
 public class SwingFXMLPanel extends JFXPanel{
 	
-	@FXML
-    private Button testButton;
-    @FXML
-    private TextField testTextField;
-    @FXML
-    private Label testLabel;
-    private VBox pane;
     
     @FXML
     private MediaView mediaView;
@@ -62,36 +57,21 @@ public class SwingFXMLPanel extends JFXPanel{
 	private void init() {
 		rootPane = new AnchorPane();
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("Scene.fxml"));
-        loader.setController(this);
         loader.setRoot(rootPane);
         try {
             loader.load();
         } catch (IOException ex) {
             Logger.getLogger(SwingFXMLPanel.class.getName()).log(Level.SEVERE, null, ex);
         }
-        pane = loader.getRoot();
+        rootPane = loader.getRoot();
         Platform.runLater(this::createScene);
+        
     }
  
 	
     private void createScene() {
-        Scene scene = new Scene(pane);
+        Scene scene = new Scene(rootPane);
         setScene(scene);
-    }
- 
-    public void playMedia() {
-        mediaPlayer.play();
-    }
-
-    public void pauseMedia() {
-        mediaPlayer.pause();
-    }
-
-    public void resetMedia() {
-
-        if(mediaPlayer.getStatus() != MediaPlayer.Status.READY) {
-        mediaPlayer.seek(Duration.seconds(0.0));
-        }
     }
 }
 	
