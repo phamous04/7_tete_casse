@@ -7,7 +7,6 @@ import java.awt.event.ActionListener;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
@@ -18,15 +17,20 @@ import java.awt.Color;
 import javax.swing.SwingConstants;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyAdapter;
 
 /**
  * Classe représentant l'interface du jeux des circuits.
  * 
  * @author Liangchen Liu
  */
-public class InterfaceCircuit extends JPanel {
+public class InterfaceCircuit extends JPanel implements Runnable{
 
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
@@ -59,6 +63,15 @@ public class InterfaceCircuit extends JPanel {
 	 * Constructeur de la scène
 	 */
 	public InterfaceCircuit() {
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, "Vous avez appuyé sur P");
+
+				}
+			}
+		});
 		setLayout(null);
 
 		separatorVerticale = new JSeparator();
@@ -78,22 +91,24 @@ public class InterfaceCircuit extends JPanel {
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				pcs.firePropertyChange("selecNiveau", -1, 1);
-			}//fin méthode 
-		});//fin listener
+			}// fin méthode
+		});// fin listener
 
 		btnReturn.setBounds(40, 25, 45, 45);
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0, 0, 0, 0));
+		btnReturn.setOpaque(false);
 		btnReturn.setBorder(null);
 		add(btnReturn);
 
 		btnSauvegarder = new JButton("");
+		btnSauvegarder.setBorder(null);
 		btnSauvegarder.setBounds(40, 81, 45, 45);
 		iconeSauvegarder = new ImageIcon(OutilsImage.lireImageEtRedimensionner("sauvegarde_icone.png", 46, 46));
 		btnSauvegarder.setIcon(iconeSauvegarder);
 		btnSauvegarder.setBackground(new Color(0, 0, 0, 0));
-		btnSauvegarder.setBorder(null);
+		btnSauvegarder.setOpaque(false);
 		add(btnSauvegarder);
 
 		btnInformations = new JButton("");
@@ -102,6 +117,7 @@ public class InterfaceCircuit extends JPanel {
 		btnInformations.setIcon(iconeInformations);
 		btnInformations.setBounds(40, 137, 45, 45);
 		btnInformations.setBackground(new Color(0, 0, 0, 0));
+		btnInformations.setOpaque(false);
 		add(btnInformations);
 
 		btnAide = new JButton("");
@@ -109,6 +125,7 @@ public class InterfaceCircuit extends JPanel {
 		iconeAide = new ImageIcon(OutilsImage.lireImageEtRedimensionner("aide.png", 46, 46));
 		btnAide.setIcon(iconeAide);
 		btnAide.setBackground(new Color(0, 0, 0, 0));
+		btnAide.setOpaque(false);
 		btnAide.setBounds(40, 444, 45, 45);
 		add(btnAide);
 
@@ -117,6 +134,7 @@ public class InterfaceCircuit extends JPanel {
 		iconeReinitialiser = new ImageIcon(OutilsImage.lireImageEtRedimensionner("reinitialiser.png", 46, 46));
 		btnReinitialiser.setIcon(iconeReinitialiser);
 		btnReinitialiser.setBackground(new Color(0, 0, 0, 0));
+		btnReinitialiser.setOpaque(false);
 		btnReinitialiser.setBounds(95, 444, 45, 45);
 		add(btnReinitialiser);
 
@@ -125,6 +143,7 @@ public class InterfaceCircuit extends JPanel {
 		iconeExProf = new ImageIcon(OutilsImage.lireImageEtRedimensionner("professeur.png", 60, 60));
 		btnExProf.setIcon(iconeExProf);
 		btnExProf.setBackground(new Color(0, 0, 0, 0));
+		btnExProf.setOpaque(false);
 		btnExProf.setBorder(null);
 		add(btnExProf);
 
@@ -133,9 +152,17 @@ public class InterfaceCircuit extends JPanel {
 		iconeSupprimer = new ImageIcon(OutilsImage.lireImageEtRedimensionner("poubelle.png", 46, 46));
 		btnSuppComp.setIcon(iconeSupprimer);
 		btnSuppComp.setBackground(new Color(0, 0, 0, 0));
+		btnSuppComp.setOpaque(false);
 		btnSuppComp.setBounds(205, 444, 45, 45);
 		add(btnSuppComp);
 
 	}// fin constructeur
-	
+
+
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		throw new UnsupportedOperationException("Unimplemented method 'run'");
+	}
+
 }// fin classe

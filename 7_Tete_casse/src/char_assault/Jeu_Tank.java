@@ -13,10 +13,10 @@ import javax.swing.border.EmptyBorder;
  * @author Michel Vuu
  *
  */
-public class Char_assault_test extends JFrame {
+public class Jeu_Tank extends JFrame {
 
 	private JPanel contentPane;
-	private Char_assault char_assault = new Char_assault();
+	private ZoneAnimation char_assault = new ZoneAnimation();
 	/**
 	 * Launch the application.
 	 */
@@ -24,7 +24,7 @@ public class Char_assault_test extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					Char_assault_test frame = new Char_assault_test();
+					Jeu_Tank frame = new Jeu_Tank();
 					frame.setVisible(true);
 					frame.char_assault.requestFocusInWindow();
 				} catch (Exception e) {
@@ -37,15 +37,13 @@ public class Char_assault_test extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public Char_assault_test() {
+	public Jeu_Tank() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		contentPane.setLayout(new BorderLayout(0, 0));
-		setContentPane(contentPane);
-		
-		contentPane.add(char_assault, BorderLayout.CENTER);
+		setContentPane(char_assault);
+		char_assault.setLayout(null);
 	}
 
 }

@@ -11,7 +11,7 @@ import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatLightLaf;
 
-import char_assault.Char_assault;
+import char_assault.ZoneAnimation;
 import menus.InterfaceCircuit;
 import menus.InterfaceTank;
 import parametres.Parametres;
@@ -91,6 +91,7 @@ public class AppPrincipale7 extends JFrame {
 					case "nouvellePartie":
 						menuAccueil.setVisible(false);
 						selecNiveau.setVisible(true);
+						selecNiveau.requestFocusInWindow();
 						setContentPane(selecNiveau);
 
 						break;
@@ -98,6 +99,7 @@ public class AppPrincipale7 extends JFrame {
 					case "settings":
 						menuAccueil.setVisible(false);
 						params.setVisible(true);
+						params.requestFocusInWindow();
 						setContentPane(params);
 						break;
 				}// fin switch
@@ -117,6 +119,7 @@ public class AppPrincipale7 extends JFrame {
 					case "menuAccueil":
 						selecNiveau.setVisible(false);
 						menuAccueil.setVisible(true);
+						menuAccueil.requestFocusInWindow();
 						setContentPane(menuAccueil);
 
 						break;
@@ -124,6 +127,7 @@ public class AppPrincipale7 extends JFrame {
 					case "circuit":
 						selecNiveau.setVisible(false);
 						interfaceCircuitTest.setVisible(true);
+						interfaceCircuitTest.requestFocusInWindow();
 						setContentPane(interfaceCircuitTest);
 
 						break;
@@ -131,6 +135,7 @@ public class AppPrincipale7 extends JFrame {
 					case "curling":
 						selecNiveau.setVisible(false);
 						interfaceTankTest.setVisible(true);
+						interfaceTankTest.requestFocusInWindow();
 						setContentPane(interfaceTankTest);
 
 						break;
@@ -140,11 +145,12 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "tank":
-						Char_assault tank = new Char_assault();
+						ZoneAnimation tank = new ZoneAnimation();
 						selecNiveau.setVisible(false);
 						tank.setVisible(true);
+						tank.requestFocusInWindow();
 						setContentPane(tank);
-
+						tank.requestFocusInWindow();
 						break;
 
 				}// fin switch
@@ -164,6 +170,7 @@ public class AppPrincipale7 extends JFrame {
 					case "selecNiveau":
 						interfaceCircuitTest.setVisible(false);
 						selecNiveau.setVisible(true);
+						selecNiveau.requestFocusInWindow();
 						setContentPane(selecNiveau);
 
 						break;
@@ -212,6 +219,7 @@ public class AppPrincipale7 extends JFrame {
 					case "selecNiveau":
 						interfaceTankTest.setVisible(false);
 						selecNiveau.setVisible(true);
+						selecNiveau.requestFocusInWindow();
 						setContentPane(selecNiveau);
 
 						break;
