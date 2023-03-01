@@ -20,7 +20,7 @@ import java.awt.event.KeyEvent;
  * @author Liangchen Liu
  *
  */
-public class Char_assault extends JPanel implements Runnable {
+public class ZoneAnimation extends JPanel implements Runnable {
 	private Tank char_assault;
 	private int nbSegmentsPourApproximer = 300;
 
@@ -40,7 +40,7 @@ public class Char_assault extends JPanel implements Runnable {
 	/**
 	 * Création du panneau.
 	 */
-	public Char_assault() {
+	public ZoneAnimation() {
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {

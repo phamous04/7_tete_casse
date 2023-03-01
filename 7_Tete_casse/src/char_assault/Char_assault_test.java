@@ -16,7 +16,7 @@ import javax.swing.border.EmptyBorder;
 public class Char_assault_test extends JFrame {
 
 	private JPanel contentPane;
-	private Char_assault char_assault = new Char_assault();
+	private ZoneAnimation char_assault = new ZoneAnimation();
 	/**
 	 * Launch the application.
 	 */

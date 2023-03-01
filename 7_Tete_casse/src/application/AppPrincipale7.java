@@ -11,7 +11,7 @@ import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatLightLaf;
 
-import char_assault.Char_assault;
+import char_assault.ZoneAnimation;
 import menus.InterfaceCircuit;
 import menus.InterfaceTank;
 import parametres.Parametres;
@@ -140,7 +140,7 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "tank":
-						Char_assault tank = new Char_assault();
+						ZoneAnimation tank = new ZoneAnimation();
 						selecNiveau.setVisible(false);
 						tank.setVisible(true);
 						setContentPane(tank);
