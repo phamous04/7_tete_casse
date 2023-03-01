@@ -10,7 +10,7 @@
       <Button fx:id="playButton" layoutX="52.0" layoutY="321.0" mnemonicParsing="false" onAction="#playMedia" text="PLAY" />
       <Button fx:id="pauseButton" layoutX="130.0" layoutY="322.0" mnemonicParsing="false" onAction="#pauseMedia" text="PAUSE" />
       <Button fx:id="resetButton" layoutX="226.0" layoutY="322.0" mnemonicParsing="false" onAction="#resetMedia" text="RESET" />
-      <MediaView fx:id="mediaView" fitHeight="300.0" fitWidth="500.0" />
+      <MediaView fx:id="mediaView" fitHeight="300.0" fitWidth="500.0" layoutX="41.0" layoutY="14.0" />
       <Slider fx:id="volumeSlider" layoutX="369.0" layoutY="327.0" />
    </children>
 </AnchorPane>

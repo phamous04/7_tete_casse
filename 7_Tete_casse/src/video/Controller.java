@@ -35,11 +35,12 @@ public class Controller implements Initializable{
 	
 	@Override
 	public void initialize(URL arg0, ResourceBundle arg1) {
-		 file = new File("Quick Ace.mp4");
-	        media = new Media(file.toURI().toString());
+		 	file = new File(Controller.class.getClassLoader().getResource("Quick Ace.mp4").getFile());
+	      //  media = new Media(file.toURI().toString());
+	        media = new Media(Controller.class.getClassLoader().getResource("Quick Ace.mp4").toString());
 	        mediaPlayer = new MediaPlayer(media);
 
-	        mediaView = new MediaView();
+	        //mediaView = new MediaView();
 	        mediaView.setMediaPlayer(mediaPlayer);
 
 	        volumeSlider.setValue(mediaPlayer.getVolume()*100);
