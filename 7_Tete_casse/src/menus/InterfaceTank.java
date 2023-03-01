@@ -86,6 +86,7 @@ public class InterfaceTank extends JPanel {
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0, 0, 0, 0));
+		btnReturn.setOpaque(false);
 		btnReturn.setBorder(null);
 		add(btnReturn);
 
@@ -94,6 +95,7 @@ public class InterfaceTank extends JPanel {
 		iconeSauvegarder = new ImageIcon(OutilsImage.lireImageEtRedimensionner("sauvegarde_icone.png", 46, 46));
 		btnSauvegarder.setIcon(iconeSauvegarder);
 		btnSauvegarder.setBackground(new Color(0, 0, 0, 0));
+		btnSauvegarder.setOpaque(false);
 		btnSauvegarder.setBorder(null);
 		add(btnSauvegarder);
 
@@ -102,6 +104,7 @@ public class InterfaceTank extends JPanel {
 		iconeInformations = new ImageIcon(OutilsImage.lireImageEtRedimensionner("information.png", 46, 46));
 		btnInformations.setIcon(iconeInformations);
 		btnInformations.setBounds(40, 137, 45, 45);
+		btnInformations.setOpaque(false);
 		btnInformations.setBackground(new Color(0, 0, 0, 0));
 		add(btnInformations);
 
@@ -110,6 +113,7 @@ public class InterfaceTank extends JPanel {
 		iconeAide = new ImageIcon(OutilsImage.lireImageEtRedimensionner("aide.png", 46, 46));
 		btnAide.setIcon(iconeAide);
 		btnAide.setBackground(new Color(0, 0, 0, 0));
+		btnAide.setOpaque(false);
 		btnAide.setBounds(40, 444, 45, 45);
 		add(btnAide);
 
@@ -118,6 +122,7 @@ public class InterfaceTank extends JPanel {
 		iconeReinitialiser = new ImageIcon(OutilsImage.lireImageEtRedimensionner("reinitialiser.png", 46, 46));
 		btnReinitialiser.setIcon(iconeReinitialiser);
 		btnReinitialiser.setBackground(new Color(0, 0, 0, 0));
+		btnReinitialiser.setOpaque(false);
 		btnReinitialiser.setBounds(95, 444, 45, 45);
 		add(btnReinitialiser);
 
@@ -126,6 +131,7 @@ public class InterfaceTank extends JPanel {
 		iconeExProf = new ImageIcon(OutilsImage.lireImageEtRedimensionner("professeur.png", 60, 60));
 		btnExProf.setIcon(iconeExProf);
 		btnExProf.setBackground(new Color(0, 0, 0, 0));
+		btnExProf.setOpaque(false);
 		btnExProf.setBorder(null);
 		add(btnExProf);
 
@@ -134,6 +140,7 @@ public class InterfaceTank extends JPanel {
 		iconeProchImg = new ImageIcon(OutilsImage.lireImageEtRedimensionner("proch_img.png", 46, 46));
 		btnProchImg.setIcon(iconeProchImg);
 		btnProchImg.setBackground(new Color(0, 0, 0, 0));
+		btnProchImg.setOpaque(false);
 		btnProchImg.setBounds(205, 444, 45, 45);
 		add(btnProchImg);
 

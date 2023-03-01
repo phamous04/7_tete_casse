@@ -1,6 +1,7 @@
 package char_assault;
 
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
 
@@ -8,18 +9,29 @@ public class Terrain {
 	private double coeffFriction;
 	private double gravite;
 	private Double ligneBrisee;
-	private double xMin = 10;
-	private int nbSegmentsPourApproximer = 300;
-	private double xMax = 75;
 
-	public Terrain(double coeffFriction, double gravite) {
+	private int nbSegmentsPourApproximer;
+
+	private double pixelsParMetre = 1;
+	private double xMin;
+	private double xMax;
+	private double y;
+	private double amplitude = 10;
+	private double periode = 45;
+	
+	
+	public Terrain(double xMin, double xMax,double y, int nbSegmentsPourApproximer, double coeffFriction, double gravite , double pixelsParMetre) {
+		this.xMin = xMin;
+		this.xMax = xMax;
+		this.y = y;
+		this.nbSegmentsPourApproximer = nbSegmentsPourApproximer;
 		this.coeffFriction = coeffFriction;
 		this.gravite = gravite;
+		this.pixelsParMetre = pixelsParMetre;
 		creerLaGeometrie();
 	}
 
 	private void creerLaGeometrie() {
-		// TODO Auto-generated method stub
 		double x, y;
 
 		ligneBrisee = new Path2D.Double();
@@ -38,16 +50,69 @@ public class Terrain {
 		}
 	}
 
-	private double evalFonction(double x) {
+	/**
+	 * Evaluation de la valeur de la fonction en vigueur pour un x donné
+	 * 
+	 * @param x Valeur de x
+	 * @return Valeur de la fonction pour ce x, en fonction de la fonction en
+	 *         vigueur
+	 * 
+	 */
+	public double evalFonction(double x) {
 		double y;
 
-		y = Math.cos(x / 3.75) + 17.5;
+		y = amplitude*Math.cos(x/periode) + 625;
 
 		return (y);
 	}
 
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
-			g2dCopie.draw(ligneBrisee);
+		g2dCopie.draw(ligneBrisee);
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
+		mat.translate(-xMin, y);
+	}
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
+
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
+	}
+
+	public double getxMin() {
+		return xMin;
+	}
+
+	public void setxMin(double xMin) {
+		this.xMin = xMin;
+		creerLaGeometrie();
+	}
+
+	public double getxMax() {
+		return xMax;
+	}
+
+	public void setxMax(double xMax) {
+		this.xMax = xMax;
+		creerLaGeometrie();
+	}
+
+	public double getY() {
+		return y;
+	}
+
+	public void setY(double y) {
+		this.y = y;
+	}
+
+	public double getAmplitude() {
+		return amplitude;
+	}
+
+	public void setAmplitude(double amplitude) {
+		this.amplitude = amplitude;
 	}
 }
