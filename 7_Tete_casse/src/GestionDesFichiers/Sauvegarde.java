@@ -2,7 +2,7 @@ package GestionDesFichiers;
 
 import java.io.Serializable;
 
-import char_assault.ZoneAnimation;
+import char_assaut.ZoneAnimation;
 
 /**
  * Classe avec les données des jeux
