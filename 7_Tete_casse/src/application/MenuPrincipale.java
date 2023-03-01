@@ -12,7 +12,7 @@ import com.formdev.flatlaf.FlatLightLaf;
 
 import GestionDesFichiers.ChargerLesFichiers;
 import GestionDesFichiers.Sauvegarde;
-import char_assault.Char_assault_test;
+import char_assault.Jeu_Tank;
 import outils.OutilsImage;
 import selecteur_niveau.SelecteurDeNiveau;
 

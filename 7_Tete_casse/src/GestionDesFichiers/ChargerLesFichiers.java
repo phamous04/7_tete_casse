@@ -20,7 +20,7 @@ import javax.swing.border.EmptyBorder;
 
 import application.MenuPrincipale;
 import char_assault.ZoneAnimation;
-import char_assault.Char_assault_test;
+import char_assault.Jeu_Tank;
 
 import javax.swing.JFileChooser;
 

@@ -8,7 +8,7 @@ import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.border.EmptyBorder;
 
-import char_assault.Char_assault_test;
+import char_assault.Jeu_Tank;
 
 public class Panel_video extends JFrame {
 
