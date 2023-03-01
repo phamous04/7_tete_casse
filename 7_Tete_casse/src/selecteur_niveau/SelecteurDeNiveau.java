@@ -85,6 +85,7 @@ public class SelecteurDeNiveau extends JPanel {
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46,46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0,0,0,0));
+		btnReturn.setOpaque(false);
 		btnReturn.setBorder(null);
 		add(btnReturn);
 		
