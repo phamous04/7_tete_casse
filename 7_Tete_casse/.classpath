@@ -2,7 +2,11 @@
 <classpath>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="src" path="images"/>
+<<<<<<< HEAD
 	<classpathentry kind="src" path="video_tutoriel"/>
+=======
+	<classpathentry kind="src" path="sons"/>
+>>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-17">
 		<attributes>
 			<attribute name="module" value="true"/>
