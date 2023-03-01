@@ -16,7 +16,10 @@ public class Terrain {
 	private double xMin;
 	private double xMax;
 	private double y;
-
+	private double amplitude = 10;
+	private double periode = 45;
+	
+	
 	public Terrain(double xMin, double xMax,double y, int nbSegmentsPourApproximer, double coeffFriction, double gravite , double pixelsParMetre) {
 		this.xMin = xMin;
 		this.xMax = xMax;
@@ -55,10 +58,10 @@ public class Terrain {
 	 *         vigueur
 	 * 
 	 */
-	private double evalFonction(double x) {
+	public double evalFonction(double x) {
 		double y;
 
-		y = Math.cos((x / 3.75)) + 625;
+		y = amplitude*Math.cos(x/periode) + 625;
 
 		return (y);
 	}
@@ -69,5 +72,47 @@ public class Terrain {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		mat.translate(-xMin, y);
+	}
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
+
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
+	}
+
+	public double getxMin() {
+		return xMin;
+	}
+
+	public void setxMin(double xMin) {
+		this.xMin = xMin;
+		creerLaGeometrie();
+	}
+
+	public double getxMax() {
+		return xMax;
+	}
+
+	public void setxMax(double xMax) {
+		this.xMax = xMax;
+		creerLaGeometrie();
+	}
+
+	public double getY() {
+		return y;
+	}
+
+	public void setY(double y) {
+		this.y = y;
+	}
+
+	public double getAmplitude() {
+		return amplitude;
+	}
+
+	public void setAmplitude(double amplitude) {
+		this.amplitude = amplitude;
 	}
 }

@@ -10,6 +10,9 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 
 import javax.swing.JPanel;
+
+import moteurPhysique.SVector3d;
+
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
@@ -25,7 +28,6 @@ public class ZoneAnimation extends JPanel implements Runnable {
 	private int nbSegmentsPourApproximer = 300;
 
 	private int x = 1;
-	private int xTank =1;
 	private int deplacement = 5;
 	private Terrain terrain;
 	private double tempsTotalEcoule = 0;
@@ -36,7 +38,15 @@ public class ZoneAnimation extends JPanel implements Runnable {
 	private double largeurDuComposantEnMetres = 200;
 	private double pixelsParMetre;
 	private double hauteurDuComposantEnMetres;
-
+	private double xTank =1;
+	private double yTank = (hauteurDuComposantEnMetres* 6) - 10;
+	private final double hauteurDuTank = 20;
+	private final double largeurDuTank = 40;
+	private double x1 = 1;
+	private double x2 = 1+40;
+	private double y1 = 1;
+	private double y2 = 1+40;
+	private double theta = 0;
 	/**
 	 * Création du panneau.
 	 */
@@ -51,6 +61,8 @@ public class ZoneAnimation extends JPanel implements Runnable {
 		});
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
+		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,0, 9.8, pixelsParMetre);
+		char_assault = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3,pixelsParMetre);
 	}
 
 	/**
@@ -62,13 +74,18 @@ public class ZoneAnimation extends JPanel implements Runnable {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
+		
 		if (premiereFois) {
 			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
+			terrain.setxMin(x);
+			terrain.setxMax(getWidth());
+			terrain.setY(hauteurDuComposantEnMetres + getHeight() / 4.0);
+			terrain.setPixelsParMetre(pixelsParMetre);
+			char_assault.setPixelsParMetre(pixelsParMetre);
 		}
-		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,0, 9.8, pixelsParMetre);
 		terrain.dessiner(g2d);
-		char_assault = new Tank(xTank, (hauteurDuComposantEnMetres* 6) - 10, 40, 20, 200, 50, 100, 3,pixelsParMetre);
+		adjustTankOnCurve();
 		char_assault.dessiner(g2d);
 
 	}
@@ -83,11 +100,13 @@ public class ZoneAnimation extends JPanel implements Runnable {
 		int code = e.getKeyCode();
 		switch (code) {
 		case KeyEvent.VK_RIGHT:
-			xTank += deplacement;
+			x1 += deplacement;
+			x2 += deplacement;
 
 			break;
 		case KeyEvent.VK_LEFT:
-			xTank -= deplacement;
+			x1 -= deplacement;
+			x2 -= deplacement;
 			
 			break;
 		}
@@ -125,4 +144,28 @@ public class ZoneAnimation extends JPanel implements Runnable {
 	private void calculerUneIterationPhysique(double deltaT) {
 
 	}
+	
+	/**
+	 * Ajuste la position du tank pour que ce dernier soit collé sur la courbe
+	 */
+	// Ismaïl Boukari
+	public void adjustTankOnCurve() {
+		y1 = terrain.evalFonction(x1);
+		y2 = terrain.evalFonction(x2);
+		
+		SVector3d p1p2 = new SVector3d(x2-x1,y2-y1,0).normalize(); // Vecteur unitaire du point (x1,y1) au point (x2,y2)
+		if (p1p2.getY() > 0) { // Pente positive
+			theta = SVector3d.angleBetween(new SVector3d(1,0,0), p1p2); 
+		} else {  // Pente negative ou nulle
+			theta = -SVector3d.angleBetween(new SVector3d(1,0,0), p1p2);
+		}
+				
+		xTank = x1+(hauteurDuTank*Math.sin(theta)); // un peu de trigonométrie (hauteur)
+		yTank = y1-(hauteurDuTank*Math.cos(theta)); // un peu de trigonométrie (hauteur)
+		char_assault.setAngleOfRotation(theta);
+		char_assault.setX(xTank);
+		char_assault.setY(yTank);
+
+	}
+	
 }

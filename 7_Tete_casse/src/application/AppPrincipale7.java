@@ -144,7 +144,7 @@ public class AppPrincipale7 extends JFrame {
 						selecNiveau.setVisible(false);
 						tank.setVisible(true);
 						setContentPane(tank);
-
+						tank.requestFocusInWindow();
 						break;
 
 				}// fin switch

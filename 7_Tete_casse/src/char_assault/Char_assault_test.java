@@ -42,10 +42,8 @@ public class Char_assault_test extends JFrame {
 		setBounds(100, 100, 1300, 700);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		contentPane.setLayout(new BorderLayout(0, 0));
-		setContentPane(contentPane);
-		
-		contentPane.add(char_assault, BorderLayout.CENTER);
+		setContentPane(char_assault);
+		char_assault.setLayout(null);
 	}
 
 }
