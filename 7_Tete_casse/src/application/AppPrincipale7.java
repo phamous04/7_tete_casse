@@ -11,7 +11,7 @@ import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatLightLaf;
 
-import char_assault.ZoneAnimation;
+import char_assaut.ZoneAnimation;
 import menus.InterfaceCircuit;
 import menus.InterfaceTank;
 import parametres.Parametres;
