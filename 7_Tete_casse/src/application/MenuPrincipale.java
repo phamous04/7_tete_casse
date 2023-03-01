@@ -17,6 +17,8 @@ import outils.OutilsImage;
 import selecteur_niveau.SelecteurDeNiveau;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
 import java.awt.Graphics;
 
@@ -38,6 +40,9 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyAdapter;
 
 /**
  * Classe représentant l'interface principale du jeu.
@@ -165,6 +170,7 @@ public class MenuPrincipale extends JPanel {
 				OutilsImage.lireImageEtRedimensionner("settings.png", largeurBoutonSettings, largeurBoutonSettings));
 		btnSettings.setIcon(settingsIcon);
 		btnSettings.setBackground(new Color(0, 0, 0, 0));
+		btnSettings.setOpaque(false);
 		btnSettings.setBorder(null);
 		btnSettings.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
