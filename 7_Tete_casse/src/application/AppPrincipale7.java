@@ -47,10 +47,10 @@ public class AppPrincipale7 extends JFrame {
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
-				}
-			}
+				}//fin try catch
+			}//fin run
 		});
-	}
+	}//fin main
 
 	/**
 	 * Créer l'interface.
