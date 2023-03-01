@@ -21,27 +21,21 @@ import java.awt.event.KeyEvent;
  *
  */
 public class Char_assault extends JPanel implements Runnable {
-	private Rectangle2D.Double bloc_test;
-	private Path2D.Double ligneBrisee;
+	private Tank char_assault;
 	private int nbSegmentsPourApproximer = 300;
-	private double xMin = 10;
-	private double xMax = 75;
-	private double yMin = 20;
-	private double yMax = 0;
+
 	private int x = 1;
-
-	private int y_terrain;
-	private int y_char;
+	private int xTank =1;
 	private int deplacement = 5;
-
-	private double pixelsParUniteY;
-	private double pixelsParUniteX;
-	private Rectangle2D.Double rect;
-	private int nbRect = 100000;
+	private Terrain terrain;
 	private double tempsTotalEcoule = 0;
 	private int tempsDuSleep = 50;
 	private boolean enCoursDAnimation = false;
 	private double deltaT = 0.015;
+	private boolean premiereFois = true;
+	private double largeurDuComposantEnMetres = 200;
+	private double pixelsParMetre;
+	private double hauteurDuComposantEnMetres;
 
 	/**
 	 * Création du panneau.
@@ -57,9 +51,6 @@ public class Char_assault extends JPanel implements Runnable {
 		});
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
-		new Rectangle2D.Double();
-		bloc_test = new Rectangle2D.Double();
-
 	}
 
 	/**
@@ -71,25 +62,14 @@ public class Char_assault extends JPanel implements Runnable {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
-		AffineTransform mat = new AffineTransform();
-		pixelsParUniteX = getWidth() / (xMax - xMin);
-		pixelsParUniteY = getHeight() / (yMax - yMin);
-
-		mat.scale(pixelsParUniteX, pixelsParUniteY);
-		mat.translate(-xMin, yMax);
-		mat.scale(1, -1);
-
-		creerApproxCourbe();
-		creerRect(g2d, mat);
-		y_terrain = getHeight() - 20;
-		y_char = (int) 420;
-		new Rectangle2D.Double(0, y_terrain, getWidth(), getHeight() - 20);
-		bloc_test = new Rectangle2D.Double(x, y_char, 50, 30);
-		g2d.setColor(Color.black);
-		g2d.setStroke(new BasicStroke(4));
-		// g2d.draw(terrain_plat);
-		g2d.draw(bloc_test);
-		g2d.draw(mat.createTransformedShape(ligneBrisee));
+		if (premiereFois) {
+			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
+			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
+		}
+		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,0, 9.8, pixelsParMetre);
+		terrain.dessiner(g2d);
+		char_assault = new Tank(xTank, (hauteurDuComposantEnMetres* 6) - 10, 40, 20, 200, 50, 100, 3,pixelsParMetre);
+		char_assault.dessiner(g2d);
 
 	}
 
@@ -103,74 +83,14 @@ public class Char_assault extends JPanel implements Runnable {
 		int code = e.getKeyCode();
 		switch (code) {
 		case KeyEvent.VK_RIGHT:
-			x += deplacement;
+			xTank += deplacement;
 
 			break;
 		case KeyEvent.VK_LEFT:
-			x -= deplacement;
-
+			xTank -= deplacement;
+			
 			break;
 		}
-	}
-
-	/**
-	 * Evaluation de la valeur de la fonction en vigueur pour un x donné
-	 * 
-	 * @param x Valeur de x
-	 * @return Valeur de la fonction pour ce x, en fonction de la fonction en
-	 *         vigueur
-	 * 
-	 */
-	private double evalFonction(double x) {
-		double y;
-
-		y = Math.cos(x / 3.75) + 17.5;
-
-		return (y);
-	}
-
-	/**
-	 * Création de l'approximation de la courbe sous la forme d'un Path2D
-	 */
-	private void creerApproxCourbe() {
-		double x, y;
-
-		ligneBrisee = new Path2D.Double();
-		x = xMin; // on commence a l'extreme gauche
-		y = evalFonction(x);
-		ligneBrisee.moveTo(x, y);
-
-		for (int k = 1; k < nbSegmentsPourApproximer + 1; k++) {
-
-			x = xMin + k * (xMax - xMin) / nbSegmentsPourApproximer; // on calcule le nouveau x, un peu plus loin,
-																		// où on évaluera la fonction de nouveau
-
-			y = evalFonction(x); // modifier cette ligne!!!
-			ligneBrisee.lineTo(x, y); // modifier cette ligne!!!
-
-		} // fin for
-
-	}
-
-	/**
-	 * Méthode qui dessine des rectangles sous la courbe
-	 * 
-	 * @param g2d Le contexte graphique
-	 * @param mat La matrice où que tous les transformations ont lieu
-	 */
-	private void creerRect(Graphics2D g2d, AffineTransform mat) {
-		double largeur = (xMax - xMin) / this.nbRect;
-		double hauteur;
-
-		for (double i = (xMin + largeur / 2); i < (xMax); i += largeur) {
-			hauteur = evalFonction(i);
-			if (hauteur > 0) {
-				rect = new Rectangle2D.Double(i - largeur / 2, hauteur, largeur, hauteur);
-				g2d.setColor(Color.white);
-				g2d.fill(mat.createTransformedShape(rect));
-				g2d.draw(mat.createTransformedShape(rect));
-			}
-		} // fin methode
 	}
 
 	public int getX() {
@@ -200,7 +120,7 @@ public class Char_assault extends JPanel implements Runnable {
 	/**
 	 * Calcul des nouvelles positions pour tous les objets de la scène
 	 * 
-	 * @param deltaT 
+	 * @param deltaT
 	 */
 	private void calculerUneIterationPhysique(double deltaT) {
 
