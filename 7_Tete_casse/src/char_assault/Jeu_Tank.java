@@ -6,6 +6,7 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import menus.InterfaceTank;
 
 /**
  * Classe qui contient le jeu de char d'assault
@@ -16,7 +17,7 @@ import javax.swing.border.EmptyBorder;
 public class Jeu_Tank extends JFrame {
 
 	private JPanel contentPane;
-	private ZoneAnimation char_assault = new ZoneAnimation();
+	private ZoneAnimation char_assault;
 	/**
 	 * Launch the application.
 	 */
@@ -42,8 +43,9 @@ public class Jeu_Tank extends JFrame {
 		setBounds(100, 100, 1300, 700);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		char_assault = new ZoneAnimation();
+		char_assault.setBounds(0, 0, 1126, 561);
 		setContentPane(char_assault);
-		char_assault.setLayout(null);
-	}
 
+	}
 }

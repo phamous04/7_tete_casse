@@ -61,7 +61,7 @@ public class Terrain {
 	public double evalFonction(double x) {
 		double y;
 
-		y = amplitude*Math.cos(x/periode) + 625;
+		y = amplitude*Math.cos(x/periode) + 400;
 
 		return (y);
 	}

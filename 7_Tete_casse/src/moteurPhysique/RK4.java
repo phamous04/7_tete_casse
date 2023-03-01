@@ -28,7 +28,7 @@ public class RK4 extends ObjectProperties{
 		public SVector3d calculAccel(SVector3d sommeDesForces, float masse) {
 			SVector3d nouvelleAccel = null;
 			try {
-				MoteurPhysiqueMecanique.calculAcceleration(acceleration, masse);
+				nouvelleAccel = MoteurPhysiqueMecanique.calculAcceleration(sommeDesForces, masse);
 			} catch (Exception e) {
 				e.printStackTrace();
 				System.out.println("Erreur dans le calcul de l'acceleration");
@@ -39,7 +39,7 @@ public class RK4 extends ObjectProperties{
 		public SVector3d calculVitesse(double dt, SVector3d vitesse, SVector3d acceleration) {
 			SVector3d nouvelleVitesse = null;
 			try {
-				MoteurPhysiqueMecanique.calculVitesse(dt,vitesse,acceleration);
+				nouvelleVitesse = MoteurPhysiqueMecanique.calculVitesse(dt,vitesse,acceleration);
 			} catch (Exception e) {
 				e.printStackTrace();
 				System.out.println("Erreur dans le calcul de l'acceleration");
@@ -50,7 +50,7 @@ public class RK4 extends ObjectProperties{
 		public SVector3d calculPos(double dt, SVector3d position, SVector3d vitesse) {
 			SVector3d nouvellePos = null;
 			try {
-				MoteurPhysiqueMecanique.calculPosition(dt,position,vitesse);
+				nouvellePos =MoteurPhysiqueMecanique.calculPosition(dt,position,vitesse);
 			} catch (Exception e) {
 				e.printStackTrace();
 				System.out.println("Erreur dans le calcul de l'acceleration");
@@ -59,6 +59,7 @@ public class RK4 extends ObjectProperties{
 		}
 		
 		public SVector3d f(double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration) {
+			
 			
 			return calculAccel(this.sommeDesForces, this.masse);
 		}

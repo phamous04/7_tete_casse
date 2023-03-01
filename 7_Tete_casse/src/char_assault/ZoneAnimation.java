@@ -6,6 +6,7 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import javax.swing.JPanel;
 
+import menus.InterfaceTank;
 import moteurPhysique.SVector3d;
 
 import java.awt.event.KeyAdapter;
@@ -18,11 +19,11 @@ import java.awt.event.KeyEvent;
  * @author Liangchen Liu
  *
  */
-public class ZoneAnimation extends JPanel implements Runnable {
+public class ZoneAnimation extends InterfaceTank implements Runnable {
 	private Tank char_assault;
 	private int nbSegmentsPourApproximer = 300;
 
-	private int x = 1;
+	private int x = 0;
 	private int deplacement = 5;
 	private Terrain terrain;
 	private double tempsTotalEcoule = 0;
@@ -42,6 +43,7 @@ public class ZoneAnimation extends JPanel implements Runnable {
 	private double y1 = 1;
 	private double y2 = 1+40;
 	private double theta = 0;
+	private double xMaxSeparator = 1125;
 	/**
 	 * Création du panneau.
 	 */
@@ -74,8 +76,8 @@ public class ZoneAnimation extends JPanel implements Runnable {
 			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 			terrain.setxMin(x);
-			terrain.setxMax(getWidth());
-			terrain.setY(hauteurDuComposantEnMetres + getHeight() / 4.0);
+			terrain.setxMax(xMaxSeparator);
+			terrain.setY(hauteurDuComposantEnMetres);
 			terrain.setPixelsParMetre(pixelsParMetre);
 			char_assault.setPixelsParMetre(pixelsParMetre);
 		}
@@ -95,13 +97,16 @@ public class ZoneAnimation extends JPanel implements Runnable {
 		int code = e.getKeyCode();
 		switch (code) {
 		case KeyEvent.VK_RIGHT:
-			x1 += deplacement;
-			x2 += deplacement;
-
+			if ((x2 + deplacement) < xMaxSeparator) {
+				x1 += deplacement;
+				x2 += deplacement;
+			}
 			break;
 		case KeyEvent.VK_LEFT:
-			x1 -= deplacement;
-			x2 -= deplacement;
+			if ((x1 - deplacement) > 0) {
+				x1 -= deplacement;
+				x2 -= deplacement;
+			}
 			
 			break;
 		}

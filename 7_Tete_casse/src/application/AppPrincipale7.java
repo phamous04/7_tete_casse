@@ -249,8 +249,6 @@ public class AppPrincipale7 extends JFrame {
 
 						break;
 
-					
-
 				}// fin switch
 			}// fin propertyChange
 		});
