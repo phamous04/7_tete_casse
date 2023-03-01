@@ -14,7 +14,6 @@ import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
-<<<<<<< HEAD
 
 import com.formdev.flatlaf.FlatLightLaf;
 
@@ -39,10 +38,8 @@ import java.awt.event.MouseEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
-=======
 import com.formdev.flatlaf.FlatLightLaf;
 
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 import char_assault.Char_assault;
 import menus.InterfaceCircuit;
 import menus.InterfaceTank;

@@ -153,7 +153,7 @@ public class Reglage extends JPanel {
 		btnRetour = new JButton("Retour");
 		btnRetour.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				pcs.firePropertyChange("retourMenuPrin",null,null);
+				pcs.firePropertyChange("settingsBack",null,null);
 			}
 		});
 		btnRetour.setBounds(35, 37, 85, 21);

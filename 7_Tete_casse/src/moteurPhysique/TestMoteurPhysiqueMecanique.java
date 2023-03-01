@@ -1,6 +1,6 @@
 package moteurPhysique;
 
-public class TestMoteurPhysiqueMecanique {
+public class TestMoteurPhysiqueMecanique{
 
 	public static void main(String[] args) {
 
@@ -16,14 +16,18 @@ public class TestMoteurPhysiqueMecanique {
 		SVector3d vit = new SVector3d(7,6,0);
 		SVector3d acc = new SVector3d(0,0,0);
 		
-		System.out.println("\nDonnees fixes:");
+		;System.out.println("\nDonnees fixes:");
 		System.out.println("  pas de simulation= \t" + deltaT + " secondes");
 		System.out.println("  masse balle= \t\t " + masse + "kg");
 		
 		SVector3d fGrav = new SVector3d (0,-9.80665 * masse,0);	
+		fTotal= fGrav.add(fInit);
 		
+		ProjectileATester projectile= new ProjectileATester(pos,vit,acc,fGrav);
 		
-		
+		//SVector3d cool = projectile.f(nbIteration,pos, vit, acc);
+				
+		//projectile.step();
 		
 
 	}
