@@ -21,6 +21,7 @@ import javax.swing.border.EmptyBorder;
 import application.MenuPrincipale;
 import char_assaut.ZoneAnimationTank;
 import char_assaut.Jeu_Tank;
+import char_assaut.Tank;
 
 import javax.swing.JFileChooser;
 
@@ -31,7 +32,7 @@ import javax.swing.JFileChooser;
  * @author Caroline Houle
  * @author Liangchen Liu
  */
-public class ChargerLesFichiers extends JFrame {
+public class GestionDesFichiers extends JFrame {
     /** Instance JFileChooser */
     private JFileChooser fileChooser;
 
@@ -84,14 +85,24 @@ public class ChargerLesFichiers extends JFrame {
 
                     case 4:
                         ZoneAnimationTank tank = new ZoneAnimationTank();
-                        tank.setX(sauvegarde.getPositionXTank());
-                        
-                        // La position du tank est quand meme 1
+    
+                        tank.setXTank(sauvegarde.getPositionXTank());
+                        tank.setYTank(sauvegarde.getPositionYTank());
+                        tank.setX1(sauvegarde.getX1());
+                        tank.setX2(sauvegarde.getX2());
+                        tank.setY1(sauvegarde.getY1());
+                        tank.setY2(sauvegarde.getY2());
+                        tank.setChar_assaut(sauvegarde.getChar_assaut());
+                        tank.adjustTankOnCurve();
+                        repaint();
+
+                        JOptionPane.showMessageDialog(null, "Le chargement a ete effectue avec succes!");
 
                         break;
 
                 }// fin switch
 
+               
             } // fin try
 
             catch (ClassNotFoundException e) {
@@ -192,4 +203,13 @@ public class ChargerLesFichiers extends JFrame {
         this.niveauSauvegarde = niveau;
     }// fin méthode
 
+    public int getReponse() {
+        return reponse;
+    }
+
+    public void setReponse(int reponse) {
+        this.reponse = reponse;
+    }
+
+    
 }// fin classe

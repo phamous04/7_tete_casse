@@ -13,7 +13,8 @@ import javax.swing.border.EmptyBorder;
  *
  */
 public class Jeu_Tank extends JFrame {
-
+	/** Version de séralisation de la classe */
+    private static final long serialVersionUID = 104L;
 	private JPanel contentPane;
 	private ZoneAnimationTank char_assault = new ZoneAnimationTank();
 

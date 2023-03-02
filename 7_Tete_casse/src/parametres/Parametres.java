@@ -144,7 +144,7 @@ public class Parametres extends JPanel{
 		btnRetour = new JButton("Retour");
 		btnRetour.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				firePropertyChange("retourMenuPrin",1,-1);
+				firePropertyChange("menuAccueil",1,-1);
 			}
 		});
 		btnRetour.setBounds(35, 37, 85, 21);

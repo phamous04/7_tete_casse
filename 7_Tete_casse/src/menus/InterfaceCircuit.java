@@ -19,20 +19,15 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyAdapter;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
 
 /**
  * Classe représentant l'interface du jeux des circuits.
  * 
  * @author Liangchen Liu
  */
-public class InterfaceCircuit extends JPanel implements Runnable{
+public class InterfaceCircuit extends JPanel{
 
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
@@ -151,11 +146,5 @@ public class InterfaceCircuit extends JPanel implements Runnable{
 
 	}// fin constructeur
 
-
-	@Override
-	public void run() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'run'");
-	}
 
 }// fin classe
