@@ -24,6 +24,8 @@ import java.awt.event.MouseEvent;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyAdapter;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 
 /**
  * Classe représentant l'interface du jeux des circuits.
