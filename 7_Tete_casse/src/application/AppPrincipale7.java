@@ -32,7 +32,6 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.awt.event.ActionEvent;
 
-import menu.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.ActionListener;
@@ -40,7 +39,7 @@ import java.awt.event.ActionEvent;
 
 import com.formdev.flatlaf.FlatLightLaf;
 
-import char_assault.ZoneAnimation;
+import char_assaut.ZoneAnimation;
 import menus.InterfaceCircuit;
 import menus.InterfaceTank;
 import parametres.Parametres;
@@ -49,21 +48,16 @@ import selecteur_niveau.SelecteurDeNiveau;
 /**
  * Classe qui gère le changement de panel.
  * 
-<<<<<<< HEAD
  * @author Ismaïl Boukari
  * @author Jason Yin
- *
-=======
  * @author Caroline Houle
  * @author Liangchen Liu
  * 
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
- */
+ * */
 
 public class AppPrincipale7 extends JFrame {
 	
 	private JPanel contentPane; 
-	private Reglage reglage;
 
 	private JLabel titreMenuPrincipal;
 	private int largeurTitreMenuPrincipal = 458;
@@ -85,11 +79,11 @@ public class AppPrincipale7 extends JFrame {
 	private InterfaceCircuit interfaceCircuitTest;
 	private InterfaceTank interfaceTankTest;
 	
-	/** Instance du menu principale */
+	/** Instance du menu principale **/
 	private MenuPrincipale menuAccueil;
-	/** Instance du menu de sélecteur de niveaux */
+	/** Instance du menu de sélecteur de niveaux **/
 	private SelecteurDeNiveau selecNiveau;
-	/** Instance du menu des paramètres */
+	/** Instance du menu des paramètres **/
 	private Parametres params;
 
 	/**
@@ -132,14 +126,14 @@ public class AppPrincipale7 extends JFrame {
 		contentPane.setLayout(null);
 		contentPane.setVisible(true);
 		
-		reglage= new Reglage();
-		contentPane.add(reglage);
-		reglage.setLayout(null);
+		params= new Parametres();
+		contentPane.add(params);
+		params.setLayout(null);
 		
-		reglage.addPropertyChangeListener(new PropertyChangeListener() {
+		params.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				if  (evt.getPropertyName().equals("retourMenuPrin")) {
-					reglage.setVisible(false);
+					params.setVisible(false);
 					contentPane.setVisible(true);
 					setContentPane(contentPane);
 					System.out.println("allo");
@@ -376,8 +370,6 @@ public class AppPrincipale7 extends JFrame {
 					case "prochImg":
 
 						break;
-
-					
 
 				}// fin switch
 			}// fin propertyChange

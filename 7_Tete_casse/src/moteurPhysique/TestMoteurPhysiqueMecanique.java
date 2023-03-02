@@ -1,5 +1,11 @@
 package moteurPhysique;
 
+/**
+ * Classe qui test la position d'un projectile en fonction du temps  avec l'algorithme rk4
+ * @author Jason
+ *
+ */
+
 public class TestMoteurPhysiqueMecanique{
 
 	public static void main(String[] args) {

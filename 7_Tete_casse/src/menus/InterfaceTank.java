@@ -28,6 +28,7 @@ import java.awt.event.MouseEvent;
  */
 public class InterfaceTank extends JPanel {
 
+	private static final long serialVersionUID = 1L;
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
 	private ImageIcon iconeInformations;
@@ -66,13 +67,13 @@ public class InterfaceTank extends JPanel {
 		separatorVerticale.setForeground(Color.BLACK);
 		separatorVerticale.setOrientation(SwingConstants.VERTICAL);
 		separatorVerticale.setBackground(Color.BLACK);
-		separatorVerticale.setBounds(1050, 0, 2, 700);
+		separatorVerticale.setBounds(1125, 0, 2, 711);
 		add(separatorVerticale);
 
 		separatorHoriontale = new JSeparator();
 		separatorHoriontale.setBackground(Color.BLACK);
 		separatorHoriontale.setForeground(Color.BLACK);
-		separatorHoriontale.setBounds(0, 500, 1050, 2);
+		separatorHoriontale.setBounds(0, 559, 1127, 2);
 		add(separatorHoriontale);
 
 		btnReturn = new JButton("");
@@ -114,7 +115,7 @@ public class InterfaceTank extends JPanel {
 		btnAide.setIcon(iconeAide);
 		btnAide.setBackground(new Color(0, 0, 0, 0));
 		btnAide.setOpaque(false);
-		btnAide.setBounds(40, 444, 45, 45);
+		btnAide.setBounds(40, 503, 45, 45);
 		add(btnAide);
 
 		btnReinitialiser = new JButton("");
@@ -123,11 +124,11 @@ public class InterfaceTank extends JPanel {
 		btnReinitialiser.setIcon(iconeReinitialiser);
 		btnReinitialiser.setBackground(new Color(0, 0, 0, 0));
 		btnReinitialiser.setOpaque(false);
-		btnReinitialiser.setBounds(95, 444, 45, 45);
+		btnReinitialiser.setBounds(95, 503, 45, 45);
 		add(btnReinitialiser);
 
 		btnExProf = new JButton("");
-		btnExProf.setBounds(150, 444, 45, 45);
+		btnExProf.setBounds(150, 503, 45, 45);
 		iconeExProf = new ImageIcon(OutilsImage.lireImageEtRedimensionner("professeur.png", 60, 60));
 		btnExProf.setIcon(iconeExProf);
 		btnExProf.setBackground(new Color(0, 0, 0, 0));
@@ -141,9 +142,9 @@ public class InterfaceTank extends JPanel {
 		btnProchImg.setIcon(iconeProchImg);
 		btnProchImg.setBackground(new Color(0, 0, 0, 0));
 		btnProchImg.setOpaque(false);
-		btnProchImg.setBounds(205, 444, 45, 45);
+		btnProchImg.setBounds(205, 503, 45, 45);
 		add(btnProchImg);
-
+		
 	}// fin constructeur
 	
 }// fin classe

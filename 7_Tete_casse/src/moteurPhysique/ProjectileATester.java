@@ -1,5 +1,11 @@
 package moteurPhysique;
 
+/**
+ * Classe qui créer un projectile qui testera la fonctionnalité de l'algortithme rk4
+ * @author Jason Yin
+ *
+ */
+
 public class ProjectileATester extends RK4 {
 
 	SVector3d position;

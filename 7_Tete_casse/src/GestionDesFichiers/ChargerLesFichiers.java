@@ -19,8 +19,8 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import application.MenuPrincipale;
-import char_assault.ZoneAnimation;
-import char_assault.Jeu_Tank;
+import char_assaut.ZoneAnimation;
+import char_assaut.Jeu_Tank;
 
 import javax.swing.JFileChooser;
 
