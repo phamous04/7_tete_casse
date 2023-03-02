@@ -28,6 +28,7 @@ import java.awt.event.MouseEvent;
  */
 public class InterfaceTank extends JPanel {
 
+	private static final long serialVersionUID = 1L;
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
 	private ImageIcon iconeInformations;
@@ -46,15 +47,7 @@ public class InterfaceTank extends JPanel {
 	private JButton btnSauvegarder;
 
 
-	/** Le support pour lancer des evenements de type PropertyChange */
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
-	/**
-	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
-	 */
-	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		pcs.addPropertyChangeListener(listener);
-	}
 
 	/**
 	 * Constructeur de la scène
@@ -66,24 +59,25 @@ public class InterfaceTank extends JPanel {
 		separatorVerticale.setForeground(Color.BLACK);
 		separatorVerticale.setOrientation(SwingConstants.VERTICAL);
 		separatorVerticale.setBackground(Color.BLACK);
-		separatorVerticale.setBounds(1050, 0, 2, 700);
+		separatorVerticale.setBounds(1125, 0, 2, 711);
 		add(separatorVerticale);
 
 		separatorHoriontale = new JSeparator();
 		separatorHoriontale.setBackground(Color.BLACK);
 		separatorHoriontale.setForeground(Color.BLACK);
-		separatorHoriontale.setBounds(0, 500, 1050, 2);
+		separatorHoriontale.setBounds(0, 559, 1127, 2);
 		add(separatorHoriontale);
 
 		btnReturn = new JButton("");
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				pcs.firePropertyChange("selecNiveau", -1, 1);
+				firePropertyChange("selecNiveau", -1, 1);
+				System.out.println("fired!");
 			}//fin méthode
 		});//fin listener
 
 		btnReturn.setBounds(40, 25, 45, 45);
-		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46, 46));
+		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0, 0, 0, 0));
 		btnReturn.setOpaque(false);
@@ -114,7 +108,7 @@ public class InterfaceTank extends JPanel {
 		btnAide.setIcon(iconeAide);
 		btnAide.setBackground(new Color(0, 0, 0, 0));
 		btnAide.setOpaque(false);
-		btnAide.setBounds(40, 444, 45, 45);
+		btnAide.setBounds(40, 503, 45, 45);
 		add(btnAide);
 
 		btnReinitialiser = new JButton("");
@@ -123,11 +117,11 @@ public class InterfaceTank extends JPanel {
 		btnReinitialiser.setIcon(iconeReinitialiser);
 		btnReinitialiser.setBackground(new Color(0, 0, 0, 0));
 		btnReinitialiser.setOpaque(false);
-		btnReinitialiser.setBounds(95, 444, 45, 45);
+		btnReinitialiser.setBounds(95, 503, 45, 45);
 		add(btnReinitialiser);
 
 		btnExProf = new JButton("");
-		btnExProf.setBounds(150, 444, 45, 45);
+		btnExProf.setBounds(150, 503, 45, 45);
 		iconeExProf = new ImageIcon(OutilsImage.lireImageEtRedimensionner("professeur.png", 60, 60));
 		btnExProf.setIcon(iconeExProf);
 		btnExProf.setBackground(new Color(0, 0, 0, 0));
@@ -141,9 +135,9 @@ public class InterfaceTank extends JPanel {
 		btnProchImg.setIcon(iconeProchImg);
 		btnProchImg.setBackground(new Color(0, 0, 0, 0));
 		btnProchImg.setOpaque(false);
-		btnProchImg.setBounds(205, 444, 45, 45);
+		btnProchImg.setBounds(205, 503, 45, 45);
 		add(btnProchImg);
-
+		
 	}// fin constructeur
 	
 }// fin classe

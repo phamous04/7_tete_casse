@@ -1,5 +1,10 @@
 package application;
 
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+
 import java.awt.EventQueue;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
@@ -9,9 +14,29 @@ import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
-import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.FlatDarkLaf;
 
-import char_assault.ZoneAnimation;
+import GestionDesFichiers.ChargerLesFichiers;
+import outils.OutilsImage;
+
+import javax.swing.JLabel;
+import java.awt.Font;
+import javax.swing.SwingConstants;
+import javax.swing.UIManager;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.awt.event.ActionEvent;
+
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+import char_assaut.ZoneAnimationTank;
 import menus.InterfaceCircuit;
 import menus.InterfaceTank;
 import parametres.Parametres;
@@ -20,21 +45,44 @@ import selecteur_niveau.SelecteurDeNiveau;
 /**
  * Classe qui gère le changement de panel.
  * 
+ * @author Ismaïl Boukari
+ * @author Jason Yin
  * @author Caroline Houle
  * @author Liangchen Liu
  * 
- */
+ * */
+
 public class AppPrincipale7 extends JFrame {
+	
+	private JPanel contentPane; 
+
+	private JLabel titreMenuPrincipal;
+	private int largeurTitreMenuPrincipal = 458;
+	private int hauteurTitreMenuPrincipal = 64;
+	private int posYTitreMenuPrincipal = 100;
+	private JButton btnNouvellePartie;
+	private JButton btnContinuerPartie;
+	private JButton btnClassement;
+	private JButton btnBadges;
+	private int largeurBoutons = 300;
+	private int hauteurBoutons = 75;
+	private int posYInitBoutons = 220;
+	private int espacementBoutons = 20;
+	private JButton btnSettings;
+	private ImageIcon settingsIcon;
+	private int largeurBoutonSettings = 80;
+	private int espacementBoutonSettings = 10;
 
 	private InterfaceCircuit interfaceCircuitTest;
 	private InterfaceTank interfaceTankTest;
 	
-	/** Instance du menu principale */
+	/** Instance du menu principale **/
 	private MenuPrincipale menuAccueil;
-	/** Instance du menu de sélecteur de niveaux */
+	/** Instance du menu de sélecteur de niveaux **/
 	private SelecteurDeNiveau selecNiveau;
-	/** Instance du menu des paramètres */
+	/** Instance du menu des paramètres **/
 	private Parametres params;
+	private ZoneAnimationTank tank = new ZoneAnimationTank();
 
 	/**
 	 * Lancer l'application.
@@ -43,6 +91,17 @@ public class AppPrincipale7 extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
+
+					try {
+						UIManager.setLookAndFeel(new FlatDarkLaf());
+						UIManager.put("Button.arc", 15);
+						UIManager.put("Component.arc", 15);
+						UIManager.put("CheckBox.arc", 15);
+						UIManager.put("ProgressBar.arc", 15);
+					} catch (Exception ex) {
+						System.err.println("Failed to initialize LaF");
+					}
+					
 					AppPrincipale7 frame = new AppPrincipale7();
 					frame.setVisible(true);
 				} catch (Exception e) {
@@ -58,10 +117,42 @@ public class AppPrincipale7 extends JFrame {
 	public AppPrincipale7() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
+
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		contentPane.setVisible(true);
+		
+		params= new Parametres();
+		contentPane.add(params);
+		params.setLayout(null);
+		
+		params.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				if  (evt.getPropertyName().equals("retourMenuPrin")) {
+					params.setVisible(false);
+					contentPane.setVisible(true);
+					setContentPane(contentPane);
+					System.out.println("allo");
+				}
+			}
+		});
+	
+		
+
+		titreMenuPrincipal = new JLabel("Tête-Cassée");
+		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
+		titreMenuPrincipal.setFont(new Font("Arial Black", Font.PLAIN, 65));
+		titreMenuPrincipal.setBounds(getWidth() / 2 - largeurTitreMenuPrincipal / 2, posYTitreMenuPrincipal,
+				largeurTitreMenuPrincipal, hauteurTitreMenuPrincipal);
+		contentPane.add(titreMenuPrincipal);
+
 		setTitle("Tête-Cassée");
 
 		menuAccueil = new MenuPrincipale();
 		params = new Parametres();
+
 
 		selecNiveau = new SelecteurDeNiveau();
 
@@ -80,7 +171,36 @@ public class AppPrincipale7 extends JFrame {
 		circuitPropChange();
 		tankPropChange();
 
-	}// fin constructeur
+		btnSettings = new JButton("Settings");
+
+		btnSettings.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
+		btnSettings.setBounds(getWidth()-largeurBoutonSettings-espacementBoutonSettings, espacementBoutonSettings, largeurBoutonSettings, largeurBoutonSettings);
+		settingsIcon = new ImageIcon(OutilsImage.lireImageEtRedimensionner("settings.png", largeurBoutonSettings,largeurBoutonSettings));
+		btnSettings.setBounds(getWidth() - largeurBoutonSettings - espacementBoutonSettings, espacementBoutonSettings,
+				largeurBoutonSettings, largeurBoutonSettings);
+		settingsIcon = new ImageIcon(
+				OutilsImage.lireImageEtRedimensionner("settings.png", largeurBoutonSettings, largeurBoutonSettings));
+		btnSettings.setIcon(settingsIcon);
+		btnSettings.setBackground(new Color(0, 0, 0, 0));
+		btnSettings.setBorder(null);
+		contentPane.add(btnSettings);
+
+		JButton btnTestSauvegardes = new JButton("Bouton test des sauvegardes");
+		btnTestSauvegardes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				//sauvegarderPartie();
+			}
+		});
+		btnTestSauvegardes.setBounds(10, 589, 233, 64);
+		contentPane.add(btnTestSauvegardes);
+	}
+
+	// fin constructeur
+
 
 	/**
 	 * Méthode qui permet de changer de panel dans le menu principal
@@ -147,7 +267,6 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "tank":
-						ZoneAnimation tank = new ZoneAnimation();
 						selecNiveau.setVisible(false);
 						tank.setVisible(true);
 						setContentPane(tank);
@@ -157,7 +276,6 @@ public class AppPrincipale7 extends JFrame {
 				}// fin switch
 			}// fin propertyChange
 		});
-
 	}// fin méthode
 
 	/**
@@ -165,7 +283,7 @@ public class AppPrincipale7 extends JFrame {
 	 */
 	// Par Liangchen Liu
 	private void circuitPropChange() {
-		interfaceCircuitTest.addPropertyChangeListener(new PropertyChangeListener() {
+			this.tank.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
 					case "selecNiveau":
@@ -222,6 +340,8 @@ public class AppPrincipale7 extends JFrame {
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
+						
+
 
 						break;
 
@@ -249,8 +369,6 @@ public class AppPrincipale7 extends JFrame {
 					case "prochImg":
 
 						break;
-
-					
 
 				}// fin switch
 			}// fin propertyChange

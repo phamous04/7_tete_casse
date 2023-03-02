@@ -19,8 +19,8 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import application.MenuPrincipale;
-import char_assault.ZoneAnimation;
-import char_assault.Jeu_Tank;
+import char_assaut.ZoneAnimationTank;
+import char_assaut.Jeu_Tank;
 
 import javax.swing.JFileChooser;
 
@@ -83,7 +83,7 @@ public class ChargerLesFichiers extends JFrame {
                         break;
 
                     case 4:
-                        ZoneAnimation tank = new ZoneAnimation();
+                        ZoneAnimationTank tank = new ZoneAnimationTank();
                         tank.setX(sauvegarde.getPositionXTank());
                         
                         // La position du tank est quand meme 1

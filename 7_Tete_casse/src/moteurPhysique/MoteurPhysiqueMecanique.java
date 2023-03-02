@@ -27,7 +27,7 @@ public class MoteurPhysiqueMecanique {
 			throw new Exception("Erreur MoteurPhysique: La masse étant nulle ou presque l'accéleration ne peut pas etre calculée.");
 		else
 			return new SVector3d( sommeDesForces.getX()/masse , sommeDesForces.getY()/masse,sommeDesForces.getZ()/masse );	
-	}
+	}//fin méthode
 
 	/**
 	 * Calcule et retourne la nouvelle vitesse, deltaT secondes plus tard, en utilisant l'algorithme
@@ -43,7 +43,7 @@ public class MoteurPhysiqueMecanique {
 		SVector3d resultVit = vitesse.add( deltaVitesse );
 		return new SVector3d(resultVit.getX(), resultVit.getY(),resultVit.getZ());
 
-	}
+	}//fin méthode
 	/**
 	 * Calcule et retourne la nouvelle position, deltaT secondes plus tard, en utilisant l'algorithme
 	 * d'Euler semi-implicite.
@@ -58,5 +58,5 @@ public class MoteurPhysiqueMecanique {
 		SVector3d resultPos = position.add(deltaPosition); 
 		return new SVector3d(resultPos.getX(), resultPos.getY(), resultPos.getZ());
 
-	}
+	}//fin méthode
 }

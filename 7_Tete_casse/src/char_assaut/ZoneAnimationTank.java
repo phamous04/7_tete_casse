@@ -1,4 +1,4 @@
-package char_assault;
+package char_assaut;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -6,46 +6,71 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import javax.swing.JPanel;
 
+import menus.InterfaceTank;
 import moteurPhysique.SVector3d;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 /**
- * Classe qui représente le panneau de jeu pour le jeu Char_assault.
+ * Classe qui représente le panneau de jeu pour le jeu Char_assaut.
  * 
  * @author Michel Vuu
  * @author Liangchen Liu
  *
  */
-public class ZoneAnimation extends JPanel implements Runnable {
-	private Tank char_assault;
+public class ZoneAnimationTank extends InterfaceTank implements Runnable {
+	/** Création du char d'assaut */
+	private Tank char_assaut;
+	/** Nombre de segments pour le terrain courbé */
 	private int nbSegmentsPourApproximer = 300;
-
+	/** Position en x du terrain */
 	private int x = 1;
+	/** Incrémentation pour le déplacement du char d'assaut */
 	private int deplacement = 5;
+	/** Création du terrain */
 	private Terrain terrain;
+	/** */
 	private double tempsTotalEcoule = 0;
+	/** Temps de repos de l'animation */
 	private int tempsDuSleep = 50;
+	/** */
 	private boolean enCoursDAnimation = false;
+	/** */
 	private double deltaT = 0.015;
+	/** */
 	private boolean premiereFois = true;
+	/** Largeur du composant en mètres */
 	private double largeurDuComposantEnMetres = 200;
+	/** Facteur de mise à l'échelle utilisé lors du dessin du bloc. */
 	private double pixelsParMetre;
+	/** Hauteur du composant en mètres */
 	private double hauteurDuComposantEnMetres;
-	private double xTank =1;
-	private double yTank = (hauteurDuComposantEnMetres* 6) - 10;
+	/** Position du char d'assaut en x */
+	private double xTank = 1;
+	/** Position du char d'assaut en y */
+	private double yTank = (hauteurDuComposantEnMetres * 6) - 10;
+	/** Hauteur du char d'assaut */
 	private final double hauteurDuTank = 20;
+	/** Largeur du char d'assaut */
 	private final double largeurDuTank = 40;
+	/** */
 	private double x1 = 1;
-	private double x2 = 1+40;
+	/** */
+	private double x2 = 1 + 40;
+	/** */
 	private double y1 = 1;
-	private double y2 = 1+40;
+	/** */
+	private double y2 = 1 + 40;
+	/** */
 	private double theta = 0;
+	
+	private double xMaxSeparator = 1125;
+
 	/**
 	 * Création du panneau.
 	 */
-	public ZoneAnimation() {
+	public ZoneAnimationTank() {
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -56,8 +81,9 @@ public class ZoneAnimation extends JPanel implements Runnable {
 		});
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
-		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,0, 9.8, pixelsParMetre);
-		char_assault = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3,pixelsParMetre);
+		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
+				9.8, pixelsParMetre);
+		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
 	}
 
 	/**
@@ -69,19 +95,19 @@ public class ZoneAnimation extends JPanel implements Runnable {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
-		
+		g2d.setColor(Color.black);
 		if (premiereFois) {
 			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 			terrain.setxMin(x);
-			terrain.setxMax(getWidth());
-			terrain.setY(hauteurDuComposantEnMetres + getHeight() / 4.0);
+			terrain.setxMax(xMaxSeparator);
 			terrain.setPixelsParMetre(pixelsParMetre);
-			char_assault.setPixelsParMetre(pixelsParMetre);
+			char_assaut.setPixelsParMetre(pixelsParMetre);
+			premiereFois = false;
 		}
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
-		char_assault.dessiner(g2d);
+		char_assaut.dessiner(g2d);
 
 	}
 
@@ -95,27 +121,40 @@ public class ZoneAnimation extends JPanel implements Runnable {
 		int code = e.getKeyCode();
 		switch (code) {
 		case KeyEvent.VK_RIGHT:
-			x1 += deplacement;
-			x2 += deplacement;
-
+			if ((x2 + deplacement) < xMaxSeparator) {
+				x1 += deplacement;
+				x2 += deplacement;
+			}
 			break;
 		case KeyEvent.VK_LEFT:
-			x1 -= deplacement;
-			x2 -= deplacement;
+			if ((x1 - deplacement) > 0) {
+				x1 -= deplacement;
+				x2 -= deplacement;
+			}
 			
 			break;
 		}
 	}
 
+	/**
+	* Retourne la valeur de x
+	*/
 	public int getX() {
 		return x;
 	}
 
+	/**
+	 * Modifie la valeur de x
+	 * @param x La position du terrain en x
+	 */
 	public void setX(int x) {
 		this.x = x;
 		repaint();
 	}
 
+	/**	
+	 * 
+	 */
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
@@ -139,7 +178,7 @@ public class ZoneAnimation extends JPanel implements Runnable {
 	private void calculerUneIterationPhysique(double deltaT) {
 
 	}
-	
+
 	/**
 	 * Ajuste la position du tank pour que ce dernier soit collé sur la courbe
 	 */
@@ -147,20 +186,21 @@ public class ZoneAnimation extends JPanel implements Runnable {
 	public void adjustTankOnCurve() {
 		y1 = terrain.evalFonction(x1);
 		y2 = terrain.evalFonction(x2);
-		
-		SVector3d p1p2 = new SVector3d(x2-x1,y2-y1,0).normalize(); // Vecteur unitaire du point (x1,y1) au point (x2,y2)
+
+		SVector3d p1p2 = new SVector3d(x2 - x1, y2 - y1, 0).normalize(); // Vecteur unitaire du point (x1,y1) au point
+																			// (x2,y2)
 		if (p1p2.getY() > 0) { // Pente positive
-			theta = SVector3d.angleBetween(new SVector3d(1,0,0), p1p2); 
-		} else {  // Pente negative ou nulle
-			theta = -SVector3d.angleBetween(new SVector3d(1,0,0), p1p2);
+			theta = SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
+		} else { // Pente negative ou nulle
+			theta = -SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
 		}
-				
-		xTank = x1+(hauteurDuTank*Math.sin(theta)); // un peu de trigonométrie (hauteur)
-		yTank = y1-(hauteurDuTank*Math.cos(theta)); // un peu de trigonométrie (hauteur)
-		char_assault.setAngleOfRotation(theta);
-		char_assault.setX(xTank);
-		char_assault.setY(yTank);
+
+		xTank = x1 + (hauteurDuTank * Math.sin(theta)); // un peu de trigonométrie (hauteur)
+		yTank = y1 - (hauteurDuTank * Math.cos(theta)); // un peu de trigonométrie (hauteur)
+		char_assaut.setAngleOfRotation(theta);
+		char_assaut.setX(xTank);
+		char_assaut.setY(yTank);
 
 	}
-	
+
 }

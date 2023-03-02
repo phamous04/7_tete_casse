@@ -1,6 +1,5 @@
-package char_assault;
+package char_assaut;
 
-import java.awt.BorderLayout;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
@@ -16,7 +15,8 @@ import javax.swing.border.EmptyBorder;
 public class Jeu_Tank extends JFrame {
 
 	private JPanel contentPane;
-	private ZoneAnimation char_assault = new ZoneAnimation();
+	private ZoneAnimationTank char_assault = new ZoneAnimationTank();
+
 	/**
 	 * Launch the application.
 	 */
@@ -32,7 +32,7 @@ public class Jeu_Tank extends JFrame {
 				}
 			}
 		});
-	}
+	}// fin méthode
 
 	/**
 	 * Create the frame.
@@ -44,6 +44,6 @@ public class Jeu_Tank extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(char_assault);
 		char_assault.setLayout(null);
-	}
+	}// fin méthode
 
-}
+}// fin classe

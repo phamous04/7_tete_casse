@@ -8,11 +8,9 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import com.formdev.flatlaf.FlatLightLaf;
-
 import GestionDesFichiers.ChargerLesFichiers;
 import GestionDesFichiers.Sauvegarde;
-import char_assault.Jeu_Tank;
+import char_assaut.Jeu_Tank;
 import outils.OutilsImage;
 import selecteur_niveau.SelecteurDeNiveau;
 
@@ -86,17 +84,6 @@ public class MenuPrincipale extends JPanel {
 	/** Variable pour l'espacement du bouton des paramètres */
 	private int espacementBoutonSettings = 10;
 
-	/** Le support pour lancer des evenements de type PropertyChange */
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-
-	/**
-	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
-	 */
-	//Par Liangchen Liu
-	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		pcs.addPropertyChangeListener(listener);
-	}//fin méthode 
-
 	/**
 	 * Constructeur de la scène
 	 */
@@ -114,6 +101,7 @@ public class MenuPrincipale extends JPanel {
 		setLayout(null);
 
 		titreMenuPrincipal = new JLabel("Tête-Cassée");
+		titreMenuPrincipal.setForeground(new Color(255, 255, 255));
 		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
 		titreMenuPrincipal.setFont(new Font("Arial Black", Font.PLAIN, 65));
 		titreMenuPrincipal.setBounds(1300/2 - largeurTitreMenuPrincipal/2, posYTitreMenuPrincipal,
@@ -197,7 +185,7 @@ public class MenuPrincipale extends JPanel {
 	 */
 	// Par Liangchen Liu
 	private void nouvellePartie() {
-		pcs.firePropertyChange("nouvellePartie", 0, -1);
+		firePropertyChange("nouvellePartie", 0, -1);
 
 	}//fin méthode 
 
@@ -244,7 +232,7 @@ public class MenuPrincipale extends JPanel {
 	 */
 	//Par Liangchen Liu
 	private void settings() {
-		pcs.firePropertyChange("settings", 0, -1);
+		firePropertyChange("settings", 0, -1);
 
 	}//fin méthode 
 

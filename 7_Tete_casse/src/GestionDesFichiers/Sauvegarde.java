@@ -2,7 +2,7 @@ package GestionDesFichiers;
 
 import java.io.Serializable;
 
-import char_assault.ZoneAnimation;
+import char_assaut.ZoneAnimationTank;
 
 /**
  * Classe avec les données des jeux
@@ -75,7 +75,7 @@ public class Sauvegarde implements Serializable {
      * Méthode pour sauvegarder les données du jeu de char d'assault
      */
     public void sauvTank() {
-        ZoneAnimation tank = new ZoneAnimation();
+        ZoneAnimationTank tank = new ZoneAnimationTank();
         this.positionXTank = tank.getX();
 
     }//fin méthode
