@@ -4,8 +4,13 @@ import java.awt.Graphics2D;
 import java.awt.geom.RoundRectangle2D;
 
 import interfaces.Dessinable;
-
-public class RectangleNiveau implements Dessinable {
+import interfaces.Selectionnable;
+/**
+ * 
+ * @author I
+ *
+ */
+public class RectangleNiveau implements Dessinable, Selectionnable {
 	
 	private int x;
 	private int y;
@@ -82,6 +87,12 @@ public class RectangleNiveau implements Dessinable {
 
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
+	}
+
+	@Override
+	public boolean contient(double xPix, double yPix) {
+		
+		return rectangle.contains(xPix, yPix);
 	}
 	
 }

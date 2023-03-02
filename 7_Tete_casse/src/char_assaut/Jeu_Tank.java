@@ -15,7 +15,7 @@ import javax.swing.border.EmptyBorder;
 public class Jeu_Tank extends JFrame {
 
 	private JPanel contentPane;
-	private ZoneAnimation char_assault = new ZoneAnimation();
+	private ZoneAnimationTank char_assault = new ZoneAnimationTank();
 
 	/**
 	 * Launch the application.

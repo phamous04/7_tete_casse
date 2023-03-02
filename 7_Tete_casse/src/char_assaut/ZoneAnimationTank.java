@@ -19,7 +19,7 @@ import java.awt.event.KeyEvent;
  * @author Liangchen Liu
  *
  */
-public class ZoneAnimation extends InterfaceTank implements Runnable {
+public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Création du char d'assaut */
 	private Tank char_assaut;
 	/** Nombre de segments pour le terrain courbé */
@@ -70,7 +70,7 @@ public class ZoneAnimation extends InterfaceTank implements Runnable {
 	/**
 	 * Création du panneau.
 	 */
-	public ZoneAnimation() {
+	public ZoneAnimationTank() {
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -95,7 +95,7 @@ public class ZoneAnimation extends InterfaceTank implements Runnable {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
-
+		g2d.setColor(Color.black);
 		if (premiereFois) {
 			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
@@ -103,6 +103,7 @@ public class ZoneAnimation extends InterfaceTank implements Runnable {
 			terrain.setxMax(xMaxSeparator);
 			terrain.setPixelsParMetre(pixelsParMetre);
 			char_assaut.setPixelsParMetre(pixelsParMetre);
+			premiereFois = false;
 		}
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();

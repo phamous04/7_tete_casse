@@ -43,7 +43,6 @@ public class Reglage extends JPanel {
 	private JLabel lblTitreAmbients;
 	private JLabel lblTitreMusique;
 	private JButton btnRetour;
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 	private Clip leClipMusique=null;
 	private Clip leClipAmbient=null;
 	private Clip leClipProjectile=null;
@@ -63,9 +62,6 @@ public class Reglage extends JPanel {
 	 * @author Jason Yin
 	 */
 	
-	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		pcs.addPropertyChangeListener(listener);
-	}
 	
 	public Reglage() {
 		
@@ -153,7 +149,8 @@ public class Reglage extends JPanel {
 		btnRetour = new JButton("Retour");
 		btnRetour.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				pcs.firePropertyChange("settingsBack",null,null);
+				System.out.println("return");
+				firePropertyChange("settingsBack",1,-1);
 			}
 		});
 		btnRetour.setBounds(35, 37, 85, 21);

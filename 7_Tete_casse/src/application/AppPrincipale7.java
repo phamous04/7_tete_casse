@@ -14,8 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
-
-import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.FlatDarkLaf;
 
 import GestionDesFichiers.ChargerLesFichiers;
 import outils.OutilsImage;
@@ -38,9 +37,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
-import com.formdev.flatlaf.FlatLightLaf;
-
-import char_assaut.ZoneAnimation;
+import char_assaut.ZoneAnimationTank;
 import menus.InterfaceCircuit;
 import menus.InterfaceTank;
 import parametres.Parametres;
@@ -91,6 +88,7 @@ public class AppPrincipale7 extends JFrame {
 	private SelecteurDeNiveau selecNiveau;
 	/** Instance du menu des paramètres */
 	private Parametres params;
+	private ZoneAnimationTank tank = new ZoneAnimationTank();
 
 	/**
 	 * Lancer l'application.
@@ -100,15 +98,15 @@ public class AppPrincipale7 extends JFrame {
 			public void run() {
 				try {
 
-					/**try {
-						UIManager.setLookAndFeel(new FlatLightLaf());
+					try {
+						UIManager.setLookAndFeel(new FlatDarkLaf());
 						UIManager.put("Button.arc", 15);
 						UIManager.put("Component.arc", 15);
 						UIManager.put("CheckBox.arc", 15);
 						UIManager.put("ProgressBar.arc", 15);
 					} catch (Exception ex) {
 						System.err.println("Failed to initialize LaF");
-					}**/
+					}
 					
 					AppPrincipale7 frame = new AppPrincipale7();
 					frame.setVisible(true);
@@ -273,7 +271,6 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "tank":
-						ZoneAnimation tank = new ZoneAnimation();
 						selecNiveau.setVisible(false);
 						tank.setVisible(true);
 						tank.requestFocusInWindow();
@@ -291,7 +288,7 @@ public class AppPrincipale7 extends JFrame {
 	 */
 	// Par Liangchen Liu
 	private void circuitPropChange() {
-		interfaceCircuitTest.addPropertyChangeListener(new PropertyChangeListener() {
+			this.tank.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
 					case "selecNiveau":

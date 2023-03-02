@@ -47,15 +47,7 @@ public class InterfaceTank extends JPanel {
 	private JButton btnSauvegarder;
 
 
-	/** Le support pour lancer des evenements de type PropertyChange */
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
-	/**
-	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
-	 */
-	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		pcs.addPropertyChangeListener(listener);
-	}
 
 	/**
 	 * Constructeur de la scène
@@ -79,12 +71,13 @@ public class InterfaceTank extends JPanel {
 		btnReturn = new JButton("");
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				pcs.firePropertyChange("selecNiveau", -1, 1);
+				firePropertyChange("selecNiveau", -1, 1);
+				System.out.println("fired!");
 			}//fin méthode
 		});//fin listener
 
 		btnReturn.setBounds(40, 25, 45, 45);
-		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46, 46));
+		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0, 0, 0, 0));
 		btnReturn.setOpaque(false);
