@@ -26,14 +26,15 @@ public class MoteurPhysiqueElecMag {
 		SVector3d vitesse;
 		if(charge<EPSILON) {
 			vitesse=(champMag.cross(champElec)).multiply(-1);
-		}else if(charge>EPSILON) {
+		}// fin if
+		else if(charge>EPSILON) {
 			vitesse = champMag.cross(champElec);
-		}else{
+		}//fin else if
+		else{
 			vitesse= new SVector3d(0,0,0);
-		}
+		}// fin else
 		return vitesse;
-		
-	}
+	}// fin méthode
 	
 	/**
 	 * Calcul et retourne la résistance équivalente de plusieurs résisteurs identiques
@@ -43,7 +44,8 @@ public class MoteurPhysiqueElecMag {
 	 */
 	public static double calculResSerie(double nbRes, double resistance) {
 		return nbRes*resistance;
-	}
+	}//fin méthode
+	
 	/**
 	 * Calcul et retourne le courant qui traverse le circuit en série
 	 * @param voltSource L'électromotance de la source
@@ -52,7 +54,8 @@ public class MoteurPhysiqueElecMag {
 	 */
 	public static double calculAmpereCircuit(double voltSource,double resEq) {
 		return voltSource/resEq;
-	}
+	}//fin méthode
+	
 	/**
 	 * Calcul et retourne la force magnétique sur un objet 
 	 * @param aimant Aimant qui exerce une force sur un objet
@@ -61,7 +64,7 @@ public class MoteurPhysiqueElecMag {
 	 */
 	public static SVector3d calculAttractMagnetique(Aimant aimant, ObjetAttirable objet) {
 		return((objet.getVitesseInit().cross(aimant.getChampMag()).multiply(objet.getCharge())));
-	}
+	}//fin méthode
 		
 		
 }
