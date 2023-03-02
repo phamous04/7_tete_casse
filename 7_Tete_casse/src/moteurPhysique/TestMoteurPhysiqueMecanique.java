@@ -4,7 +4,7 @@ public class TestMoteurPhysiqueMecanique{
 
 	public static void main(String[] args) {
 
-		double masse = 10;
+		float masse = 10;
 		double deltaT = 0.015;
 		double tempsTotal = 0;
 		int nbIteration = 5 ;
@@ -23,12 +23,20 @@ public class TestMoteurPhysiqueMecanique{
 		SVector3d fGrav = new SVector3d (0,-9.80665 * masse,0);	
 		fTotal= fGrav.add(fInit);
 		
-		ProjectileATester projectile= new ProjectileATester(pos,vit,acc,fGrav);
+		ProjectileATester projectile= new ProjectileATester(pos,vit,acc,fGrav,masse);
 		
-		//SVector3d cool = projectile.f(nbIteration,pos, vit, acc);
+		SVector3d etape1 = projectile.f(deltaT,pos, vit, acc);
 				
-		//projectile.step();
+		projectile.step();
+		//System.out.println("pos: "+pos + "\nvit: " + vit + "\nacc: " + acc );
+	
+		System.out.println("Etape 1: " + projectile.getPosition());
+		projectile.step();
 		
+		System.out.println("Etape 2: " +projectile.getPosition());
+		projectile.step();
+		
+		System.out.println("Etape 3: " + projectile.getPosition());
 
 	}
 
