@@ -140,7 +140,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		}
 	}
 
-<<<<<<< HEAD
+
 	/**
 	* Retourne la valeur de x
 	* @return 
@@ -158,8 +158,6 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		repaint();
 	}
 
-=======
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	/**	
 	 * 
 	 */
