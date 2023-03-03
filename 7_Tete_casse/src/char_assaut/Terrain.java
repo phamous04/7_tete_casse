@@ -13,36 +13,38 @@ import java.io.Serializable;
  * @author Michel Vuu
  *
  */
-public class Terrain implements Serializable{
+public class Terrain implements Serializable {
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
-	
-	/** */
+
+	/** La gravité qui appartient au terrain */
 	private double gravite;
 	/** Déclaration */
 	private Double ligneBrisee;
-	/** */
+	/** Nombre de segments pour approximer lié à la fonction dessiné */
 	private int nbSegmentsPourApproximer;
-	/** Facteur de mise à l'échelle utilisé lors du dessin du bloc. */
+	/** Facteur de mise à l'échelle utilisé lors du dessin du terrain. */
 	private double pixelsParMetre = 1;
-	/** */
+	/** La position minimale du terrain courbé en x */
 	private double xMin;
-	/** */
+	/** La position maximale du terrain courbé en x */
 	private double xMax;
-	/** */
+	/** La position du terrain courbé en y */
 	private double y;
-	/** */
+	/** L'amplitude de la fonction utilisée pour la création du terrain courbé */
 	private double amplitude = 10;
-	/** */
+	/** La période de la fonction utilisée pour la création du terrain courbé */
 	private double periode = 45;
 
 	/**
+	 * Constructeur
 	 * 
-	 * @param xMin
-	 * @param xMax
-	 * @param y
-	 * @param nbSegmentsPourApproximer
-	 * @param gravite
+	 * @param xMin                     La position minimale en x
+	 * @param xMax                     La position maximale en x
+	 * @param y                        La position en y
+	 * @param nbSegmentsPourApproximer Le nombre de segments qui est utilisé pour
+	 *                                 faire le terrain courbé
+	 * @param gravite                  La gravité appartenant au terrain
 	 * @param pixelsParMetre
 	 */
 	public Terrain(double xMin, double xMax, double y, int nbSegmentsPourApproximer, double gravite,
@@ -54,7 +56,7 @@ public class Terrain implements Serializable{
 		this.gravite = gravite;
 		this.pixelsParMetre = pixelsParMetre;
 		creerLaGeometrie();
-	}
+	}// fin constructeur
 
 	/**
 	 * Creation de l'approximation de la courbe sous la forme d'un Path2D
@@ -76,7 +78,7 @@ public class Terrain implements Serializable{
 			ligneBrisee.lineTo(x, y); // modifier cette ligne!!!
 
 		}
-	}
+	}// fin méthode
 
 	/**
 	 * Evaluation de la valeur de la fonction en vigueur pour un x donné
@@ -92,7 +94,7 @@ public class Terrain implements Serializable{
 		y = amplitude * Math.cos(x / periode) + 400;
 
 		return (y);
-	}
+	}// fin méthode
 
 	/**
 	 * Permet de dessiner le terrain, sur le contexte graphique passe en parametre.
@@ -105,7 +107,7 @@ public class Terrain implements Serializable{
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		mat.translate(-xMin, y);
-	}
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de pixelsParMetre
@@ -114,7 +116,7 @@ public class Terrain implements Serializable{
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur du pixelsParMetre
@@ -123,7 +125,7 @@ public class Terrain implements Serializable{
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de xMin
@@ -132,7 +134,7 @@ public class Terrain implements Serializable{
 	 */
 	public double getxMin() {
 		return xMin;
-	}
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur de xMin et
@@ -142,7 +144,7 @@ public class Terrain implements Serializable{
 	public void setxMin(double xMin) {
 		this.xMin = xMin;
 		creerLaGeometrie();
-	}
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de xMax
@@ -151,7 +153,7 @@ public class Terrain implements Serializable{
 	 */
 	public double getxMax() {
 		return xMax;
-	}
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur de xMax
@@ -161,7 +163,7 @@ public class Terrain implements Serializable{
 	public void setxMax(double xMax) {
 		this.xMax = xMax;
 		creerLaGeometrie();
-	}
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de y
@@ -170,7 +172,7 @@ public class Terrain implements Serializable{
 	 */
 	public double getY() {
 		return y;
-	}
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur de y
@@ -179,23 +181,23 @@ public class Terrain implements Serializable{
 	 */
 	public void setY(double y) {
 		this.y = y;
-	}
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de l'amplitude
 	 * 
-	 * @return L'amplitude de la fonction utilisée pour le terrain
+	 * @return L'amplitude de la fonction utilisée pour le terrain courbé
 	 */
 	public double getAmplitude() {
 		return amplitude;
-	}
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur de l'amplitude
 	 * 
-	 * @param amplitude L'amplitude de la fonction utilisée pour le terrain
+	 * @param amplitude L'amplitude de la fonction utilisée pour le terrain courbé
 	 */
 	public void setAmplitude(double amplitude) {
 		this.amplitude = amplitude;
-	}
+	}// fin méthode
 }// fin classe
