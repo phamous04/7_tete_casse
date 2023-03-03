@@ -4,6 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
+import java.io.Serializable;
 
 /**
  * La classe Terrain représente un terrain, qui peut être dessiné dans une
@@ -12,7 +13,10 @@ import java.awt.geom.Path2D.Double;
  * @author Michel Vuu
  *
  */
-public class Terrain {
+public class Terrain implements Serializable{
+	/** Version de séralisation de la classe */
+	private static final long serialVersionUID = 100L;
+	
 	/** */
 	private double gravite;
 	/** Déclaration */
@@ -150,7 +154,7 @@ public class Terrain {
 	}
 
 	/**
-	 * Modifie la valeur de xMax 
+	 * Modifie la valeur de xMax
 	 * 
 	 * @param xMax La position maximale de la fonction en x
 	 */
