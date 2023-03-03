@@ -6,10 +6,6 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
 import java.io.Serializable;
 
-public class Terrain implements Serializable {
-	 /** Version de séralisation de la classe */
-	 private static final long serialVersionUID = 1042L;
-
 /**
  * La classe Terrain représente un terrain, qui peut être dessiné dans une
  * interface graphique.
@@ -155,7 +151,7 @@ public class Terrain {
 	}
 
 	/**
-	 * Modifie la valeur de xMax 
+	 * Modifie la valeur de xMax
 	 * 
 	 * @param xMax La position maximale de la fonction en x
 	 */
