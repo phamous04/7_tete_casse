@@ -29,12 +29,11 @@ public class TestMoteurPhysiqueMecanique{
 		SVector3d fGrav = new SVector3d (0,-9.80665 * masse,0);	
 		fTotal= fGrav.add(fInit);
 		
-		ProjectileATester projectile= new ProjectileATester(pos,vit,acc,fGrav,masse);
+		ProjectileATester projectile= new ProjectileATester(pos,vit,acc,fGrav,masse,deltaT);
 		
 		SVector3d etape1 = projectile.f(deltaT,pos, vit, acc);
 				
 		projectile.step();
-		//System.out.println("pos: "+pos + "\nvit: " + vit + "\nacc: " + acc );
 	
 		System.out.println("Etape 1: " + projectile.getPosition());
 		projectile.step();

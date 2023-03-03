@@ -16,14 +16,14 @@ public class RK4 extends ObjectProperties{
 		double t;
 		SVector3d posInitiale;
 		
-		public RK4(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce, float masse){
+		public RK4(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce, float masse, double dt){
 			
 			this.position = position;
 			this.vitesse = vitesse;
 			this.acceleration = acceleration;
 			this.sommeDesForces = sommeDesForce;
 			this.masse=masse;
-			
+			this.dt = dt;
 		}
 		
 		public SVector3d calculAccel(SVector3d sommeDesForces, float masse) {
@@ -85,8 +85,9 @@ public class RK4 extends ObjectProperties{
 			this.k4 = f(dt, pos_temp, vitesse_temp, this.acceleration);
 			
 			this.vitesse = this.vitesse.add(k1.add(k2.multiply(2)).add(k3.multiply(2)).add(k4.multiply(4)).multiply(1.0/6).multiply(dt));
+			System.out.println("vitesse: " + this.vitesse);
 			this.position = this.position.add(vitesse.multiply(dt));
-			
+			System.out.println("position: " + this.position);
 		}
 		
 		
