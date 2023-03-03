@@ -8,9 +8,11 @@ import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import GestionDesFichiers.GestionDesFichiers;
 import outils.OutilsImage;
 
 import javax.swing.JSeparator;
@@ -20,6 +22,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyAdapter;
 
 /**
  * Classe représentant l'interface principale des jeux.
@@ -27,8 +31,8 @@ import java.awt.event.MouseEvent;
  * @author Liangchen Liu
  */
 public class InterfaceTank extends JPanel {
+	private static final int niveau = 4;
 
-	private static final long serialVersionUID = 1L;
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
 	private ImageIcon iconeInformations;
@@ -46,6 +50,9 @@ public class InterfaceTank extends JPanel {
 	private JButton btnInformations;
 	private JButton btnSauvegarder;
 
+	private GestionDesFichiers gestionFichier = new GestionDesFichiers();
+
+	private String instructions = "";
 
 
 
@@ -53,6 +60,16 @@ public class InterfaceTank extends JPanel {
 	 * Constructeur de la scène
 	 */
 	public InterfaceTank() {
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, instructions);
+					requestFocusInWindow();
+				}
+			}
+		});
+
 		setLayout(null);
 
 		separatorVerticale = new JSeparator();
@@ -71,8 +88,9 @@ public class InterfaceTank extends JPanel {
 		btnReturn = new JButton("");
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				firePropertyChange("selecNiveau", -1, 1);
-				System.out.println("fired!");
+				firePropertyChange("selecNiveau",1,-1);
+				System.out.println("fire");
+
 			}//fin méthode
 		});//fin listener
 
@@ -85,6 +103,16 @@ public class InterfaceTank extends JPanel {
 		add(btnReturn);
 
 		btnSauvegarder = new JButton("");
+		btnSauvegarder.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée","Notification",JOptionPane.INFORMATION_MESSAGE);
+				gestionFichier.setNiveauSauvegarde(niveau);
+				gestionFichier.sauvegarder();
+				requestFocusInWindow();
+				
+			}//fin méthode
+		});//fin listener
+
 		btnSauvegarder.setBounds(40, 81, 45, 45);
 		iconeSauvegarder = new ImageIcon(OutilsImage.lireImageEtRedimensionner("sauvegarde_icone.png", 46, 46));
 		btnSauvegarder.setIcon(iconeSauvegarder);

@@ -64,7 +64,11 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double y2 = 1 + 40;
 	/** Angle relié au déplacement du char d'assaut*/
 	private double theta = 0;
+
 	/** */
+
+
+
 	private double xMaxSeparator = 1125;
 
 	/**
@@ -120,22 +124,23 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
-		case KeyEvent.VK_RIGHT:
-			if ((x2 + deplacement) < xMaxSeparator) {
-				x1 += deplacement;
-				x2 += deplacement;
-			}
-			break;
-		case KeyEvent.VK_LEFT:
-			if ((x1 - deplacement) > 0) {
-				x1 -= deplacement;
-				x2 -= deplacement;
-			}
-			
-			break;
+			case KeyEvent.VK_RIGHT:
+				if ((x2 + deplacement) < xMaxSeparator) {
+					x1 += deplacement;
+					x2 += deplacement;
+				}
+				break;
+			case KeyEvent.VK_LEFT:
+				if ((x1 - deplacement) > 0) {
+					x1 -= deplacement;
+					x2 -= deplacement;
+				}
+
+				break;
 		}
 	}
 
+<<<<<<< HEAD
 	/**
 	* Retourne la valeur de x
 	* @return 
@@ -153,6 +158,8 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		repaint();
 	}
 
+=======
+>>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	/**	
 	 * 
 	 */
@@ -204,4 +211,66 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	}
 
+	public Tank getChar_assaut() {
+		return char_assaut;
+	}
+
+	public void setChar_assaut(Tank char_assaut) {
+		this.char_assaut = char_assaut;
+		repaint();
+	}
+
+	public double getX1() {
+		return x1;
+	}
+
+	public void setX1(double x1) {
+		this.x1 = x1;
+		repaint();
+	}
+
+	public double getX2() {
+		return x2;
+	}
+
+	public void setX2(double x2) {
+		this.x2 = x2;
+		repaint();
+	}
+
+	public double getY1() {
+		return y1;
+	}
+
+	public void setY1(double y1) {
+		this.y1 = y1;
+		repaint();
+	}
+
+	public double getY2() {
+		return y2;
+	}
+
+	public void setY2(double y2) {
+		this.y2 = y2;
+		repaint();
+	}
+
+	public double getXTank() {
+		return xTank;
+	}
+
+	public void setXTank(double xTank) {
+		this.xTank = xTank;
+		repaint();
+	}
+
+	public double getYTank() {
+		return yTank;
+	}
+
+	public void setYTank(double yTank) {
+		this.yTank = yTank;
+		repaint();
+	}
 }

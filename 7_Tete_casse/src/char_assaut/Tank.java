@@ -2,6 +2,7 @@ package char_assaut;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
+import java.io.Serializable;
 
 import interfaces.Dessinable;
 
@@ -12,6 +13,11 @@ import interfaces.Dessinable;
  */
 public class Tank implements Dessinable {
 	/** */
+
+public class Tank implements Dessinable,Serializable {
+	
+
+
 	private int pointDeVie;
 	/** */
 	private int carburant;
