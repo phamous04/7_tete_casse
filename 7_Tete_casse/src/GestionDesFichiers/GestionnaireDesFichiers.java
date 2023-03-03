@@ -169,13 +169,12 @@ public class GestionnaireDesFichiers extends JPanel {
         try {
             oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
-            // sauvegarde.setNiveau(niveauSauvegarde);
-            // sauvegarde.determinerNiveau();
+            sauvegarde.setNiveau(niveauSauvegarde);
+            sauvegarde.determinerNiveau();
 
             
             oos.writeObject(sauvegarde);
 
-            System.out.println(tank.getXTank());
             
             System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
                     + fichierDeTravail.toString() + " est pret pour la lecture!");

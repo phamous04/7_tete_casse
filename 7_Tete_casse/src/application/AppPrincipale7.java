@@ -35,9 +35,6 @@ public class AppPrincipale7 extends JFrame {
 
 	// private InterfaceCircuit interfaceCircuitTest;
 
-	/** Instance du menu du char d'assault */
-	private InterfaceTank interfaceTank;
-
 	/** Instance du menu principale */
 	private MenuPrincipale menuAccueil;
 	/** Instance du menu de sélecteur de niveaux */
@@ -94,7 +91,6 @@ public class AppPrincipale7 extends JFrame {
 		tank = new ZoneAnimationTank();
 
 		// interfaceCircuitTest = new InterfaceCircuit();
-		interfaceTank = new InterfaceTank();
 
 
 		menuAccueil = new MenuPrincipale(tank);
@@ -199,11 +195,6 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "curling":
-						selecNiveau.setVisible(false);
-						setContentPane(interfaceTank);
-						interfaceTank.setVisible(true);
-						interfaceTank.requestFocusInWindow();
-
 						break;
 
 					case "peche":
@@ -287,12 +278,11 @@ public class AppPrincipale7 extends JFrame {
 	 */
 	// Par Liangchen Liu
 	private void tankPropChange() {
-		interfaceTank.addPropertyChangeListener(new PropertyChangeListener() {
+		tank.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
 					case "selecNiveau":
-
-						interfaceTank.setVisible(false);
+						tank.setVisible(false);
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();

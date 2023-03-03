@@ -43,21 +43,6 @@ public class Sauvegarde implements Serializable {
     public Sauvegarde(ZoneAnimationTank tank) {
         this.tank = tank;
 
-        this.positionXTank = tank.getXTank();
-        this.positionYTank = tank.getYTank();
-        this.x1 = tank.getX1();
-        this.x2 = tank.getX2();
-        this.y1 = tank.getY1();
-        this.y2 = tank.getY2();
-        this.theta = tank.getTheta();
-
-        System.out.println(this.positionXTank);
-        System.out.println(this.positionYTank);
-        System.out.println(this.x1);
-        System.out.println(this.x2);
-        System.out.println(this.y1);
-        System.out.println(this.y2);
-        System.out.println(this.theta);
 
     }// fin constructeur
 
@@ -109,10 +94,15 @@ public class Sauvegarde implements Serializable {
     /**
      * Méthode pour sauvegarder les données du jeu de char d'assault
      */
-    public void sauvTank() {               
-
-
-
+    public void sauvTank() {
+        
+        this.positionXTank = tank.getXTank();
+        this.positionYTank = tank.getYTank();
+        this.x1 = tank.getX1();
+        this.x2 = tank.getX2();
+        this.y1 = tank.getY1();
+        this.y2 = tank.getY2();
+        this.theta = tank.getTheta();
 
         System.out.println("sauv tank classe Sauvegarde");
 

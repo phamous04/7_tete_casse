@@ -4,11 +4,16 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import GestionDesFichiers.GestionnaireDesFichiers;
+import javafx.event.ActionEvent;
 import menus.InterfaceTank;
 import moteurPhysique.SVector3d;
 
+import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.beans.PropertyChangeEvent;
@@ -26,6 +31,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
 
+	private static final int niveau = 4;
 
 	/** Création du char d'assaut */
 	private Tank char_assaut;
@@ -69,12 +75,12 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double y1 = 1;
 	/** */
 	private double y2 = 1 + 40;
-	/** Angle relié au déplacement du char d'assaut*/
+	/** Angle relié au déplacement du char d'assaut */
 	private double theta = 0;
 
 	/** */
 
-
+	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(this);
 
 	private double xMaxSeparator = 1125;
 
@@ -96,9 +102,19 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
 
+		btnSauvegarder.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+				JOptionPane.INFORMATION_MESSAGE);
+				
+				gestionFichier.setNiveauSauvegarde(niveau);
+				gestionFichier.sauvegarder();
+				
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
 	}
-
-
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -156,17 +172,18 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		}
 	}
 
-
 	/**
-	* Retourne la valeur de x
-	* @return 
-	*/
+	 * Retourne la valeur de x
+	 * 
+	 * @return
+	 */
 	public int getX() {
 		return x;
 	}
 
 	/**
 	 * Modifie la valeur de x
+	 * 
 	 * @param x La position du terrain en x
 	 */
 	public void setX(int x) {
@@ -216,7 +233,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 																			// (x2,y2)
 		if (p1p2.getY() > 0) { // Pente positive
 			theta = SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
-			
+
 			firePropertyChange("theta", null, theta);
 		} else { // Pente negative ou nulle
 			theta = -SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
@@ -295,6 +312,5 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}
-
 
 }

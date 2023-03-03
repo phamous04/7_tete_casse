@@ -34,8 +34,6 @@ import java.awt.event.KeyAdapter;
  * @author Liangchen Liu
  */
 public class InterfaceTank extends JPanel {
-	private static final int niveau = 4;
-
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
 	private ImageIcon iconeInformations;
@@ -51,10 +49,8 @@ public class InterfaceTank extends JPanel {
 	private JButton btnReinitialiser;
 	private JButton btnAide;
 	private JButton btnInformations;
-	private JButton btnSauvegarder;
+	protected JButton btnSauvegarder;
 
-	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers();
-	
 
 	private String instructions = "";
 
@@ -94,8 +90,7 @@ public class InterfaceTank extends JPanel {
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				firePropertyChange("selecNiveau",1,-1);
-				System.out.println("fire");
-
+				
 			}//fin méthode
 		});//fin listener
 
@@ -108,16 +103,6 @@ public class InterfaceTank extends JPanel {
 		add(btnReturn);
 
 		btnSauvegarder = new JButton("");
-		btnSauvegarder.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée","Notification",JOptionPane.INFORMATION_MESSAGE);
-				gestionFichier.setNiveauSauvegarde(niveau);
-				gestionFichier.sauvegarder();
-				requestFocusInWindow();
-				
-			}//fin méthode
-		});//fin listener
-
 		btnSauvegarder.setBounds(40, 81, 45, 45);
 		iconeSauvegarder = new ImageIcon(OutilsImage.lireImageEtRedimensionner("sauvegarde_icone.png", 46, 46));
 		btnSauvegarder.setIcon(iconeSauvegarder);
@@ -173,4 +158,5 @@ public class InterfaceTank extends JPanel {
 		
 	}// fin constructeur
 	
+
 }// fin classe

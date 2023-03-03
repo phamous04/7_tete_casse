@@ -13,7 +13,10 @@ import java.io.Serializable;
  * @author Michel Vuu
  *
  */
-public class Terrain {
+public class Terrain implements Serializable{
+	/** Version de séralisation de la classe */
+	private static final long serialVersionUID = 100L;
+	
 	/** */
 	private double gravite;
 	/** Déclaration */
