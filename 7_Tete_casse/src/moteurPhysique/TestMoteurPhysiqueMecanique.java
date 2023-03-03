@@ -41,6 +41,7 @@ public class TestMoteurPhysiqueMecanique{
 		System.out.println("Etape 2: " +projectile.getPosition());
 		projectile.step();
 		
+		
 		System.out.println("Etape 3: " + projectile.getPosition());
 
 	}
