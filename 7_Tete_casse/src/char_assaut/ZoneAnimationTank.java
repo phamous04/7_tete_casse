@@ -5,6 +5,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
@@ -27,6 +28,14 @@ import java.beans.PropertyChangeListener;
  *
  */
 public class ZoneAnimationTank extends InterfaceTank implements Runnable {
+	private JLabel lblXTank;
+	private JLabel lblYTank;
+	private JLabel lblX1;
+	private JLabel lblX2;
+	private JLabel lblY1;
+	private JLabel lblY2;
+	private JLabel lblTheta;
+	
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
 	/** Le niveau */
@@ -101,6 +110,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private String instructions = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
 			+ "- Cliquer sur le bouton retour (première flèche en haut à gauche) pour revenir au menu principal \n "
 			+ "- Cliquer sur le bouton sauvegarder pour sauvegarder votre progression \n "
+			+ "- Cliquer sur le bouton reinitialiser pour réinitialiser la position du char d'assaut \n "
 			+ "- Vous pouvez bouger le char d'assaut à un autre endroit et cliquer sur sauvegarder. Quand vous allez charger la sauvegarde, le char devrait être au même endroit que vous l'avez sauvegardé \n "
 			+ "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n ";
 
@@ -108,6 +118,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * Création du panneau.
 	 */
 	public ZoneAnimationTank() {
+		etiquettesDonnesSciences();
 
 		instProf();
 		sauv();
@@ -143,6 +154,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
+		actuEtiquettes();
 
 	}
 
@@ -185,6 +197,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		// TODO Auto-generated method stub
 		while (enCoursDAnimation) {
 			calculerUneIterationPhysique(deltaT);
+			
 			repaint();
 			try {
 				Thread.sleep(tempsDuSleep);
@@ -237,6 +250,56 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	}
 
+	/**
+	 * Méthode pour instancier les étiquettes de données scientifiques
+	 * 
+	 */
+	//Par Liangchen Liu
+	private void etiquettesDonnesSciences() {
+		lblXTank = new JLabel("New label");
+		lblXTank.setBounds(1163, 46, 100, 13);
+		add(lblXTank);
+		
+		lblYTank = new JLabel("New label");
+		lblYTank.setBounds(1163, 81, 100, 13);
+		add(lblYTank);
+		
+		lblX1 = new JLabel("New label");
+		lblX1.setBounds(1163, 121, 100, 13);
+		add(lblX1);
+		
+		lblX2 = new JLabel("New label");
+		lblX2.setBounds(1163, 169, 100, 13);
+		add(lblX2);
+		
+		lblY1 = new JLabel("New label");
+		lblY1.setBounds(1163, 218, 100, 13);
+		add(lblY1);
+		
+		lblY2 = new JLabel("New label");
+		lblY2.setBounds(1163, 259, 100, 13);
+		add(lblY2);
+		
+		lblTheta = new JLabel("New label");
+		lblTheta.setBounds(1163, 300, 100, 13);
+		add(lblTheta);
+
+	}
+
+	/**
+	 * Méthode pour mettre à jour les étiquettes de données scientifiques
+	 */
+	//Par Liangchen Liu
+	private void actuEtiquettes(){
+		lblXTank.setText(String.format("xTank = %.2f" , xTank));
+		lblYTank.setText(String.format("yTank =  %.2f", yTank));
+		lblX1.setText(String.format("x1 = %.2f", x1));
+		lblX2.setText(String.format("x2 = %.2f", x2));
+		lblY1.setText(String.format("y1 = %.2f", y1));
+		lblY2.setText(String.format("y2 = %.2f", y2));
+		lblTheta.setText(String.format("theta = %.2f", theta));
+
+	}
 	/**
 	 * Méthode pour faire apparaitre les instructions pour le professeur
 	 */
