@@ -5,6 +5,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
@@ -27,7 +28,15 @@ import java.beans.PropertyChangeListener;
  *
  */
 public class ZoneAnimationTank extends InterfaceTank implements Runnable {
-	/** Version de séralisation de la classe. */
+
+	private JLabel lblXTank;
+	private JLabel lblYTank;
+	private JLabel lblX1;
+	private JLabel lblX2;
+	private JLabel lblY1;
+	private JLabel lblY2;
+	private JLabel lblTheta;
+	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
 	/** Numéro du niveau. */
 	private static final int niveau = 4;
@@ -57,14 +66,14 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double pixelsParMetre;
 	/** Hauteur du composant en mètres */
 	private double hauteurDuComposantEnMetres;
-	/** Position du char d'assaut en x */
-	private double xTank = 1;
-	/** Position du char d'assaut en y */
-	private double yTank = (hauteurDuComposantEnMetres * 6) - 10;
 	/** Hauteur du char d'assaut */
 	private final double hauteurDuTank = 20;
 	/** Largeur du char d'assaut */
 	private final double largeurDuTank = 40;
+	/** Position du char d'assaut en x */
+	private double xTank = 1;
+	/** Position du char d'assaut en y */
+	private double yTank = (hauteurDuComposantEnMetres * 6) - 10;
 	/** La position en x du premier coin du char d'assaut. */
 	private double x1 = 1;
 	/** La position en x du deuxième coin du char d'assaut. */
@@ -75,6 +84,20 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double y2 = 1 + 40;
 	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta = 0;
+	/** Position du char d'assaut en x initial */
+	private final double POSITION_INI_TANK_X = 1;
+	/** Position du char d'assaut en y initial */
+	private final double POSITION_INI_TANK_Y = (hauteurDuComposantEnMetres * 6) - 10;
+	/** */
+	private final double X1 = 1;
+	/** */
+	private final double X2 = 1 + 40;
+	/** */
+	private final double Y1 = 1;
+	/** */
+	private final double Y2 = 1 + 40;
+	/** Angle relié au déplacement du char d'assaut initial */
+	private final double THETA_INI = 0;
 	/** Gestionnaire des fichiers. */
 	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(this);
 	/** La position maximale en x du séparateur. */
@@ -83,6 +106,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private String instructions = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
 			+ "- Cliquer sur le bouton retour (première flèche en haut à gauche) pour revenir au menu principal \n "
 			+ "- Cliquer sur le bouton sauvegarder pour sauvegarder votre progression \n "
+			+ "- Cliquer sur le bouton reinitialiser pour réinitialiser la position du char d'assaut \n "
 			+ "- Vous pouvez bouger le char d'assaut à un autre endroit et cliquer sur sauvegarder. Quand vous allez charger la sauvegarde, le char devrait être au même endroit que vous l'avez sauvegardé \n "
 			+ "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n ";
 
@@ -90,33 +114,11 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * Création du panneau.
 	 */
 	public ZoneAnimationTank() {
-		addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyPressed(KeyEvent e) {
-				deplacementChar(e);
-				repaint();
+		etiquettesDonnesSciences();
 
-				if (e.getKeyCode() == KeyEvent.VK_P) {
-					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
-							JOptionPane.INFORMATION_MESSAGE);
-					requestFocusInWindow();
-				}
-			}
-
-		});
-
-		btnSauvegarder.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
-						JOptionPane.INFORMATION_MESSAGE);
-
-				gestionFichier.setNiveauSauvegarde(niveau);
-				gestionFichier.sauvegarder();
-
-				requestFocusInWindow();
-			}// fin méthode
-		});// fin listener
+		instProf();
+		sauv();
+		reini();
 
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
@@ -148,6 +150,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
+		actuEtiquettes();
 
 	}// fin méthode
 
@@ -201,7 +204,8 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		repaint();
 	}// fin méthode
 
-	/**	
+	/**
+	 * 
 	 * 
 	 */
 	@Override
@@ -209,6 +213,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		// TODO Auto-generated method stub
 		while (enCoursDAnimation) {
 			calculerUneIterationPhysique(deltaT);
+
 			repaint();
 			try {
 				Thread.sleep(tempsDuSleep);
@@ -262,6 +267,121 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}// fin méthode
 
 	/**
+	 * Méthode pour instancier les étiquettes de données scientifiques
+	 */
+
+	// Par Liangchen Liu
+	private void etiquettesDonnesSciences() {
+		lblXTank = new JLabel("New label");
+		lblXTank.setBounds(1163, 46, 100, 13);
+		add(lblXTank);
+
+		lblYTank = new JLabel("New label");
+		lblYTank.setBounds(1163, 81, 100, 13);
+		add(lblYTank);
+
+		lblX1 = new JLabel("New label");
+		lblX1.setBounds(1163, 121, 100, 13);
+		add(lblX1);
+
+		lblX2 = new JLabel("New label");
+		lblX2.setBounds(1163, 169, 100, 13);
+		add(lblX2);
+
+		lblY1 = new JLabel("New label");
+		lblY1.setBounds(1163, 218, 100, 13);
+		add(lblY1);
+
+		lblY2 = new JLabel("New label");
+		lblY2.setBounds(1163, 259, 100, 13);
+		add(lblY2);
+
+		lblTheta = new JLabel("New label");
+		lblTheta.setBounds(1163, 300, 100, 13);
+		add(lblTheta);
+
+	}//fin méthode
+
+	/**
+	 * Méthode pour mettre à jour les étiquettes de données scientifiques
+	 */
+	// Par Liangchen Liu
+	private void actuEtiquettes() {
+		lblXTank.setText(String.format("xTank = %.2f", xTank));
+		lblYTank.setText(String.format("yTank =  %.2f", yTank));
+		lblX1.setText(String.format("x1 = %.2f", x1));
+		lblX2.setText(String.format("x2 = %.2f", x2));
+		lblY1.setText(String.format("y1 = %.2f", y1));
+		lblY2.setText(String.format("y2 = %.2f", y2));
+		lblTheta.setText(String.format("theta = %.2f", theta));
+
+	}//fin méthode
+
+	/**
+	 * Méthode pour faire apparaitre les instructions pour le professeur
+	 */
+	// Par Liangchen Liu
+	private void instProf() {
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				deplacementChar(e);
+				repaint();
+
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+							JOptionPane.INFORMATION_MESSAGE);
+					requestFocusInWindow();
+				}
+			}
+
+		});// fin listener
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void sauv() {
+		btnSauvegarder.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				gestionFichier.setNiveauSauvegarde(niveau);
+				gestionFichier.sauvegarder();
+
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void reini() {
+		btnReinitialiser.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				xTank = POSITION_INI_TANK_X;
+				yTank = POSITION_INI_TANK_Y;
+				x1 = X1;
+				x2 = X2;
+				y1 = Y1;
+				y2 = Y2;
+				theta = THETA_INI;
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
 	 * Retourne la valeur de la position en x du premier coin du char d'assaut
 	 * 
 	 * @return La position en x du premier coin du char d'assaut
@@ -311,7 +431,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}// fin méthode
 
 	/**
-	 * vModifie la valeur de la position en y du premier coin du char d'assaut et
+	 * Modifie la valeur de la position en y du premier coin du char d'assaut et
 	 * redessine le char d'assaut avec la nouvelle position en y du premier coin
 	 * 
 	 * @param y1 La position en y du premier coin du char d'assaut
