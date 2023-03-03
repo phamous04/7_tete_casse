@@ -28,13 +28,19 @@ import java.beans.PropertyChangeListener;
  *
  */
 public class ZoneAnimationTank extends InterfaceTank implements Runnable {
-
+	/** Étiquette pour la position en x du char d'assaut */
 	private JLabel lblXTank;
+	/** Étiquette pour la position en y du char d'assaut */
 	private JLabel lblYTank;
+	/** Étiquette pour la position en x du premier coin du char d'assaut */
 	private JLabel lblX1;
+	/** Étiquette pour la position en x du deuxième coin du char d'assaut */
 	private JLabel lblX2;
+	/** Étiquette pour la position en y du premier coin du char d'assaut */
 	private JLabel lblY1;
+	/** Étiquette pour la position en y du deuxième coin du char d'assaut */
 	private JLabel lblY2;
+	/** Étiquette pour l'angle de rotation lié au déplacement du char d'assaut */
 	private JLabel lblTheta;
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
@@ -88,13 +94,13 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private final double POSITION_INI_TANK_X = 1;
 	/** Position du char d'assaut en y initial */
 	private final double POSITION_INI_TANK_Y = (hauteurDuComposantEnMetres * 6) - 10;
-	/** */
+	/** Position en x du premier coin du char d'assaut */
 	private final double X1 = 1;
-	/** */
+	/** Position en x du deuxième coin du char d'assaut */
 	private final double X2 = 1 + 40;
-	/** */
+	/** Position en y du premier coin du char d'assaut */
 	private final double Y1 = 1;
-	/** */
+	/** Position en y du deuxième coin du char d'assaut */
 	private final double Y2 = 1 + 40;
 	/** Angle relié au déplacement du char d'assaut initial */
 	private final double THETA_INI = 0;
@@ -300,7 +306,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		lblTheta.setBounds(1163, 300, 100, 13);
 		add(lblTheta);
 
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Méthode pour mettre à jour les étiquettes de données scientifiques
@@ -315,7 +321,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		lblY2.setText(String.format("y2 = %.2f", y2));
 		lblTheta.setText(String.format("theta = %.2f", theta));
 
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Méthode pour faire apparaitre les instructions pour le professeur
