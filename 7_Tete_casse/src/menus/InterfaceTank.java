@@ -52,7 +52,7 @@ public class InterfaceTank extends JPanel {
 	protected JButton btnSauvegarder;
 
 
-	private String instructions = "";
+	// private String instructions = "";
 
 
 
@@ -61,15 +61,15 @@ public class InterfaceTank extends JPanel {
 	 */
 	public InterfaceTank() {
 		
-		addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyPressed(KeyEvent e) {
-				if (e.getKeyCode() == KeyEvent.VK_P) {
-					JOptionPane.showMessageDialog(null, instructions);
-					requestFocusInWindow();
-				}
-			}
-		});
+		// addKeyListener(new KeyAdapter() {
+		// 	@Override
+		// 	public void keyPressed(KeyEvent e) {
+		// 		if (e.getKeyCode() == KeyEvent.VK_P) {
+		// 			JOptionPane.showMessageDialog(null, instructions);
+		// 			requestFocusInWindow();
+		// 		}
+		// 	}
+		// });
 
 		setLayout(null);
 

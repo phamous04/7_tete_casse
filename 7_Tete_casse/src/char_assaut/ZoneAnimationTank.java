@@ -18,7 +18,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.io.Serializable;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu Char_assaut.
@@ -84,6 +83,12 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	private double xMaxSeparator = 1125;
 
+	private String instructions = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
+			+ "- Cliquer sur le bouton retour (première flèche en haut à gauche) pour revenir au menu principal \n "
+			+ "- Cliquer sur le bouton sauvegarder pour sauvegarder votre progression \n "
+			+ "- Vous pouvez bouger le char d'assaut à un autre endroit et cliquer sur sauvegarder. Quand vous allez charger la sauvegarde, le char devrait être au même endroit que vous l'avez sauvegardé \n "
+			+ "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n ";
+
 	/**
 	 * Création du panneau.
 	 */
@@ -93,27 +98,35 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			public void keyPressed(KeyEvent e) {
 				deplacementChar(e);
 				repaint();
+
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+							JOptionPane.INFORMATION_MESSAGE);
+					requestFocusInWindow();
+				}
 			}
 
 		});
+
+		btnSauvegarder.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				gestionFichier.setNiveauSauvegarde(niveau);
+				gestionFichier.sauvegarder();
+
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
 
-		btnSauvegarder.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
-				JOptionPane.INFORMATION_MESSAGE);
-				
-				gestionFichier.setNiveauSauvegarde(niveau);
-				gestionFichier.sauvegarder();
-				
-				requestFocusInWindow();
-			}// fin méthode
-		});// fin listener
 	}
 
 	/**

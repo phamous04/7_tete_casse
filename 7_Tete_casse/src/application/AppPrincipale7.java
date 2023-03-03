@@ -5,15 +5,12 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 
-import GestionDesFichiers.GestionnaireDesFichiers;
 import char_assaut.ZoneAnimationTank;
-import menus.InterfaceTank;
 import parametres.Parametres;
 import selecteur_niveau.SelecteurDeNiveau;
 
@@ -28,13 +25,6 @@ import selecteur_niveau.SelecteurDeNiveau;
  */
 
 public class AppPrincipale7 extends JFrame {
-
-	private JPanel contentPane;
-
-	private boolean premiereFois = true;
-
-	// private InterfaceCircuit interfaceCircuitTest;
-
 	/** Instance du menu principale */
 	private MenuPrincipale menuAccueil;
 	/** Instance du menu de sélecteur de niveaux */
@@ -44,7 +34,7 @@ public class AppPrincipale7 extends JFrame {
 	/** Instance de la zone d'animation du tank */
 	private ZoneAnimationTank tank;
 
-	private GestionnaireDesFichiers gestionDesFichiers;
+
 
 	/**
 	 * Lancer l'application.
@@ -77,36 +67,28 @@ public class AppPrincipale7 extends JFrame {
 	 * Créer l'interface.
 	 */
 	public AppPrincipale7() {
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 1300, 700);
-
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
-		contentPane.setVisible(true);
-
-		setTitle("Tête-Cassée");
-		
 		tank = new ZoneAnimationTank();
-
-		// interfaceCircuitTest = new InterfaceCircuit();
-
-
 		menuAccueil = new MenuPrincipale(tank);
 		params = new Parametres();
 		selecNiveau = new SelecteurDeNiveau();
 
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 1300, 700);
 
+		menuAccueil.setBorder(new EmptyBorder(5, 5, 5, 5));
+		
+		setTitle("Tête-Cassée");
+		
 		setResizable(false);
 		setContentPane(menuAccueil);
+		requestFocusInWindow();
 		menuAccueil.setLayout(null);
+		menuAccueil.setVisible(true);
 
 		menuAccueilPropChange();
 		paramsPropChange();
 		selecNiveauPropChange();
 
-		// circuitPropChange();
 		tankPropChange();
 
 	}// fin constructeur
@@ -121,25 +103,16 @@ public class AppPrincipale7 extends JFrame {
 				switch (evt.getPropertyName()) {
 					case "nouvellePartie":
 						menuAccueil.setVisible(false);
-						setContentPane(selecNiveau);
 						selecNiveau.setVisible(true);
-						selecNiveau.requestFocusInWindow();
-
-						break;
-
-					case "continuerPartie":
-						premiereFois = false;
-						menuAccueil.setVisible(false);
 						setContentPane(selecNiveau);
-						selecNiveau.setVisible(true);
 						selecNiveau.requestFocusInWindow();
 
 						break;
 
 					case "settings":
 						menuAccueil.setVisible(false);
-						setContentPane(params);
 						params.setVisible(true);
+						setContentPane(params);
 						params.requestFocusInWindow();
 
 						break;
@@ -187,10 +160,6 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "circuit":
-						// selecNiveau.setVisible(false);
-						// setContentPane(interfaceCircuitTest);
-						// interfaceCircuitTest.setVisible(true);
-						// interfaceCircuitTest.requestFocusInWindow();
 
 						break;
 
@@ -212,13 +181,6 @@ public class AppPrincipale7 extends JFrame {
 							setContentPane(tank);
 							tank.requestFocusInWindow();
 
-							// System.out.println(tank.getXTank());
-							// System.out.println(tank.getYTank());
-							// System.out.println(tank.getX1());
-							// System.out.println(tank.getX2());
-							// System.out.println(tank.getY1());
-							// System.out.println(tank.getY2());
-							// System.out.println(tank.getTheta());
 
 						break;
 

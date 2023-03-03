@@ -11,12 +11,15 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesFichiers;
 import char_assaut.ZoneAnimationTank;
 import outils.OutilsImage;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 /**
  * Classe représentant l'interface principale du jeu.
@@ -29,8 +32,8 @@ public class MenuPrincipale extends JPanel {
 
 	/** Instance de la classe chargerLesFichiers */
 	private GestionnaireDesFichiers chargerLesFichiers;
-	/** Instance de la classe chargerLesFichiers */
-	private GestionnaireDesFichiers testSauv;
+
+	ZoneAnimationTank tank;
 
 	private JLabel titreMenuPrincipal;
 	private JButton btnNouvellePartie;
@@ -60,18 +63,33 @@ public class MenuPrincipale extends JPanel {
 	/** Variable pour l'espacement du bouton des paramètres */
 	private int espacementBoutonSettings = 10;
 
-	ZoneAnimationTank tank;
+	private String instructions = "- Cliquer sur le bouton \"Nouvelle partie\" pour commencer une nouvelle partie où l'utilisateur va être redirigé vers de sélecteur de niveaux. \n"
+			+ "- Cliquer sur le bonton \"Continuer une partie\" pour ouvrir l'écran de JFileChooser et choisir un fichier de sauvegarde, qui est disponible su le bureau qui se nomme \"Tête cassée\". Si le fichier est bon, l'application emmnènera directement l'utilisateur vers le sélecteur de niveaux\n" 
+			+ "- Cliquer sur le bouton image (en haut à droite) pour ouvrir l'écran des paramètres. \n";
 
 	/**
 	 * Constructeur de la scène
 	 */
 	// Par Ismaïl Boukari
 	public MenuPrincipale(ZoneAnimationTank tank) {
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+							JOptionPane.INFORMATION_MESSAGE);
+					requestFocusInWindow();
+				}
+			}
+		});
+
 		this.tank = tank;
 		chargerLesFichiers = new GestionnaireDesFichiers(tank);
 
-		initialiserLesComposants();
+		setFocusable(true);
+		requestFocusInWindow();
 
+		initialiserLesComposants();
 	}// fin du constructeur
 
 	/**
@@ -142,16 +160,6 @@ public class MenuPrincipale extends JPanel {
 		});// fin listener
 		add(btnSettings);
 
-		JButton btnTestSauvegardes = new JButton("Bouton test des sauvegardes");
-		btnTestSauvegardes.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				// sauvegarderPartie();
-
-			}// fin méthode
-		});// fin listener
-		btnTestSauvegardes.setBounds(10, 589, 233, 64);
-		add(btnTestSauvegardes);
-
 	}// fin méthode
 
 	/**
@@ -172,26 +180,11 @@ public class MenuPrincipale extends JPanel {
 		chargerLesFichiers.chargerLesFichiers();
 
 		if (chargerLesFichiers.getReponse() == JFileChooser.APPROVE_OPTION) {
-			firePropertyChange("continuerPartie", 0, 1);
+			firePropertyChange("nouvellePartie", 0, 1);
 
 		}
 
 	}// fin méthode
-
-	// /**
-	//  * Méthode temporaire qui permet de vérifier si le chargement de fichier
-	//  * fonctionne avec un
-	//  * fichier de sauvegarde test
-	//  */
-	// // Par Liangchen Liu
-	// private void sauvegarderPartie() {
-	// 	testSauv = new GestionDesFichiers();
-	// 	int a = 4;
-	// 	testSauv.setNiveauSauvegarde(a);
-	// 	testSauv.sauvegarder();
-
-	// }// fin méthode
-
 
 
 	/**
