@@ -8,11 +8,9 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import com.formdev.flatlaf.FlatLightLaf;
-
-import GestionDesFichiers.ChargerLesFichiers;
+import GestionDesFichiers.GestionDesFichiers;
 import GestionDesFichiers.Sauvegarde;
-import char_assault.Jeu_Tank;
+import char_assaut.Jeu_Tank;
 import outils.OutilsImage;
 import selecteur_niveau.SelecteurDeNiveau;
 
@@ -54,9 +52,9 @@ import java.awt.event.KeyAdapter;
 public class MenuPrincipale extends JPanel {
 
 	/** Instance de la classe chargerLesFichiers */
-	private ChargerLesFichiers chargerLesFichiers;
+	private GestionDesFichiers chargerLesFichiers;
 	/** Instance de la classe chargerLesFichiers */
-	private ChargerLesFichiers testSauv;
+	private GestionDesFichiers testSauv;
 
 	private JLabel titreMenuPrincipal;
 	private JButton btnNouvellePartie;
@@ -86,37 +84,27 @@ public class MenuPrincipale extends JPanel {
 	/** Variable pour l'espacement du bouton des paramètres */
 	private int espacementBoutonSettings = 10;
 
-	/** Le support pour lancer des evenements de type PropertyChange */
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-
-	/**
-	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
-	 */
-	//Par Liangchen Liu
-	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		pcs.addPropertyChangeListener(listener);
-	}//fin méthode 
-
 	/**
 	 * Constructeur de la scène
 	 */
-	//Par Ismaïl Boukari
+	// Par Ismaïl Boukari
 	public MenuPrincipale() {
 		initialiserLesComposants();
 
-	}//fin du constructeur
+	}// fin du constructeur
 
 	/**
 	 * Méthode qui initialise les composants de la scène
 	 */
-	//Par Ismaïl Boukari
+	// Par Ismaïl Boukari
 	private void initialiserLesComposants() {
 		setLayout(null);
 
 		titreMenuPrincipal = new JLabel("Tête-Cassée");
+		titreMenuPrincipal.setForeground(new Color(255, 255, 255));
 		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
 		titreMenuPrincipal.setFont(new Font("Arial Black", Font.PLAIN, 65));
-		titreMenuPrincipal.setBounds(1300/2 - largeurTitreMenuPrincipal/2, posYTitreMenuPrincipal,
+		titreMenuPrincipal.setBounds(1300 / 2 - largeurTitreMenuPrincipal / 2, posYTitreMenuPrincipal,
 				largeurTitreMenuPrincipal, hauteurTitreMenuPrincipal);
 		add(titreMenuPrincipal);
 
@@ -126,8 +114,8 @@ public class MenuPrincipale extends JPanel {
 			public void mousePressed(MouseEvent e) {
 				nouvellePartie();
 
-			}//fin méthode  
-		});//fin listener
+			}// fin méthode
+		});// fin listener
 		btnNouvellePartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnNouvellePartie.setBounds(508, posYInitBoutons, largeurBoutons, hauteurBoutons);
 		add(btnNouvellePartie);
@@ -138,8 +126,8 @@ public class MenuPrincipale extends JPanel {
 			public void mousePressed(MouseEvent e) {
 				continuerPartie();
 
-			}//fin méthode 
-		});//fin listener
+			}// fin méthode
+		});// fin listener
 		btnContinuerPartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnContinuerPartie.setBounds(508, posYInitBoutons + hauteurBoutons + espacementBoutons, largeurBoutons,
 				hauteurBoutons);
@@ -157,13 +145,6 @@ public class MenuPrincipale extends JPanel {
 				hauteurBoutons);
 		add(btnBadges);
 
-		// btnSettings = new JButton("Settings");
-		// btnSettings.setBounds(getWidth() - largeurBoutonSettings - espacementBoutonSettings, espacementBoutonSettings,
-		// 		largeurBoutonSettings, largeurBoutonSettings);
-		// settingsIcon = new ImageIcon(
-		// 		OutilsImage.lireImageEtRedimensionner("settings.png", largeurBoutonSettings, largeurBoutonSettings));
-		// add(btnBadges);
-
 		btnSettings = new JButton("");
 		btnSettings.setBounds(1194, 11, largeurBoutonSettings, largeurBoutonSettings);
 		settingsIcon = new ImageIcon(
@@ -176,30 +157,30 @@ public class MenuPrincipale extends JPanel {
 			public void actionPerformed(ActionEvent e) {
 				settings();
 
-			}//fin méthode 
-		});//fin listener
+			}// fin méthode
+		});// fin listener
 		add(btnSettings);
 
 		JButton btnTestSauvegardes = new JButton("Bouton test des sauvegardes");
 		btnTestSauvegardes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				sauvegarderPartie();
-			
-			}//fin méthode 
-		});//fin listener
+
+			}// fin méthode
+		});// fin listener
 		btnTestSauvegardes.setBounds(10, 589, 233, 64);
 		add(btnTestSauvegardes);
 
-	}//fin méthode 
+	}// fin méthode
 
 	/**
 	 * Méthode qui lance une nouvelle partie.
 	 */
 	// Par Liangchen Liu
 	private void nouvellePartie() {
-		pcs.firePropertyChange("nouvellePartie", 0, -1);
+		firePropertyChange("nouvellePartie", 0, -1);
 
-	}//fin méthode 
+	}// fin méthode
 
 	/**
 	 * Méthode qui ouvre un menu permettant de selectioner une partie sauvegardée à
@@ -207,46 +188,50 @@ public class MenuPrincipale extends JPanel {
 	 */
 	// Par Liangchen Liu
 	private void continuerPartie() {
-		chargerLesFichiers = new ChargerLesFichiers();
+		chargerLesFichiers = new GestionDesFichiers();
 		chargerLesFichiers.chargerLesFichiers();
 
-	}//fin méthode 
+		if (chargerLesFichiers.getReponse() == JFileChooser.APPROVE_OPTION) {
+			firePropertyChange("nouvellePartie", 0, 1);
+		}
+
+	}// fin méthode
 
 	/**
-	 * Méthode temporaire qui permet de vérifier si le chargement de fichier fonctionne avec un
+	 * Méthode temporaire qui permet de vérifier si le chargement de fichier
+	 * fonctionne avec un
 	 * fichier de sauvegarde test
 	 */
 	// Par Liangchen Liu
 	private void sauvegarderPartie() {
-		testSauv = new ChargerLesFichiers();
+		testSauv = new GestionDesFichiers();
 		int a = 4;
 		testSauv.setNiveauSauvegarde(a);
 		testSauv.sauvegarder();
 
-	}//fin méthode 
+	}// fin méthode
 
 	/**
 	 * Méthode ouvrant un menu qui montre le classement des joueurs.
 	 */
 	private void classement() {
 		// À faire
-	}//fin méthode 
+	}// fin méthode
 
 	/**
 	 * Méthode ouvrant un menu montrant les badges amassés par le joueur.
 	 */
 	private void badges() {
 		// À faire
-	}//fin méthode 
+	}// fin méthode
 
 	/**
 	 * Méthode ouvrant le menu des paramètres.
 	 */
-	//Par Liangchen Liu
+	// Par Liangchen Liu
 	private void settings() {
-		pcs.firePropertyChange("settings", 0, -1);
+		firePropertyChange("settings", 0, -1);
 
-	}//fin méthode 
+	}// fin méthode
 
-
-}//fin classe
+}// fin classe

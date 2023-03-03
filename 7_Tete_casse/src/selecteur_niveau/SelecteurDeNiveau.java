@@ -2,6 +2,7 @@ package selecteur_niveau;
 
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Image;
 import java.awt.RenderingHints;
 import java.awt.geom.RoundRectangle2D;
 import java.beans.PropertyChangeListener;
@@ -10,6 +11,7 @@ import java.beans.PropertyChangeSupport;
 import javax.swing.JPanel;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -21,13 +23,14 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 
 public class SelecteurDeNiveau extends JPanel {
 
 	private Graphics2D g2d;
 	private int nbEtoiles;
 
-
+	private boolean premiereFois = true;
 	private int largeur;
 	private int hauteur;
 	private int largeurDuTexte = 390;
@@ -47,15 +50,16 @@ public class SelecteurDeNiveau extends JPanel {
 	private ImageIcon iconeReturn;
 	private JButton btnReturn;
 
-	/** Le support pour lancer des evenements de type PropertyChange*/
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+	private Image imageTank;
+	private Image imageCircuit;
+	private Image imageCurling;
+	private Image imagePeche;
 
-	/**
-	 * La methode qui permettra de s'ajouter en tant qu'ecouteur
-	 */
-	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		pcs.addPropertyChangeListener(listener);
-	}
+	private Image imageTankNonSelectionne;
+	private Image imageTankSelectionne;
+	private Image imageLevelLocked;
+	private Image imageLevelLockedSelected;
+
 
 	/**
 	 * Create the panel.
@@ -64,6 +68,7 @@ public class SelecteurDeNiveau extends JPanel {
 		setLayout(null);
 		
 		lblNbEtoiles = new JLabel("0/12");
+		lblNbEtoiles.setForeground(new Color(255, 255, 255));
 		lblNbEtoiles.setFont(new Font("Arial Black", Font.PLAIN, 25));
 		lblNbEtoiles.setBounds(1150, 25, 65, 46);
 		add(lblNbEtoiles);
@@ -78,7 +83,7 @@ public class SelecteurDeNiveau extends JPanel {
 		btnReturn = new JButton("");
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				pcs.firePropertyChange("menuAccueil",1,-1);
+				firePropertyChange("menuAccueil",1,-1);
 			}
 		});
 		btnReturn.setBounds(40, 25, 45, 45);
@@ -89,61 +94,62 @@ public class SelecteurDeNiveau extends JPanel {
 		btnReturn.setBorder(null);
 		add(btnReturn);
 		
-		JButton btnCircuit = new JButton("Circuit");
-		btnCircuit.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				pcs.firePropertyChange("circuit",1,-1);
-			}
-		});
-		btnCircuit.setBounds(espacementHorizontalRectangle+50, espacementVerticalRectangle, 89, 23);
-		add(btnCircuit);
-		
-		JButton btnCurling = new JButton("Curling");
-		btnCurling.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				pcs.firePropertyChange("curling",1,-1);
-			}
-		});
-		btnCurling.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, 89, 23);
-		add(btnCurling);
-		
-		JButton btnPeche = new JButton("Pêche");
-		btnPeche.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				pcs.firePropertyChange("peche",1,-1);
-			}
-		});
-		btnPeche.setBounds(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
-		add(btnPeche);
-		
-		JButton btnTank = new JButton("Char d'assault");
-		btnTank.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				pcs.firePropertyChange("tank",1,-1);
-			}
-		});
-		btnTank.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
-		add(btnTank);
+//		JButton btnCircuit = new JButton("Circuit");
+//		btnCircuit.addMouseListener(new MouseAdapter() {
+//			@Override
+//			public void mousePressed(MouseEvent e) {
+//				pcs.firePropertyChange("circuit",1,-1);
+//			}
+//		});
+//		btnCircuit.setBounds(espacementHorizontalRectangle+50, espacementVerticalRectangle, 89, 23);
+//		add(btnCircuit);
+//		
+//		JButton btnCurling = new JButton("Curling");
+//		btnCurling.addMouseListener(new MouseAdapter() {
+//			@Override
+//			public void mousePressed(MouseEvent e) {
+//				pcs.firePropertyChange("curling",1,-1);
+//			}
+//		});
+//		btnCurling.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, 89, 23);
+//		add(btnCurling);
+//		
+//		JButton btnPeche = new JButton("Pêche");
+//		btnPeche.addMouseListener(new MouseAdapter() {
+//			@Override
+//			public void mousePressed(MouseEvent e) {
+//				pcs.firePropertyChange("peche",1,-1);
+//			}
+//		});
+//		btnPeche.setBounds(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
+//		add(btnPeche);
+//		
+//		JButton btnTank = new JButton("Char d'assault");
+//		btnTank.addMouseListener(new MouseAdapter() {
+//			@Override
+//			public void mousePressed(MouseEvent e) {
+//				pcs.firePropertyChange("tank",1,-1);
+//			}
+//		});
+//		btnTank.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
+//		add(btnTank);
 		
 		
 		rectangleCircuit = new RectangleNiveau(largeurDuRectangle, hauteurDuRectangle);
 		rectangleCurling = new RectangleNiveau(largeurDuRectangle, hauteurDuRectangle);
 		rectanglePeche = new RectangleNiveau(largeurDuRectangle, hauteurDuRectangle);
 		rectangleTank = new RectangleNiveau(largeurDuRectangle, hauteurDuRectangle);
-
+		initialiserLesImages();
+		addMouseListeners();
+		
 	}
 	
 
 	@Override
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
-		g2d = (Graphics2D) g;
-		g2d = (Graphics2D) g;
-		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
+    	g2d = (Graphics2D) g;
+    	g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 	    g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
 	        RenderingHints.VALUE_INTERPOLATION_BILINEAR);
@@ -152,25 +158,30 @@ public class SelecteurDeNiveau extends JPanel {
 	    g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
 	        RenderingHints.VALUE_ANTIALIAS_ON);
 	    
-	    largeur = getWidth();
-		hauteur = getHeight();
+	    if (premiereFois) {
+	    	
+	    	
+	    	
+		    largeur = getWidth();
+			hauteur = getHeight();
+			
+			rectangleCircuit.setPosition(espacementHorizontalRectangle+50, espacementVerticalRectangle);
+			rectangleCurling.setPosition(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle);
+			rectanglePeche.setPosition(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle);
+			rectangleTank.setPosition(2*espacementHorizontalRectangle+largeurDuRectangle-50, 2*espacementVerticalRectangle+hauteurDuRectangle);		
+			
+			rectangleCircuit.creationDeLaGeometrie();
+			rectangleCurling.creationDeLaGeometrie();
+			rectanglePeche.creationDeLaGeometrie();
+			rectangleTank.creationDeLaGeometrie();
+			premiereFois = false;
+	    }
+	    g2d.drawImage(imageCircuit,espacementHorizontalRectangle+50, espacementVerticalRectangle, null);
+	    g2d.drawImage(imageCurling, 2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, null);
+	    g2d.drawImage(imagePeche,espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, null);
+		g2d.drawImage(imageTank,2*espacementHorizontalRectangle+largeurDuRectangle-50,2*espacementVerticalRectangle+hauteurDuRectangle,null);
 		
-		rectangleCircuit.setPosition(espacementHorizontalRectangle+50, espacementVerticalRectangle);
-		rectangleCurling.setPosition(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle);
-		rectanglePeche.setPosition(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle);
-		rectangleTank.setPosition(2*espacementHorizontalRectangle+largeurDuRectangle-50, 2*espacementVerticalRectangle+hauteurDuRectangle);		
 		
-		rectangleCircuit.creationDeLaGeometrie();
-		rectangleCurling.creationDeLaGeometrie();
-		rectanglePeche.creationDeLaGeometrie();
-		rectangleTank.creationDeLaGeometrie();
-		
-		g2d.setColor(Color.WHITE);
-		
-		rectangleCircuit.dessiner(g2d);
-		rectangleCurling.dessiner(g2d);
-		rectanglePeche.dessiner(g2d);
-		rectangleTank.dessiner(g2d);
 	    
 	}
 	
@@ -182,5 +193,100 @@ public class SelecteurDeNiveau extends JPanel {
 	public void setNbEtoiles(int nbEtoiles) {
 		this.nbEtoiles = nbEtoiles;
 		this.lblNbEtoiles.setText(this.nbEtoiles + "/12");
+	}
+	
+	public void initialiserLesImages() {
+		imageTankNonSelectionne = OutilsImage.lireImage("selecteur_de_niveau/tank.png");
+		imageTankSelectionne = OutilsImage.lireImage("selecteur_de_niveau/tankselected.png");
+		imageLevelLocked = OutilsImage.lireImage("selecteur_de_niveau/lockedlevel.png");
+		imageLevelLockedSelected = OutilsImage.lireImage("selecteur_de_niveau/lockedlevelselected.png");
+		
+		imageTank = imageTankNonSelectionne;
+		imageCircuit = imageLevelLocked;
+		imageCurling = imageLevelLocked;
+		imagePeche = imageLevelLocked;
+		
+
+	}
+	
+	public void addMouseListeners() {
+		addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				if (rectangleCircuit.contient(e.getX(), e.getY())) {
+					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
+				+ "ce niveau n'as pas  implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
+				}
+				if (rectangleCurling.contient(e.getX(), e.getY())) {
+					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
+				+ "ce niveau n'as pas été implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
+				}
+				if (rectanglePeche.contient(e.getX(), e.getY())) {
+					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
+				+ "ce niveau n'as pas été implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
+				}
+				if (rectangleTank.contient(e.getX(), e.getY())) {
+					firePropertyChange("tank",1,-1);
+				}
+			}
+		});
+		addMouseMotionListener(new MouseMotionAdapter() {
+			@Override
+			public void mouseMoved(MouseEvent e) {
+				if (rectangleCircuit.contient(e.getX(), e.getY())) {
+					if (imageCircuit.equals(imageLevelLocked)) {
+						imageCircuit = imageLevelLockedSelected;
+						repaint();
+					} else {
+						// a faire
+					}
+				} else {
+					if (imageCircuit.equals(imageLevelLockedSelected)) {
+						imageCircuit = imageLevelLocked;
+						repaint();
+					}
+				}
+				if (rectangleCurling.contient(e.getX(), e.getY())) {
+					if (imageCurling.equals(imageLevelLocked)) {
+						imageCurling = imageLevelLockedSelected;
+						repaint();
+					} else {
+						// a faire
+					}
+				} else {
+					if (imageCurling.equals(imageLevelLockedSelected)) {
+						imageCurling = imageLevelLocked;
+						repaint();
+					}
+				}
+				
+				if (rectanglePeche.contient(e.getX(), e.getY())) {
+					if (imagePeche.equals(imageLevelLocked)) {
+						imagePeche = imageLevelLockedSelected;
+						repaint();
+					} else {
+						// a faire
+					}
+				} else {
+					if (imagePeche.equals(imageLevelLockedSelected)) {
+						imagePeche = imageLevelLocked;
+						repaint();
+					}
+				}
+				
+				if (rectangleTank.contient(e.getX(), e.getY())) {
+					if (imageTank.equals(imageLevelLocked)) {
+						imageTank = imageLevelLockedSelected;
+						repaint();
+					} else {
+						imageTank = imageTankSelectionne;
+						repaint();
+					}
+				} else {
+					imageTank = imageTankNonSelectionne;
+					repaint();
+				}
+			}
+		});
 	}
 }

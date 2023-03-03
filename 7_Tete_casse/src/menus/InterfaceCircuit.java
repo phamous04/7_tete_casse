@@ -19,9 +19,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyAdapter;
 
@@ -30,7 +27,7 @@ import java.awt.event.KeyAdapter;
  * 
  * @author Liangchen Liu
  */
-public class InterfaceCircuit extends JPanel implements Runnable{
+public class InterfaceCircuit extends JPanel{
 
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
@@ -49,15 +46,6 @@ public class InterfaceCircuit extends JPanel implements Runnable{
 	private JButton btnSauvegarder;
 	private JButton btnReturn;
 
-	/** Le support pour lancer des evenements de type PropertyChange */
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
-
-	/**
-	 * La méthode qui permettra de s'ajouter en tant qu'ecouteur
-	 */
-	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		pcs.addPropertyChangeListener(listener);
-	}
 
 	/**
 	 * Constructeur de la scène
@@ -90,7 +78,7 @@ public class InterfaceCircuit extends JPanel implements Runnable{
 		btnReturn = new JButton("");
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				pcs.firePropertyChange("selecNiveau", -1, 1);
+				firePropertyChange("selecNiveau", -1, 1);
 			}// fin méthode
 		});// fin listener
 
@@ -158,11 +146,5 @@ public class InterfaceCircuit extends JPanel implements Runnable{
 
 	}// fin constructeur
 
-
-	@Override
-	public void run() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'run'");
-	}
 
 }// fin classe

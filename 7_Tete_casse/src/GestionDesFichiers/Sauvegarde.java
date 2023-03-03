@@ -2,7 +2,8 @@ package GestionDesFichiers;
 
 import java.io.Serializable;
 
-import char_assault.ZoneAnimation;
+import char_assaut.Tank;
+import char_assaut.ZoneAnimationTank;
 
 /**
  * Classe avec les données des jeux
@@ -23,9 +24,21 @@ public class Sauvegarde implements Serializable {
     //Variables pour le jeu de pêche
 
     //Variables pour le jeu de char d'assault
-    /** Position x du char d'aussault */
-    private int positionXTank;
+    /** Création du char d'assaut */
+	private Tank char_assaut;
+    /** Position x du char d'assaut */
+    private double positionXTank;
+    
+    private double positionYTank;
 
+    private double x1;
+	/** */
+	private double x2;
+	/** */
+	private double y1;
+	/** */
+	private double y2;
+    
     /**
      * Méthode pour déterminer le niveau à sauvegarder 
      */
@@ -75,8 +88,14 @@ public class Sauvegarde implements Serializable {
      * Méthode pour sauvegarder les données du jeu de char d'assault
      */
     public void sauvTank() {
-        ZoneAnimation tank = new ZoneAnimation();
-        this.positionXTank = tank.getX();
+        ZoneAnimationTank tank = new ZoneAnimationTank();
+        this.char_assaut = tank.getChar_assaut();
+        this.positionXTank = tank.getXTank();
+        this.positionYTank = tank.getYTank();
+        this.x1 = tank.getX1();
+        this.x2 = tank.getX2();
+        this.y1 = tank.getY1();
+        this.y2 = tank.getY2();
 
     }//fin méthode
 
@@ -96,20 +115,60 @@ public class Sauvegarde implements Serializable {
         this.niveau = niveau;
     }//fin méthode
 
-    /**
-     * Méthode pour obtenir la position x du char d'assault
-     * @return la position x du char d'assault en int
-     */
-    public int getPositionXTank() {
-        return positionXTank;
-    }//fin méthode
+    public Tank getChar_assaut() {
+        return char_assaut;
+    }
 
-    /**
-     * Méthode pour définir la position x du char d'assault
-     * @param positionXTank la position x du char d'assault en int
-     */
-    public void setPositionXTank(int positionXTank) {
+    public void setChar_assaut(Tank char_assaut) {
+        this.char_assaut = char_assaut;
+    }
+
+    public double getPositionXTank() {
+        return positionXTank;
+    }
+
+    public void setPositionXTank(double positionXTank) {
         this.positionXTank = positionXTank;
-    }//fin méthode
+    }
+
+    public double getPositionYTank() {
+        return positionYTank;
+    }
+
+    public void setPositionYTank(double positionYTank) {
+        this.positionYTank = positionYTank;
+    }
+
+    public double getX1() {
+        return x1;
+    }
+
+    public void setX1(double x1) {
+        this.x1 = x1;
+    }
+
+    public double getX2() {
+        return x2;
+    }
+
+    public void setX2(double x2) {
+        this.x2 = x2;
+    }
+
+    public double getY1() {
+        return y1;
+    }
+
+    public void setY1(double y1) {
+        this.y1 = y1;
+    }
+
+    public double getY2() {
+        return y2;
+    }
+
+    public void setY2(double y2) {
+        this.y2 = y2;
+    }
 
 }//fin classe

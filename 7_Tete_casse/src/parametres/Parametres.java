@@ -21,10 +21,13 @@ import javax.swing.JToggleButton;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+/**
+ * Classe qui affiche et effectue les méthodes liées au volume des différents sons et le mode triche
+ * @author Jason Yin
+ *
+ */
+
 public class Parametres extends JPanel{
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	private JSlider sldMaitre;
 	private JSlider sldAmbient;
@@ -40,7 +43,6 @@ public class Parametres extends JPanel{
 	private JLabel lblTitreAmbients;
 	private JLabel lblTitreMusique;
 	private JButton btnRetour;
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 	private Clip leClipMusique=null;
 	private Clip leClipAmbient=null;
 	private Clip leClipProjectile=null;
@@ -54,15 +56,7 @@ public class Parametres extends JPanel{
 	private	String pathDeFichierProjectile=null;
 	private File objetFichier=null;
 	private double volumeEntre0Et1= 1.0;
-
-	/**
-	 * Classe qui créer un menu des réglages
-	 * @author Jason Yin
-	 */
 	
-	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		pcs.addPropertyChangeListener(listener);
-	}
 	
 	public Parametres() {
 		
@@ -150,7 +144,7 @@ public class Parametres extends JPanel{
 		btnRetour = new JButton("Retour");
 		btnRetour.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				pcs.firePropertyChange("retourMenuPrin",null,null);
+				firePropertyChange("menuAccueil",1,-1);
 			}
 		});
 		btnRetour.setBounds(35, 37, 85, 21);
@@ -206,7 +200,9 @@ public class Parametres extends JPanel{
 		this.setVisible(false);
 		
 	}
-	
+	/**
+	 * Méthode qui charge la musique(à complété)
+	 */
 	private void chargerMusique() {
 
 		try {
@@ -238,6 +234,10 @@ public class Parametres extends JPanel{
 
 	}// fin methode
 	
+	
+	/**
+	 * Méthode qui charge les sons ambients (à complété)
+	 */
 	private void chargerAmbient() {
 
 		try {
@@ -268,6 +268,9 @@ public class Parametres extends JPanel{
 		}
 
 	}
+	/**
+	 * Méthode qui charge le son des projectiles(à complété)
+	 */
 	private void chargerProjectile() {
 
 		try {
