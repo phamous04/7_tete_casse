@@ -46,7 +46,7 @@ public class InterfaceTank extends JPanel {
 	private JButton btnReturn;
 	private JButton btnProchImg;
 	private JButton btnExProf;
-	private JButton btnReinitialiser;
+	protected JButton btnReinitialiser;
 	private JButton btnAide;
 	private JButton btnInformations;
 	protected JButton btnSauvegarder;

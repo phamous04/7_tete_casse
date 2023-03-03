@@ -29,7 +29,7 @@ import java.beans.PropertyChangeListener;
 public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
-
+	/** Le niveau */
 	private static final int niveau = 4;
 
 	/** Création du char d'assaut */
@@ -58,14 +58,15 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double pixelsParMetre;
 	/** Hauteur du composant en mètres */
 	private double hauteurDuComposantEnMetres;
-	/** Position du char d'assaut en x */
-	private double xTank = 1;
-	/** Position du char d'assaut en y */
-	private double yTank = (hauteurDuComposantEnMetres * 6) - 10;
 	/** Hauteur du char d'assaut */
 	private final double hauteurDuTank = 20;
 	/** Largeur du char d'assaut */
 	private final double largeurDuTank = 40;
+
+	/** Position du char d'assaut en x */
+	private double xTank = 1;
+	/** Position du char d'assaut en y */
+	private double yTank = (hauteurDuComposantEnMetres * 6) - 10;
 	/** */
 	private double x1 = 1;
 	/** */
@@ -77,8 +78,22 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Angle relié au déplacement du char d'assaut */
 	private double theta = 0;
 
+	/** Position du char d'assaut en x initial*/
+	private final double POSITION_INI_TANK_X = 1;
+	/** Position du char d'assaut en y initial*/
+	private final double POSITION_INI_TANK_Y = (hauteurDuComposantEnMetres * 6) - 10;
 	/** */
+	private final double X1 = 1;
+	/** */
+	private final double X2 = 1 + 40;
+	/** */
+	private final double Y1 = 1;
+	/** */
+	private final double Y2 = 1 + 40;
+	/** Angle relié au déplacement du char d'assaut initial*/
+	private final double THETA_INI = 0;
 
+	/** */
 	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(this);
 
 	private double xMaxSeparator = 1125;
@@ -93,33 +108,10 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * Création du panneau.
 	 */
 	public ZoneAnimationTank() {
-		addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyPressed(KeyEvent e) {
-				deplacementChar(e);
-				repaint();
 
-				if (e.getKeyCode() == KeyEvent.VK_P) {
-					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
-							JOptionPane.INFORMATION_MESSAGE);
-					requestFocusInWindow();
-				}
-			}
-
-		});
-
-		btnSauvegarder.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
-						JOptionPane.INFORMATION_MESSAGE);
-
-				gestionFichier.setNiveauSauvegarde(niveau);
-				gestionFichier.sauvegarder();
-
-				requestFocusInWindow();
-			}// fin méthode
-		});// fin listener
+		instProf();
+		sauv();
+		reini();
 
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
@@ -186,26 +178,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}
 
 	/**
-	 * Retourne la valeur de x
-	 * 
-	 * @return
-	 */
-	public int getX() {
-		return x;
-	}
-
-	/**
-	 * Modifie la valeur de x
-	 * 
-	 * @param x La position du terrain en x
-	 */
-	public void setX(int x) {
-		this.x = x;
-		repaint();
-	}
-
-	/**	
-	 * 
+	 * Méthode pour faire jouer l'animation
 	 */
 	@Override
 	public void run() {
@@ -263,6 +236,70 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		char_assaut.setY(yTank);
 
 	}
+
+	/**
+	 * Méthode pour faire apparaitre les instructions pour le professeur
+	 */
+	// Par Liangchen Liu
+	private void instProf() {
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				deplacementChar(e);
+				repaint();
+
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+							JOptionPane.INFORMATION_MESSAGE);
+					requestFocusInWindow();
+				}
+			}
+
+		});// fin listener
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void sauv() {
+		btnSauvegarder.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				gestionFichier.setNiveauSauvegarde(niveau);
+				gestionFichier.sauvegarder();
+
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void reini() {
+		btnReinitialiser.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				xTank = POSITION_INI_TANK_X;
+				yTank = POSITION_INI_TANK_Y;
+				x1 = X1;
+				x2 = X2;
+				y1 = Y1;
+				y2 = Y2;
+				theta = THETA_INI;
+
+				repaint();	
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
 
 	public double getX1() {
 		return x1;
