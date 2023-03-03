@@ -1,46 +1,22 @@
 package application;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.EventQueue;
-
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
-import GestionDesFichiers.GestionDesFichiers;
-import GestionDesFichiers.Sauvegarde;
-import char_assaut.Jeu_Tank;
-import outils.OutilsImage;
-import selecteur_niveau.SelecteurDeNiveau;
-
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-
 import java.awt.Font;
-import java.awt.Graphics;
-
-import javax.swing.SwingConstants;
-import javax.swing.UIManager;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.awt.event.ActionEvent;
-import javax.swing.JFileChooser;
-
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.geom.Rectangle2D;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyAdapter;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFileChooser;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+
+import GestionDesFichiers.GestionnaireDesFichiers;
+import char_assaut.ZoneAnimationTank;
+import outils.OutilsImage;
 
 /**
  * Classe représentant l'interface principale du jeu.
@@ -52,9 +28,9 @@ import java.awt.event.KeyAdapter;
 public class MenuPrincipale extends JPanel {
 
 	/** Instance de la classe chargerLesFichiers */
-	private GestionDesFichiers chargerLesFichiers;
+	private GestionnaireDesFichiers chargerLesFichiers;
 	/** Instance de la classe chargerLesFichiers */
-	private GestionDesFichiers testSauv;
+	private GestionnaireDesFichiers testSauv;
 
 	private JLabel titreMenuPrincipal;
 	private JButton btnNouvellePartie;
@@ -84,11 +60,16 @@ public class MenuPrincipale extends JPanel {
 	/** Variable pour l'espacement du bouton des paramètres */
 	private int espacementBoutonSettings = 10;
 
+	ZoneAnimationTank tank;
+
 	/**
 	 * Constructeur de la scène
 	 */
 	// Par Ismaïl Boukari
-	public MenuPrincipale() {
+	public MenuPrincipale(ZoneAnimationTank tank) {
+		this.tank = tank;
+		chargerLesFichiers = new GestionnaireDesFichiers(tank);
+
 		initialiserLesComposants();
 
 	}// fin du constructeur
@@ -164,7 +145,7 @@ public class MenuPrincipale extends JPanel {
 		JButton btnTestSauvegardes = new JButton("Bouton test des sauvegardes");
 		btnTestSauvegardes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				sauvegarderPartie();
+				// sauvegarderPartie();
 
 			}// fin méthode
 		});// fin listener
@@ -188,28 +169,30 @@ public class MenuPrincipale extends JPanel {
 	 */
 	// Par Liangchen Liu
 	private void continuerPartie() {
-		chargerLesFichiers = new GestionDesFichiers();
 		chargerLesFichiers.chargerLesFichiers();
 
 		if (chargerLesFichiers.getReponse() == JFileChooser.APPROVE_OPTION) {
-			firePropertyChange("nouvellePartie", 0, 1);
+			firePropertyChange("continuerPartie", 0, 1);
+
 		}
 
 	}// fin méthode
 
-	/**
-	 * Méthode temporaire qui permet de vérifier si le chargement de fichier
-	 * fonctionne avec un
-	 * fichier de sauvegarde test
-	 */
-	// Par Liangchen Liu
-	private void sauvegarderPartie() {
-		testSauv = new GestionDesFichiers();
-		int a = 4;
-		testSauv.setNiveauSauvegarde(a);
-		testSauv.sauvegarder();
+	// /**
+	//  * Méthode temporaire qui permet de vérifier si le chargement de fichier
+	//  * fonctionne avec un
+	//  * fichier de sauvegarde test
+	//  */
+	// // Par Liangchen Liu
+	// private void sauvegarderPartie() {
+	// 	testSauv = new GestionDesFichiers();
+	// 	int a = 4;
+	// 	testSauv.setNiveauSauvegarde(a);
+	// 	testSauv.sauvegarder();
 
-	}// fin méthode
+	// }// fin méthode
+
+
 
 	/**
 	 * Méthode ouvrant un menu qui montre le classement des joueurs.

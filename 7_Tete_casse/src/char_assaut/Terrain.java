@@ -4,8 +4,12 @@ import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
+import java.io.Serializable;
 
-public class Terrain {
+public class Terrain implements Serializable {
+	 /** Version de séralisation de la classe */
+	 private static final long serialVersionUID = 1042L;
+
 	/** */
 	private double gravite;
 	/** */

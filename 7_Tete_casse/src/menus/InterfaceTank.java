@@ -12,8 +12,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import GestionDesFichiers.GestionDesFichiers;
+import GestionDesFichiers.GestionnaireDesFichiers;
+import char_assaut.Tank;
+import char_assaut.ZoneAnimationTank;
 import outils.OutilsImage;
+import selecteur_niveau.SelecteurDeNiveau;
 
 import javax.swing.JSeparator;
 import java.awt.Color;
@@ -50,7 +53,8 @@ public class InterfaceTank extends JPanel {
 	private JButton btnInformations;
 	private JButton btnSauvegarder;
 
-	private GestionDesFichiers gestionFichier = new GestionDesFichiers();
+	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers();
+	
 
 	private String instructions = "";
 
@@ -60,6 +64,7 @@ public class InterfaceTank extends JPanel {
 	 * Constructeur de la scène
 	 */
 	public InterfaceTank() {
+		
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {

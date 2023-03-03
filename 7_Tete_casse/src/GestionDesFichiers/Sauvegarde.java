@@ -1,8 +1,6 @@
 package GestionDesFichiers;
 
 import java.io.Serializable;
-
-import char_assaut.Tank;
 import char_assaut.ZoneAnimationTank;
 
 /**
@@ -14,33 +12,57 @@ public class Sauvegarde implements Serializable {
     /** Version de séralisation de la classe */
     private static final long serialVersionUID = 100L;
 
+    private ZoneAnimationTank tank;
+
     /** Variable du niveau sauvegardé */
     private int niveau = 0;
 
-    //Variables pour le jeu de circuits
+    // Variables pour le jeu de circuits
 
-    //Variables pour le jeu de curling
+    // Variables pour le jeu de curling
 
-    //Variables pour le jeu de pêche
+    // Variables pour le jeu de pêche
 
-    //Variables pour le jeu de char d'assault
-    /** Création du char d'assaut */
-	private Tank char_assaut;
+    // Variables pour le jeu de char d'assault
+
     /** Position x du char d'assaut */
     private double positionXTank;
-    
+
     private double positionYTank;
 
     private double x1;
-	/** */
-	private double x2;
-	/** */
-	private double y1;
-	/** */
-	private double y2;
-    
+    /** */
+    private double x2;
+    /** */
+    private double y1;
+    /** */
+    private double y2;
+
+    private double theta = 0;
+
+    public Sauvegarde(ZoneAnimationTank tank) {
+        this.tank = tank;
+
+        this.positionXTank = tank.getXTank();
+        this.positionYTank = tank.getYTank();
+        this.x1 = tank.getX1();
+        this.x2 = tank.getX2();
+        this.y1 = tank.getY1();
+        this.y2 = tank.getY2();
+        this.theta = tank.getTheta();
+
+        System.out.println(this.positionXTank);
+        System.out.println(this.positionYTank);
+        System.out.println(this.x1);
+        System.out.println(this.x2);
+        System.out.println(this.y1);
+        System.out.println(this.y2);
+        System.out.println(this.theta);
+
+    }// fin constructeur
+
     /**
-     * Méthode pour déterminer le niveau à sauvegarder 
+     * Méthode pour déterminer le niveau à sauvegarder
      */
     public void determinerNiveau() {
         switch (niveau) {
@@ -60,68 +82,59 @@ public class Sauvegarde implements Serializable {
                 sauvTank();
                 break;
 
-        }//fin switch
-    }//fin méthode
+        }// fin switch
+    }// fin méthode
 
     /**
      * Méthode pour sauvegarder les données du jeu de circuits
      */
     public void sauvCircuit() {
 
-    }//fin méthode
+    }// fin méthode
 
     /**
      * Méthode pour sauvegarder les données du jeu de curling
      */
     public void sauvCurling() {
 
-    }//fin méthode
+    }// fin méthode
 
     /**
      * Méthode pour sauvegarder les données du jeu de pêche
      */
     public void sauvPeche() {
 
-    }//fin méthode
+    }// fin méthode
 
     /**
      * Méthode pour sauvegarder les données du jeu de char d'assault
      */
-    public void sauvTank() {
-        ZoneAnimationTank tank = new ZoneAnimationTank();
-        this.char_assaut = tank.getChar_assaut();
-        this.positionXTank = tank.getXTank();
-        this.positionYTank = tank.getYTank();
-        this.x1 = tank.getX1();
-        this.x2 = tank.getX2();
-        this.y1 = tank.getY1();
-        this.y2 = tank.getY2();
+    public void sauvTank() {               
 
-    }//fin méthode
+
+
+
+        System.out.println("sauv tank classe Sauvegarde");
+
+    }// fin méthode
 
     /**
      * Méthode pour obtenir le niveau à sauvegarder
+     * 
      * @return le niveau à sauvegarder en int
      */
     public int getNiveau() {
         return niveau;
-    }//fin méthode
+    }// fin méthode
 
     /**
      * Méthode pour définir le niveau à sauvegarder
+     * 
      * @param niveau le niveau à sauvegarder en int
      */
     public void setNiveau(int niveau) {
         this.niveau = niveau;
-    }//fin méthode
-
-    public Tank getChar_assaut() {
-        return char_assaut;
-    }
-
-    public void setChar_assaut(Tank char_assaut) {
-        this.char_assaut = char_assaut;
-    }
+    }// fin méthode
 
     public double getPositionXTank() {
         return positionXTank;
@@ -171,4 +184,12 @@ public class Sauvegarde implements Serializable {
         this.y2 = y2;
     }
 
-}//fin classe
+    public double getTheta() {
+        return theta;
+    }
+
+    public void setTheta(double theta) {
+        this.theta = theta;
+    }
+
+}// fin classe

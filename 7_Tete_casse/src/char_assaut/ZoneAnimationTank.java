@@ -11,6 +11,9 @@ import moteurPhysique.SVector3d;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.io.Serializable;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu Char_assaut.
@@ -20,6 +23,10 @@ import java.awt.event.KeyEvent;
  *
  */
 public class ZoneAnimationTank extends InterfaceTank implements Runnable {
+	/** Version de séralisation de la classe */
+	private static final long serialVersionUID = 100L;
+
+
 	/** Création du char d'assaut */
 	private Tank char_assaut;
 	/** Nombre de segments pour le terrain courbé */
@@ -84,7 +91,10 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
+
 	}
+
+
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -124,12 +134,18 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				if ((x2 + deplacement) < xMaxSeparator) {
 					x1 += deplacement;
 					x2 += deplacement;
+
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
 				}
 				break;
 			case KeyEvent.VK_LEFT:
 				if ((x1 - deplacement) > 0) {
 					x1 -= deplacement;
 					x2 -= deplacement;
+
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
 				}
 
 				break;
@@ -171,29 +187,29 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		y1 = terrain.evalFonction(x1);
 		y2 = terrain.evalFonction(x2);
 
+		firePropertyChange("y1", null, y1);
+		firePropertyChange("y2", null, y2);
+
 		SVector3d p1p2 = new SVector3d(x2 - x1, y2 - y1, 0).normalize(); // Vecteur unitaire du point (x1,y1) au point
 																			// (x2,y2)
 		if (p1p2.getY() > 0) { // Pente positive
 			theta = SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
+			
+			firePropertyChange("theta", null, theta);
 		} else { // Pente negative ou nulle
 			theta = -SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
+			firePropertyChange("theta", null, theta);
 		}
 
 		xTank = x1 + (hauteurDuTank * Math.sin(theta)); // un peu de trigonométrie (hauteur)
 		yTank = y1 - (hauteurDuTank * Math.cos(theta)); // un peu de trigonométrie (hauteur)
+
+		firePropertyChange("xTank", null, xTank);
+		firePropertyChange("yTank", null, yTank);
 		char_assaut.setAngleOfRotation(theta);
 		char_assaut.setX(xTank);
 		char_assaut.setY(yTank);
 
-	}
-
-	public Tank getChar_assaut() {
-		return char_assaut;
-	}
-
-	public void setChar_assaut(Tank char_assaut) {
-		this.char_assaut = char_assaut;
-		repaint();
 	}
 
 	public double getX1() {
@@ -249,4 +265,14 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		this.yTank = yTank;
 		repaint();
 	}
+
+	public double getTheta() {
+		return theta;
+	}
+
+	public void setTheta(double theta) {
+		this.theta = theta;
+	}
+
+
 }
