@@ -5,14 +5,21 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
 
+/**
+ * La classe Terrain représente un terrain, qui peut être dessiné dans une
+ * interface graphique.
+ * 
+ * @author Michel Vuu
+ *
+ */
 public class Terrain {
 	/** */
 	private double gravite;
-	/** */
+	/** Déclaration */
 	private Double ligneBrisee;
 	/** */
 	private int nbSegmentsPourApproximer;
-	/** */
+	/** Facteur de mise à l'échelle utilisé lors du dessin du bloc. */
 	private double pixelsParMetre = 1;
 	/** */
 	private double xMin;
@@ -46,7 +53,7 @@ public class Terrain {
 	}
 
 	/**
-	 * 
+	 * Creation de l'approximation de la courbe sous la forme d'un Path2D
 	 */
 	private void creerLaGeometrie() {
 		double x, y;
@@ -84,6 +91,7 @@ public class Terrain {
 	}
 
 	/**
+	 * Permet de dessiner le terrain, sur le contexte graphique passe en parametre.
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
@@ -96,30 +104,34 @@ public class Terrain {
 	}
 
 	/**
+	 * Retourne la valeur de pixelsParMetre
 	 * 
-	 * @return
+	 * @return Facteur de mise à l'échelle.
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}
 
 	/**
+	 * Modifie la valeur du pixelsParMetre
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Facteur de mise à l'échelle.
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}
 
 	/**
+	 * Retourne la valeur de xMin
 	 * 
-	 * @return
+	 * @return xMin
 	 */
 	public double getxMin() {
 		return xMin;
 	}
 
 	/**
+	 * Modifie la valeur de xMin et
 	 * 
 	 * @param xMin
 	 */
@@ -129,16 +141,18 @@ public class Terrain {
 	}
 
 	/**
+	 * Retourne la valeur de xMax
 	 * 
-	 * @return
+	 * @return La position maximale de la fonction en x
 	 */
 	public double getxMax() {
 		return xMax;
 	}
 
 	/**
+	 * Modifie la valeur de xMax 
 	 * 
-	 * @param xMax
+	 * @param xMax La position maximale de la fonction en x
 	 */
 	public void setxMax(double xMax) {
 		this.xMax = xMax;
@@ -146,32 +160,36 @@ public class Terrain {
 	}
 
 	/**
+	 * Retourne la valeur de y
 	 * 
-	 * @return
+	 * @return La position en y de la fonction
 	 */
 	public double getY() {
 		return y;
 	}
 
 	/**
+	 * Modifie la valeur de y
 	 * 
-	 * @param y
+	 * @param y La position en y de la fonction
 	 */
 	public void setY(double y) {
 		this.y = y;
 	}
 
 	/**
+	 * Retourne la valeur de l'amplitude
 	 * 
-	 * @return
+	 * @return L'amplitude de la fonction utilisée pour le terrain
 	 */
 	public double getAmplitude() {
 		return amplitude;
 	}
 
 	/**
+	 * Modifie la valeur de l'amplitude
 	 * 
-	 * @param amplitude
+	 * @param amplitude L'amplitude de la fonction utilisée pour le terrain
 	 */
 	public void setAmplitude(double amplitude) {
 		this.amplitude = amplitude;
