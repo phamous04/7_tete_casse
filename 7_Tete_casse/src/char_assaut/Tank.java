@@ -6,23 +6,50 @@ import java.io.Serializable;
 
 import interfaces.Dessinable;
 
+/**
+ * 
+ * @author Michel Vuu
+ *
+ */
 public class Tank implements Dessinable,Serializable {
 	
 
-	private int pointDeVie;
-	private int carburant;
-	private int bouclier;
-	private int nbProjectile;
 
+	private int pointDeVie;
+	/** */
+	private int carburant;
+	/** */
+	private int bouclier;
+	/** */
+	private int nbProjectile;
+	/** */
 	private double x;
+	/** */
 	private double y;
+	/** */
 	private double largeur;
+	/** */
 	private double hauteur;
 
+	/** */
 	private Rectangle2D.Double tank = null;
+	/** */
 	private double pixelsParMetre = 1;
+	/** */
 	private double theta = 0;
 
+	/**
+	 * 
+	 * @param x
+	 * @param y
+	 * @param largeur
+	 * @param hauteur
+	 * @param pointDeVie
+	 * @param carburant
+	 * @param bouclier
+	 * @param nbProjectile
+	 * @param pixelsParMetre
+	 */
 	public Tank(double x, double y, double largeur, double hauteur, int pointDeVie, int carburant, int bouclier,
 			int nbProjectile, double pixelsParMetre) {
 		this.x = x;

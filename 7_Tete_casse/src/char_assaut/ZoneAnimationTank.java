@@ -41,7 +41,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double tempsTotalEcoule = 0;
 	/** Temps de repos de l'animation */
 	private int tempsDuSleep = 50;
-	/** */
+	/** Indique si l'animation est en cours d'exécution. */
 	private boolean enCoursDAnimation = false;
 	/** */
 	private double deltaT = 0.015;
@@ -49,7 +49,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private boolean premiereFois = true;
 	/** Largeur du composant en mètres */
 	private double largeurDuComposantEnMetres = 200;
-	/** Facteur de mise à l'échelle utilisé lors du dessin du bloc. */
+	/** Facteur de mise à l'échelle utilisé lors du dessin. */
 	private double pixelsParMetre;
 	/** Hauteur du composant en mètres */
 	private double hauteurDuComposantEnMetres;
@@ -69,8 +69,12 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double y1 = 1;
 	/** */
 	private double y2 = 1 + 40;
-	/** */
+	/** Angle relié au déplacement du char d'assaut*/
 	private double theta = 0;
+
+	/** */
+
+
 
 	private double xMaxSeparator = 1125;
 
@@ -150,6 +154,24 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 				break;
 		}
+	}
+
+
+	/**
+	* Retourne la valeur de x
+	* @return 
+	*/
+	public int getX() {
+		return x;
+	}
+
+	/**
+	 * Modifie la valeur de x
+	 * @param x La position du terrain en x
+	 */
+	public void setX(int x) {
+		this.x = x;
+		repaint();
 	}
 
 	/**	
