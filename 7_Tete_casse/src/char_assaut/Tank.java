@@ -11,9 +11,6 @@ import interfaces.Dessinable;
  * @author Michel Vuu
  *
  */
-public class Tank implements Dessinable {
-	/** */
-
 public class Tank implements Dessinable,Serializable {
 	
 
