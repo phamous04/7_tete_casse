@@ -8,13 +8,12 @@ package moteurPhysique;
  */
 public class RK4 extends ObjectProperties{
 	
-		SVector3d k1;
-		SVector3d k2;
-		SVector3d k3;
-		SVector3d k4;
-		double dt;
-		double t;
-		SVector3d posInitiale;
+		protected SVector3d k1;
+		protected SVector3d k2;
+		protected SVector3d k3;
+		protected SVector3d k4;
+		protected double dt;
+		protected double t;
 		
 		public RK4(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce, float masse){
 			

@@ -4,6 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
+import java.io.Serializable;
 
 /**
  * La classe Terrain représente un terrain, qui peut être dessiné dans une
@@ -150,7 +151,7 @@ public class Terrain {
 	}
 
 	/**
-	 * Modifie la valeur de xMax 
+	 * Modifie la valeur de xMax
 	 * 
 	 * @param xMax La position maximale de la fonction en x
 	 */

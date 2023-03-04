@@ -18,6 +18,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import application.AppPrincipale7;
 import application.MenuPrincipale;
 import char_assaut.ZoneAnimationTank;
 import char_assaut.Jeu_Tank;
@@ -32,14 +33,15 @@ import javax.swing.JFileChooser;
  * @author Caroline Houle
  * @author Liangchen Liu
  */
-public class GestionDesFichiers extends JFrame {
+public class GestionnaireDesFichiers extends JPanel {
     /** Instance JFileChooser */
     private JFileChooser fileChooser;
-
     /** Variable offrant le nom du dossier sur le bureau */
     private String sousDossierSurBureau = "Tête cassée";
     /** Variable avec le nom du fichier binaire (objet) */
     private String nomFichBin = "Sauv.dat";
+
+    private ZoneAnimationTank tank;
 
     /**
      * Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en
@@ -49,11 +51,25 @@ public class GestionDesFichiers extends JFrame {
     /** Variable indiquant à quel niveau la sauvegarde a été faite */
     private int niveauSauvegarde = 0;
 
+    private Sauvegarde sauvegarde;
+
+    public GestionnaireDesFichiers() {
+
+    }
+
+    public GestionnaireDesFichiers(ZoneAnimationTank tank) {
+        this.tank = tank;
+        sauvegarde = new Sauvegarde(tank);
+        
+
+    }
+
     /**
      * Méthode pour charger les fichiers binaires
      */
     // Par Liangchen Liu et Caroline Houle
     public void chargerLesFichiers() {
+        
         fileChooser = new JFileChooser();
 
         reponse = fileChooser.showOpenDialog(null);
@@ -66,7 +82,6 @@ public class GestionDesFichiers extends JFrame {
 
             try {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
-                Sauvegarde sauvegarde = new Sauvegarde();
                 sauvegarde = (Sauvegarde) ois.readObject();
 
                 // Switch pour déterminer quels donnés charger(tanks, circuits ou autres)
@@ -84,16 +99,13 @@ public class GestionDesFichiers extends JFrame {
                         break;
 
                     case 4:
-                        ZoneAnimationTank tank = new ZoneAnimationTank();
-    
                         tank.setXTank(sauvegarde.getPositionXTank());
                         tank.setYTank(sauvegarde.getPositionYTank());
                         tank.setX1(sauvegarde.getX1());
                         tank.setX2(sauvegarde.getX2());
                         tank.setY1(sauvegarde.getY1());
                         tank.setY2(sauvegarde.getY2());
-                        tank.setChar_assaut(sauvegarde.getChar_assaut());
-                        tank.adjustTankOnCurve();
+                        tank.setTheta(sauvegarde.getTheta());
                         repaint();
 
                         JOptionPane.showMessageDialog(null, "Le chargement a ete effectue avec succes!");
@@ -102,7 +114,6 @@ public class GestionDesFichiers extends JFrame {
 
                 }// fin switch
 
-               
             } // fin try
 
             catch (ClassNotFoundException e) {
@@ -158,12 +169,14 @@ public class GestionDesFichiers extends JFrame {
         try {
             oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
-            Sauvegarde sauvegarde = new Sauvegarde();
-            sauvegarde.setNiveau(niveauSauvegarde);
-            sauvegarde.determinerNiveau();
+            // sauvegarde.setNiveau(niveauSauvegarde);
+            // sauvegarde.determinerNiveau();
 
+            
             oos.writeObject(sauvegarde);
 
+            System.out.println(tank.getXTank());
+            
             System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
                     + fichierDeTravail.toString() + " est pret pour la lecture!");
 
@@ -211,5 +224,4 @@ public class GestionDesFichiers extends JFrame {
         this.reponse = reponse;
     }
 
-    
 }// fin classe
