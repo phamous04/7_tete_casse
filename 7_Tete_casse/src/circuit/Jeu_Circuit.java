@@ -1,0 +1,45 @@
+package circuit;
+
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+
+public class Jeu_Circuit extends JFrame {
+
+	private JPanel contentPane;
+
+	/**
+	 * Lancement de l'application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Jeu_Circuit frame = new Jeu_Circuit();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Création du cadre.
+	 */
+	public Jeu_Circuit() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 1300, 700);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		
+		Circuit circuit = new Circuit();
+		circuit.setBounds(10, 11, 882, 471);
+		contentPane.add(circuit);
+	}
+}

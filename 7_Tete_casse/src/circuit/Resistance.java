@@ -2,9 +2,11 @@ package circuit;
 
 import java.awt.Graphics2D;
 
-public class Resistance extends Fil {
+import interfaces.Selectionnable;
 
-	double resistance;
+public class Resistance extends Fil implements Selectionnable {
+
+	private double resistance;
 	/** */
 	private double x;
 	/** */
@@ -41,10 +43,9 @@ public class Resistance extends Fil {
 	private void creerLaGeometrie() {
 
 	}
-	
+
 	@Override
 	public void dessiner(Graphics2D g2d) {
-		
 
 	}
 
