@@ -381,7 +381,7 @@ public class SVector3d {
 	 */
 	public String toString()
 	{
-		return "[" + x + ", " + y + ", " + z + "]";   
+		return "[" + String.format("%."+3+"f",x)  + "\n, " + String.format("%."+3+"f",y)  + "\n, " + String.format("%."+3+"f",z)  + "]";   
 	}
 
 	/**

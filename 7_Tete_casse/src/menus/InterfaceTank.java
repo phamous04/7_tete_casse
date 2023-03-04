@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 
@@ -165,6 +166,13 @@ public class InterfaceTank extends JPanel {
 		btnProchImg.setOpaque(false);
 		btnProchImg.setBounds(205, 503, 45, 45);
 		add(btnProchImg);
+	}
+		
+		public void propertyChange(PropertyChangeEvent evt) {
+			switch (evt.getPropertyName()) {
+				case "pos boulet norm":
+					
+					}
 		
 	}// fin constructeur
 	

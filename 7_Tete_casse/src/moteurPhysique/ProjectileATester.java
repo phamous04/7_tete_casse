@@ -8,7 +8,15 @@ package moteurPhysique;
 
 public class ProjectileATester extends RK4 {
 
-
+	/**
+	 * Crée un projectile
+	 * @param position Position de la projectile
+	 * @param vitesse  Vitesse initial de la projectile
+	 * @param acceleration	Accélération intial de la projectile
+	 * @param sommeDesForce Somme des forces appliqués sur la projectile
+	 * @param masse Masse de la projectile
+	 * @param dt Différence de temps entre les incrémentations
+	 */
 	public ProjectileATester(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces, float masse, double dt) {
 		super(position, vitesse, acceleration, sommeDesForces,masse, dt);
 	}

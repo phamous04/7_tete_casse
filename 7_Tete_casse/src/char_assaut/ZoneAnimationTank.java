@@ -11,12 +11,20 @@ import moteurPhysique.SVector3d;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import javax.swing.JButton;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+import javax.swing.JTextArea;
+
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu Char_assaut.
  * 
  * @author Michel Vuu
  * @author Liangchen Liu
+ * @author Jason Yin
  *
  */
 public class ZoneAnimationTank extends InterfaceTank implements Runnable {
@@ -33,7 +41,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** */
 	private double tempsTotalEcoule = 0;
 	/** Temps de repos de l'animation */
-	private int tempsDuSleep = 50;
+	private int tempsDuSleep = 10;
 	/** Indique si l'animation est en cours d'exécution. */
 	private boolean enCoursDAnimation = false;
 	/** */
@@ -67,9 +75,22 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	/** */
 
-
-
+	private BouletCanonNormal bouletCanonNormal;
+	private boolean etatTire = false;
+	private double accelG=-9.80665;
+	private float masse = 100;
+	private double diametre = 10;
+	private double angle = 10;
+	private double vitesseInit = 20;
+	private SVector3d posTank= new SVector3d(xTank,yTank,0);
+	private SVector3d vitesse = new SVector3d(0,0,0);
+	private SVector3d acceleration = new SVector3d(0,0,0);
+	private SVector3d sommeDesForces = new SVector3d (0,accelG * masse,0);
 	private double xMaxSeparator = 1125;
+	private double tempsTotal=0;
+	private JButton btnTire;
+	private JTextArea textAreaPositionBoulet;
+	private JTextArea textAreaVitesseBoulet;
 
 	/**
 	 * Création du panneau.
@@ -85,9 +106,31 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		});
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
+		
+		btnTire = new JButton("TIREZ!!!");
+		btnTire.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				etatTire=true;
+				demarrer();
+			}
+		});
+		btnTire.setBounds(928, 582, 152, 105);
+		add(btnTire);
+		
+		textAreaPositionBoulet = new JTextArea();
+		textAreaPositionBoulet.setBounds(1136, 34, 121, 68);
+		add(textAreaPositionBoulet);
+		
+		textAreaVitesseBoulet = new JTextArea();
+		textAreaVitesseBoulet.setBounds(1136, 115, 121, 68);
+		add(textAreaVitesseBoulet);
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
+		
+		vitesse=new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit),0);
+		bouletCanonNormal= new BouletCanonNormal(posTank,vitesse,acceleration,sommeDesForces
+				,masse,deltaT,diametre,angle,vitesseInit);
 	}
 
 	/**
@@ -112,7 +155,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
-
+		bouletCanonNormal.dessiner(g2d);
 	}
 
 	/**
@@ -121,6 +164,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @param e L'évènement de clavier
 	 */
+	//Michel Vuu
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
@@ -159,13 +203,16 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}
 
 	/**	
-	 * 
+	 * Méthode qui effectue l'animation du projectile 
 	 */
+	//Jason Yin
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
 		while (enCoursDAnimation) {
 			calculerUneIterationPhysique(deltaT);
+			textAreaPositionBoulet.setText("postion boulet: "+ "\n"+bouletCanonNormal.getPosition().toString());
+			textAreaVitesseBoulet.setText("vitesse boulet"+ "\n"+ bouletCanonNormal.getVitesse().toString());
 			repaint();
 			try {
 				Thread.sleep(tempsDuSleep);
@@ -177,14 +224,28 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}
 
 	/**
+	 * Demarre le thread s'il n'est pas deja demarre
+	 */
+	//Caroline Houle
+	public void demarrer() {
+		if (!enCoursDAnimation) { 
+			Thread proc = new Thread(this);
+			proc.start();
+			enCoursDAnimation = true;
+			bouletCanonNormal.f(deltaT, posTank, vitesse, acceleration);
+		}
+	}//fin methode
+	
+	/**
 	 * Calcul des nouvelles positions pour tous les objets de la scène
 	 * 
 	 * @param deltaT
 	 */
+	//Jason Yin
 	private void calculerUneIterationPhysique(double deltaT) {
-
+		tempsTotal+=deltaT;
+		bouletCanonNormal.avancerUnPas(deltaT);
 	}
-
 	/**
 	 * Ajuste la position du tank pour que ce dernier soit collé sur la courbe
 	 */
@@ -206,7 +267,13 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		char_assaut.setAngleOfRotation(theta);
 		char_assaut.setX(xTank);
 		char_assaut.setY(yTank);
+		posTank=new SVector3d(char_assaut.getX(),char_assaut.getY(),0);
+		if(!etatTire) {
+		bouletCanonNormal.setPosition(posTank);
+		textAreaPositionBoulet.setText("postion boulet: "+"\n"+ bouletCanonNormal.getPosition().toString());
+		textAreaVitesseBoulet.setText("vitesse boulet"+ "\n"+ bouletCanonNormal.getVitesse().toString());
 
+		}
 	}
 
 	public Tank getChar_assaut() {

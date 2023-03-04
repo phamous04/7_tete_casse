@@ -66,7 +66,7 @@ public class RK4 extends ObjectProperties{
 		}
 		
 		public SVector3d f(double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration) {
-			System.out.println("calcul Accel:  "+calculAccel(this.sommeDesForces, this.masse) );
+			
 			return calculAccel(this.sommeDesForces, this.masse);
 		}
 		
@@ -85,9 +85,7 @@ public class RK4 extends ObjectProperties{
 			this.k4 = f(dt, pos_temp, vitesse_temp, this.acceleration);
 			
 			this.vitesse = this.vitesse.add(k1.add(k2.multiply(2)).add(k3.multiply(2)).add(k4.multiply(4)).multiply(1.0/6).multiply(dt));
-			System.out.println("vitesse: " + this.vitesse);
 			this.position = this.position.add(vitesse.multiply(dt));
-			System.out.println("position: " + this.position);
 		}
 		
 		

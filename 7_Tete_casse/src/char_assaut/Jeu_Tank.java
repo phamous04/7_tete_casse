@@ -5,6 +5,7 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.JButton;
 
 /**
  * Classe qui contient le jeu de char d'assault
@@ -45,6 +46,9 @@ public class Jeu_Tank extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(char_assault);
 		char_assault.setLayout(null);
+		
+		JButton btnTire = new JButton("TIREZ!!!");
+		btnTire.setBounds(947, 565, 168, 83);
+		char_assault.add(btnTire);
 	}// fin méthode
-
 }// fin classe
