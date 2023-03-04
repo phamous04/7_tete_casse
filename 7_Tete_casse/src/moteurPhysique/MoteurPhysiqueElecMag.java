@@ -14,6 +14,7 @@ public class MoteurPhysiqueElecMag {
 	
 	private static final double EPSILON = 1e-10;
 	
+	
 	/**
 	 * Calcul et retourne la vitesse d'une particule entre deux plaques chargés électriquement et 
 	 * un champ magnétique

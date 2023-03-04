@@ -15,6 +15,7 @@ import interfaces.Dessinable;
  */
 public class Tank implements Dessinable, Serializable {
 	/** Nombre de points de vie du char d'assaut */
+
 	private int pointDeVie;
 	/** Niveau de carburant que contient le char d'assaut */
 	private int carburant;
@@ -38,7 +39,7 @@ public class Tank implements Dessinable, Serializable {
 	private double theta = 0;
 
 	/**
-	 * Constructeur
+	 * Crée un tank
 	 * 
 	 * @param x              Position en x du char d'assaut
 	 * @param y              Position en y du char d'assaut

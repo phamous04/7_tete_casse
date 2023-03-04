@@ -23,9 +23,6 @@ public class MoteurPhysiqueMecanique {
 	 */
 	//Caroline Houle
 	public static SVector3d calculAcceleration(SVector3d sommeDesForces, double masse) throws Exception { 
-		if(masse < EPSILON) 
-			throw new Exception("Erreur MoteurPhysique: La masse étant nulle ou presque l'accéleration ne peut pas etre calculée.");
-		else
 			return new SVector3d( sommeDesForces.getX()/masse , sommeDesForces.getY()/masse,sommeDesForces.getZ()/masse );	
 	}//fin méthode
 

@@ -53,6 +53,7 @@ public class AppPrincipale7 extends JFrame {
 					} catch (Exception ex) {
 						System.err.println("Failed to initialize LaF");
 					}
+					
 
 					AppPrincipale7 frame = new AppPrincipale7();
 					frame.setVisible(true);

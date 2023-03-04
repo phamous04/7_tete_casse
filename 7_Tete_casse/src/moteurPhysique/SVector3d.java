@@ -2,6 +2,7 @@ package moteurPhysique;
 
 import java.io.BufferedWriter;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.List;
 import java.util.StringTokenizer;
 
@@ -24,7 +25,9 @@ import java.util.StringTokenizer;
  * @since 2014-12-16
  * @version 2017-12-20 (version labo : Le ray tracer v2.1)
  */
-public class SVector3d {
+public class SVector3d implements Serializable {
+	/** Version de séralisation de la classe */
+    private static final long serialVersionUID = 110L;
 
 	//---------------
 	// CONSTANTES  //
@@ -381,7 +384,7 @@ public class SVector3d {
 	 */
 	public String toString()
 	{
-		return "[" + x + ", " + y + ", " + z + "]";   
+		return "[" + String.format("%."+3+"f",x)  + "\n, " + String.format("%."+3+"f",y)  + "\n, " + String.format("%."+3+"f",z)  + "]";   
 	}
 
 	/**

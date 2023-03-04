@@ -11,11 +11,11 @@ package moteurPhysique;
  */
 public abstract class ObjectProperties {
 
-	SVector3d vitesse;
-	SVector3d acceleration;
-	SVector3d sommeDesForces;
-	SVector3d position;
-	float masse;
+	protected SVector3d vitesse;
+	protected SVector3d acceleration;
+	protected SVector3d sommeDesForces;
+	protected SVector3d position;
+	protected float masse;
 
 	/**
 
