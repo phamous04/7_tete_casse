@@ -209,7 +209,6 @@ public class Parametres extends JPanel{
 			if (audioStr==null) {
 				pathDeFichierMusique = getClass().getClassLoader().getResource(NOM_FICHIER_MUSIQUE).getFile();
 				objetFichier = new File(pathDeFichierMusique);
-				System.out.println("allo");
 			}
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
