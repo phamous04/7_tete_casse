@@ -8,7 +8,6 @@ import java.io.Serializable;
 import javax.swing.ImageIcon;
 
 import interfaces.Dessinable;
-import javafx.scene.ImageCursor;
 import outils.OutilsImage;
 
 /**
