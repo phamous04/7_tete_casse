@@ -24,5 +24,6 @@ module module {
 	
 	opens video to javafx.fxml, javafx.controls, javafx.media;
 	
+	
 
 }
