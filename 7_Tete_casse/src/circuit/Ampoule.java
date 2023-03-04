@@ -15,8 +15,7 @@ import outils.OutilsImage;
  * @author phtin
  *
  */
-public class Ampoule extends Fil implements Dessinable,Serializable{
-
+public class Ampoule extends Fil implements Dessinable, Serializable {
 
 	/**
 	 * 
@@ -30,8 +29,7 @@ public class Ampoule extends Fil implements Dessinable,Serializable{
 	private int largeur;
 	/** */
 	private int hauteur;
-	
-	
+
 	/**
 	 * @param x
 	 * @param y
@@ -46,22 +44,19 @@ public class Ampoule extends Fil implements Dessinable,Serializable{
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		
+
 		creerLaGeometrie();
 	}
-	
-	
+
 	/**
 	 * 
 	 */
 	private void creerLaGeometrie() {
-		
 
 	}
-	
+
 	@Override
 	public void dessiner(Graphics2D g2d) {
-		
 
 	}
 

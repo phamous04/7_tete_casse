@@ -113,11 +113,12 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			+ "- Cliquer sur le bouton retour (première flèche en haut à gauche) pour revenir au menu principal \n "
 			+ "- Cliquer sur le bouton sauvegarder pour sauvegarder votre progression \n "
 			+ "- Cliquer sur le bouton reinitialiser pour réinitialiser la position du char d'assaut \n "
+			+ "- Survoler le bouton informations (troisième en haut à gauche) où les informations vont être affichées dans une fenêtre pop-up qui disparait quand l'utilisateur enlève la souris de l'icône d'information."
 			+ "- Vous pouvez bouger le char d'assaut à un autre endroit et cliquer sur sauvegarder. Quand vous allez charger la sauvegarde, le char devrait être au même endroit que vous l'avez sauvegardé \n "
 			+ "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n ";
 
 	/**
-	 * Création du panneau.
+	 * Création du paneau.
 	 */
 	public ZoneAnimationTank() {
 		etiquettesDonnesSciences();
@@ -125,6 +126,9 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		instProf();
 		sauv();
 		reini();
+		aide();
+		exProf();
+		prochImg();
 
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
@@ -132,7 +136,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
 
-	}// fin méthode
+	}// fin constructeur
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -169,45 +173,26 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
-		case KeyEvent.VK_RIGHT:
-			if ((x2 + deplacement) < xMaxSeparator) {
-				x1 += deplacement;
-				x2 += deplacement;
+			case KeyEvent.VK_RIGHT:
+				if ((x2 + deplacement) < xMaxSeparator) {
+					x1 += deplacement;
+					x2 += deplacement;
 
-				firePropertyChange("x1", null, x1);
-				firePropertyChange("x2", null, x2);
-			}
-			break;
-		case KeyEvent.VK_LEFT:
-			if ((x1 - deplacement) > 0) {
-				x1 -= deplacement;
-				x2 -= deplacement;
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
+				} // fin if
+				break;
+			case KeyEvent.VK_LEFT:
+				if ((x1 - deplacement) > 0) {
+					x1 -= deplacement;
+					x2 -= deplacement;
 
-				firePropertyChange("x1", null, x1);
-				firePropertyChange("x2", null, x2);
-			}
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
+				} // fin if
 
-			break;
-		}
-	}// fin méthode
-
-	/**
-	 * Retourne la valeur de x
-	 * 
-	 * @return
-	 */
-	public int getX() {
-		return x;
-	}// fin méthode
-
-	/**
-	 * Modifie la valeur de x
-	 * 
-	 * @param x La position du terrain en x
-	 */
-	public void setX(int x) {
-		this.x = x;
-		repaint();
+				break;
+		}// fin switch
 	}// fin méthode
 
 	/**
@@ -221,11 +206,12 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			calculerUneIterationPhysique(deltaT);
 
 			repaint();
+
 			try {
 				Thread.sleep(tempsDuSleep);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
-			}
+			} // fin try-catch
 		} // fin while
 		System.out.println("Le thread est mort...!");
 	}// fin méthode
@@ -259,7 +245,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		} else { // Pente negative ou nulle
 			theta = -SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
 			firePropertyChange("theta", null, theta);
-		}
+		} // fin if-else
 
 		xTank = x1 + (hauteurDuTank * Math.sin(theta)); // un peu de trigonométrie (hauteur)
 		yTank = y1 - (hauteurDuTank * Math.cos(theta)); // un peu de trigonométrie (hauteur)
@@ -338,7 +324,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
 							JOptionPane.INFORMATION_MESSAGE);
 					requestFocusInWindow();
-				}
+				} // fin if
 			}
 
 		});// fin listener
@@ -379,6 +365,65 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				y1 = Y1;
 				y2 = Y2;
 				theta = THETA_INI;
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu avec des instrucitons lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void aide() {
+		btnAide.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu avec des instrucitons lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void infoJoueur() {
+		// À compléter
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
+	 * sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void exProf() {
+		btnExProf.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour passer au prochaine image lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void prochImg() {
+		btnProchImg.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 
 				repaint();
 				requestFocusInWindow();

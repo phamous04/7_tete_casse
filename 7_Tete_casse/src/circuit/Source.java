@@ -2,7 +2,9 @@ package circuit;
 
 import java.awt.Graphics2D;
 
-public class Source extends Fil{
+import interfaces.Selectionnable;
+
+public class Source extends Fil implements Selectionnable {
 
 	/** */
 	private double x;
@@ -12,8 +14,6 @@ public class Source extends Fil{
 	private double largeur;
 	/** */
 	private double hauteur;
-	
-	
 
 	/**
 	 * @param x
@@ -32,17 +32,16 @@ public class Source extends Fil{
 
 		creerLaGeometrie();
 	}
-	
+
 	/**
 	 * 
 	 */
 	private void creerLaGeometrie() {
 
 	}
-	
+
 	@Override
 	public void dessiner(Graphics2D g2d) {
-		
 
 	}
 }

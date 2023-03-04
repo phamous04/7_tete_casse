@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 public class Circuit extends JPanel {
 
 	private Path2D.Double gridX, gridY;
-	
+
 	/** Valeur de default de x minimum */
 	private final double DEFAUT_X_MIN = -10;
 	/** Valeur de default de x maximum */
@@ -20,7 +20,7 @@ public class Circuit extends JPanel {
 	private final double DEFAUT_Y_MIN = -10;
 	/** Valeur de default de y maximum */
 	private final double DEFAUT_Y_MAX = 10;
-	
+
 	/** Valeur de xMin */
 	private double xMin = DEFAUT_X_MIN;
 	/** Valeur de xMax */
@@ -29,42 +29,38 @@ public class Circuit extends JPanel {
 	private double yMin = DEFAUT_Y_MIN;
 	/** Valeur de yMax */
 	private double yMax = DEFAUT_Y_MAX;
-	
+
 	/** Nombres de pixels par unite en x */
 	private double pixelsParUniteX;
 	/** Nombres de pixels par unite en y */
 	private double pixelsParUniteY;
-	
-	
-	
+
 	/**
 	 * Create the panel.
 	 */
 	public Circuit() {
 		setBackground(Color.white);
 	}
-	
-	
+
 	@Override
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
-		
+
 		AffineTransform mat = new AffineTransform();
 		pixelsParUniteX = getWidth() / (xMax - xMin);
 		pixelsParUniteY = getHeight() / (yMax - yMin);
-		
+
 		mat.scale(pixelsParUniteX, pixelsParUniteY);
 		mat.translate(-xMin, yMax);
 		mat.scale(1, -1);
-		
+
 		creerGrid();
 		g2d.setColor(Color.lightGray);
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
 	}
-	
-	
+
 	/**
 	 * Creation du Path2D formant la grille
 	 */
@@ -81,5 +77,4 @@ public class Circuit extends JPanel {
 		}
 	}
 
-	
 }
