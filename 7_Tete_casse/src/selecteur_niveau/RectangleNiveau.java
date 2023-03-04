@@ -7,7 +7,7 @@ import interfaces.Dessinable;
 import interfaces.Selectionnable;
 /**
  * 
- * @author I
+ * @author Ismaïl Boukari
  *
  */
 public class RectangleNiveau implements Dessinable, Selectionnable {

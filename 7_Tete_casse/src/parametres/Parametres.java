@@ -189,6 +189,7 @@ public class Parametres extends JPanel{
 				if (leClipMusique!=null) leClipMusique.close();
 				chargerMusique();
 				leClipMusique.start();
+				leClipMusique.loop(Clip.LOOP_CONTINUOUSLY);
 				if (leClipMusique!=null && !tglbtnMusiqueTest.isSelected()) leClipMusique.stop();
 
 			}
@@ -243,7 +244,6 @@ public class Parametres extends JPanel{
 			if (audioStr==null) {
 				pathDeFichierAmbient = getClass().getClassLoader().getResource(NOM_FICHIER_AMBIENT).getFile();
 				objetFichier = new File(pathDeFichierAmbient);
-				System.out.println("allo");
 			}
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
@@ -260,7 +260,7 @@ public class Parametres extends JPanel{
 			volume.setValue(20f* (float) Math.log10((float) volumeEntre0Et1));
 			
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
+			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_AMBIENT);
 			e.printStackTrace();
 			return;
 		}
@@ -293,7 +293,7 @@ public class Parametres extends JPanel{
 			volume.setValue(20f* (float) Math.log10((float) volumeEntre0Et1));
 			
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
+			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_PROJECTILE);
 			e.printStackTrace();
 			return;
 		}

@@ -7,48 +7,49 @@ import java.io.Serializable;
 import interfaces.Dessinable;
 
 /**
+ * La classe Tank représente un char d'assaut, qui peut être dessiné dans une
+ * interface graphique.
  * 
  * @author Michel Vuu
  *
  */
-public class Tank implements Dessinable,Serializable {
-	
-
+public class Tank implements Dessinable, Serializable {
+	/** Nombre de points de vie du char d'assaut */
 
 	private int pointDeVie;
-	/** */
+	/** Niveau de carburant que contient le char d'assaut */
 	private int carburant;
-	/** */
+	/** Nombre de points de bouclier du char d'assaut */
 	private int bouclier;
-	/** */
+	/** Nombre de projectiles que le char d'assaut possède */
 	private int nbProjectile;
-	/** */
+	/** Position en x du char d'assaut */
 	private double x;
-	/** */
+	/** Position en y du char d'assaut */
 	private double y;
-	/** */
+	/** Largeur du char d'assaut */
 	private double largeur;
-	/** */
+	/** Longueur du char d'assaut */
 	private double hauteur;
-
-	/** */
+	/** Initiation du char d'assaut */
 	private Rectangle2D.Double tank = null;
-	/** */
+	/** Facteur de mise à l'échelle utilisé lors du dessin du char d'assaut. */
 	private double pixelsParMetre = 1;
-	/** */
+	/** L'angle de rotation lié au déplacement du char d'assaut */
 	private double theta = 0;
 
 	/**
+	 * Crée un tank
 	 * 
-	 * @param x
-	 * @param y
-	 * @param largeur
-	 * @param hauteur
-	 * @param pointDeVie
-	 * @param carburant
-	 * @param bouclier
-	 * @param nbProjectile
-	 * @param pixelsParMetre
+	 * @param x              Position en x du char d'assaut
+	 * @param y              Position en y du char d'assaut
+	 * @param largeur        Largeur du char d'assaut
+	 * @param hauteur        Hauteur du char d'assaut
+	 * @param pointDeVie     Nombre de points de vie que le char d'assaut possède
+	 * @param carburant      Niveau de carburant que le char d'assaut possède
+	 * @param bouclier       Bouclier que le char d'assaut possède
+	 * @param nbProjectile   Nombre de projectiles que le char d'assaut possède
+	 * @param pixelsParMetre Facteur de mise à l'échelle
 	 */
 	public Tank(double x, double y, double largeur, double hauteur, int pointDeVie, int carburant, int bouclier,
 			int nbProjectile, double pixelsParMetre) {
@@ -61,18 +62,21 @@ public class Tank implements Dessinable,Serializable {
 		this.bouclier = bouclier;
 		this.nbProjectile = nbProjectile;
 		creerLaGeometrie();
-	}
+	}//fin constructeur
 
 	/**
-	 * 
+	 * Permet de créer le char d'assaut qui sera affiché
 	 */
 	private void creerLaGeometrie() {
 		tank = new Rectangle2D.Double(x, y, largeur, hauteur);
 
-	}
+	}//fin méthode
 
 	/**
-	 * 
+	 * Permet de dessiner le char d'assaut, sur le contexte graphique passe en
+	 * parametre.
+	 *
+	 * @param g2d Le contexte graphique
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
@@ -80,162 +84,190 @@ public class Tank implements Dessinable,Serializable {
 		g2dCopie.rotate(theta, x, y);
 		g2dCopie.fill(tank);
 
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie l'angle de rotation que fait le char d'assaut quand il se déplace sur
+	 * le terrain courbé
 	 * 
-	 * @param theta
+	 * @param theta L'angle de rotation lié au déplacement du char d'assaut
 	 */
 	public void setAngleOfRotation(double theta) {
 		this.theta = theta;
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne le nombre de points de vie que le char d'assaut possède
 	 * 
-	 * @return
+	 * @return Nombre de points de vie du char d'assaut
 	 */
 	public int getPointDeVie() {
 		return pointDeVie;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie le nombre de points de vie que le char d'assaut possède
 	 * 
-	 * @param pointDeVie
+	 * @param pointDeVie Nombre de points de vie du char d'assaut
 	 */
 	public void setPointDeVie(int pointDeVie) {
 		this.pointDeVie = pointDeVie;
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne la valeur du niveau de carburant qui est contenu dans le char
+	 * d'assaut
 	 * 
-	 * @return
+	 * @return Niveau de carburant que contient le char d'assaut
 	 */
 	public int getCarburant() {
 		return carburant;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie la valeur du niveau de carburant qui est contenu dans le char
+	 * d'assaut
 	 * 
-	 * @param carburant
+	 * @param carburant Niveau de carburant que contient le char d'assaut
 	 */
 	public void setCarburant(int carburant) {
 		this.carburant = carburant;
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne la valeur du nombre de points de bouclier que le char d'assaut
+	 * possède
 	 * 
-	 * @return
+	 * @return Nombre de points de bouclier que le char d'assaut possède
 	 */
 	public int getBouclier() {
 		return bouclier;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie la valeur du nombre de points de bouclier que le char d'assaut
+	 * possède
 	 * 
-	 * @param bouclier
+	 * @param bouclier Nombre de points de bouclier que le char d'assaut possède
 	 */
 	public void setBouclier(int bouclier) {
 		this.bouclier = bouclier;
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne la valeur du nombre de projectiles que le char d'assaut possède
 	 * 
-	 * @return
+	 * @return Le nombre de projectiles que le char d'assaut possède
 	 */
 	public int getNbProjectile() {
 		return nbProjectile;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie la valeur du nombre de projectiles que le char d'assaut possède
 	 * 
-	 * @param nbProjectile
+	 * @param nbProjectile Nombre de projectiles que le char d'assaut possède
 	 */
 	public void setNbProjectile(int nbProjectile) {
 		this.nbProjectile = nbProjectile;
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne la valeur de la position en x du char d'assaut
 	 * 
-	 * @return
+	 * @return La position en x du char d'assaut
 	 */
 	public double getX() {
 		return x;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie la valeur de la position en x et recréer le char d'assaut avec la
+	 * nouvelle position en x
 	 * 
-	 * @param x
+	 * @param x La position en x du char d'assaut
 	 */
 	public void setX(double x) {
 		this.x = x;
 		creerLaGeometrie();
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne la valeur de la position en y du char d'assaut
 	 * 
-	 * @return
+	 * @return La position en y du char d'assaut
 	 */
 	public double getY() {
 		return y;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie la valeur de la position en y et recréer le char d'assaut avec la
+	 * nouvelle position en y
 	 * 
 	 * @param y
 	 */
 	public void setY(double y) {
 		this.y = y;
 		creerLaGeometrie();
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne la largeur du char d'assaut
 	 * 
-	 * @return
+	 * @return La largeur du char d'assaut
 	 */
 	public double getLargeur() {
 		return largeur;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie la valeur de la largeur du char d'assaut et recréer le char d'assaut
+	 * avec la nouvelle largeur
 	 * 
-	 * @param largeur
+	 * @param largeur La largeur du char d'assaut
 	 */
 	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 		creerLaGeometrie();
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne la hauteur du char d'assaut
 	 * 
-	 * @return
+	 * @return La hauteur du char d'assaut
 	 */
 	public double getHauteur() {
 		return hauteur;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie la valeur de la hauteur du char d'assaut et recréer le char d'assaut
+	 * avec la nouvelle hauteur
 	 * 
-	 * @param hauteur
+	 * @param hauteur La hauteur du char d'assaut
 	 */
 	public void setHauteur(double hauteur) {
 		this.hauteur = hauteur;
 		creerLaGeometrie();
-	}
+	}//fin méthode
 
 	/**
+	 * Retourne la valeur de pixelsParMetre
 	 * 
-	 * @return
+	 * @return Facteur de mise à l'échelle.
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}
+	}//fin méthode
 
 	/**
+	 * Modifie la valeur du pixelsParMetre
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Facteur de mise à l'échelle.
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}
+	}//fin méthode
 
-}
+}//fin classe

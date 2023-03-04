@@ -4,19 +4,20 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import javax.swing.JPanel;
-
-import menus.InterfaceTank;
-import moteurPhysique.SVector3d;
-
+import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+
 import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
-import javax.swing.SwingConstants;
+import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
+
+import GestionDesFichiers.GestionnaireDesFichiers;
+import javafx.event.ActionEvent;
+import menus.InterfaceTank;
+import moteurPhysique.SVector3d;
+import javax.swing.SwingConstants;
 
 
 /**
@@ -28,25 +29,43 @@ import javax.swing.JTextArea;
  *
  */
 public class ZoneAnimationTank extends InterfaceTank implements Runnable {
-	/** Création du char d'assaut */
+	/** Étiquette pour la position en x du char d'assaut */
+	private JLabel lblXTank;
+	/** Étiquette pour la position en y du char d'assaut */
+	private JLabel lblYTank;
+	/** Étiquette pour la position en x du premier coin du char d'assaut */
+	private JLabel lblX1;
+	/** Étiquette pour la position en x du deuxième coin du char d'assaut */
+	private JLabel lblX2;
+	/** Étiquette pour la position en y du premier coin du char d'assaut */
+	private JLabel lblY1;
+	/** Étiquette pour la position en y du deuxième coin du char d'assaut */
+	private JLabel lblY2;
+	/** Étiquette pour l'angle de rotation lié au déplacement du char d'assaut */
+	private JLabel lblTheta;
+	/** Version de séralisation de la classe */
+	private static final long serialVersionUID = 100L;
+	/** Numéro du niveau. */
+	private static final int niveau = 4;
+	/** Création du char d'assaut. */
 	private Tank char_assaut;
-	/** Nombre de segments pour le terrain courbé */
+	/** Nombre de segments pour le terrain courbé. */
 	private int nbSegmentsPourApproximer = 300;
-	/** Position en x du terrain */
+	/** Position en x du terrain. */
 	private int x = 1;
-	/** Incrémentation pour le déplacement du char d'assaut */
+	/** Incrémentation pour le déplacement du char d'assaut. */
 	private int deplacement = 5;
-	/** Création du terrain */
+	/** Création du terrain. */
 	private Terrain terrain;
-	/** */
+	/** Le temps total écoulé. */
 	private double tempsTotalEcoule = 0;
 	/** Temps de repos de l'animation */
 	private int tempsDuSleep = 10;
 	/** Indique si l'animation est en cours d'exécution. */
 	private boolean enCoursDAnimation = false;
-	/** */
+	/** L'intervalle de temps */
 	private double deltaT = 0.015;
-	/** */
+	/** Indique si c'est la première fois que l'animation est exécutée. */
 	private boolean premiereFois = true;
 	/** Largeur du composant en mètres */
 	private double largeurDuComposantEnMetres = 200;
@@ -54,24 +73,25 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double pixelsParMetre;
 	/** Hauteur du composant en mètres */
 	private double hauteurDuComposantEnMetres;
-	/** Position du char d'assaut en x */
-	private double xTank = 1;
-	/** Position du char d'assaut en y */
-	private double yTank = (hauteurDuComposantEnMetres * 6) - 10;
 	/** Hauteur du char d'assaut */
 	private final double hauteurDuTank = 20;
 	/** Largeur du char d'assaut */
 	private final double largeurDuTank = 40;
-	/** */
+	/** Position du char d'assaut en x */
+	private double xTank = 1;
+	/** Position du char d'assaut en y */
+	private double yTank = (hauteurDuComposantEnMetres * 6) - 10;
+	/** La position en x du premier coin du char d'assaut. */
 	private double x1 = 1;
-	/** */
+	/** La position en x du deuxième coin du char d'assaut. */
 	private double x2 = 1 + 40;
-	/** */
+	/** La position en y du premier coin du char d'assaut. */
 	private double y1 = 1;
-	/** */
+	/** La position en y du deuxième coin du char d'assaut. */
 	private double y2 = 1 + 40;
-	/** Angle relié au déplacement du char d'assaut*/
+	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta = 0;
+
 
 	/** */
 
@@ -86,44 +106,85 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private SVector3d vitesse = new SVector3d(0,0,0);
 	private SVector3d acceleration = new SVector3d(0,0,0);
 	private SVector3d sommeDesForces = new SVector3d (0,accelG * masse,0);
+
+	/** Position du char d'assaut en x initial */
+	private final double POSITION_INI_TANK_X = 1;
+	/** Position du char d'assaut en y initial */
+	private final double POSITION_INI_TANK_Y = (hauteurDuComposantEnMetres * 6) - 10;
+	/** Position en x du premier coin du char d'assaut */
+	private final double X1 = 1;
+	/** Position en x du deuxième coin du char d'assaut */
+	private final double X2 = 1 + 40;
+	/** Position en y du premier coin du char d'assaut */
+	private final double Y1 = 1;
+	/** Position en y du deuxième coin du char d'assaut */
+	private final double Y2 = 1 + 40;
+	/** Angle relié au déplacement du char d'assaut initial */
+	private final double THETA_INI = 0;
+	/** Gestionnaire des fichiers. */
+	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(this);
+	/** La position maximale en x du séparateur. */
+
 	private double xMaxSeparator = 1125;
+
 	private double tempsTotal=0;
-	private JButton btnTire;
 	private JTextArea textAreaPositionBoulet;
 	private JTextArea textAreaVitesseBoulet;
 
+	/** Les instructions lié à la touche "p" du clavier */
+	private String instructions = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
+			+ "- Cliquer sur le bouton retour (première flèche en haut à gauche) pour revenir au menu principal \n "
+			+ "- Cliquer sur le bouton sauvegarder pour sauvegarder votre progression \n "
+			+ "- Cliquer sur le bouton reinitialiser pour réinitialiser la position du char d'assaut \n "
+			+ "- Survoler le bouton informations (troisième en haut à gauche) où les informations vont être affichées dans une fenêtre pop-up qui disparait quand l'utilisateur enlève la souris de l'icône d'information."
+			+ "- Vous pouvez bouger le char d'assaut à un autre endroit et cliquer sur sauvegarder. Quand vous allez charger la sauvegarde, le char devrait être au même endroit que vous l'avez sauvegardé \n "
+			+ "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n ";
+
+
 	/**
-	 * Création du panneau.
+	 * Création du paneau.
 	 */
 	public ZoneAnimationTank() {
-		addKeyListener(new KeyAdapter() {
-			@Override
-			public void keyPressed(KeyEvent e) {
-				deplacementChar(e);
-				repaint();
-			}
+		etiquettesDonnesSciences();
 
-		});
+		instProf();
+		sauv();
+		reini();
+		aide();
+		exProf();
+		prochImg();
+
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
 		
-		btnTire = new JButton("TIREZ!!!");
-		btnTire.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				etatTire=true;
-				demarrer();
-			}
-		});
-		btnTire.setBounds(928, 582, 152, 105);
-		add(btnTire);
-		
 		textAreaPositionBoulet = new JTextArea();
-		textAreaPositionBoulet.setBounds(1136, 34, 121, 68);
+		textAreaPositionBoulet.setBounds(1136, 348, 121, 69);
 		add(textAreaPositionBoulet);
 		
 		textAreaVitesseBoulet = new JTextArea();
-		textAreaVitesseBoulet.setBounds(1136, 115, 121, 68);
+		textAreaVitesseBoulet.setBounds(1136, 430, 121, 69);
 		add(textAreaVitesseBoulet);
+		
+		JButton btnTire = new JButton("TIRE!!!");
+		btnTire.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent e) {
+				etatTire=true;
+				demarrer();
+				System.out.println("allo");
+			}
+		});
+		btnTire.setEnabled(true);
+		btnTire.setBounds(939, 618, 97, 25);
+		add(btnTire);
+		
+		JButton btnArret = new JButton("Arret");
+		btnArret.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent e) {
+				arreter();
+			}
+		});
+		btnArret.setBounds(791, 618, 121, 25);
+		add(btnArret);
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
@@ -131,7 +192,8 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		vitesse=new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit),0);
 		bouletCanonNormal= new BouletCanonNormal(posTank,vitesse,acceleration,sommeDesForces
 				,masse,deltaT,diametre,angle,vitesseInit);
-	}
+	}// fin constructeur
+
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -155,8 +217,12 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
+
 		bouletCanonNormal.dessiner(g2d);
-	}
+		actuEtiquettes();
+
+	}// fin méthode
+
 
 	/**
 	 * Méthode pour gérer les déplacements du char en réponse aux touches de clavier
@@ -172,20 +238,26 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				if ((x2 + deplacement) < xMaxSeparator) {
 					x1 += deplacement;
 					x2 += deplacement;
-				}
+
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
+				} // fin if
 				break;
 			case KeyEvent.VK_LEFT:
 				if ((x1 - deplacement) > 0) {
 					x1 -= deplacement;
 					x2 -= deplacement;
-				}
+
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
+				} // fin if
 
 				break;
-		}
-	}
-
+		}// fin switch
+	}// fin méthode
 
 	/**
+<<<<<<< HEAD
 	* Retourne la valeur de x
 	* @return 
 	*/
@@ -204,6 +276,9 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	/**	
 	 * Méthode qui effectue l'animation du projectile 
+
+	 * 
+	
 	 */
 	//Jason Yin
 	@Override
@@ -214,14 +289,15 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			textAreaPositionBoulet.setText("postion boulet: "+ "\n"+bouletCanonNormal.getPosition().toString());
 			textAreaVitesseBoulet.setText("vitesse boulet"+ "\n"+ bouletCanonNormal.getVitesse().toString());
 			repaint();
+
 			try {
 				Thread.sleep(tempsDuSleep);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
-			}
+			} // fin try-catch
 		} // fin while
 		System.out.println("Le thread est mort...!");
-	}
+	}// fin méthode
 
 	/**
 	 * Demarre le thread s'il n'est pas deja demarre
@@ -239,13 +315,22 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/**
 	 * Calcul des nouvelles positions pour tous les objets de la scène
 	 * 
-	 * @param deltaT
+	 * @param deltaT L'intervalle de temps
 	 */
 	//Jason Yin
 	private void calculerUneIterationPhysique(double deltaT) {
 		tempsTotal+=deltaT;
 		bouletCanonNormal.avancerUnPas(deltaT);
-	}
+	}// fin méthode
+	
+	/**
+	 * Demande l'arret du thread (prochain tour de boucle)
+	 */
+	//Caroline Houle
+	public void arreter() {
+		enCoursDAnimation = false;
+	}//fin methode
+
 	/**
 	 * Ajuste la position du tank pour que ce dernier soit collé sur la courbe
 	 */
@@ -254,16 +339,25 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		y1 = terrain.evalFonction(x1);
 		y2 = terrain.evalFonction(x2);
 
+		firePropertyChange("y1", null, y1);
+		firePropertyChange("y2", null, y2);
+
 		SVector3d p1p2 = new SVector3d(x2 - x1, y2 - y1, 0).normalize(); // Vecteur unitaire du point (x1,y1) au point
 																			// (x2,y2)
 		if (p1p2.getY() > 0) { // Pente positive
 			theta = SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
+
+			firePropertyChange("theta", null, theta);
 		} else { // Pente negative ou nulle
 			theta = -SVector3d.angleBetween(new SVector3d(1, 0, 0), p1p2);
-		}
+			firePropertyChange("theta", null, theta);
+		} // fin if-else
 
 		xTank = x1 + (hauteurDuTank * Math.sin(theta)); // un peu de trigonométrie (hauteur)
 		yTank = y1 - (hauteurDuTank * Math.cos(theta)); // un peu de trigonométrie (hauteur)
+
+		firePropertyChange("xTank", null, xTank);
+		firePropertyChange("yTank", null, yTank);
 		char_assaut.setAngleOfRotation(theta);
 		char_assaut.setX(xTank);
 		char_assaut.setY(yTank);
@@ -274,68 +368,319 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		textAreaVitesseBoulet.setText("vitesse boulet"+ "\n"+ bouletCanonNormal.getVitesse().toString());
 
 		}
-	}
+	}// fin méthode
 
-	public Tank getChar_assaut() {
-		return char_assaut;
-	}
 
-	public void setChar_assaut(Tank char_assaut) {
-		this.char_assaut = char_assaut;
-		repaint();
-	}
+	/**
+	 * Méthode pour instancier les étiquettes de données scientifiques
+	 */
 
+	// Par Liangchen Liu
+	private void etiquettesDonnesSciences() {
+		lblXTank = new JLabel("New label");
+		lblXTank.setBounds(1163, 46, 100, 13);
+		add(lblXTank);
+
+		lblYTank = new JLabel("New label");
+		lblYTank.setBounds(1163, 81, 100, 13);
+		add(lblYTank);
+
+		lblX1 = new JLabel("New label");
+		lblX1.setBounds(1163, 121, 100, 13);
+		add(lblX1);
+
+		lblX2 = new JLabel("New label");
+		lblX2.setBounds(1163, 169, 100, 13);
+		add(lblX2);
+
+		lblY1 = new JLabel("New label");
+		lblY1.setBounds(1163, 218, 100, 13);
+		add(lblY1);
+
+		lblY2 = new JLabel("New label");
+		lblY2.setBounds(1163, 259, 100, 13);
+		add(lblY2);
+
+		lblTheta = new JLabel("New label");
+		lblTheta.setBounds(1163, 300, 100, 13);
+		add(lblTheta);
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour mettre à jour les étiquettes de données scientifiques
+	 */
+	// Par Liangchen Liu
+	private void actuEtiquettes() {
+		lblXTank.setText(String.format("xTank = %.2f", xTank));
+		lblYTank.setText(String.format("yTank =  %.2f", yTank));
+		lblX1.setText(String.format("x1 = %.2f", x1));
+		lblX2.setText(String.format("x2 = %.2f", x2));
+		lblY1.setText(String.format("y1 = %.2f", y1));
+		lblY2.setText(String.format("y2 = %.2f", y2));
+		lblTheta.setText(String.format("theta = %.2f", theta));
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire apparaitre les instructions pour le professeur
+	 */
+	// Par Liangchen Liu
+	private void instProf() {
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				deplacementChar(e);
+				repaint();
+
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+							JOptionPane.INFORMATION_MESSAGE);
+					requestFocusInWindow();
+				} // fin if
+			}
+
+		});// fin listener
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void sauv() {
+		btnSauvegarder.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				gestionFichier.setNiveauSauvegarde(niveau);
+				gestionFichier.sauvegarder();
+
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void reini() {
+		btnReinitialiser.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				xTank = POSITION_INI_TANK_X;
+				yTank = POSITION_INI_TANK_Y;
+				x1 = X1;
+				x2 = X2;
+				y1 = Y1;
+				y2 = Y2;
+				theta = THETA_INI;
+				etatTire=false;
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu avec des instrucitons lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void aide() {
+		btnAide.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu avec des instrucitons lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void infoJoueur() {
+		// À compléter
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
+	 * sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void exProf() {
+		btnExProf.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour passer au prochaine image lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void prochImg() {
+		btnProchImg.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Retourne la valeur de la position en x du premier coin du char d'assaut
+	 * 
+	 * @return La position en x du premier coin du char d'assaut
+	 */
 	public double getX1() {
 		return x1;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en x du premier coin du char d'assaut et
+	 * redessine le char d'assaut avec la nouvelle position en x du premier coin
+	 * 
+	 * @param x2 La position en x du premier coin du char d'assaut
+	 */
 	public void setX1(double x1) {
 		this.x1 = x1;
 		repaint();
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la valeur de la position en x du deuxième coin du char d'assaut
+	 * 
+	 * @return La position en x du deuxième coin du char d'assaut
+	 */
 	public double getX2() {
 		return x2;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en x du deuxième coin du char d'assaut et
+	 * redessine le char d'assaut avec la nouvelle position en x du deuxième coin
+	 * 
+	 * @param x2 La position en x du deuxième coin du char d'assaut
+	 */
 	public void setX2(double x2) {
 		this.x2 = x2;
 		repaint();
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la valeur de la position en y du premier coin du char d'assaut
+	 * 
+	 * @return La position en y du premier coin du char d'assaut
+	 */
 	public double getY1() {
 		return y1;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en y du premier coin du char d'assaut et
+	 * redessine le char d'assaut avec la nouvelle position en y du premier coin
+	 * 
+	 * @param y1 La position en y du premier coin du char d'assaut
+	 */
 	public void setY1(double y1) {
 		this.y1 = y1;
 		repaint();
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la valeur de la position en y du deuxième coin du char d'assaut
+	 * 
+	 * @return La position en y du deuxième coin du char d'assaut
+	 */
 	public double getY2() {
 		return y2;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en y du deuxième coin du char d'assaut et
+	 * redessine le char d'assaut avec la nouvelle position en y du deuxième coin
+	 * 
+	 * @param y2 La position en y du deuxième coin du char d'assaut
+	 */
 	public void setY2(double y2) {
 		this.y2 = y2;
 		repaint();
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la valeur de la position en x du char d'assaut
+	 * 
+	 * @return La position en x du char d'assaut
+	 */
 	public double getXTank() {
 		return xTank;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en x du char d'assaut et redessine le char
+	 * d'assaut avec la nouvelle position en x
+	 * 
+	 * @param xTank La position en x du char d'assaut
+	 */
 	public void setXTank(double xTank) {
 		this.xTank = xTank;
 		repaint();
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la valeur de la position en y du char d'assaut
+	 * 
+	 * @return La position en y du char d'assaut
+	 */
 	public double getYTank() {
 		return yTank;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en y du char d'assaut et redessine le char
+	 * d'assaut avec la nouvelle position en y
+	 * 
+	 * @param yTank La position en y du char d'assaut
+	 */
 	public void setYTank(double yTank) {
 		this.yTank = yTank;
 		repaint();
-	}
-}
+	}// fin méthode
+
+	/**
+	 * Retourne la valeur de l'angle de rotation lié au déplacement du char d'assaut
+	 * 
+	 * @return L'angle de rotation lié au déplacement du char d'assaut
+	 */
+	public double getTheta() {
+		return theta;
+	}// fin méthode
+
+	/**
+	 * Modifie la valeur de l'angle de rotation lié au déplacement du char d'assaut
+	 * 
+	 * @param theta L'angle de rotation lié au déplacement du char d'assaut
+	 */
+	public void setTheta(double theta) {
+		this.theta = theta;
+	}// fin méthode
+}// fin classe
