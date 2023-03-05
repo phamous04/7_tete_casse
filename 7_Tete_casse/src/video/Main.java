@@ -11,7 +11,7 @@ import javafx.scene.layout.BorderPane;
  * Classe Main qui étend la classe Application de JavaFX pour lancer
  * l'application.
  * 
- * @author phtin
+ * @author Tin Pham
  *
  */
 public class Main extends Application {

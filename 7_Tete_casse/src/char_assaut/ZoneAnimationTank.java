@@ -14,7 +14,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
 
 import GestionDesFichiers.GestionnaireDesFichiers;
-import javafx.event.ActionEvent;
 import menus.InterfaceTank;
 import moteurPhysique.SVector3d;
 import javax.swing.SwingConstants;
@@ -95,7 +94,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	/** */
 
-	private BouletCanonNormal bouletCanonNormal;
+	private transient BouletCanonNormal bouletCanonNormal;
 	private boolean etatTire = false;
 	private double accelG= 9.80665;
 	private float masse = 100;
@@ -261,7 +260,10 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}// fin méthode
 
 	/**
+<<<<<<< HEAD
 
+=======
+>>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	* Retourne la valeur de x
 	* @return 
 	*/
@@ -548,6 +550,15 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		});// fin listener
 
 	}// fin méthode
+
+	public BouletCanonNormal getBouletCanonNormal() {
+		return bouletCanonNormal;
+	}
+
+
+	public void setBouletCanonNormal(BouletCanonNormal bouletCanonNormal) {
+		this.bouletCanonNormal = bouletCanonNormal;
+	}
 
 	/**
 	 * Retourne la valeur de la position en x du premier coin du char d'assaut

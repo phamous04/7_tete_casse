@@ -39,7 +39,7 @@ public class Jeu_Circuit extends JFrame {
 		contentPane.setLayout(null);
 		
 		Circuit circuit = new Circuit();
-		circuit.setBounds(10, 11, 882, 471);
+		circuit.setBounds(10, 11, 600, 600);
 		contentPane.add(circuit);
 	}
 }

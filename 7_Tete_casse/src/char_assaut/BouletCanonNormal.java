@@ -7,17 +7,19 @@ import java.awt.geom.Ellipse2D;
 import interfaces.Dessinable;
 import moteurPhysique.*;
 
+
 /**
  * Classe qui crée un objet de type boulet de canon normal
  * @author Jason Yin
  *
  */
-public class BouletCanonNormal  extends BouletDeCanon implements Dessinable{
 
-	private double diametre = 1; 
+public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
+
+	private double diametre = 1;
 	private Ellipse2D.Double boulet;
 	private double angle;
-	private double pixelsParMetre =1;
+	private double pixelsParMetre = 1;
 	private double vitesseInit;
 
 	/**
@@ -35,9 +37,9 @@ public class BouletCanonNormal  extends BouletDeCanon implements Dessinable{
 	public BouletCanonNormal(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
 			float masse, double dt, double diametre, double angle, double vitesseInit) {
 		super(position, vitesse, acceleration, sommeDesForce, masse, dt);
-		this.diametre=diametre;
-		this.angle= angle;
-		this.vitesseInit=vitesseInit;
+		this.diametre = diametre;
+		this.angle = angle;
+		this.vitesseInit = vitesseInit;
 		creerLaGeometrie();
 
 	}//fin du constructeur
@@ -45,6 +47,7 @@ public class BouletCanonNormal  extends BouletDeCanon implements Dessinable{
 	/**
 	 * Crée la géométrie du boulet de canon
 	 */
+
 	private void creerLaGeometrie() {
 		boulet = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
 	}//fin de méthode
@@ -60,6 +63,7 @@ public class BouletCanonNormal  extends BouletDeCanon implements Dessinable{
 		g2dPrive.fill(boulet);		
 	}//fin de méthode
 
+
 	/**
 	 * Calcule la nouvelle vitesse et la nouvelle position de la balle apres
 	 * cet nouvel intervalle de temps.
@@ -67,37 +71,47 @@ public class BouletCanonNormal  extends BouletDeCanon implements Dessinable{
 	 */
 	public void avancerUnPas(double deltaT) {
 		this.step();
-		creerLaGeometrie() ;
+		creerLaGeometrie();
 	}
+	
 	public SVector3d getPosition() {
 		return position;
 	}
+
 	public void setPosition(SVector3d position) {
 		this.position = position;
-		creerLaGeometrie() ;
+		creerLaGeometrie();
 	}
+
 	public SVector3d getVitesse() {
 		return vitesse;
 	}
+
 	public void setVitesse(SVector3d vitesse) {
 		this.vitesse = vitesse;
-		creerLaGeometrie() ;
+		creerLaGeometrie();
 	}
+
 	public SVector3d getAcceleration() {
 		return acceleration;
 	}
+
 	public void setAcceleration(SVector3d acceleration) {
 		this.acceleration = acceleration;
 	}
+
 	public SVector3d getSommeDesForces() {
 		return sommeDesForces;
 	}
+
 	public void setSommeDesForces(SVector3d sommeDesForce) {
 		this.sommeDesForces = sommeDesForce;
 	}
+
 	public float getMasse() {
 		return masse;
 	}
+
 	public void setMasse(float masse) {
 		this.masse = masse;
 	}

@@ -19,7 +19,7 @@ import javafx.util.Duration;
  * La classe "Controller" implémente l'interface Initializable pour contrôler
  * l'affichage et la lecture des vidéos.
  * 
- * @author phtin
+ * @author Tin Pham
  *
  */
 public class Controller implements Initializable {
