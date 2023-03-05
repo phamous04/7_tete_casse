@@ -16,17 +16,15 @@ import outils.OutilsImage;
  */
 public class Ampoule extends Fil implements Dessinable, Serializable {
 
-	/**  */
-	private static final long serialVersionUID = 1L;
-	/** */
+	/** La coordonnée x du coin supérieur gauche de l'ampoule */
 	private int x;
-	/** */
+	/** La coordonnée y du coin supérieur gauche de l'ampoule */
 	private int y;
-	/** */
+	/** La largeur de l'ampoule */
 	private int largeur;
-	/** */
+	/** La hauteur de l'ampoule */
 	private int hauteur;
-	/** */
+	/** L'image de l'ampoule */
 	private Image ampoule = null;
 
 	/**

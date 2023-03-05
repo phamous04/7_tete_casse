@@ -76,6 +76,11 @@ public class Circuit extends JPanel {
 		source = new Source(200, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
 	}
 
+	/**
+	 * On redéfinit la methode de dessin
+	 * 
+	 * @param g Le contexte graphique
+	 */
 	@Override
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -104,15 +109,15 @@ public class Circuit extends JPanel {
 	 */
 	private void creerGrid() {
 		gridX = new Path2D.Double();
-		for (int k = (int) xMin; k < (int) xMax; k++) {
+		for (int k = (int) xMin; k < (int) xMax; k++) { 
 			gridX.moveTo(k, yMin);
 			gridX.lineTo(k, yMax);
-		}
+		}// fin pour
 		gridY = new Path2D.Double();
 		for (int k = (int) yMin; k < (int) yMax; k++) {
 			gridY.moveTo(xMin, k);
 			gridY.lineTo(xMax, k);
-		}
+		}// fin pour
 	}
 
 }
