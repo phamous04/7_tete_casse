@@ -47,13 +47,12 @@ public class TestMoteurPhysiqueMecanique{
 			tempsTotal += deltaT;
 			
 			System.out.println("\nTour= " + j + " au temps " + tempsTotal + " ms");
-			
 			projectile.step();
 			
-			System.out.println("   somme des forces= \t" + fTotale);
-			System.out.println("   acceleration= \t" + projectile.getAcceleration());
-			System.out.println("   vitesse= " + "\t\t" + projectile.getVitesse());
-			System.out.println("   position= " + "\t\t" + projectile.getPosition());
+			System.out.println("   somme des forces= \t\t" + fTotale);
+			System.out.println("   acceleration= \t\t" + projectile.getAcceleration());
+			System.out.println("   vitesse= " + "\t\t\t" + projectile.getVitesse());
+			System.out.println("   position= " + "" + projectile.getPosition());
 
 		}//fin boucle de test
 	}

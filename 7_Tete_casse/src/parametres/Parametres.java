@@ -48,7 +48,9 @@ public class Parametres extends JPanel{
 	private final String NOM_FICHIER_MUSIQUE = "musique.wav"; 
 	private final String NOM_FICHIER_AMBIENT = "ambient.wav";
 	private final String NOM_FICHIER_PROJECTILE = "projectile.wav";
-	private AudioInputStream audioStr;
+	private AudioInputStream audioStrMus;
+	private AudioInputStream audioStrAmb;
+	private AudioInputStream audioStrPro;
 	private	String pathDeFichierMusique=null;
 	private	String pathDeFichierAmbient=null;
 	private	String pathDeFichierProjectile=null;
@@ -189,7 +191,6 @@ public class Parametres extends JPanel{
 				if (leClipMusique!=null) leClipMusique.close();
 				chargerMusique();
 				leClipMusique.start();
-				leClipMusique.loop(Clip.LOOP_CONTINUOUSLY);
 				if (leClipMusique!=null && !tglbtnMusiqueTest.isSelected()) leClipMusique.stop();
 
 			}
@@ -206,7 +207,7 @@ public class Parametres extends JPanel{
 
 		try {
 			//si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque (consomme du temps)
-			if (audioStr==null) {
+			if (audioStrMus==null) {
 				pathDeFichierMusique = getClass().getClassLoader().getResource(NOM_FICHIER_MUSIQUE).getFile();
 				objetFichier = new File(pathDeFichierMusique);
 			}
@@ -216,9 +217,9 @@ public class Parametres extends JPanel{
 			return;
 		}
 		try {
-			audioStr = AudioSystem.getAudioInputStream(objetFichier);
+			audioStrMus = AudioSystem.getAudioInputStream(objetFichier);
 			leClipMusique = AudioSystem.getClip();
-			leClipMusique.open(audioStr);
+			leClipMusique.open(audioStrMus);
 			
 			//ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
 			FloatControl volume = (FloatControl) leClipMusique.getControl(FloatControl.Type.MASTER_GAIN);
@@ -240,7 +241,7 @@ public class Parametres extends JPanel{
 
 		try {
 			//si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque (consomme du temps)
-			if (audioStr==null) {
+			if (audioStrAmb==null) {
 				pathDeFichierAmbient = getClass().getClassLoader().getResource(NOM_FICHIER_AMBIENT).getFile();
 				objetFichier = new File(pathDeFichierAmbient);
 			}
@@ -250,9 +251,9 @@ public class Parametres extends JPanel{
 			return;
 		}
 		try {
-			audioStr = AudioSystem.getAudioInputStream(objetFichier);
+			audioStrAmb = AudioSystem.getAudioInputStream(objetFichier);
 			leClipAmbient = AudioSystem.getClip();
-			leClipAmbient.open(audioStr);
+			leClipAmbient.open(audioStrAmb);
 			
 			//ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
 			FloatControl volume = (FloatControl) leClipAmbient.getControl(FloatControl.Type.MASTER_GAIN);
@@ -272,10 +273,10 @@ public class Parametres extends JPanel{
 
 		try {
 			//si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque (consomme du temps)
-			if (audioStr==null) {
+			if (audioStrPro==null) {
 				pathDeFichierProjectile = getClass().getClassLoader().getResource(NOM_FICHIER_PROJECTILE).getFile();
 				objetFichier = new File(pathDeFichierProjectile);
-				System.out.println("allo");
+				
 			}
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
@@ -283,9 +284,9 @@ public class Parametres extends JPanel{
 			return;
 		}
 		try {
-			audioStr = AudioSystem.getAudioInputStream(objetFichier);
+			audioStrPro = AudioSystem.getAudioInputStream(objetFichier);
 			leClipProjectile = AudioSystem.getClip();
-			leClipProjectile.open(audioStr);
+			leClipProjectile.open(audioStrPro);
 			
 			//ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
 			FloatControl volume = (FloatControl) leClipProjectile.getControl(FloatControl.Type.MASTER_GAIN);
