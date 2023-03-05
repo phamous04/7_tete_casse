@@ -11,10 +11,25 @@ package moteurPhysique;
  */
 public abstract class ObjectProperties {
 
+	/**
+	 * Vitesse de l'objet.
+	 */
 	protected SVector3d vitesse;
+	/**
+	 *  Acceleration de l'objet.
+	 */
 	protected SVector3d acceleration;
+	/**
+	 * Somme de tous les forces appliquées sur l'objet.
+	 */
 	protected SVector3d sommeDesForces;
+	/**
+	 *  Position de l'objet.
+	 */
 	protected SVector3d position;
+	/**
+	 * Masse de l'objet en kilogrammes.
+	 */
 	protected float masse;
 
 	/**

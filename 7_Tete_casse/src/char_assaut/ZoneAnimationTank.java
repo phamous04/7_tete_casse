@@ -94,15 +94,18 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	private transient BouletCanonNormal bouletCanonNormal;
 	private boolean etatTire = false;
-	private double accelG = -9.80665;
+
+	private double accelG= 9.80665;
+
 	private float masse = 100;
 	private double diametre = 10;
-	private double angle = 10;
-	private double vitesseInit = 20;
-	private SVector3d posTank = new SVector3d(xTank, yTank, 0);
-	private SVector3d vitesse = new SVector3d(0, 0, 0);
-	private SVector3d acceleration = new SVector3d(0, 0, 0);
-	private SVector3d sommeDesForces = new SVector3d(0, accelG * masse, 0);
+
+	private double angle = 45;
+	private double vitesseInit = 100;
+	private SVector3d posTank= new SVector3d(xTank,yTank,0);
+	private SVector3d vitesse = new SVector3d(0,0,0);
+	private SVector3d acceleration = new SVector3d(0,0,0);
+	private SVector3d sommeDesForces = new SVector3d (0,accelG * masse,0);
 
 	/** Position du char d'assaut en x initial */
 	private final double POSITION_INI_TANK_X = 1;
@@ -168,8 +171,8 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		textAreaPositionBoulet.setEditable(false);
 		textAreaPositionBoulet.getCaret().deinstall(textAreaPositionBoulet);
 		add(textAreaPositionBoulet);
-
 		textAreaVitesseBoulet = new JTextArea();
+		textAreaVitesseBoulet.setEditable(false);
 		textAreaVitesseBoulet.setBackground(new Color(0, 0, 0, 0));
 		textAreaVitesseBoulet.setOpaque(false);
 		textAreaVitesseBoulet.setBounds(1136, 430, 121, 69);
@@ -208,11 +211,10 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
-
-		vitesse = new SVector3d(((Math.cos(angle * Math.PI / 180)) * vitesseInit),
-				((Math.sin(angle * Math.PI / 180)) * vitesseInit), 0);
-		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
-				diametre, angle, vitesseInit);
+		
+		vitesse=new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit*-1),0);
+		bouletCanonNormal= new BouletCanonNormal(posTank,vitesse,acceleration,sommeDesForces
+				,masse,deltaT,diametre,angle,vitesseInit);
 	}// fin constructeur
 
 	/**
@@ -238,9 +240,12 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
-
 		bouletCanonNormal.dessiner(g2d);
 		actuEtiquettes();
+		if(etatTire) {
+			bouletCanonNormal.setPosition(new SVector3d(bouletCanonNormal.getPosition().getX(),bouletCanonNormal.getPosition().getY(),0));
+			bouletCanonNormal.dessiner(g2d);
+		}
 
 	}// fin méthode
 
@@ -278,6 +283,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	/**
 	 * Méthode qui effectue l'animation du projectile
+>>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	 */
 	// Jason Yin
 	@Override
@@ -476,7 +482,11 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				y1 = Y1;
 				y2 = Y2;
 				theta = THETA_INI;
+				etatTire=false;
+				arreter();
+				bouletCanonNormal.setVitesse(new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit),0));
 				etatTire = false;
+
 
 				repaint();
 				requestFocusInWindow();
@@ -544,7 +554,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private void prochImg() {
 		btnProchImg.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-
+				calculerUneIterationPhysique(deltaT);
 				repaint();
 				requestFocusInWindow();
 			}// fin méthode
