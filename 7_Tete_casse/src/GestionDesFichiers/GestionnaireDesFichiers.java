@@ -40,7 +40,7 @@ public class GestionnaireDesFichiers extends JPanel {
     private String sousDossierSurBureau = "Tête cassée";
     /** Variable avec le nom du fichier binaire (objet) */
     private String nomFichBin = "Sauv.dat";
-
+    /** Instance de ZoneAnimationTank */
     private ZoneAnimationTank tank;
 
     /**
@@ -50,26 +50,27 @@ public class GestionnaireDesFichiers extends JPanel {
     private int reponse;
     /** Variable indiquant à quel niveau la sauvegarde a été faite */
     private int niveauSauvegarde = 0;
-
+    /** Instance de Sauvegarde */
     private Sauvegarde sauvegarde;
 
-    public GestionnaireDesFichiers() {
-
-    }
-
+    /**
+     * Création du constructeur.
+     * 
+     * @param tank instance de ZoneAnimationTank
+     */
+    // Par Liangchen Liu
     public GestionnaireDesFichiers(ZoneAnimationTank tank) {
         this.tank = tank;
         sauvegarde = new Sauvegarde(tank);
-        
 
     }
 
     /**
      * Méthode pour charger les fichiers binaires
      */
-    // Par Liangchen Liu et Caroline Houle
+    // Par Liangchen Liu
     public void chargerLesFichiers() {
-        
+
         fileChooser = new JFileChooser();
 
         reponse = fileChooser.showOpenDialog(null);
@@ -99,16 +100,7 @@ public class GestionnaireDesFichiers extends JPanel {
                         break;
 
                     case 4:
-                        tank.setXTank(sauvegarde.getPositionXTank());
-                        tank.setYTank(sauvegarde.getPositionYTank());
-                        tank.setX1(sauvegarde.getX1());
-                        tank.setX2(sauvegarde.getX2());
-                        tank.setY1(sauvegarde.getY1());
-                        tank.setY2(sauvegarde.getY2());
-                        tank.setTheta(sauvegarde.getTheta());
-                        repaint();
-
-                        JOptionPane.showMessageDialog(null, "Le chargement a ete effectue avec succes!");
+                        chargerTank();
 
                         break;
 
@@ -154,7 +146,7 @@ public class GestionnaireDesFichiers extends JPanel {
     /**
      * Méthode pour créer une sauvegarde avec des fichiers binaires
      */
-    // Par Liangchen Liu et Caroline Houle
+    // Par Liangchen Liu 
     public void sauvegarder() {
         File dossier = new File(System.getProperty("user.home"), "Desktop" + "\\" + sousDossierSurBureau);
 
@@ -172,10 +164,8 @@ public class GestionnaireDesFichiers extends JPanel {
             sauvegarde.setNiveau(niveauSauvegarde);
             sauvegarde.determinerNiveau();
 
-            
             oos.writeObject(sauvegarde);
 
-            
             System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
                     + fichierDeTravail.toString() + " est pret pour la lecture!");
 
@@ -194,6 +184,24 @@ public class GestionnaireDesFichiers extends JPanel {
         } // fin finally
 
     }// fin de la méthode
+
+    /**
+     * Méthode pour charger les données du tank
+     */
+    // Par Liangchen Liu
+    private void chargerTank() {
+        tank.setXTank(sauvegarde.getPositionXTank());
+        tank.setYTank(sauvegarde.getPositionYTank());
+        tank.setX1(sauvegarde.getX1());
+        tank.setX2(sauvegarde.getX2());
+        tank.setY1(sauvegarde.getY1());
+        tank.setY2(sauvegarde.getY2());
+        tank.setTheta(sauvegarde.getTheta());
+        repaint();
+
+        JOptionPane.showMessageDialog(null, "Le chargement a ete effectue avec succes!");
+
+    }// fin méthode
 
     /**
      * Méthode pour obtenir le niveau de sauvegarde
@@ -215,10 +223,22 @@ public class GestionnaireDesFichiers extends JPanel {
         this.niveauSauvegarde = niveau;
     }// fin méthode
 
+    /**
+     * Méthode pour obtenir la réponse du JFileChooser en 1 ou 0
+     * 
+     * @return la réponse du JFileChooser en int
+     */
+    // Par Liangchen Liu
     public int getReponse() {
         return reponse;
     }
 
+    /**
+     * Méthode pour définir la réponse du JFileChooser en 1 ou 0
+     * 
+     * @param reponse la réponse du JFileChooser en int
+     */
+    // Par Liangchen Liu
     public void setReponse(int reponse) {
         this.reponse = reponse;
     }

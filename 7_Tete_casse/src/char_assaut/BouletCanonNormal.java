@@ -23,11 +23,12 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		this.vitesseInit = vitesseInit;
 		creerLaGeometrie();
 
-	}
+	}// fin constructeur
 
 	private void creerLaGeometrie() {
 		boulet = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
-	}
+
+	}// fin methode
 
 	@Override
 	public void dessiner(Graphics2D g2d) {
@@ -35,7 +36,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		g2dPrive.scale(pixelsParMetre, pixelsParMetre);
 		g2dPrive.setColor(Color.cyan);
 		g2dPrive.fill(boulet);
-	}
+	}// fin methode 
 
 	public void avancerUnPas(double deltaT) {
 		this.step();

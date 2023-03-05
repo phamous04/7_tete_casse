@@ -18,12 +18,10 @@ import selecteur_niveau.SelecteurDeNiveau;
  * Classe qui gère le changement de panel.
  * 
  * @author Ismaïl Boukari
- * @author Jason Yin
- * @author Caroline Houle
  * @author Liangchen Liu
+ * @author Caroline Houle
  * 
  */
-
 public class AppPrincipale7 extends JFrame {
 	/** Instance du menu principale */
 	private MenuPrincipale menuAccueil;
@@ -34,11 +32,10 @@ public class AppPrincipale7 extends JFrame {
 	/** Instance de la zone d'animation du tank */
 	private ZoneAnimationTank tank;
 
-
-
 	/**
 	 * Lancer l'application.
 	 */
+	// Ismaïl Boukari
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -52,11 +49,11 @@ public class AppPrincipale7 extends JFrame {
 						UIManager.put("ProgressBar.arc", 15);
 					} catch (Exception ex) {
 						System.err.println("Failed to initialize LaF");
-					}
-					
+					} // fin try catch
 
 					AppPrincipale7 frame = new AppPrincipale7();
 					frame.setVisible(true);
+
 				} catch (Exception e) {
 					e.printStackTrace();
 				} // fin try catch
@@ -65,8 +62,9 @@ public class AppPrincipale7 extends JFrame {
 	}// fin main
 
 	/**
-	 * Créer l'interface.
+	 * Constructeur de la scène
 	 */
+	// Ismaïl Boukari
 	public AppPrincipale7() {
 		tank = new ZoneAnimationTank();
 		menuAccueil = new MenuPrincipale(tank);
@@ -77,9 +75,9 @@ public class AppPrincipale7 extends JFrame {
 		setBounds(100, 100, 1300, 700);
 
 		menuAccueil.setBorder(new EmptyBorder(5, 5, 5, 5));
-		
+
 		setTitle("Tête-Cassée");
-		
+
 		setResizable(false);
 		setContentPane(menuAccueil);
 		requestFocusInWindow();
@@ -172,16 +170,15 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "tank":
-							selecNiveau.setVisible(false);
-							tank.setVisible(true);
-							setContentPane(tank);
-							tank.requestFocusInWindow();
+						selecNiveau.setVisible(false);
+						tank.setVisible(true);
+						setContentPane(tank);
+						tank.requestFocusInWindow();
 
-							selecNiveau.setVisible(false);
-							tank.setVisible(true);
-							setContentPane(tank);
-							tank.requestFocusInWindow();
-
+						selecNiveau.setVisible(false);
+						tank.setVisible(true);
+						setContentPane(tank);
+						tank.requestFocusInWindow();
 
 						break;
 
@@ -282,6 +279,4 @@ public class AppPrincipale7 extends JFrame {
 
 	}// fin méthode
 
-
-	
 }// fin classe
