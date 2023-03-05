@@ -12,23 +12,28 @@ import javax.swing.JPanel;
 import outils.OutilsImage;
 
 /**
- * @author Tin
+ * 
+ * La classe Circuit étend JPanel pour afficher des objets dessinables tels que
+ * des ampoules, des résistances et des sources, ainsi qu'une grille.
+ * 
+ * @author Tin Pham
+ * 
  *
  */
 public class Circuit extends JPanel {
 
-	/** */
+	/** Le Path2D.Double pour la grille en x */
 	private Path2D.Double gridX;
-	/** */
+	/** Le Path2D.Double pour la grille en y */
 	private Path2D.Double gridY;
 
-	/** Valeur de default de x minimum */
+	/** Valeur par défaut de x minimum */
 	private final double DEFAUT_X_MIN = -10;
-	/** Valeur de default de x maximum */
+	/** Valeur par défaut de x maximum */
 	private final double DEFAUT_X_MAX = 10;
-	/** Valeur de default de y minimum */
+	/** Valeur par défaut de y minimum */
 	private final double DEFAUT_Y_MIN = -10;
-	/** Valeur de default de y maximum */
+	/** Valeur par défaut de y maximum */
 	private final double DEFAUT_Y_MAX = 10;
 
 	/** Valeur de xMin */
@@ -40,31 +45,33 @@ public class Circuit extends JPanel {
 	/** Valeur de yMax */
 	private double yMax = DEFAUT_Y_MAX;
 
-	/** Nombres de pixels par unite en x */
+	/** Nombre de pixels par unité en x */
 	private double pixelsParUniteX;
-	/** Nombres de pixels par unite en y */
+	/** Nombre de pixels par unité en y */
 	private double pixelsParUniteY;
-	
+
+	/** La taille de l'image pour les objets dessinables */
 	private final int IMAGE_SIZE = 50;
+	/** L'ampoule dessinée dans le circuit */
 	private Ampoule amp;
+	/** La résistance dessinée dans le circuit */
 	private Resistance res;
+	/** La source dessinée dans le circuit */
 	private Source source;
 
 	/**
-	 * Create the panel.
+	 * Crée le panneau.
 	 */
 	public Circuit() {
 		setBackground(Color.white);
 		creerObjetsDessinables();
 	}
-	
-	
-	
+
 	/**
-	 * 
+	 * Crée les objets dessinables pour le circuit.
 	 */
-	private void creerObjetsDessinables () {
-		amp = new Ampoule(100,50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
+	private void creerObjetsDessinables() {
+		amp = new Ampoule(100, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		res = new Resistance(150, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
 		source = new Source(200, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
 	}
@@ -86,9 +93,7 @@ public class Circuit extends JPanel {
 		g2d.setColor(Color.lightGray);
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
-		
-		
-		
+
 		amp.dessiner(g2d);
 		res.dessiner(g2d);
 		source.dessiner(g2d);

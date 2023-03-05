@@ -7,6 +7,7 @@ import java.awt.Graphics2D;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseMotionAdapter;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -17,7 +18,7 @@ import GestionDesFichiers.GestionnaireDesFichiers;
 import menus.InterfaceTank;
 import moteurPhysique.SVector3d;
 import javax.swing.SwingConstants;
-
+import java.awt.Font;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu Char_assaut.
@@ -91,14 +92,16 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta = 0;
 
-
 	/** */
 
 	private transient BouletCanonNormal bouletCanonNormal;
 	private boolean etatTire = false;
+
 	private double accelG= 9.80665;
+
 	private float masse = 100;
 	private double diametre = 10;
+
 	private double angle = 45;
 	private double vitesseInit = 100;
 	private SVector3d posTank= new SVector3d(xTank,yTank,0);
@@ -126,9 +129,12 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	private double xMaxSeparator = 1125;
 
-	private double tempsTotal=0;
+	private double tempsTotal = 0;
 	private JTextArea textAreaPositionBoulet;
 	private JTextArea textAreaVitesseBoulet;
+	private JLabel lblInfoEtudiant;
+	private JButton btnArret;
+	private JButton btnTire;
 
 	/** Les instructions lié à la touche "p" du clavier */
 	private String instructions = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
@@ -137,8 +143,10 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			+ "- Cliquer sur le bouton reinitialiser pour réinitialiser la position du char d'assaut \n "
 			+ "- Survoler le bouton informations (troisième en haut à gauche) où les informations vont être affichées dans une fenêtre pop-up qui disparait quand l'utilisateur enlève la souris de l'icône d'information."
 			+ "- Vous pouvez bouger le char d'assaut à un autre endroit et cliquer sur sauvegarder. Quand vous allez charger la sauvegarde, le char devrait être au même endroit que vous l'avez sauvegardé \n "
-			+ "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n ";
-
+			+ "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n "
+			+ "- Cliquer sur le bouton \"TIRER\" pour tirer le boulet \n "
+			+ "- Cliquer sur le bouton \"Arret\" pour arrêter le boulet \n "
+			+ "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est tiré \n ";
 
 	/**
 	 * Création du paneau.
@@ -147,6 +155,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		etiquettesDonnesSciences();
 
 		instProf();
+		infoJoueur();
 		sauv();
 		reini();
 		aide();
@@ -155,29 +164,35 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
-		
+
 		textAreaPositionBoulet = new JTextArea();
-		textAreaPositionBoulet.setEditable(false);
+		textAreaPositionBoulet.setBackground(new Color(0, 0, 0, 0));
+		textAreaPositionBoulet.setOpaque(false);
 		textAreaPositionBoulet.setBounds(1136, 348, 121, 69);
+		textAreaPositionBoulet.setEditable(false);
+		textAreaPositionBoulet.getCaret().deinstall(textAreaPositionBoulet);
 		add(textAreaPositionBoulet);
-		
 		textAreaVitesseBoulet = new JTextArea();
 		textAreaVitesseBoulet.setEditable(false);
+		textAreaVitesseBoulet.setBackground(new Color(0, 0, 0, 0));
+		textAreaVitesseBoulet.setOpaque(false);
 		textAreaVitesseBoulet.setBounds(1136, 430, 121, 69);
+		textAreaVitesseBoulet.setEditable(false);
+		textAreaVitesseBoulet.getCaret().deinstall(textAreaVitesseBoulet);
 		add(textAreaVitesseBoulet);
-		
-		JButton btnTire = new JButton("TIRE!!!");
+
+		btnTire = new JButton("TIRE!!!");
 		btnTire.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent e) {
-				etatTire=true;
+				etatTire = true;
 				demarrer();
 			}
 		});
 		btnTire.setEnabled(true);
 		btnTire.setBounds(939, 618, 97, 25);
 		add(btnTire);
-		
-		JButton btnArret = new JButton("Arret");
+
+		btnArret = new JButton("Arret");
 		btnArret.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent e) {
 				arreter();
@@ -185,6 +200,14 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		});
 		btnArret.setBounds(791, 618, 121, 25);
 		add(btnArret);
+
+		lblInfoEtudiant = new JLabel("Allo");
+		lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		lblInfoEtudiant.setEnabled(true);
+		lblInfoEtudiant.setVisible(false);
+		lblInfoEtudiant.setBounds(117, 137, 38, 45);
+		add(lblInfoEtudiant);
+
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
@@ -193,7 +216,6 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		bouletCanonNormal= new BouletCanonNormal(posTank,vitesse,acceleration,sommeDesForces
 				,masse,deltaT,diametre,angle,vitesseInit);
 	}// fin constructeur
-
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -226,14 +248,13 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	}// fin méthode
 
-
 	/**
 	 * Méthode pour gérer les déplacements du char en réponse aux touches de clavier
 	 * appuyées
 	 * 
 	 * @param e L'évènement de clavier
 	 */
-	//Michel Vuu
+	// Michel Vuu
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
@@ -260,19 +281,22 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}// fin méthode
 
 	/**
-<<<<<<< HEAD
 
-=======
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	* Retourne la valeur de x
 	* @return 
 	*/
+
+	 /** Retourne la valeur de x
+	 * 
+	 * @return
+	 */
 	public int getX() {
 		return x;
 	}
 
 	/**
 	 * Modifie la valeur de x
+	 * 
 	 * @param x La position du terrain en x
 	 */
 	public void setX(int x) {
@@ -280,17 +304,20 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		repaint();
 	}
 
-	/**	
-	 * Méthode qui effectue l'animation du projectile 
+
+
+	/**
+	 * Méthode qui effectue l'animation du projectile
+>>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	 */
-	//Jason Yin
+	// Jason Yin
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
 		while (enCoursDAnimation) {
 			calculerUneIterationPhysique(deltaT);
-			textAreaPositionBoulet.setText("postion boulet: "+ "\n"+bouletCanonNormal.getPosition().toString());
-			textAreaVitesseBoulet.setText("vitesse boulet"+ "\n"+ bouletCanonNormal.getVitesse().toString());
+			textAreaPositionBoulet.setText("postion boulet: " + "\n" + bouletCanonNormal.getPosition().toString());
+			textAreaVitesseBoulet.setText("vitesse boulet" + "\n" + bouletCanonNormal.getVitesse().toString());
 			repaint();
 
 			try {
@@ -305,34 +332,34 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/**
 	 * Demarre le thread s'il n'est pas deja demarre
 	 */
-	//Caroline Houle
+	// Caroline Houle
 	public void demarrer() {
-		if (!enCoursDAnimation) { 
+		if (!enCoursDAnimation) {
 			Thread proc = new Thread(this);
 			proc.start();
 			enCoursDAnimation = true;
 			bouletCanonNormal.f(deltaT, posTank, vitesse, acceleration);
 		}
-	}//fin methode
-	
+	}// fin methode
+
 	/**
 	 * Calcul des nouvelles positions pour tous les objets de la scène
 	 * 
 	 * @param deltaT L'intervalle de temps
 	 */
-	//Jason Yin
+	// Jason Yin
 	private void calculerUneIterationPhysique(double deltaT) {
-		tempsTotal+=deltaT;
+		tempsTotal += deltaT;
 		bouletCanonNormal.avancerUnPas(deltaT);
 	}// fin méthode
-	
+
 	/**
 	 * Demande l'arret du thread (prochain tour de boucle)
 	 */
-	//Caroline Houle
+	// Caroline Houle
 	public void arreter() {
 		enCoursDAnimation = false;
-	}//fin methode
+	}// fin methode
 
 	/**
 	 * Ajuste la position du tank pour que ce dernier soit collé sur la courbe
@@ -364,15 +391,14 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		char_assaut.setAngleOfRotation(theta);
 		char_assaut.setX(xTank);
 		char_assaut.setY(yTank);
-		posTank=new SVector3d(char_assaut.getX(),char_assaut.getY(),0);
-		if(!etatTire) {
-		bouletCanonNormal.setPosition(posTank);
-		textAreaPositionBoulet.setText("postion boulet: "+"\n"+ bouletCanonNormal.getPosition().toString());
-		textAreaVitesseBoulet.setText("vitesse boulet"+ "\n"+ bouletCanonNormal.getVitesse().toString());
+		posTank = new SVector3d(char_assaut.getX(), char_assaut.getY(), 0);
+		if (!etatTire) {
+			bouletCanonNormal.setPosition(posTank);
+			textAreaPositionBoulet.setText("postion boulet: " + "\n" + bouletCanonNormal.getPosition().toString());
+			textAreaVitesseBoulet.setText("vitesse boulet" + "\n" + bouletCanonNormal.getVitesse().toString());
 
 		}
 	}// fin méthode
-
 
 	/**
 	 * Méthode pour instancier les étiquettes de données scientifiques
@@ -484,6 +510,8 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				etatTire=false;
 				arreter();
 				bouletCanonNormal.setVitesse(new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit),0));
+				etatTire = false;
+
 
 				repaint();
 				requestFocusInWindow();
@@ -514,7 +542,15 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 */
 	// Par Liangchen Liu
 	private void infoJoueur() {
-		// À compléter
+		btnInformations.addMouseListener(new java.awt.event.MouseAdapter() {
+			public void mouseEntered(java.awt.event.MouseEvent evt) {
+				lblInfoEtudiant.setVisible(true);
+			}
+
+			public void mouseExited(java.awt.event.MouseEvent evt) {
+				lblInfoEtudiant.setVisible(false);
+			}
+		});
 
 	}// fin méthode
 
@@ -554,7 +590,6 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	public BouletCanonNormal getBouletCanonNormal() {
 		return bouletCanonNormal;
 	}
-
 
 	public void setBouletCanonNormal(BouletCanonNormal bouletCanonNormal) {
 		this.bouletCanonNormal = bouletCanonNormal;
