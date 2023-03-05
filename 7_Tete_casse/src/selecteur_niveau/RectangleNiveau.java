@@ -12,13 +12,40 @@ import interfaces.Selectionnable;
  */
 public class RectangleNiveau implements Dessinable, Selectionnable {
 	
+	/**
+	 * Position x du composant
+	 */ 
 	private int x;
+	/**
+	 * Position y du composant
+	 */
 	private int y;
+	/**
+	 * Largeur y du composant
+	 */
 	private int largeur;
+	/**
+	 * Hauteur y du composant
+	 */
 	private int hauteur;
+	/**
+	 * Arc d'arrondissement du rectangle
+	 */
 	private final int arc = 15;
+	
+	/**
+	 * Rectangle arroundi
+	 */
 	private RoundRectangle2D.Double rectangle;
-
+	
+	/**
+     * Constructeur d'un rectangle avec coins arrondis à partir de ses coordonnées et dimensions.
+     *
+     * @param x la coordonnée x du coin supérieur gauche du rectangle
+     * @param y la coordonnée y du coin supérieur gauche du rectangle
+     * @param largeur la largeur du rectangle
+     * @param hauteur la hauteur du rectangle
+     */
 	RectangleNiveau(int x, int y, int largeur, int hauteur) {
 		this.x = x;
 		this.y = y;
@@ -26,6 +53,12 @@ public class RectangleNiveau implements Dessinable, Selectionnable {
 		this.hauteur = hauteur;
 	}
 	
+	/**
+     * Constructeur d'un rectangle avec coins arrondis à partir de ses dimensions et positionné en (0,0).
+     *
+     * @param largeur la largeur du rectangle
+     * @param hauteur la hauteur du rectangle
+     */
 	RectangleNiveau(int largeur, int hauteur) {
 		this.x = 0;
 		this.y = 0;
@@ -33,62 +66,50 @@ public class RectangleNiveau implements Dessinable, Selectionnable {
 		this.hauteur = hauteur;
 	}
 	
+	/**
+     * Crée la géométrie du rectangle avec coins arrondis.
+     */
 	public  void creationDeLaGeometrie() {
 		rectangle = new RoundRectangle2D.Double(this.x,this.y, this.largeur, this.hauteur, this.arc, this.arc);
 	}
 	
+	/**
+     * Dessine le rectangle avec coins arrondis.
+     *
+     * @param g2d le contexte graphique dans lequel le rectangle doit être dessiné
+     */
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		g2d.fill(rectangle);
 	}
 	
-	public boolean contains(int x, int y) {
-		return rectangle.contains(x, y);
-	}
 	
+	 /**
+     * Modifie la position et les dimensions du rectangle avec coins arrondis.
+     *
+     * @param x la nouvelle coordonnée x du coin supérieur gauche du rectangle
+     * @param y la nouvelle coordonnée y du coin supérieur gauche du rectangle
+     * @param largeur la nouvelle largeur du rectangle
+     * @param hauteur la nouvelle hauteur du rectangle
+     */
 	public void setFrame(int x, int y, int largeur, int hauteur) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
 	}
-
+	
+	/**
+     * Modifie la position du coin supérieur gauche du rectangle avec coins arrondis.
+     *
+     * @param x la nouvelle coordonnée x du coin supérieur gauche du rectangle
+     * @param y la nouvelle coordonnée y du coin supérieur gauche du rectangle
+     */
 	public void setPosition(int x, int y) {
 		this.x = x;
 		this.y = y;
 	}
-	public int getX() {
-		return x;
-	}
-
-	public int getY() {
-		return y;
-	}
-
-	public int getLargeur() {
-		return largeur;
-	}
-
-	public int getHauteur() {
-		return hauteur;
-	}
-
-	public void setX(int x) {
-		this.x = x;
-	}
-
-	public void setY(int y) {
-		this.y = y;
-	}
-
-	public void setLargeur(int largeur) {
-		this.largeur = largeur;
-	}
-
-	public void setHauteur(int hauteur) {
-		this.hauteur = hauteur;
-	}
-
+	
 	@Override
 	public boolean contient(double xPix, double yPix) {
 		
