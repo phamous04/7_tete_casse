@@ -62,8 +62,8 @@ public class Parametres extends JPanel {
 	private double volumeEntre0Et1 = 1.0;
 
 	/** Les instructions lié à la touche "p" du clavier */
-	private String instructions = "Cliquer sur les 3 boutons de musique pour jouer 3 clip audio différent en simultanée (possède des bugs)"
-		+ "Les trois sons fonctionnent lorsque l'utilisateur n'est pas dans le menu paramètres";
+	private String instructions = "- Cliquer sur les 3 boutons de musique pour jouer 3 clip audio différent en simultanée (possède des bugs) \n"
+		+ "- Les trois sons fonctionnent lorsque l'utilisateur n'est pas dans le menu paramètres";
 
 
 	/**
