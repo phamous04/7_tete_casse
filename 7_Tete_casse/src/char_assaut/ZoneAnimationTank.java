@@ -91,22 +91,31 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double y2 = 1 + 40;
 	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta = 0;
-
 	/** */
+	
+	/** Objet boulet de canon normal */
 
 	private transient BouletCanonNormal bouletCanonNormal;
+	/** État du jeu où on observe le boulet de canon se faire tirer */
 	private boolean etatTire = false;
 
+	/** Accéleration de la gravité terreste*/
 	private double accelG= 9.80665;
-
+	/** Masse du boulet de canon*/
 	private float masse = 100;
+	/** Diametre du boulet de canon*/ 
 	private double diametre = 10;
-
+	/**Angle de tir du boulet de canon */
 	private double angle = 45;
+	/** Vitesse initial du boulet de canon */
 	private double vitesseInit = 100;
+	/** Position vectoriel du char d'assaut*/
 	private SVector3d posTank= new SVector3d(xTank,yTank,0);
+	/** Vitesse vectoriel du boulet de canon*/
 	private SVector3d vitesse = new SVector3d(0,0,0);
+	/** Acceleration vectoriel du boulet de canon*/
 	private SVector3d acceleration = new SVector3d(0,0,0);
+	/** Somme des forces appliqué sur le boulet de canon*/
 	private SVector3d sommeDesForces = new SVector3d (0,accelG * masse,0);
 
 	/** Position du char d'assaut en x initial */
@@ -126,14 +135,18 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Gestionnaire des fichiers. */
 	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(this);
 	/** La position maximale en x du séparateur. */
-
 	private double xMaxSeparator = 1125;
-
+	/** Temps total écoulé depuis le début de la simulation*/
 	private double tempsTotal = 0;
+	/** Zone de texte pour la position */
 	private JTextArea textAreaPositionBoulet;
+	/** Zone de texte pour la vitesse*/
 	private JTextArea textAreaVitesseBoulet;
+	/** Étiquette d'indice*/
 	private JLabel lblInfoEtudiant;
+	/** Bouton qui arrête l'état de tir*/
 	private JButton btnArret;
+	/** Bouton qui début l'état de tir*/
 	private JButton btnTire;
 
 	/** Les instructions lié à la touche "p" du clavier */
@@ -149,8 +162,9 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			+ "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est tiré \n ";
 
 	/**
-	 * Création du paneau.
+	 * Création du constructeur.
 	 */
+	//Par Michel Vuu
 	public ZoneAnimationTank() {
 		etiquettesDonnesSciences();
 
@@ -186,8 +200,9 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			public void actionPerformed(java.awt.event.ActionEvent e) {
 				etatTire = true;
 				demarrer();
-			}
-		});
+				System.out.println("allo");
+			}//fin methode
+		});//fin actionListener
 		btnTire.setEnabled(true);
 		btnTire.setBounds(939, 618, 97, 25);
 		add(btnTire);
@@ -196,8 +211,8 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		btnArret.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent e) {
 				arreter();
-			}
-		});
+			}//fin methode
+		});//fin actionListener
 		btnArret.setBounds(791, 618, 121, 25);
 		add(btnArret);
 
@@ -222,6 +237,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @param g Le contexte graphique
 	 */
+	//Michel Vuu
 	@Override
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -235,7 +251,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			terrain.setPixelsParMetre(pixelsParMetre);
 			char_assaut.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
-		}
+		}// fin if
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
@@ -281,32 +297,6 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}// fin méthode
 
 	/**
-
-	* Retourne la valeur de x
-	* @return 
-	*/
-
-	 /** Retourne la valeur de x
-	 * 
-	 * @return
-	 */
-	public int getX() {
-		return x;
-	}
-
-	/**
-	 * Modifie la valeur de x
-	 * 
-	 * @param x La position du terrain en x
-	 */
-	public void setX(int x) {
-		this.x = x;
-		repaint();
-	}
-
-
-
-	/**
 	 * Méthode qui effectue l'animation du projectile
 >>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	 */
@@ -332,14 +322,14 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/**
 	 * Demarre le thread s'il n'est pas deja demarre
 	 */
-	// Caroline Houle
+	// Par Caroline Houle
 	public void demarrer() {
 		if (!enCoursDAnimation) {
 			Thread proc = new Thread(this);
 			proc.start();
 			enCoursDAnimation = true;
 			bouletCanonNormal.f(deltaT, posTank, vitesse, acceleration);
-		}
+		}// fin if
 	}// fin methode
 
 	/**
@@ -397,7 +387,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			textAreaPositionBoulet.setText("postion boulet: " + "\n" + bouletCanonNormal.getPosition().toString());
 			textAreaVitesseBoulet.setText("vitesse boulet" + "\n" + bouletCanonNormal.getVitesse().toString());
 
-		}
+		}// fin if
 	}// fin méthode
 
 	/**
@@ -467,7 +457,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 							JOptionPane.INFORMATION_MESSAGE);
 					requestFocusInWindow();
 				} // fin if
-			}
+			}// fin méthode
 
 		});// fin listener
 	}// fin méthode
@@ -521,7 +511,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}// fin méthode
 
 	/**
-	 * Méthode pour ouvrir le menu avec des instrucitons lors du clic sur le bouton
+	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
 	// Par Liangchen Liu
 	private void aide() {
@@ -538,7 +528,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	}// fin méthode
 
 	/**
-	 * Méthode pour ouvrir le menu avec des instrucitons lors du clic sur le bouton
+	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
 	// Par Liangchen Liu
 	private void infoJoueur() {
@@ -549,8 +539,8 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 			public void mouseExited(java.awt.event.MouseEvent evt) {
 				lblInfoEtudiant.setVisible(false);
-			}
-		});
+			}// fin méthode
+		});// fin listener
 
 	}// fin méthode
 
@@ -587,19 +577,30 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	}// fin méthode
 
+	/**
+	 * Retourne l'instance de bouletCanonNormal
+	 */
+	// Par Liangchen Liu
 	public BouletCanonNormal getBouletCanonNormal() {
 		return bouletCanonNormal;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur du boulet du canon normal
+	 * 
+	 * @param bouletCanonNormal Le boulet du canon normal
+	 */
+	// Par Liangchen Liu
 	public void setBouletCanonNormal(BouletCanonNormal bouletCanonNormal) {
 		this.bouletCanonNormal = bouletCanonNormal;
-	}
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de la position en x du premier coin du char d'assaut
 	 * 
 	 * @return La position en x du premier coin du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public double getX1() {
 		return x1;
 	}// fin méthode
@@ -608,8 +609,9 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * Modifie la valeur de la position en x du premier coin du char d'assaut et
 	 * redessine le char d'assaut avec la nouvelle position en x du premier coin
 	 * 
-	 * @param x2 La position en x du premier coin du char d'assaut
+	 * @param x1 La position en x du premier coin du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public void setX1(double x1) {
 		this.x1 = x1;
 		repaint();
@@ -620,6 +622,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @return La position en x du deuxième coin du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public double getX2() {
 		return x2;
 	}// fin méthode
@@ -640,6 +643,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @return La position en y du premier coin du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public double getY1() {
 		return y1;
 	}// fin méthode
@@ -650,6 +654,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @param y1 La position en y du premier coin du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public void setY1(double y1) {
 		this.y1 = y1;
 		repaint();
@@ -660,6 +665,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @return La position en y du deuxième coin du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public double getY2() {
 		return y2;
 	}// fin méthode
@@ -670,6 +676,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @param y2 La position en y du deuxième coin du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public void setY2(double y2) {
 		this.y2 = y2;
 		repaint();
@@ -680,6 +687,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @return La position en x du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public double getXTank() {
 		return xTank;
 	}// fin méthode
@@ -690,6 +698,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @param xTank La position en x du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public void setXTank(double xTank) {
 		this.xTank = xTank;
 		repaint();
@@ -700,6 +709,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @return La position en y du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public double getYTank() {
 		return yTank;
 	}// fin méthode
@@ -710,6 +720,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @param yTank La position en y du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public void setYTank(double yTank) {
 		this.yTank = yTank;
 		repaint();
@@ -720,6 +731,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @return L'angle de rotation lié au déplacement du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public double getTheta() {
 		return theta;
 	}// fin méthode
@@ -729,7 +741,9 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	 * 
 	 * @param theta L'angle de rotation lié au déplacement du char d'assaut
 	 */
+	// Par Liangchen Liu
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}// fin méthode
+
 }// fin classe

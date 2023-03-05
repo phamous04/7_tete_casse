@@ -29,19 +29,24 @@ public class Sauvegarde implements Serializable {
 
     /** Position x du char d'assaut */
     private double positionXTank;
-
+    /** Position y du char d'assaut */
     private double positionYTank;
-
+    /** Position en x du premier coin du char d'assaut */
     private double x1;
-    /** */
+    /** Position en x du deuxième coin du char d'assaut */
     private double x2;
-    /** */
+    /** La position en y du premier coin du char d'assaut. */
     private double y1;
-    /** */
+    /** La position en y du deuxieme coin du char d'assaut. */
     private double y2;
-
+    /** L'angle de rotation du char d'assaut. */
     private double theta = 0;
 
+    /**
+     * Creation du constructeur
+     * 
+     * @param tank instance de ZoneAnimationTank
+     */
     public Sauvegarde(ZoneAnimationTank tank) {
         this.tank = tank;
 

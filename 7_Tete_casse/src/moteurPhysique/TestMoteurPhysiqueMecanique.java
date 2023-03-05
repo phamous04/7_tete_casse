@@ -9,8 +9,10 @@ package moteurPhysique;
 public class TestMoteurPhysiqueMecanique{
 
 	public static void main(String[] args) {
-
+		
+		/** Masse du projectile */
 		float masse = 100;
+		/** Différence de temps entre les incrémentations */
 		double deltaT = 0.015;
 		double tempsTotal = 0;
 		int nbIteration = 5 ;
@@ -57,4 +59,4 @@ public class TestMoteurPhysiqueMecanique{
 		}//fin boucle de test
 	}
 
-}
+}//fin classe

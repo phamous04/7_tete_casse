@@ -77,7 +77,7 @@ public class Terrain implements Serializable {
 			y = evalFonction(x); // modifier cette ligne!!!
 			ligneBrisee.lineTo(x, y); // modifier cette ligne!!!
 
-		}
+		}// fin for
 	}// fin méthode
 
 	/**
