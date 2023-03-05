@@ -2,7 +2,6 @@ package circuit;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
-import java.awt.geom.AffineTransform;
 
 import interfaces.Selectionnable;
 import outils.OutilsImage;
@@ -56,7 +55,6 @@ public class Source extends Fil implements Selectionnable {
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		AffineTransform mat = new AffineTransform();
 		g2dPrive.drawImage(source, x, y, null);
 	}
 

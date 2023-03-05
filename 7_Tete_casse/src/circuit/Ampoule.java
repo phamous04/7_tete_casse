@@ -2,21 +2,21 @@ package circuit;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
-import java.awt.geom.AffineTransform;
 import java.io.Serializable;
 
 import interfaces.Dessinable;
 import outils.OutilsImage;
 
 /**
+ * Classe représentant une ampoule électrique dans un circuit électrique. Elle
+ * hérite de la classe Fil et implémente l'interface Dessinable et Serializable.
+ * 
  * @author Tin Pham
  *
  */
 public class Ampoule extends Fil implements Dessinable, Serializable {
 
-	/**
-	 * 
-	 */
+	/**  */
 	private static final long serialVersionUID = 1L;
 	/** */
 	private int x;
@@ -28,17 +28,17 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	private int hauteur;
 	/** */
 	private Image ampoule = null;
-	
-	private int pixelsParMetre = 5;
 
 	/**
-	 * @param x
-	 * @param y
-	 * @param largeur
-	 * @param hauteur
-	 * @param courant
-	 * @param potentiel
-	 * @param image 
+	 * Constructeur de la classe Ampoule.
+	 * 
+	 * @param x          la coordonnée x du coin supérieur gauche de l'ampoule
+	 * @param y          la coordonnée y du coin supérieur gauche de l'ampoule
+	 * @param largeur    la largeur de l'ampoule
+	 * @param hauteur    la hauteur de l'ampoule
+	 * @param courant    le courant de l'ampoule
+	 * @param potentiel  le potentiel de l'ampoule
+	 * @param image      le chemin d'accès à l'image de l'ampoule
 	 */
 	public Ampoule(int x, int y, int largeur, int hauteur, double courant, double potentiel, String image) {
 		super(courant, potentiel);
@@ -49,49 +49,89 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 		this.ampoule = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 
 	}
-	
+
+	/**
+	 * Méthode pour dessiner l'ampoule électrique.
+	 * 
+	 * @param g2d le contexte graphique
+	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		AffineTransform mat = new AffineTransform();
-		g2dPrive.drawImage(ampoule,x, y, null);
-		
+		g2dPrive.drawImage(ampoule, x, y, null);
+
 	}
 
-
+	/**
+	 * Getter pour la coordonnée x de l'ampoule.
+	 * 
+	 * @return la coordonnée x de l'ampoule
+	 */
 	public double getX() {
 		return x;
 	}
 
+	/**
+	 * Setter pour la coordonnée x de l'ampoule.
+	 * 
+	 * @param x la nouvelle coordonnée x de l'ampoule
+	 */
 	public void setX(int x) {
 		this.x = x;
 	}
 
+	/**
+	 * Getter pour la coordonnée y de l'ampoule.
+	 * 
+	 * @return la coordonnée y de l'ampoule
+	 */
 	public double getY() {
 		return y;
 	}
 
+	/**
+	 * Setter pour la coordonnée y de l'ampoule.
+	 * 
+	 * @param y la nouvelle coordonnée y de l'ampoule
+	 */
 	public void setY(int y) {
 		this.y = y;
 	}
 
+	/**
+	 * Getter pour la largeur de l'ampoule.
+	 * 
+	 * @return la largeur de l'ampoule
+	 */
 	public int getLargeur() {
 		return largeur;
 	}
 
+	/**
+	 * Setter pour la largeur de l'ampoule.
+	 * 
+	 * @param largeur la nouvelle largeur de l'ampoule
+	 */
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
 	}
 
+	/**
+	 * Getter pour la hauteur de l'ampoule.
+	 * 
+	 * @return hauteur la hauteur de l'ampoule
+	 */
 	public int getHauteur() {
 		return hauteur;
 	}
 
+	/**
+	 * Setter pour la hauteur de l'ampoule.
+	 * 
+	 * @param hauteur la nouvelle hauteur de l'ampoule
+	 */
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
 	}
-
-
-
 
 }

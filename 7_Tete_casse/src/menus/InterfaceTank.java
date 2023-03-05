@@ -104,13 +104,6 @@ public class InterfaceTank extends JPanel {
 		add(btnSauvegarder);
 
 		btnInformations = new JButton("");
-		btnInformations.addMouseMotionListener(new MouseMotionAdapter() {
-			@Override
-			public void mouseMoved(MouseEvent e) {
-				System.out.println("Les informations vont être affichées dans une fenêtre pop-up qui disparait quand l'utilisateur enlève la souris de l'icône d'information."); 
-			}
-		});
-
 		btnInformations.setBounds(40, 137, 45, 45);
 		btnInformations.setBorder(null);
 		iconeInformations = new ImageIcon(OutilsImage.lireImageEtRedimensionner("information.png", 46, 46));
