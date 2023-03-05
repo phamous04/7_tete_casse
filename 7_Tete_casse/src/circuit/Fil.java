@@ -2,8 +2,6 @@ package circuit;
 
 import java.awt.Graphics2D;
 import java.awt.geom.Line2D;
-import java.awt.geom.Path2D;
-import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import interfaces.Dessinable;
@@ -17,6 +15,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	private double x1, x2;
 	private double y1, y2;
 
+	
+	
 	public Fil(double courant, double potentiel) {
 		this.courant = courant;
 		this.potentiel = potentiel;
@@ -32,6 +32,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 		creerLaGeometrie();
 	}
+	
 
 	private void creerLaGeometrie() {
 		fils = new Line2D.Double(x1, y1, x2, y2);

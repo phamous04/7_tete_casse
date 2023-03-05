@@ -6,11 +6,21 @@ import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 
+import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
+import outils.OutilsImage;
+
+/**
+ * @author Tin
+ *
+ */
 public class Circuit extends JPanel {
 
-	private Path2D.Double gridX, gridY;
+	/** */
+	private Path2D.Double gridX;
+	/** */
+	private Path2D.Double gridY;
 
 	/** Valeur de default de x minimum */
 	private final double DEFAUT_X_MIN = -10;
@@ -34,12 +44,29 @@ public class Circuit extends JPanel {
 	private double pixelsParUniteX;
 	/** Nombres de pixels par unite en y */
 	private double pixelsParUniteY;
+	
+	private final int IMAGE_SIZE = 50;
+	private Ampoule amp;
+	private Resistance res;
+	private Source source;
 
 	/**
 	 * Create the panel.
 	 */
 	public Circuit() {
 		setBackground(Color.white);
+		creerObjetsDessinables();
+	}
+	
+	
+	
+	/**
+	 * 
+	 */
+	private void creerObjetsDessinables () {
+		amp = new Ampoule(100,50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
+		res = new Resistance(150, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
+		source = new Source(200, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
 	}
 
 	@Override
@@ -59,6 +86,12 @@ public class Circuit extends JPanel {
 		g2d.setColor(Color.lightGray);
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
+		
+		
+		
+		amp.dessiner(g2d);
+		res.dessiner(g2d);
+		source.dessiner(g2d);
 	}
 
 	/**
