@@ -69,6 +69,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public double getX() {
 		return x;
+
 	}// fin méthode
 
 	/**
@@ -78,6 +79,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public void setX(int x) {
 		this.x = x;
+
 	}// fin méthode
 
 	/**
@@ -87,6 +89,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public double getY() {
 		return y;
+
 	}// fin méthode
 
 	/**
@@ -96,6 +99,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public void setY(int y) {
 		this.y = y;
+
 	}// fin méthode
 
 	/**
@@ -105,6 +109,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public int getLargeur() {
 		return largeur;
+
 	}// fin méthode
 
 	/**
@@ -114,6 +119,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
+
 	}// fin méthode
 
 	/**
@@ -123,6 +129,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public int getHauteur() {
 		return hauteur;
+
 	}// fin méthode
 
 	/**
@@ -132,6 +139,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
+
 	}// fin méthode
 
-}//fin classe
+}// fin classe
