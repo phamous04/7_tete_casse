@@ -8,13 +8,17 @@ package moteurPhysique;
 
 public class ProjectileATester extends RK4 {
 
-	SVector3d position;
-	SVector3d vitesse;
-	SVector3d acceleration;
-	SVector3d sommeDesForce;
-	float masse;
-	public ProjectileATester(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce, float masse) {
-		super(position, vitesse, acceleration, sommeDesForce,masse);
+	/**
+	 * Crée un projectile
+	 * @param position Position de la projectile
+	 * @param vitesse  Vitesse initial de la projectile
+	 * @param acceleration	Accélération intial de la projectile
+	 * @param sommeDesForce Somme des forces appliqués sur la projectile
+	 * @param masse Masse de la projectile
+	 * @param dt Différence de temps entre les incrémentations
+	 */
+	public ProjectileATester(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces, float masse, double dt) {
+		super(position, vitesse, acceleration, sommeDesForces,masse, dt);
 	}
 	public SVector3d getPosition() {
 		return position;
@@ -34,11 +38,11 @@ public class ProjectileATester extends RK4 {
 	public void setAcceleration(SVector3d acceleration) {
 		this.acceleration = acceleration;
 	}
-	public SVector3d getSommeDesForce() {
-		return sommeDesForce;
+	public SVector3d getSommeDesForces() {
+		return sommeDesForces;
 	}
-	public void setSommeDesForce(SVector3d sommeDesForce) {
-		this.sommeDesForce = sommeDesForce;
+	public void setSommeDesForces(SVector3d sommeDesForce) {
+		this.sommeDesForces = sommeDesForce;
 	}
 	public float getMasse() {
 		return masse;

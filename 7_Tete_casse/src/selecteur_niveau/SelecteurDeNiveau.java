@@ -26,43 +26,108 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 
 public class SelecteurDeNiveau extends JPanel {
-
+	
+	/**
+	 * Contexte graphique
+	 */
 	private Graphics2D g2d;
+	/**
+	 * Nombre d'étoiles
+	 */
 	private int nbEtoiles;
-
+	/**
+	 * 
+	 */
 	private boolean premiereFois = true;
-	private int largeur;
-	private int hauteur;
-	private int largeurDuTexte = 390;
-	private int hauteurDuTexte = 100;
+	/**
+	 * Largeur du rectangle sélectionnable (un pour chaque jeux)
+	 */
 	private int largeurDuRectangle = 425;
+	/**
+	 * Hauteur du rectangle sélectionnable (un pour chaque jeux)
+	 */
 	private int hauteurDuRectangle = 275;
+	/**
+	 * Espacement horizontal entre chaque rectangle sélectionnable
+	 */
 	private int espacementHorizontalRectangle = (1300-2*largeurDuRectangle)/3;
+	/**
+	 * Espacement vertical entre chaque rectangle sélectionnable
+	 */
 	private int espacementVerticalRectangle = (700-2*hauteurDuRectangle)/4;
+	/**
+	 * Rectangle représentant le jeu "Circuit"
+	 */
 	private RectangleNiveau rectangleCircuit;
+	/**
+	 * Rectangle représentant le jeu "Curling"
+	 */
 	private RectangleNiveau rectangleCurling;
+	/**
+	 * Rectangle représentant le jeu "Peche"
+	 */
 	private RectangleNiveau rectanglePeche;
+	/**
+	 * Rectangle représentant le jeu "Tank"
+	 */
 	private RectangleNiveau rectangleTank;
+	/**
+	 * Étiquette représentant l'image "étoile"
+	 */
 	private JLabel lblImageEtoiles;
+	/**
+	 * Étiquette représentant le nombre d'étoiles
+	 */
 	private JLabel lblNbEtoiles;
+	/**
+	 * Icone de l'étoile
+	 */
 	private ImageIcon iconeEtoile;
-	private JLabel lblReturn;
+	/**
+	 * Icone du "return"
+	 */
 	private ImageIcon iconeReturn;
+	/**
+	 * Icone du "return"
+	 */
 	private JButton btnReturn;
-
+	/**
+	 * Image du jeu "Tank".
+	 */
 	private Image imageTank;
+	/**
+	 * Image du jeu "Circuit".
+	 */
 	private Image imageCircuit;
+	/**
+	 * Image du jeu "Curling".
+	 */
 	private Image imageCurling;
+	/**
+	 * Image du jeu "Peche".
+	 */
 	private Image imagePeche;
-
+	
+	/**
+	 * Image du jeu "Tank" lorsqu'il n'est pas sélectionné.
+	 */
 	private Image imageTankNonSelectionne;
+	/**
+	 * Image du jeu "Tank" lorsqu'il est sélectionné.
+	 */
 	private Image imageTankSelectionne;
+	/**
+	 * Image d'un jeu non débloqué.
+	 */
 	private Image imageLevelLocked;
+	/**
+	 * Image d'un jeu non débloqué qui est sélectionné.
+	 */
 	private Image imageLevelLockedSelected;
 
 
 	/**
-	 * Create the panel.
+	 * Creation du panneau.
 	 */
 	public SelecteurDeNiveau() {
 		setLayout(null);
@@ -144,7 +209,10 @@ public class SelecteurDeNiveau extends JPanel {
 		
 	}
 	
-
+	/**
+	 * On redéfini la méthode de dessin
+	 * @param g Contexte graphique
+	 */
 	@Override
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
@@ -159,11 +227,6 @@ public class SelecteurDeNiveau extends JPanel {
 	        RenderingHints.VALUE_ANTIALIAS_ON);
 	    
 	    if (premiereFois) {
-	    	
-	    	
-	    	
-		    largeur = getWidth();
-			hauteur = getHeight();
 			
 			rectangleCircuit.setPosition(espacementHorizontalRectangle+50, espacementVerticalRectangle);
 			rectangleCurling.setPosition(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle);
@@ -185,16 +248,25 @@ public class SelecteurDeNiveau extends JPanel {
 	    
 	}
 	
+	/**
+	 * Méthode retournant le nombre d'étoiles
+	 * @return nombre d'étoiles
+	 */
 	public int getNbEtoiles() {
 		return nbEtoiles;
 	}
 
-
+	/**
+	 * Méthode modifant le nombre d'étoiles
+	 * @param nbEtoiles nouveau nombre d'étoiles
+	 */
 	public void setNbEtoiles(int nbEtoiles) {
 		this.nbEtoiles = nbEtoiles;
 		this.lblNbEtoiles.setText(this.nbEtoiles + "/12");
 	}
-	
+	/**
+	 * Méthode initialisant les images
+	 */
 	public void initialiserLesImages() {
 		imageTankNonSelectionne = OutilsImage.lireImage("selecteur_de_niveau/tank.png");
 		imageTankSelectionne = OutilsImage.lireImage("selecteur_de_niveau/tankselected.png");
@@ -209,6 +281,10 @@ public class SelecteurDeNiveau extends JPanel {
 
 	}
 	
+	/**
+	 * Méthode ajoutant les écouteurs de souris
+	 * @param nbEtoiles nouveau nombre d'étoiles
+	 */
 	public void addMouseListeners() {
 		addMouseListener(new MouseAdapter() {
 			@Override

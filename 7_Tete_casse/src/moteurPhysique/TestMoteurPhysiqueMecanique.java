@@ -10,16 +10,20 @@ public class TestMoteurPhysiqueMecanique{
 
 	public static void main(String[] args) {
 
-		float masse = 10;
+		float masse = 100;
 		double deltaT = 0.015;
 		double tempsTotal = 0;
 		int nbIteration = 5 ;
+		double angleDeTir = 10;
+		double vitesseInit = 20;
 		
 		SVector3d fInit = new SVector3d(0,0,0);
-		SVector3d fTotal;
+		SVector3d fTotale;
 		
-		SVector3d pos = new SVector3d(1,2,0);
-		SVector3d vit = new SVector3d(7,6,0);
+		SVector3d pos = new SVector3d(-0.6299971590503765, 390.1392143591261, 0.0);
+		double vitX= (Math.cos(angleDeTir*Math.PI/180))*vitesseInit;
+		double vitY= (Math.sin(angleDeTir*Math.PI/180))*vitesseInit;
+		SVector3d vit = new SVector3d(vitX,vitY,0);
 		SVector3d acc = new SVector3d(0,0,0);
 		
 		;System.out.println("\nDonnees fixes:");
@@ -27,23 +31,31 @@ public class TestMoteurPhysiqueMecanique{
 		System.out.println("  masse balle= \t\t " + masse + "kg");
 		
 		SVector3d fGrav = new SVector3d (0,-9.80665 * masse,0);	
-		fTotal= fGrav.add(fInit);
+		fTotale= fGrav.add(fInit);
 		
-		ProjectileATester projectile= new ProjectileATester(pos,vit,acc,fGrav,masse);
+		ProjectileATester projectile= new ProjectileATester(pos,vit,acc,fGrav,masse,deltaT);
 		
-		SVector3d etape1 = projectile.f(deltaT,pos, vit, acc);
-				
-		projectile.step();
-		//System.out.println("pos: "+pos + "\nvit: " + vit + "\nacc: " + acc );
-	
-		System.out.println("Etape 1: " + projectile.getPosition());
-		projectile.step();
+		projectile.f(deltaT,pos, vit, acc);
 		
-		System.out.println("Etape 2: " +projectile.getPosition());
-		projectile.step();
-		
-		System.out.println("Etape 3: " + projectile.getPosition());
+		System.out.println("\nSituation initiale");
+		System.out.println("   somme des forces= \t" + fTotale);
+		System.out.println("   acceleration= \t" + projectile.getAcceleration());
+		System.out.println("   vitesse= " + "\t\t" + projectile.getVitesse());
+		System.out.println("   position= " + "\t\t" + projectile.getPosition());
 
+		for (int j=1; j<=nbIteration; j++) {
+			tempsTotal += deltaT;
+			
+			System.out.println("\nTour= " + j + " au temps " + tempsTotal + " ms");
+			
+			projectile.step();
+			
+			System.out.println("   somme des forces= \t" + fTotale);
+			System.out.println("   acceleration= \t" + projectile.getAcceleration());
+			System.out.println("   vitesse= " + "\t\t" + projectile.getVitesse());
+			System.out.println("   position= " + "\t\t" + projectile.getPosition());
+
+		}//fin boucle de test
 	}
 
 }
