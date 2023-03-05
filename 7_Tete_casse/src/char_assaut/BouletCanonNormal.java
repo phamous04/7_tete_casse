@@ -72,7 +72,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	public void avancerUnPas(double deltaT) {
 		this.step();
 		creerLaGeometrie();
-	}
+	}//fin méthode
 	
 	public SVector3d getPosition() {
 		return position;
@@ -115,4 +115,4 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	public void setMasse(float masse) {
 		this.masse = masse;
 	}
-}
+}//fin classe
