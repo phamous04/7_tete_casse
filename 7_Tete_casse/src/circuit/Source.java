@@ -45,7 +45,7 @@ public class Source extends Fil implements Selectionnable {
 		this.hauteur = hauteur;
 		this.source = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 
-	}
+	} //Fin constructeur
 
 	/**
 	 * Permet de dessiner la source, sur le contexte graphique passe en parametre.
@@ -56,7 +56,7 @@ public class Source extends Fil implements Selectionnable {
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		g2dPrive.drawImage(source, x, y, null);
-	}
+	}//Fin méthode
 
 	/**
 	 * Retourne la position en x de la source
@@ -65,7 +65,7 @@ public class Source extends Fil implements Selectionnable {
 	 */
 	public int getX() {
 		return x;
-	}
+	}//Fin méthode
 
 	/**
 	 * Modifie la valeur de la position en x de la source
@@ -74,7 +74,7 @@ public class Source extends Fil implements Selectionnable {
 	 */
 	public void setX(int x) {
 		this.x = x;
-	}
+	}//Fin méthode
 
 	/**
 	 * Retourne la position en y de la source
@@ -83,7 +83,7 @@ public class Source extends Fil implements Selectionnable {
 	 */
 	public int getY() {
 		return y;
-	}
+	}//Fin méthode
 
 	/**
 	 * Modifie la valeur de la position en y de la source
@@ -92,7 +92,7 @@ public class Source extends Fil implements Selectionnable {
 	 */
 	public void setY(int y) {
 		this.y = y;
-	}
+	}//Fin méthode
 
 	/**
 	 * Retourne la largeur de la source
@@ -101,7 +101,7 @@ public class Source extends Fil implements Selectionnable {
 	 */
 	public int getLargeur() {
 		return largeur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Modifie la valeur de la largeur de la source
@@ -110,7 +110,7 @@ public class Source extends Fil implements Selectionnable {
 	 */
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Retourne la hauteur de la source
@@ -119,7 +119,7 @@ public class Source extends Fil implements Selectionnable {
 	 */
 	public int getHauteur() {
 		return hauteur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Modifie la valeur de la hauteur de la source
@@ -128,6 +128,6 @@ public class Source extends Fil implements Selectionnable {
 	 */
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
-	}
+	}//Fin méthode
 
 }

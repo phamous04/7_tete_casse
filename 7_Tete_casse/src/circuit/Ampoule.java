@@ -46,7 +46,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 		this.hauteur = hauteur;
 		this.ampoule = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 
-	}
+	} //Fin constructeur
 
 	/**
 	 * Méthode pour dessiner l'ampoule électrique.
@@ -58,7 +58,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		g2dPrive.drawImage(ampoule, x, y, null);
 
-	}
+	}//Fin méthode
 
 	/**
 	 * Getter pour la coordonnée x de l'ampoule.
@@ -67,7 +67,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public double getX() {
 		return x;
-	}
+	}//Fin méthode
 
 	/**
 	 * Setter pour la coordonnée x de l'ampoule.
@@ -76,7 +76,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public void setX(int x) {
 		this.x = x;
-	}
+	}//Fin méthode
 
 	/**
 	 * Getter pour la coordonnée y de l'ampoule.
@@ -85,7 +85,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public double getY() {
 		return y;
-	}
+	}//Fin méthode
 
 	/**
 	 * Setter pour la coordonnée y de l'ampoule.
@@ -94,7 +94,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public void setY(int y) {
 		this.y = y;
-	}
+	}//Fin méthode
 
 	/**
 	 * Getter pour la largeur de l'ampoule.
@@ -103,7 +103,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public int getLargeur() {
 		return largeur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Setter pour la largeur de l'ampoule.
@@ -112,7 +112,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Getter pour la hauteur de l'ampoule.
@@ -121,7 +121,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public int getHauteur() {
 		return hauteur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Setter pour la hauteur de l'ampoule.
@@ -130,6 +130,6 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
-	}
+	}//Fin méthode
 
 }

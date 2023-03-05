@@ -38,7 +38,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	public Fil(double courant, double potentiel) {
 		this.courant = courant;
 		this.potentiel = potentiel;
-	}
+	} //Fin constructeur
 
 	/**
 	 * Crée un nouveau fil avec les coordonnées des extrémités, le courant et le potentiel donnés.
@@ -58,7 +58,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.potentiel = potentiel;
 
 		creerLaGeometrie();
-	}
+	} //Fin constructeur
 
 	/**
 	 * Cette méthode crée la géométrie du fil.
@@ -66,7 +66,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	private void creerLaGeometrie() {
 		fils = new Line2D.Double(x1, y1, x2, y2);
 
-	}
+	}//Fin méthode
 
 	/**
 	 * Cette méthode dessine le fil. Elle prend en paramètre un objet "Graphics2D".
@@ -75,7 +75,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	public void dessiner(Graphics2D g2d) {
 		g2d.draw(fils);
 
-	}
+	}//Fin méthode
 
 	/**
 	 * Cette méthode retourne le courant dans le fil.
@@ -84,7 +84,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 */
 	public double getCourant() {
 		return courant;
-	}
+	}//Fin méthode
 
 	/**
 	 * Cette méthode modifie le courant dans le fil. Elle prend en paramètre le
@@ -94,7 +94,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 */
 	public void setCourant(double courant) {
 		this.courant = courant;
-	}
+	}//Fin méthode
 
 	/**
 	 * Cette méthode retourne le potentiel dans le fil.
@@ -103,7 +103,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 */
 	public double getPotentiel() {
 		return potentiel;
-	}
+	}//Fin méthode
 
 	/**
 	 * Cette méthode modifie le potentiel dans le fil. Elle prend en paramètre le
@@ -113,7 +113,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 */
 	public void setPotentiel(double potentiel) {
 		this.potentiel = potentiel;
-	}
+	}//Fin méthode
 
 	/**
 	 *
@@ -124,6 +124,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	public boolean contient(double xPix, double yPix) {
 
 		return fils.contains(xPix, yPix);
-	}
+	}//Fin méthode
 
 }

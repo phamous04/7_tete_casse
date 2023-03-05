@@ -65,7 +65,7 @@ public class Circuit extends JPanel {
 	public Circuit() {
 		setBackground(Color.white);
 		creerObjetsDessinables();
-	}
+	} //Fin constructeur
 
 	/**
 	 * Crée les objets dessinables pour le circuit.
@@ -74,7 +74,7 @@ public class Circuit extends JPanel {
 		amp = new Ampoule(100, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		res = new Resistance(150, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
 		source = new Source(200, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
-	}
+	} //Fin méthode
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -102,7 +102,7 @@ public class Circuit extends JPanel {
 		amp.dessiner(g2d);
 		res.dessiner(g2d);
 		source.dessiner(g2d);
-	}
+	} //Fin méthode
 
 	/**
 	 * Creation du Path2D formant la grille
@@ -118,6 +118,6 @@ public class Circuit extends JPanel {
 			gridY.moveTo(xMin, k);
 			gridY.lineTo(xMax, k);
 		}// fin pour
-	}
+	} //Fin méthode
 
 }
