@@ -185,7 +185,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			public void actionPerformed(java.awt.event.ActionEvent e) {
 				etatTire = true;
 				demarrer();
-				System.out.println("allo");
+				
 			}//fin methode
 		});//fin actionListener
 		btnTire.setEnabled(true);
