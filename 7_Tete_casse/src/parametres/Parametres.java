@@ -57,6 +57,9 @@ public class Parametres extends JPanel{
 	private File objetFichier=null;
 	private double volumeEntre0Et1= 1.0;
 	
+	/** 
+	 * Crée le panneau des paramètres
+	 */
 	
 	public Parametres() {
 		
@@ -168,7 +171,7 @@ public class Parametres extends JPanel{
 				chargerAmbient();
 				leClipAmbient.start();
 				if (leClipAmbient!=null && !tglbtnAmbientTest.isSelected()) leClipAmbient.stop();
-			}
+			} //fin if
 		});
 		tglbtnAmbientTest.setBounds(981, 564, 115, 21);
 		add(tglbtnAmbientTest);
@@ -180,7 +183,7 @@ public class Parametres extends JPanel{
 				chargerProjectile();
 				leClipProjectile.start();
 				if (leClipProjectile!=null && !tglbtnProjectileTest.isSelected()) leClipProjectile.stop();
-			}
+			}//fin if
 		});
 		tglbtnProjectileTest.setBounds(981, 595, 115, 21);
 		add(tglbtnProjectileTest);
@@ -193,13 +196,13 @@ public class Parametres extends JPanel{
 				leClipMusique.start();
 				if (leClipMusique!=null && !tglbtnMusiqueTest.isSelected()) leClipMusique.stop();
 
-			}
+			}//fin if
 		});
 		tglbtnMusiqueTest.setBounds(981, 533, 115, 21);
 		add(tglbtnMusiqueTest);
 		this.setVisible(false);
 		
-	}
+	}//fin constructeur
 	/**
 	 * Méthode qui charge la musique(à complété)
 	 */
@@ -215,7 +218,7 @@ public class Parametres extends JPanel{
 			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
 			e.printStackTrace();
 			return;
-		}
+		}//fin try/catch
 		try {
 			audioStrMus = AudioSystem.getAudioInputStream(objetFichier);
 			leClipMusique = AudioSystem.getClip();
@@ -229,7 +232,7 @@ public class Parametres extends JPanel{
 			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
 			e.printStackTrace();
 			return;
-		}
+		}//fin try/catch
 
 	}// fin methode
 	
@@ -249,7 +252,7 @@ public class Parametres extends JPanel{
 			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
 			e.printStackTrace();
 			return;
-		}
+		}//fin try/catch
 		try {
 			audioStrAmb = AudioSystem.getAudioInputStream(objetFichier);
 			leClipAmbient = AudioSystem.getClip();
@@ -263,9 +266,10 @@ public class Parametres extends JPanel{
 			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_AMBIENT);
 			e.printStackTrace();
 			return;
-		}
+		}//fin try/catch
 
-	}
+	}//fin méthode
+	
 	/**
 	 * Méthode qui charge le son des projectiles(à complété)
 	 */
@@ -282,7 +286,7 @@ public class Parametres extends JPanel{
 			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
 			e.printStackTrace();
 			return;
-		}
+		}//fin try/catch
 		try {
 			audioStrPro = AudioSystem.getAudioInputStream(objetFichier);
 			leClipProjectile = AudioSystem.getClip();
@@ -296,8 +300,8 @@ public class Parametres extends JPanel{
 			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_PROJECTILE);
 			e.printStackTrace();
 			return;
-		}
+		}//fin try/catch
 
-	}
-}
+	}//fin méthode
+}//fin classe
 

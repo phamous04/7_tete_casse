@@ -9,7 +9,8 @@ package moteurPhysique;
 public class TestMoteurPhysiqueMecanique{
 
 	public static void main(String[] args) {
-
+		
+		
 		float masse = 100;
 		double deltaT = 0.015;
 		double tempsTotal = 0;
@@ -57,4 +58,4 @@ public class TestMoteurPhysiqueMecanique{
 		}//fin boucle de test
 	}
 
-}
+}//fin classe

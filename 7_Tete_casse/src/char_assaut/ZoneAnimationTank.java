@@ -93,20 +93,29 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double theta = 0;
 
 	/** */
-
+	
+	/** Objet boulet de canon normal */
 	private transient BouletCanonNormal bouletCanonNormal;
+	/** État du jeu où on observe le boulet de canon se faire tirer */
 	private boolean etatTire = false;
 
+	/** Accéleration de la gravité terreste*/
 	private double accelG= 9.80665;
-
+	/** Masse du boulet de canon*/
 	private float masse = 100;
+	/** Diametre du boulet de canon*/ 
 	private double diametre = 10;
-
+	/**Angle de tir du boulet de canon */
 	private double angle = 45;
+	/** Vitesse initial du boulet de canon */
 	private double vitesseInit = 100;
+	/** Position vectoriel du char d'assaut*/
 	private SVector3d posTank= new SVector3d(xTank,yTank,0);
+	/** Vitesse vectoriel du boulet de canon*/
 	private SVector3d vitesse = new SVector3d(0,0,0);
+	/** Acceleration vectoriel du boulet de canon*/
 	private SVector3d acceleration = new SVector3d(0,0,0);
+	/** Somme des forces appliqué sur le boulet de canon*/
 	private SVector3d sommeDesForces = new SVector3d (0,accelG * masse,0);
 
 	/** Position du char d'assaut en x initial */
@@ -126,14 +135,18 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Gestionnaire des fichiers. */
 	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(this);
 	/** La position maximale en x du séparateur. */
-
 	private double xMaxSeparator = 1125;
-
+	/** Temps total écoulé depuis le début de la simulation*/
 	private double tempsTotal = 0;
+	/** Zone de texte pour la position */
 	private JTextArea textAreaPositionBoulet;
+	/** Zone de texte pour la vitesse*/
 	private JTextArea textAreaVitesseBoulet;
+	/** Étiquette d'indice*/
 	private JLabel lblInfoEtudiant;
+	/** Bouton qui arrête l'état de tir*/
 	private JButton btnArret;
+	/** Bouton qui début l'état de tir*/
 	private JButton btnTire;
 
 	/** Les instructions lié à la touche "p" du clavier */
