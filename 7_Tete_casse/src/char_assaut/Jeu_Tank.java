@@ -31,8 +31,8 @@ public class Jeu_Tank extends JFrame {
 					frame.char_assault.requestFocusInWindow();
 				} catch (Exception e) {
 					e.printStackTrace();
-				}
-			}
+				}// fin try catch
+			}// fin run
 		});
 	}// fin méthode
 

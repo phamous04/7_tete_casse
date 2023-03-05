@@ -23,6 +23,7 @@ public class BouletDeCanon extends RK4{
 			float masse, double dt) {
 		super(position, vitesse, acceleration, sommeDesForce, masse, dt);
 	}//fin constructeur
+
 	public SVector3d getPosition() {
 		return position;
 	}

@@ -86,7 +86,7 @@ public class InterfaceTank extends JPanel {
 				firePropertyChange("selecNiveau",1,-1);
 				
 			}//fin méthode
-		});
+		});//fin actionListener
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0, 0, 0, 0));

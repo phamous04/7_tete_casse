@@ -12,10 +12,11 @@ import interfaces.Dessinable;
  * 
  * @author Michel Vuu
  *
- */
-public class Tank implements Dessinable, Serializable {
+<<<<<<< HEAD
+ */	
+public class Tank implements Dessinable,Serializable {
+	
 	/** Nombre de points de vie du char d'assaut */
-
 	private int pointDeVie;
 	/** Niveau de carburant que contient le char d'assaut */
 	private int carburant;

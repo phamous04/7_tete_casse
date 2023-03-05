@@ -33,6 +33,7 @@ public class MenuPrincipale extends JPanel {
 	/** Instance de la classe chargerLesFichiers */
 	private GestionnaireDesFichiers chargerLesFichiers;
 
+	/** Instance de la classe ZoneAnimationTank */
 	ZoneAnimationTank tank;
 
 	private JLabel titreMenuPrincipal;
@@ -62,7 +63,7 @@ public class MenuPrincipale extends JPanel {
 	private int largeurBoutonSettings = 80;
 	/** Variable pour l'espacement du bouton des paramètres */
 	private int espacementBoutonSettings = 10;
-
+	/** Les instructions lié à la touche "p" du clavier */
 	private String instructions = "- Cliquer sur le bouton \"Nouvelle partie\" pour commencer une nouvelle partie où l'utilisateur va être redirigé vers de sélecteur de niveaux. \n"
 			+ "- Cliquer sur le bonton \"Continuer une partie\" pour ouvrir l'écran de JFileChooser et choisir un fichier de sauvegarde, qui est disponible su le bureau qui se nomme \"Tête cassée\". Si le fichier est bon, l'application emmnènera directement l'utilisateur vers le sélecteur de niveaux\n" 
 			+ "- Cliquer sur le bouton image (en haut à droite) pour ouvrir l'écran des paramètres. \n";
@@ -79,9 +80,9 @@ public class MenuPrincipale extends JPanel {
 					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
 							JOptionPane.INFORMATION_MESSAGE);
 					requestFocusInWindow();
-				}
-			}
-		});
+				}// fin if
+			}// fin méthode
+		});// fin listener
 
 		this.tank = tank;
 		chargerLesFichiers = new GestionnaireDesFichiers(tank);
@@ -182,7 +183,7 @@ public class MenuPrincipale extends JPanel {
 		if (chargerLesFichiers.getReponse() == JFileChooser.APPROVE_OPTION) {
 			firePropertyChange("nouvellePartie", 0, 1);
 
-		}
+		}// fin if
 
 	}// fin méthode
 

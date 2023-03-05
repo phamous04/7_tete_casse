@@ -49,7 +49,7 @@ public class Resistance extends Fil implements Selectionnable {
 		this.resistance = resistance;
 		this.resistor = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 
-	}
+	} //Fin constructeur
 
 	@Override
 	public void dessiner(Graphics2D g2d) {
@@ -65,7 +65,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public double getResistance() {
 		return resistance;
-	}
+	}//Fin méthode
 
 	/**
 	 * Cette méthode modifie la résistance de la résistance.
@@ -74,7 +74,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setResistance(double resistance) {
 		this.resistance = resistance;
-	}
+	}//Fin méthode
 
 	/**
 	 * Cette méthode retourne la coordonnée x du coin supérieur gauche de la
@@ -84,7 +84,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public int getX() {
 		return x;
-	}
+	}//Fin méthode
 
 	/**
 	 * Modifie la coordonnée x de l'angle supérieur gauche de la résistance.
@@ -94,7 +94,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setX(int x) {
 		this.x = x;
-	}
+	}//Fin méthode
 
 	/**
 	 * Retourne la coordonnée y de l'angle supérieur gauche de la résistance.
@@ -103,7 +103,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public int getY() {
 		return y;
-	}
+	}//Fin méthode
 
 	/**
 	 * Modifie la coordonnée y de l'angle supérieur gauche de la résistance.
@@ -113,7 +113,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setY(int y) {
 		this.y = y;
-	}
+	}//Fin méthode
 
 	/**
 	 * Retourne la largeur de la résistance.
@@ -122,7 +122,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public double getLargeur() {
 		return largeur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Modifie la largeur de la résistance.
@@ -131,7 +131,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Retourne la hauteur de la résistance.
@@ -140,7 +140,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public double getHauteur() {
 		return hauteur;
-	}
+	}//Fin méthode
 
 	/**
 	 * Modifie la hauteur de la résistance.
@@ -149,6 +149,6 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
-	}
+	}//Fin méthode
 
 }

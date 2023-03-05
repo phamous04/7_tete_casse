@@ -57,9 +57,9 @@ public class InterfaceCircuit extends JPanel{
 				if (e.getKeyCode() == KeyEvent.VK_P) {
 					JOptionPane.showMessageDialog(null, "Vous avez appuyé sur P");
 
-				}
-			}
-		});
+				}// fin if
+			}// fin méthode
+		});// fin listener
 		setLayout(null);
 
 		separatorVerticale = new JSeparator();
