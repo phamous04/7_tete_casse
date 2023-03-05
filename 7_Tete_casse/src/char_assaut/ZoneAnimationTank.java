@@ -159,7 +159,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			+ "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n "
 			+ "- Cliquer sur le bouton \"TIRER\" pour tirer le boulet \n "
 			+ "- Cliquer sur le bouton \"Arret\" pour arrêter le boulet \n "
-			+ "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est tiré \n ";
+			+ "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n ";
 
 	/**
 	 * Création du constructeur.
@@ -200,7 +200,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 			public void actionPerformed(java.awt.event.ActionEvent e) {
 				etatTire = true;
 				demarrer();
-				
+
 			}//fin methode
 		});//fin actionListener
 		btnTire.setEnabled(true);
