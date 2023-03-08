@@ -1,8 +1,13 @@
 package circuit;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Shape;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 
@@ -59,22 +64,89 @@ public class Circuit extends JPanel {
 	/** La source dessinée dans le circuit */
 	private Source source;
 
+	private boolean ampSelectionnee = false;
+	private int posXAmp = 100;
+	private int posYAmp = 50;
+
+	private boolean resSelectionnee = false;
+	private int posXRes = 150;
+	private int posYRes = 50;
+
+	private boolean sourceSelectionnee = false;
+	private int posXSource = 200;
+	private int posYSource = 50;
+
+	private double xPrecedent, yPrecedent;
+
 	/**
 	 * Crée le panneau.
 	 */
 	public Circuit() {
 		setBackground(Color.white);
 		creerObjetsDessinables();
-	} //Fin constructeur
+
+		addMouseMotionListener(new MouseMotionAdapter() {
+			@Override
+			public void mouseDragged(MouseEvent e) {
+				if (ampSelectionnee) {
+					posXAmp += e.getX() - xPrecedent;
+					posYAmp += e.getY() - yPrecedent;
+					xPrecedent = e.getX();
+					yPrecedent = e.getY();
+					repaint();
+				} else if (resSelectionnee) {
+					posXRes += e.getX() - xPrecedent;
+					posYRes += e.getY() - yPrecedent;
+					xPrecedent = e.getX();
+					yPrecedent = e.getY();
+					repaint();
+				} else if (sourceSelectionnee) {
+					posXSource += e.getX() - xPrecedent;
+					posYSource += e.getY() - yPrecedent;
+					xPrecedent = e.getX();
+					yPrecedent = e.getY();
+					repaint();
+				}
+			} // fin drag
+		});
+
+		addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				if (amp.contient(e.getX(), e.getY())) {
+					ampSelectionnee = true;
+					xPrecedent = e.getX();
+					yPrecedent = e.getY();
+				}
+				else if(res.contient(e.getX(), e.getY())) {
+					resSelectionnee = true;
+					xPrecedent = e.getX();
+					yPrecedent = e.getY();
+				}
+				else if(source.contient(e.getX(), e.getY())) {
+					sourceSelectionnee = true;
+					xPrecedent = e.getX();
+					yPrecedent = e.getY();
+				}
+			}
+			@Override
+			public void mouseReleased(MouseEvent arg0) {
+				ampSelectionnee = false;
+				resSelectionnee = false;
+				sourceSelectionnee = false;
+				repaint();
+			}
+		});
+	} // Fin constructeur
 
 	/**
 	 * Crée les objets dessinables pour le circuit.
 	 */
 	private void creerObjetsDessinables() {
-		amp = new Ampoule(100, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
-		res = new Resistance(150, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
-		source = new Source(200, 50, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
-	} //Fin méthode
+		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
+		res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
+		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
+	} // Fin méthode
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -102,22 +174,23 @@ public class Circuit extends JPanel {
 		amp.dessiner(g2d);
 		res.dessiner(g2d);
 		source.dessiner(g2d);
-	} //Fin méthode
+		
+	} // Fin méthode
 
 	/**
 	 * Creation du Path2D formant la grille
 	 */
 	private void creerGrid() {
 		gridX = new Path2D.Double();
-		for (int k = (int) xMin; k < (int) xMax; k++) { 
+		for (int k = (int) xMin; k < (int) xMax; k++) {
 			gridX.moveTo(k, yMin);
 			gridX.lineTo(k, yMax);
-		}// fin pour
+		} // fin pour
 		gridY = new Path2D.Double();
 		for (int k = (int) yMin; k < (int) yMax; k++) {
 			gridY.moveTo(xMin, k);
 			gridY.lineTo(xMax, k);
-		}// fin pour
-	} //Fin méthode
+		} // fin pour
+	} // Fin méthode
 
 }
