@@ -149,8 +149,8 @@ public class SelecteurDeNiveau extends JPanel {
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				firePropertyChange("menuAccueil",1,-1);
-			}
-		});
+			}//fin methode
+		});//fin actionListener
 		btnReturn.setBounds(40, 25, 45, 45);
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46,46));
 		btnReturn.setIcon(iconeReturn);
@@ -207,7 +207,7 @@ public class SelecteurDeNiveau extends JPanel {
 		initialiserLesImages();
 		addMouseListeners();
 		
-	}
+	}//fin constructeur
 	
 	/**
 	 * On redéfini la méthode de dessin
@@ -238,7 +238,7 @@ public class SelecteurDeNiveau extends JPanel {
 			rectanglePeche.creationDeLaGeometrie();
 			rectangleTank.creationDeLaGeometrie();
 			premiereFois = false;
-	    }
+	    }//fin if
 	    g2d.drawImage(imageCircuit,espacementHorizontalRectangle+50, espacementVerticalRectangle, null);
 	    g2d.drawImage(imageCurling, 2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, null);
 	    g2d.drawImage(imagePeche,espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, null);
@@ -246,7 +246,7 @@ public class SelecteurDeNiveau extends JPanel {
 		
 		
 	    
-	}
+	}//fin paintComponent
 	
 	/**
 	 * Méthode retournant le nombre d'étoiles
@@ -254,7 +254,7 @@ public class SelecteurDeNiveau extends JPanel {
 	 */
 	public int getNbEtoiles() {
 		return nbEtoiles;
-	}
+	}//fin methode
 
 	/**
 	 * Méthode modifant le nombre d'étoiles
@@ -263,7 +263,7 @@ public class SelecteurDeNiveau extends JPanel {
 	public void setNbEtoiles(int nbEtoiles) {
 		this.nbEtoiles = nbEtoiles;
 		this.lblNbEtoiles.setText(this.nbEtoiles + "/12");
-	}
+	}//fin methode
 	/**
 	 * Méthode initialisant les images
 	 */
@@ -279,7 +279,7 @@ public class SelecteurDeNiveau extends JPanel {
 		imagePeche = imageLevelLocked;
 		
 
-	}
+	}//fin methode
 	
 	/**
 	 * Méthode ajoutant les écouteurs de souris
@@ -292,20 +292,20 @@ public class SelecteurDeNiveau extends JPanel {
 				if (rectangleCircuit.contient(e.getX(), e.getY())) {
 					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
 				+ "ce niveau n'as pas  implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
-				}
+				}//fin if
 				if (rectangleCurling.contient(e.getX(), e.getY())) {
 					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
 				+ "ce niveau n'as pas été implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
-				}
+				}//fin if
 				if (rectanglePeche.contient(e.getX(), e.getY())) {
 					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
 				+ "ce niveau n'as pas été implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
-				}
+				}//fin if	
 				if (rectangleTank.contient(e.getX(), e.getY())) {
 					firePropertyChange("tank",1,-1);
-				}
-			}
-		});
+				}//fin if
+			}//fin methode
+		});//fin addMouseListener
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseMoved(MouseEvent e) {
@@ -315,26 +315,26 @@ public class SelecteurDeNiveau extends JPanel {
 						repaint();
 					} else {
 						// a faire
-					}
+					}//fin if else
 				} else {
 					if (imageCircuit.equals(imageLevelLockedSelected)) {
 						imageCircuit = imageLevelLocked;
 						repaint();
-					}
-				}
+					}//fin if
+				}//fin if else
 				if (rectangleCurling.contient(e.getX(), e.getY())) {
 					if (imageCurling.equals(imageLevelLocked)) {
 						imageCurling = imageLevelLockedSelected;
 						repaint();
 					} else {
 						// a faire
-					}
+					}//fin if else
 				} else {
 					if (imageCurling.equals(imageLevelLockedSelected)) {
 						imageCurling = imageLevelLocked;
 						repaint();
-					}
-				}
+					}//fin if
+				}//fin if else
 				
 				if (rectanglePeche.contient(e.getX(), e.getY())) {
 					if (imagePeche.equals(imageLevelLocked)) {
@@ -342,13 +342,13 @@ public class SelecteurDeNiveau extends JPanel {
 						repaint();
 					} else {
 						// a faire
-					}
+					}//fin if else
 				} else {
 					if (imagePeche.equals(imageLevelLockedSelected)) {
 						imagePeche = imageLevelLocked;
 						repaint();
-					}
-				}
+					}//fin if
+				}//fin if else
 				
 				if (rectangleTank.contient(e.getX(), e.getY())) {
 					if (imageTank.equals(imageLevelLocked)) {
@@ -357,12 +357,12 @@ public class SelecteurDeNiveau extends JPanel {
 					} else {
 						imageTank = imageTankSelectionne;
 						repaint();
-					}
+					}//fin if else
 				} else {
 					imageTank = imageTankNonSelectionne;
 					repaint();
-				}
+				}//fin if else
 			}
-		});
-	}
-}
+		});//fin addMouseMotionListener
+	}//fin methode
+}//fin classe
