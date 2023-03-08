@@ -46,9 +46,5 @@ public class Jeu_Tank extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(char_assault);
 		char_assault.setLayout(null);
-		
-		JButton btnTire = new JButton("TIREZ!!!");
-		btnTire.setBounds(947, 565, 168, 83);
-		char_assault.add(btnTire);
 	}// fin méthode
 }// fin classe
