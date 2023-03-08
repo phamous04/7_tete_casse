@@ -15,7 +15,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
 
 import GestionDesFichiers.GestionnaireDesFichiers;
-import menus.InterfaceTank;
+import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
 import javax.swing.SwingConstants;
 import java.awt.Font;
@@ -28,7 +28,7 @@ import java.awt.Font;
  * @author Jason Yin
  *
  */
-public class ZoneAnimationTank extends InterfaceTank implements Runnable {
+public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Étiquette pour la position en x du char d'assaut */
 	private JLabel lblXTank;
 	/** Étiquette pour la position en y du char d'assaut */
