@@ -68,11 +68,11 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Le temps total écoulé. */
 	private double tempsTotalEcoule = 0;
 	/** Temps de repos de l'animation */
-	private int tempsDuSleep = 10;
+	private int tempsDuSleep = 8;
 	/** Indique si l'animation est en cours d'exécution. */
 	private boolean enCoursDAnimation = false;
 	/** L'intervalle de temps */
-	private double deltaT = 0.015;
+	private double deltaT = 0.03;
 	/** Indique si c'est la première fois que l'animation est exécutée. */
 	private boolean premiereFois = true;
 	/** Largeur du composant en mètres */
@@ -103,7 +103,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 
 	/** Objet boulet de canon normal */
 
-	private transient BouletCanonNormal bouletCanonNormal;
+	private BouletCanonNormal bouletCanonNormal;
 	/** État du jeu où on observe le boulet de canon se faire tirer */
 	private boolean etatTire = false;
 
@@ -126,6 +126,17 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Somme des forces appliqué sur le boulet de canon */
 	private SVector3d sommeDesForces = new SVector3d(0, accelG * masse, 0);
 
+	/** objet canon */
+	
+	private Canon canon;
+	
+	private double xCanon = xTank;
+	private double yCanon = yTank;
+	private double largeurCanon = 10;
+	private double longueurCanon = 30;
+	private double angleCanon = 45;
+	
+	
 	/** Position du char d'assaut en x initial */
 	private final double POSITION_INI_TANK_X = 1;
 	/** Position du char d'assaut en y initial */
@@ -235,6 +246,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		lblInfoEtudiant.setBounds(117, 137, 38, 45);
 		add(lblInfoEtudiant);
 
+
 		typeTerrain = new JComboBox();
 		typeTerrain.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -257,6 +269,15 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				diametre, angle, vitesseInit);
 
 		pointsDeVie = new AmelioPointsDeVie(300, 300, 40, 40, 200, "Amelioration points de vie.png");
+
+		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
+				9.8, pixelsParMetre);
+		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
+		vitesse=new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit*-1),0);
+		bouletCanonNormal= new BouletCanonNormal(posTank,vitesse,acceleration,sommeDesForces
+				,masse,deltaT,diametre,angle,vitesseInit);
+		canon = new Canon ( xCanon, yCanon, largeurCanon,longueurCanon,angleCanon);
+
 	}// fin constructeur
 
 	/**
@@ -290,6 +311,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
 		bouletCanonNormal.dessiner(g2d);
+		canon.dessiner(g2d);
 		actuEtiquettes();
 		pointsDeVie.dessiner(g2d);
 		if (etatTire) {
@@ -418,6 +440,9 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		char_assaut.setX(xTank);
 		char_assaut.setY(yTank);
 		posTank = new SVector3d(char_assaut.getX(), char_assaut.getY(), 0);
+		canon.setAngle(theta-angleCanon*(Math.PI/180));
+		canon.setX(xTank);
+		canon.setY(yTank);
 		if (!etatTire) {
 			bouletCanonNormal.setPosition(posTank);
 			textAreaPositionBoulet.setText("postion boulet: " + "\n" + bouletCanonNormal.getPosition().toString());
@@ -533,6 +558,9 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				y1 = Y1;
 				y2 = Y2;
 				theta = THETA_INI;
+				etatTire=false;
+				arreter();
+				bouletCanonNormal.setVitesse(new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit*-1),0));
 				etatTire = false;
 				arreter();
 				bouletCanonNormal.setVitesse(new SVector3d(((Math.cos(angle * Math.PI / 180)) * vitesseInit),
