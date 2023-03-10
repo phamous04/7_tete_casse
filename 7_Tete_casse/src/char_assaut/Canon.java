@@ -70,6 +70,7 @@ public class Canon implements Dessinable{
 	}
 	public void setAngle(double angle) {
 		this.angle = angle;
+		creerLaGeometrie();
 	}
 	public double getPixelsParMetre() {
 		return pixelsParMetre;

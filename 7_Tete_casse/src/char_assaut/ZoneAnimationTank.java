@@ -106,7 +106,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	/** Diametre du boulet de canon*/ 
 	private double diametre = 10;
 	/**Angle de tir du boulet de canon */
-	private double angle = 45;
+	private double angleTir=20;
 	/** Vitesse initial du boulet de canon */
 	private double vitesseInit = 100;
 	/** Position vectoriel du char d'assaut*/
@@ -126,8 +126,6 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 	private double yCanon = yTank;
 	private double largeurCanon = 10;
 	private double longueurCanon = 30;
-	private double angleCanon = 45;
-	
 	
 	/** Position du char d'assaut en x initial */
 	private final double POSITION_INI_TANK_X = 1;
@@ -237,10 +235,10 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
-		vitesse=new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit*-1),0);
+		vitesse=new SVector3d(((Math.cos(angleTir*Math.PI/180))*vitesseInit), ((Math.sin(angleTir*Math.PI/180))*vitesseInit*-1),0);
 		bouletCanonNormal= new BouletCanonNormal(posTank,vitesse,acceleration,sommeDesForces
-				,masse,deltaT,diametre,angle,vitesseInit);
-		canon = new Canon ( xCanon, yCanon, largeurCanon,longueurCanon,angleCanon);
+				,masse,deltaT,diametre,angleTir,vitesseInit);
+		canon = new Canon ( xCanon, yCanon, largeurCanon,longueurCanon,angleTir);
 	}// fin constructeur
 
 	/**
@@ -303,14 +301,48 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 					firePropertyChange("x1", null, x1);
 					firePropertyChange("x2", null, x2);
 				} // fin if
-
 				break;
+			case KeyEvent.VK_UP:
+				changerAngleTirHaut();
+				break;
+			case KeyEvent.VK_DOWN:
+				changerAngleTirBas();
+				break;
+			case KeyEvent.VK_SPACE:
+				demarrer();
 		}// fin switch
 	}// fin méthode
 
+	private void changerAngleTirHaut() {
+		angleTir+=5;
+		if(angleTir<80){
+		canon.setAngle(angleTir);
+		vitesse=new SVector3d(((Math.cos(angleTir*Math.PI/180))*vitesseInit), ((Math.sin(angleTir*Math.PI/180))*vitesseInit*-1),0);
+		bouletCanonNormal.setVitesse(vitesse);
+		}else {
+			angleTir=80;
+			vitesse=new SVector3d(((Math.cos(angleTir*Math.PI/180))*vitesseInit), ((Math.sin(angleTir*Math.PI/180))*vitesseInit*-1),0);
+			bouletCanonNormal.setVitesse(vitesse);
+			canon.setAngle(angleTir);
+		}
+	}
+	private void changerAngleTirBas() {
+		angleTir-=5;
+		if(angleTir>20) {
+			vitesse=new SVector3d(((Math.cos(angleTir*Math.PI/180))*vitesseInit), ((Math.sin(angleTir*Math.PI/180))*vitesseInit*-1),0);
+			bouletCanonNormal.setVitesse(vitesse);
+			canon.setAngle(angleTir);
+		}
+		else {
+			angleTir=20;
+			vitesse=new SVector3d(((Math.cos(angleTir*Math.PI/180))*vitesseInit), ((Math.sin(angleTir*Math.PI/180))*vitesseInit*-1),0);
+			bouletCanonNormal.setVitesse(vitesse);
+			canon.setAngle(angleTir);
+		}
+	}
+	
 	/**
 	 * Méthode qui effectue l'animation du projectile
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	 */
 	// Jason Yin
 	@Override
@@ -394,7 +426,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 		char_assaut.setX(xTank);
 		char_assaut.setY(yTank);
 		posTank = new SVector3d(char_assaut.getX(), char_assaut.getY(), 0);
-		canon.setAngle(theta-angleCanon*(Math.PI/180));
+		canon.setAngle(theta-angleTir*(Math.PI/180));
 		canon.setX(xTank);
 		canon.setY(yTank);
 		if (!etatTire) {
@@ -514,7 +546,7 @@ public class ZoneAnimationTank extends InterfaceTank implements Runnable {
 				theta = THETA_INI;
 				etatTire=false;
 				arreter();
-				bouletCanonNormal.setVitesse(new SVector3d(((Math.cos(angle*Math.PI/180))*vitesseInit), ((Math.sin(angle*Math.PI/180))*vitesseInit*-1),0));
+				bouletCanonNormal.setVitesse(new SVector3d(((Math.cos(angleTir*Math.PI/180))*vitesseInit), ((Math.sin(angleTir*Math.PI/180))*vitesseInit*-1),0));
 				etatTire = false;
 
 
