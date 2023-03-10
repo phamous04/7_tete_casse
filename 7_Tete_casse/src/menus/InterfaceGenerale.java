@@ -36,7 +36,7 @@ import java.awt.event.MouseMotionAdapter;
  * 
  * @author Liangchen Liu
  */
-public class InterfaceTank extends JPanel {
+public class InterfaceGenerale extends JPanel {
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
 	private ImageIcon iconeInformations;
@@ -63,7 +63,7 @@ public class InterfaceTank extends JPanel {
 	/**
 	 * Constructeur de la scène
 	 */
-	public InterfaceTank() {
+	public InterfaceGenerale() {
 		setLayout(null);
 
 		separatorVerticale = new JSeparator();
