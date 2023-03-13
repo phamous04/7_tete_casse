@@ -35,7 +35,7 @@ public class Terrain implements Serializable {
 	private double amplitude = 10;
 	/** La période de la fonction utilisée pour la création du terrain courbé */
 	private double periode = 45;
-
+	
 	private TypePlaneteTerrain typeDeTerrain = TypePlaneteTerrain.TERRE;
 
 	/**
