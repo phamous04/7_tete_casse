@@ -887,6 +887,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			repaint();
 			break;
 		}
-		System.out.println(gravite);
+
 	}
 }// fin classe
