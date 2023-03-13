@@ -46,6 +46,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
+		
 		this.ampoule = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 
 	}// fin constructeur
@@ -141,5 +142,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 		this.hauteur = hauteur;
 
 	}// fin méthode
+	
+	
 
 }// fin classe
