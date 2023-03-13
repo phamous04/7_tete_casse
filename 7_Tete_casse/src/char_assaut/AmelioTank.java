@@ -6,21 +6,22 @@ import java.awt.geom.RoundRectangle2D;
 
 import outils.OutilsImage;
 
-public class AmelioPointsDeVie {
+public class AmelioTank {
 	private int x;
 	private int y;
 	private int largeur;
 	private int hauteur;
-	private int pointDeVie;
+	private TypeAmelioration typeAmelioration;
 	private RoundRectangle2D.Double rectangle;
 	private final int arc = 15;
 	private Image image = null;
 
-	public AmelioPointsDeVie(int x, int y, int largeur, int hauteur, int pointDeVie, String image) {
+	public AmelioTank(int x, int y, int largeur, int hauteur, TypeAmelioration typeAmelioration, String image) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
+		this.typeAmelioration = typeAmelioration;
 		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 	}
 
@@ -64,14 +65,6 @@ public class AmelioPointsDeVie {
 
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
-	}
-
-	public int getPointDeVie() {
-		return pointDeVie;
-	}
-
-	public void setPointDeVie(int pointDeVie) {
-		this.pointDeVie = pointDeVie;
 	}
 
 	public Image getImage() {
