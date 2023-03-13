@@ -9,6 +9,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 
 import javax.swing.ImageIcon;
@@ -25,7 +26,7 @@ import outils.OutilsImage;
  * 
  *
  */
-public class Circuit extends JPanel {
+public class Circuit extends InterfaceCircuit {
 
 	/** Le Path2D.Double pour la grille en x */
 	private Path2D.Double gridX;
@@ -75,13 +76,19 @@ public class Circuit extends JPanel {
 	private boolean sourceSelectionnee = false;
 	private int posXSource = 200;
 	private int posYSource = 50;
+	private int xMaxSeperator = 1300;
+	private int yMaxSeperator = 500;
 
+	
 	private double xPrecedent, yPrecedent;
+	private int cellSpacing;
+	private Ellipse2D.Double pointDeSelection;
 
 	/**
 	 * Crée le panneau.
 	 */
 	public Circuit() {
+		pointDeSelection = new Ellipse2D.Double(25-2.5f, 25-2.5f, 5, 5);
 		setBackground(Color.white);
 		creerObjetsDessinables();
 
@@ -108,6 +115,13 @@ public class Circuit extends JPanel {
 					repaint();
 				}
 			} // fin drag
+			
+			@Override
+			public void mouseMoved(MouseEvent e) {
+				System.out.println("X:" + e.getX());
+				System.out.println("Y:" + e.getY());
+				pointSelection(e.getX(), e.getY());
+			}
 		});
 
 		addMouseListener(new MouseAdapter() {
@@ -159,18 +173,15 @@ public class Circuit extends JPanel {
 		Graphics2D g2d = (Graphics2D) g;
 
 		AffineTransform mat = new AffineTransform();
-		pixelsParUniteX = getWidth() / (xMax - xMin);
+		pixelsParUniteX = (getWidth() - (getWidth()-xMaxSeperator)) / (xMax - xMin);
 		pixelsParUniteY = getHeight() / (yMax - yMin);
-
-		mat.scale(pixelsParUniteX, pixelsParUniteY);
-		mat.translate(-xMin, yMax);
-		mat.scale(1, -1);
 
 		creerGrid();
 		g2d.setColor(Color.lightGray);
 		g2d.draw(mat.createTransformedShape(gridX));
 		g2d.draw(mat.createTransformedShape(gridY));
-
+		g2d.setColor(Color.red);
+		g2d.fill(mat.createTransformedShape(pointDeSelection));
 		amp.dessiner(g2d);
 		res.dessiner(g2d);
 		source.dessiner(g2d);
@@ -181,16 +192,46 @@ public class Circuit extends JPanel {
 	 * Creation du Path2D formant la grille
 	 */
 	private void creerGrid() {
+		cellSpacing = 25;
+		int numberOfCells = xMaxSeperator/cellSpacing;
 		gridX = new Path2D.Double();
-		for (int k = (int) xMin; k < (int) xMax; k++) {
-			gridX.moveTo(k, yMin);
-			gridX.lineTo(k, yMax);
+		for (int k = 0; k <= xMaxSeperator/cellSpacing; k++) {
+			gridX.moveTo(k*cellSpacing, 0);
+			gridX.lineTo(k*cellSpacing, yMaxSeperator);
 		} // fin pour
 		gridY = new Path2D.Double();
-		for (int k = (int) yMin; k < (int) yMax; k++) {
-			gridY.moveTo(xMin, k);
-			gridY.lineTo(xMax, k);
+		
+		for (int k = 0; k < yMaxSeperator/cellSpacing; k++) {
+			gridY.moveTo(0, k*cellSpacing);
+			gridY.lineTo(xMaxSeperator, k*cellSpacing);
 		} // fin pour
 	} // Fin méthode
+	
+	private void pointSelection(int x, int y) {
+		int nX,nY;
+		
+		if (y >yMaxSeperator) {
+			y = yMaxSeperator;
+		}
+		double a = (double)x/cellSpacing;
+		int b = x/cellSpacing;
+		if ((a-b)>= 0.5f) {
+			nX = (int)(x/cellSpacing) + 1;
+		} else {
+			nX = (int)(x/cellSpacing);
+		}
+		
+		a = (double)y/cellSpacing;
+		b = y/cellSpacing;
+		if ((a-b)>= 0.5f) {
+			nY = (int)(y/cellSpacing) + 1;
+		} else {
+			nY = (int)(y/cellSpacing);
+		}
+		
+		pointDeSelection.setFrame(nX*cellSpacing-2.5f, nY*cellSpacing-2.5f, 5, 5);
+		repaint();
+		
+	}
 
 }
