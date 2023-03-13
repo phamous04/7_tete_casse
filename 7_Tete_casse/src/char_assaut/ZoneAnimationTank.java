@@ -858,7 +858,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}// fin méthode
-
+	
+	/**
+	 * Méthode qui permet de changer le type de terrain à celui d'une autre planète, qui a une gravité associé
+	 */
 	public void typeTerrainSelectionne() {
 		switch (typeTerrain.getSelectedIndex()) {
 		case (0):
