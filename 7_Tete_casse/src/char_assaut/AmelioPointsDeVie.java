@@ -16,7 +16,7 @@ public class AmelioPointsDeVie {
 	private final int arc = 15;
 	private Image image = null;
 
-	public AmelioPointsDeVie(int x, int y, int largeur, int hauteur, double pointDeVie, String image) {
+	public AmelioPointsDeVie(int x, int y, int largeur, int hauteur, int pointDeVie, String image) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
