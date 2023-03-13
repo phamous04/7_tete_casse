@@ -14,6 +14,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import char_assaut.ZoneAnimationTank;
+import curling.ZoneAnimationCurling;
 
 /**
  * Classe offrant une méthode pour charge les données d'un fichier binaire et
@@ -31,6 +32,8 @@ public class GestionnaireDesFichiers extends JPanel {
     private String nomFichBin = "Sauv.dat";
     /** Instance de ZoneAnimationTank */
     private ZoneAnimationTank tank;
+    /** Instance de ZoneAnimationCurling */
+    private ZoneAnimationCurling curling;
 
     /**
      * Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en
@@ -42,15 +45,28 @@ public class GestionnaireDesFichiers extends JPanel {
     /** Instance de Sauvegarde */
     private Sauvegarde sauvegarde;
 
+    private static GestionnaireDesFichiers instance = null;
+
+    public static GestionnaireDesFichiers getInstance(){
+        if (instance == null){
+            instance = new GestionnaireDesFichiers();
+        } 
+            
+        return instance;
+
+    }
+
     /**
      * Création du constructeur.
      * 
      * @param tank instance de ZoneAnimationTank
      */
     // Par Liangchen Liu
-    public GestionnaireDesFichiers(ZoneAnimationTank tank) {
-        this.tank = tank;
-        sauvegarde = new Sauvegarde(tank);
+    public GestionnaireDesFichiers() {
+        // this.curling = curling;
+        // this.tank = tank;
+        // sauvegarde = new Sauvegarde(curling, tank);
+        sauvegarde = new Sauvegarde();
 
     }
 

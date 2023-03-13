@@ -3,6 +3,7 @@ package GestionDesFichiers;
 import java.io.Serializable;
 
 import char_assaut.ZoneAnimationTank;
+import curling.ZoneAnimationCurling;
 
 /**
  * Classe avec les données des jeux
@@ -14,6 +15,7 @@ public class Sauvegarde implements Serializable {
     private static final long serialVersionUID = 100L;
 
     private ZoneAnimationTank tank;
+    private ZoneAnimationCurling curling;
 
     /** Variable du niveau sauvegardé */
     private int niveau = 0;
@@ -46,9 +48,9 @@ public class Sauvegarde implements Serializable {
      * 
      * @param tank instance de ZoneAnimationTank
      */
-    public Sauvegarde(ZoneAnimationTank tank) {
-        this.tank = tank;
-
+    public Sauvegarde() {
+        // this.curling = curling;
+        // this.tank = tank;
 
     }// fin constructeur
 

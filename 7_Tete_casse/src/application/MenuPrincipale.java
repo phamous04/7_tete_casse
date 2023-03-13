@@ -17,6 +17,7 @@ import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesFichiers;
 import char_assaut.ZoneAnimationTank;
+import curling.ZoneAnimationCurling;
 import outils.OutilsImage;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -69,7 +70,7 @@ public class MenuPrincipale extends JPanel {
 	 * Constructeur de la scène
 	 */
 	// Par Ismaïl Boukari
-	public MenuPrincipale(ZoneAnimationTank tank) {
+	public MenuPrincipale() {
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -81,7 +82,7 @@ public class MenuPrincipale extends JPanel {
 			}// fin méthode
 		});// fin listener
 
-		chargerLesFichiers = new GestionnaireDesFichiers(tank);
+		chargerLesFichiers = new GestionnaireDesFichiers();
 
 		setFocusable(true);
 		requestFocusInWindow();

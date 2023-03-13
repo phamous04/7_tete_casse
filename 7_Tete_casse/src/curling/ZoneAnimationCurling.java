@@ -5,9 +5,11 @@ import javax.swing.JOptionPane;
 
 import GestionDesFichiers.GestionnaireDesFichiers;
 import char_assaut.ZoneAnimationTank;
+import interfaces.Selectionnable;
 import menus.InterfaceGenerale;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -19,11 +21,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Étiquette d'indice */
     private JLabel lblInfoEtudiant;
 
-    private ZoneAnimationTank tank = new ZoneAnimationTank();
-
     // private static ZoneAnimationCurling curling = new ZoneAnimationCurling();
     /** Gestionnaire des fichiers. */
-    private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(tank);
+    private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers();
 
     private final int NIVEAU = 2;
 
@@ -43,6 +43,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double hauteurDuComposantEnMetres;
     /** Temps total écoulé depuis le début de la simulation */
     private double tempsTotal = 0;
+
+    private Particule particule;
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
@@ -65,12 +67,17 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         exProf();
         prochImg();
 
+        setBackground(Color.white);
+        setPreferredSize(new Dimension(1300, 700));
+
         lblInfoEtudiant = new JLabel("Allo");
         lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
         lblInfoEtudiant.setEnabled(true);
         lblInfoEtudiant.setVisible(false);
         lblInfoEtudiant.setBounds(117, 137, 38, 45);
         add(lblInfoEtudiant);
+
+        particule = new Particule();
 
     }
 
@@ -96,6 +103,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             premiereFois = false;
         } // fin if
+
+        particule.dessiner(g2d);
 
         // terrain.dessiner(g2d);
         // adjustTankOnCurve();
@@ -272,4 +281,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });// fin listener
 
     }// fin méthode
+
+
 }

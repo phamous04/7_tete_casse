@@ -17,6 +17,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
 
 import GestionDesFichiers.GestionnaireDesFichiers;
+import curling.ZoneAnimationCurling;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
 import javax.swing.SwingConstants;
@@ -150,8 +151,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private final double Y2 = 1 + 40;
 	/** Angle relié au déplacement du char d'assaut initial */
 	private final double THETA_INI = 0;
+
+	private ZoneAnimationCurling curling = new ZoneAnimationCurling();
 	/** Gestionnaire des fichiers. */
-	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(this);
+	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers();
 	/** La position maximale en x du séparateur. */
 	private double xMaxSeparator = 1125;
 	/** Temps total écoulé depuis le début de la simulation */

@@ -72,7 +72,7 @@ public class AppPrincipale7 extends JFrame {
 		tank = new ZoneAnimationTank();
 		curling = new ZoneAnimationCurling();
 
-		menuAccueil = new MenuPrincipale(tank);
+		menuAccueil = new MenuPrincipale();
 		params = new Parametres();
 		selecNiveau = new SelecteurDeNiveau();
 
@@ -171,7 +171,7 @@ public class AppPrincipale7 extends JFrame {
 					case "curling":
 						selecNiveau.setVisible(false);
 						curling.setVisible(true);
-						setContentPane(tank);
+						setContentPane(curling);
 						curling.requestFocusInWindow();
 
 						break;
