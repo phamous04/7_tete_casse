@@ -188,6 +188,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private JSpinner spnVitesse;
 	private AmelioTank bouclier;
 	private AmelioTank carburant;
+	private AmelioTank tirs;
+	private AmelioTank degat;
+	private JComboBox comboBox;
 
 	/**
 	 * Création du constructeur.
@@ -278,16 +281,24 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		spnVitesse.setBounds(588, 621, 72, 20);
 		add(spnVitesse);
 
+		comboBox = new JComboBox();
+		comboBox.setBounds(207, 600, 174, 22);
+		add(comboBox);
+
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				gravite, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
 
-		pointsDeVie = new AmelioTank(300, 300, 40, 40, TypeAmelioration.PLUS_VIE, "Amelioration points de vie.png");
+		pointsDeVie = new AmelioTank(300, 300, 45, 45, TypeAmelioration.PLUS_VIE, "Amelioration points de vie.png");
 
-		bouclier = new AmelioTank(250, 250, 40, 40, TypeAmelioration.BOUCLIER, "bouclier.png");
-		
-		carburant = new AmelioTank(200,200, 40, 40, TypeAmelioration.PLUS_CABURANT, "carburant.png");
-		
+		bouclier = new AmelioTank(250, 250, 45, 45, TypeAmelioration.BOUCLIER, "bouclier.png");
+
+		carburant = new AmelioTank(200, 200, 45, 45, TypeAmelioration.PLUS_CABURANT, "carburant.png");
+
+		tirs = new AmelioTank(100, 100, 45, 45, TypeAmelioration.DEUXIEME_TIR, "tir.png");
+
+		degat = new AmelioTank(500, 500, 45, 45, TypeAmelioration.PLUS_DEGAT, "degat.png");
+
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 
@@ -324,9 +335,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			terrain.setxMax(xMaxSeparator);
 			terrain.setPixelsParMetre(pixelsParMetre);
 			char_assaut.setPixelsParMetre(pixelsParMetre);
-			pointsDeVie.creerLaGeometrie();
-			bouclier.creerLaGeometrie();
-			carburant.creerLaGeometrie();
 			premiereFois = false;
 		} // fin if
 		terrain.dessiner(g2d);
@@ -338,6 +346,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		pointsDeVie.dessiner(g2d);
 		bouclier.dessiner(g2d);
 		carburant.dessiner(g2d);
+		tirs.dessiner(g2d);
+		degat.dessiner(g2d);
 		if (etatTire) {
 			bouletCanonNormal.setPosition(
 					new SVector3d(bouletCanonNormal.getPosition().getX(), bouletCanonNormal.getPosition().getY(), 0));
