@@ -163,9 +163,10 @@ public class Circuit extends JPanel {
 
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
-		for (Resistance res : lesResistors) {
+		/*for (Resistance res : lesResistors) {
 			res.dessiner(g2d);
-		}
+		}*/
+		res.dessiner(g2d);
 	} // Fin méthode
 
 	/**
