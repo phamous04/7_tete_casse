@@ -1,26 +1,19 @@
 package menus;
 
-import java.awt.BorderLayout;
-import java.awt.EventQueue;
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
-import outils.OutilsImage;
-
-import javax.swing.JSeparator;
-import java.awt.Color;
-import javax.swing.SwingConstants;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JSeparator;
+import javax.swing.SwingConstants;
 
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyAdapter;
+import outils.OutilsImage;
 
 /**
  * Classe représentant l'interface du jeux des circuits.
