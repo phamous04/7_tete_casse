@@ -9,5 +9,16 @@ package char_assaut;
  */
 public enum TypeAmelioration {
 
-	PLUS_DEGAT, PLUS_CABURANT, PLUS_VIE, BOUCLIER, TIR_EPARPILLE;
+	PLUS_DEGAT(25), PLUS_CABURANT(50), PLUS_VIE(100), BOUCLIER(50), DEUXIEME_TIR(2);
+
+	TypeAmelioration(int montant) {
+		this.montant = montant;
+	
+	}
+	
+	public int getMontant() {
+		return montant;
+	}
+
+	private final int montant;
 }// fin classe
