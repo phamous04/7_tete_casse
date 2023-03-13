@@ -2,6 +2,8 @@ package circuit;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.geom.Rectangle2D;
+
 import interfaces.Selectionnable;
 import outils.OutilsImage;
 
@@ -26,6 +28,8 @@ public class Resistance extends Fil implements Selectionnable {
 	private int hauteur;
 	/** L'image du resistor */
 	private Image resistor = null;
+	/** */
+	private Rectangle2D resFantome;
 
 	/**
 	 * Constructeur de la classe Resistance.
@@ -47,6 +51,7 @@ public class Resistance extends Fil implements Selectionnable {
 		this.largeur = largeur;
 		this.hauteur = hauteur;
 		this.resistance = resistance;
+		this.resFantome = new Rectangle2D.Double(this.x, this.y, largeur, hauteur);
 		this.resistor = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 
 	} //Fin constructeur
@@ -94,6 +99,8 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setX(int x) {
 		this.x = x;
+		
+		this.resFantome.setFrame(x, y, largeur, hauteur);
 	}//Fin méthode
 
 	/**
@@ -113,6 +120,8 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setY(int y) {
 		this.y = y;
+		
+		this.resFantome.setFrame(x, y, largeur, hauteur);
 	}//Fin méthode
 
 	/**
@@ -149,6 +158,18 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
+	}//Fin méthode
+	
+	
+	/**
+	 *
+	 * Cette méthode retourne si le fil contient le point (xPix, yPix). Elle prend
+	 * en paramètre les coordonnées du point en pixels.
+	 */
+	@Override
+	public boolean contient(double xPix, double yPix) {
+
+		return resFantome.contains(xPix, yPix);
 	}//Fin méthode
 
 }

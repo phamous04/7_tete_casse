@@ -1,4 +1,4 @@
-package menus;
+package circuit;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -59,13 +59,13 @@ public class InterfaceCircuit extends JPanel{
 		separatorVerticale.setForeground(Color.BLACK);
 		separatorVerticale.setOrientation(SwingConstants.VERTICAL);
 		separatorVerticale.setBackground(Color.BLACK);
-		separatorVerticale.setBounds(1050, 0, 2, 700);
+		separatorVerticale.setBounds(1300, 0, 2, 700);
 		add(separatorVerticale);
 
 		separatorHoriontale = new JSeparator();
 		separatorHoriontale.setBackground(Color.BLACK);
 		separatorHoriontale.setForeground(Color.BLACK);
-		separatorHoriontale.setBounds(0, 500, 1050, 2);
+		separatorHoriontale.setBounds(0, 500, 1300, 2);
 		add(separatorHoriontale);
 
 		btnReturn = new JButton("");
@@ -76,7 +76,7 @@ public class InterfaceCircuit extends JPanel{
 		});// fin listener
 
 		btnReturn.setBounds(40, 25, 45, 45);
-		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46, 46));
+		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0, 0, 0, 0));
 		btnReturn.setOpaque(false);

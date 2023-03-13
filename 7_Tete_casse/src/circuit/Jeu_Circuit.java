@@ -30,16 +30,16 @@ public class Jeu_Circuit extends JFrame {
 	 * Création du cadre.
 	 */
 	public Jeu_Circuit() {
+		setResizable(false);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 1300, 700);
+		setBounds(0, 0, 1317, 700);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
 		Circuit circuit = new Circuit();
-		circuit.setBounds(10, 11, 600, 600);
+		circuit.setBounds(0, 0, 1300, 700);
 		contentPane.add(circuit);
 	}
 }
