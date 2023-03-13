@@ -1,9 +1,5 @@
 package GestionDesFichiers;
 
-import java.awt.BorderLayout;
-import java.awt.EventQueue;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -13,18 +9,11 @@ import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-import javax.swing.JFrame;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
 
-import application.AppPrincipale7;
-import application.MenuPrincipale;
 import char_assaut.ZoneAnimationTank;
-import char_assaut.Jeu_Tank;
-import char_assaut.Tank;
-
-import javax.swing.JFileChooser;
 
 /**
  * Classe offrant une méthode pour charge les données d'un fichier binaire et

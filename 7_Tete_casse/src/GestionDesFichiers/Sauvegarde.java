@@ -2,7 +2,6 @@ package GestionDesFichiers;
 
 import java.io.Serializable;
 
-import char_assaut.BouletCanonNormal;
 import char_assaut.ZoneAnimationTank;
 
 /**

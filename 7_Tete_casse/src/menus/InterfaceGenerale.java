@@ -1,35 +1,16 @@
 package menus;
 
-import java.awt.BorderLayout;
-import java.awt.EventQueue;
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
 
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
-import GestionDesFichiers.GestionnaireDesFichiers;
-import char_assaut.Tank;
-import char_assaut.ZoneAnimationTank;
-import outils.OutilsImage;
-import selecteur_niveau.SelecteurDeNiveau;
-
-import javax.swing.JSeparator;
-import java.awt.Color;
-import javax.swing.SwingConstants;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyAdapter;
-import javax.swing.JLabel;
-import java.awt.event.MouseMotionAdapter;
+import javax.swing.JPanel;
+import javax.swing.JSeparator;
+import javax.swing.SwingConstants;
+
+import outils.OutilsImage;
 
 /**
  * Classe représentant l'interface principale des jeux.

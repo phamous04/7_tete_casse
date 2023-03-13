@@ -56,15 +56,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             + "- Cliquer sur le bouton \"Arret\" pour arrêter le boulet \n "
             + "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n ";
 
-    // public static ZoneAnimationCurling getInstance() {
-    //     if (curling == null) {
-    //         curling = new ZoneAnimationCurling();
-
-    //     }
-    //     return curling;
-
-    // }
-
     public ZoneAnimationCurling() {
         instProf();
         infoJoueur();
