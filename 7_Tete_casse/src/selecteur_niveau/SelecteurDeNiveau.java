@@ -169,15 +169,15 @@ public class SelecteurDeNiveau extends JPanel {
 //		btnCircuit.setBounds(espacementHorizontalRectangle+50, espacementVerticalRectangle, 89, 23);
 //		add(btnCircuit);
 //		
-//		JButton btnCurling = new JButton("Curling");
-//		btnCurling.addMouseListener(new MouseAdapter() {
-//			@Override
-//			public void mousePressed(MouseEvent e) {
-//				pcs.firePropertyChange("curling",1,-1);
-//			}
-//		});
-//		btnCurling.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, 89, 23);
-//		add(btnCurling);
+		JButton btnCurling = new JButton("Curling");
+		btnCurling.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				firePropertyChange("curling",1,-1);
+			}
+		});
+		btnCurling.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, 89, 23);
+		add(btnCurling);
 //		
 //		JButton btnPeche = new JButton("Pêche");
 //		btnPeche.addMouseListener(new MouseAdapter() {

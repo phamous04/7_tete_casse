@@ -11,6 +11,7 @@ import javax.swing.border.EmptyBorder;
 import com.formdev.flatlaf.FlatDarkLaf;
 
 import char_assaut.ZoneAnimationTank;
+import curling.ZoneAnimationCurling;
 import parametres.Parametres;
 import selecteur_niveau.SelecteurDeNiveau;
 
@@ -31,6 +32,8 @@ public class AppPrincipale7 extends JFrame {
 	private Parametres params;
 	/** Instance de la zone d'animation du tank */
 	private ZoneAnimationTank tank;
+	/** Instance de la zone d'animation du curling */
+	private ZoneAnimationCurling curling;
 
 	/**
 	 * Lancer l'application.
@@ -67,6 +70,8 @@ public class AppPrincipale7 extends JFrame {
 	// Ismaïl Boukari
 	public AppPrincipale7() {
 		tank = new ZoneAnimationTank();
+		curling = new ZoneAnimationCurling();
+
 		menuAccueil = new MenuPrincipale(tank);
 		params = new Parametres();
 		selecNiveau = new SelecteurDeNiveau();
@@ -89,6 +94,7 @@ public class AppPrincipale7 extends JFrame {
 		selecNiveauPropChange();
 
 		tankPropChange();
+		curlingPropChange();
 
 	}// fin constructeur
 
@@ -163,6 +169,11 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "curling":
+						selecNiveau.setVisible(false);
+						curling.setVisible(true);
+						setContentPane(tank);
+						curling.requestFocusInWindow();
+
 						break;
 
 					case "peche":
@@ -170,11 +181,6 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "tank":
-						selecNiveau.setVisible(false);
-						tank.setVisible(true);
-						setContentPane(tank);
-						tank.requestFocusInWindow();
-
 						selecNiveau.setVisible(false);
 						tank.setVisible(true);
 						setContentPane(tank);
@@ -249,27 +255,25 @@ public class AppPrincipale7 extends JFrame {
 
 						break;
 
-					case "sauvegarder":
+				}// fin switch
+			}// fin propertyChange
+		});
 
-						break;
+	}// fin méthode
 
-					case "informations":
-
-						break;
-
-					case "aide":
-
-						break;
-
-					case "reinitialiser":
-
-						break;
-
-					case "exProf":
-
-						break;
-
-					case "prochImg":
+	/**
+	 * Méthode qui permet de changer de panel dans le jeu de curling
+	 */
+	// Par Liangchen Liu
+	private void curlingPropChange() {
+		curling.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "selecNiveau":
+						curling.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
+						selecNiveau.requestFocusInWindow();
 
 						break;
 

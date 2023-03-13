@@ -33,9 +33,6 @@ public class MenuPrincipale extends JPanel {
 	/** Instance de la classe chargerLesFichiers */
 	private GestionnaireDesFichiers chargerLesFichiers;
 
-	/** Instance de la classe ZoneAnimationTank */
-	ZoneAnimationTank tank;
-
 	private JLabel titreMenuPrincipal;
 	private JButton btnNouvellePartie;
 	private JButton btnContinuerPartie;
@@ -84,7 +81,6 @@ public class MenuPrincipale extends JPanel {
 			}// fin méthode
 		});// fin listener
 
-		this.tank = tank;
 		chargerLesFichiers = new GestionnaireDesFichiers(tank);
 
 		setFocusable(true);

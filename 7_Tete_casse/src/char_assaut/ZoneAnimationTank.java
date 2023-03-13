@@ -103,7 +103,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 	/** Objet boulet de canon normal */
 
-	private BouletCanonNormal bouletCanonNormal;
+	private transient BouletCanonNormal bouletCanonNormal;
 	/** État du jeu où on observe le boulet de canon se faire tirer */
 	private boolean etatTire = false;
 
@@ -128,7 +128,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 	/** objet canon */
 
-	private Canon canon;
+	private transient Canon canon;
 
 	private double xCanon = xTank;
 	private double yCanon = yTank;
@@ -178,7 +178,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			+ "- Cliquer sur le bouton \"Arret\" pour arrêter le boulet \n "
 			+ "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n ";
 
-	private AmelioPointsDeVie pointsDeVie;
+	private transient AmelioPointsDeVie pointsDeVie;
 	private JComboBox typeTerrain;
 	private double gravite = TypePlaneteTerrain.TERRE.getGravite();
 
