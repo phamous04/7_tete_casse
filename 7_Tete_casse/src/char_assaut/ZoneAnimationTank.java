@@ -16,7 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
 
-import GestionDesFichiers.GestionnaireDesFichiers;
+import GestionDesFichiers.GestionnaireDesDonnes;
 import curling.ZoneAnimationCurling;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
@@ -104,7 +104,21 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private double y2 = 1 + 40;
 	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta = 0;
-	/** */
+	// /** Position du char d'assaut en x */
+	// private double xTank;
+	// /** Position du char d'assaut en y */
+	// private double yTank;
+	// /** La position en x du premier coin du char d'assaut. */
+	// private double x1;
+	// /** La position en x du deuxième coin du char d'assaut. */
+	// private double x2;
+	// /** La position en y du premier coin du char d'assaut. */
+	// private double y1;
+	// /** La position en y du deuxième coin du char d'assaut. */
+	// private double y2;
+	// /** Angle de rotation lié au déplacement du char d'assaut. */
+	// private double theta;
+
 
 	/** Objet boulet de canon normal */
 
@@ -152,9 +166,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Angle relié au déplacement du char d'assaut initial */
 	private final double THETA_INI = 0;
 
-	private ZoneAnimationCurling curling = new ZoneAnimationCurling();
-	/** Gestionnaire des fichiers. */
-	private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers();
 	/** La position maximale en x du séparateur. */
 	private double xMaxSeparator = 1125;
 	/** Temps total écoulé depuis le début de la simulation */
@@ -194,6 +205,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private AmelioTank tirs;
 	private AmelioTank degat;
 	private JComboBox comboBox;
+
+	private DonnesTank donneesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
 
 	/**
 	 * Création du constructeur.
@@ -340,6 +353,17 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			char_assaut.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
 		} // fin if
+
+		System.out.println(xTank);
+
+		donneesTank.setXTank(xTank);
+		donneesTank.setYTank(yTank);
+		donneesTank.setTheta(theta);
+		donneesTank.setX1(x1);
+		donneesTank.setX2(x2);
+		donneesTank.setY1(y1);
+		donneesTank.setY2(y2);
+
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
@@ -357,6 +381,15 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonNormal.dessiner(g2d);
 			dessinerFlechVec();
 		}
+
+		xTank = donneesTank.getXTank();
+		yTank = donneesTank.getYTank();
+		theta = donneesTank.getTheta();
+		x1 = donneesTank.getX1();
+		x2 = donneesTank.getX2();
+		y1 = donneesTank.getY1();
+		y2 = donneesTank.getY2();
+
 	}// fin méthode
 
 	/**
@@ -369,32 +402,39 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
-		case KeyEvent.VK_RIGHT:
-			if ((x2 + deplacement) < xMaxSeparator) {
-				x1 += deplacement;
-				x2 += deplacement;
+			case KeyEvent.VK_RIGHT:
+				if ((x2 + deplacement) < xMaxSeparator) {
+					x1 += deplacement;
+					x2 += deplacement;
 
-				firePropertyChange("x1", null, x1);
-				firePropertyChange("x2", null, x2);
-			} // fin if
-			break;
-		case KeyEvent.VK_LEFT:
-			if ((x1 - deplacement) > 0) {
-				x1 -= deplacement;
-				x2 -= deplacement;
-				firePropertyChange("x1", null, x1);
-				firePropertyChange("x2", null, x2);
-			} // fin if
-			break;
-		case KeyEvent.VK_UP:
-			changerAngleTirHaut();
-			break;
-		case KeyEvent.VK_DOWN:
-			changerAngleTirBas();
-			break;
-		case KeyEvent.VK_SPACE:
-			demarrer();
-			break;
+					donneesTank.setX1(x1);
+					donneesTank.setX2(x2);
+
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
+				} // fin if
+				break;
+			case KeyEvent.VK_LEFT:
+				if ((x1 - deplacement) > 0) {
+					x1 -= deplacement;
+					x2 -= deplacement;
+
+					donneesTank.setX1(x1);
+					donneesTank.setX2(x2);
+
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
+				} // fin if
+				break;
+			case KeyEvent.VK_UP:
+				changerAngleTirHaut();
+				break;
+			case KeyEvent.VK_DOWN:
+				changerAngleTirBas();
+				break;
+			case KeyEvent.VK_SPACE:
+				demarrer();
+				break;
 		}// fin switch
 	}// fin méthode
 
@@ -563,6 +603,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		xTank = x1 + (hauteurDuTank * Math.sin(theta)); // un peu de trigonométrie (hauteur)
 		yTank = y1 - (hauteurDuTank * Math.cos(theta)); // un peu de trigonométrie (hauteur)
 
+		donneesTank.setTheta(theta);
+		donneesTank.setXTank(xTank);
+		donneesTank.setYTank(yTank);
+
 		firePropertyChange("xTank", null, xTank);
 		firePropertyChange("yTank", null, yTank);
 		char_assaut.setAngleOfRotation(theta);
@@ -663,8 +707,15 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
 						JOptionPane.INFORMATION_MESSAGE);
 
-				gestionFichier.setNiveauSauvegarde(niveau);
-				gestionFichier.sauvegarder();
+				donneesTank.setXTank(xTank);
+				donneesTank.setYTank(yTank);
+				donneesTank.setTheta(theta);
+				donneesTank.setX1(x1);
+				donneesTank.setX2(x2);
+				donneesTank.setY1(y1);
+				donneesTank.setY2(y2);
+
+				GestionnaireDesDonnes.getInstance().sauvegarder();
 
 				requestFocusInWindow();
 			}// fin méthode
@@ -945,31 +996,31 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	public void typeTerrainSelectionne() {
 		switch (typeTerrain.getSelectedIndex()) {
-		case (0):
-			terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
-			terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
-			gravite = TypePlaneteTerrain.TERRE.getGravite();
+			case (0):
+				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
+				terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
+				gravite = TypePlaneteTerrain.TERRE.getGravite();
 
-			repaint();
-			break;
-		case (1):
-			terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
-			terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
-			gravite = TypePlaneteTerrain.MARS.getGravite();
-			repaint();
-			break;
-		case (2):
-			terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
-			terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
-			gravite = TypePlaneteTerrain.MERCURE.getGravite();
-			repaint();
-			break;
-		case (3):
-			terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
-			terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
-			gravite = TypePlaneteTerrain.LUNE.getGravite();
-			repaint();
-			break;
+				repaint();
+				break;
+			case (1):
+				terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
+				terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
+				gravite = TypePlaneteTerrain.MARS.getGravite();
+				repaint();
+				break;
+			case (2):
+				terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
+				terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
+				gravite = TypePlaneteTerrain.MERCURE.getGravite();
+				repaint();
+				break;
+			case (3):
+				terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
+				terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
+				gravite = TypePlaneteTerrain.LUNE.getGravite();
+				repaint();
+				break;
 		}
 
 	}

@@ -10,6 +10,8 @@ import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 
+import GestionDesFichiers.GestionnaireDesDonnes;
+import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
 import curling.ZoneAnimationCurling;
 import parametres.Parametres;
@@ -34,6 +36,9 @@ public class AppPrincipale7 extends JFrame {
 	private ZoneAnimationTank tank;
 	/** Instance de la zone d'animation du curling */
 	private ZoneAnimationCurling curling;
+
+	private DonnesTank donnesTank = new DonnesTank();
+
 
 	/**
 	 * Lancer l'application.
@@ -69,12 +74,15 @@ public class AppPrincipale7 extends JFrame {
 	 */
 	// Ismaïl Boukari
 	public AppPrincipale7() {
+		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+		
 		tank = new ZoneAnimationTank();
 		curling = new ZoneAnimationCurling();
-
+		
 		menuAccueil = new MenuPrincipale();
 		params = new Parametres();
 		selecNiveau = new SelecteurDeNiveau();
+		
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);

@@ -3,7 +3,7 @@ package curling;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
-import GestionDesFichiers.GestionnaireDesFichiers;
+import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.ZoneAnimationTank;
 import interfaces.Selectionnable;
 import menus.InterfaceGenerale;
@@ -23,7 +23,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     // private static ZoneAnimationCurling curling = new ZoneAnimationCurling();
     /** Gestionnaire des fichiers. */
-    private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers();
+    private GestionnaireDesDonnes gestionFichier = new GestionnaireDesDonnes();
 
     private final int NIVEAU = 2;
 

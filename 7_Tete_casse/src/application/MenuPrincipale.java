@@ -15,7 +15,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-import GestionDesFichiers.GestionnaireDesFichiers;
+import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.ZoneAnimationTank;
 import curling.ZoneAnimationCurling;
 import outils.OutilsImage;
@@ -32,7 +32,7 @@ import java.awt.event.KeyEvent;
 public class MenuPrincipale extends JPanel {
 
 	/** Instance de la classe chargerLesFichiers */
-	private GestionnaireDesFichiers chargerLesFichiers;
+	private GestionnaireDesDonnes chargerLesFichiers;
 
 	private JLabel titreMenuPrincipal;
 	private JButton btnNouvellePartie;
@@ -82,7 +82,7 @@ public class MenuPrincipale extends JPanel {
 			}// fin méthode
 		});// fin listener
 
-		chargerLesFichiers = new GestionnaireDesFichiers();
+		chargerLesFichiers = new GestionnaireDesDonnes();
 
 		setFocusable(true);
 		requestFocusInWindow();
