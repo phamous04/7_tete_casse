@@ -6,6 +6,7 @@ import javax.swing.JOptionPane;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.ZoneAnimationTank;
 import interfaces.Selectionnable;
+import javafx.scene.input.MouseEvent;
 import menus.InterfaceGenerale;
 
 import java.awt.Color;
@@ -16,6 +17,7 @@ import java.awt.Graphics2D;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseMotionAdapter;
 
 public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
     /** Étiquette d'indice */
@@ -59,6 +61,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             + "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n ";
 
     public ZoneAnimationCurling() {
+        addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseDragged(java.awt.event.MouseEvent e) {
+                if (contains(e.getX(), e.getY())) {
+                    System.out.println(e.getX() + " " + e.getY());
+
+                }
+            }
+        });
+
         instProf();
         infoJoueur();
         sauv();
@@ -281,6 +293,5 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });// fin listener
 
     }// fin méthode
-
 
 }

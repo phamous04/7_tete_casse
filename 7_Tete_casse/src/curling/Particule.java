@@ -1,25 +1,32 @@
 package curling;
 
 import java.awt.Graphics2D;
+import java.awt.Shape;
 import java.awt.Color;
 
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
 
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 
 public class Particule implements Dessinable, Selectionnable {
 
     private Ellipse2D.Double particule;
+    private Shape particuleBouge;
 
     public Particule() {
 
-        
+
         creerLaGeometrie();
     }
 
     private void creerLaGeometrie() {
+        AffineTransform mat = new AffineTransform();
+
+
         particule = new Ellipse2D.Double(200,200, 100, 100);
+
         
 
 
