@@ -17,19 +17,17 @@ public enum TypePlaneteTerrain {
 		this.gravite = gravite;
 	}// fin méthode
 
-	
 	public String getName() {
 		return name;
 	}
+
 	public double getGravite() {
 		return gravite;
 	}
-
 
 	/** Le nom de la planète */
 	private final String name;
 	/** La gravité de la planète */
 	private final double gravite;
 
-	
 }// fin classe

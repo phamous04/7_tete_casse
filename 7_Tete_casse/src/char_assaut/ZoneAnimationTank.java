@@ -344,8 +344,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			char_assaut.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
 		} // fin if
-
-		System.out.println(xTank);
+		amelioApparition();
+		// System.out.println(xTank);
 
 		// donneesTank.setXTank(xTank);
 		// donneesTank.setYTank(yTank);
@@ -394,8 +394,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				x1 += deplacement;
 				x2 += deplacement;
 
-				donneesTank.setX1(x1);
-				donneesTank.setX2(x2);
+				// donneesTank.setX1(x1);
+				// donneesTank.setX2(x2);
 
 				firePropertyChange("x1", null, x1);
 				firePropertyChange("x2", null, x2);
@@ -406,8 +406,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				x1 -= deplacement;
 				x2 -= deplacement;
 
-				donneesTank.setX1(x1);
-				donneesTank.setX2(x2);
+				// donneesTank.setX1(x1);
+				// donneesTank.setX2(x2);
 
 				firePropertyChange("x1", null, x1);
 				firePropertyChange("x2", null, x2);
@@ -1012,6 +1012,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 	}
 
+	/**
+	 * Méthode qui s'occupe de l'apparition des améliorations
+	 */
 	private void amelioApparition() {
 		ArrayList<AmelioTank> spawn = new ArrayList<AmelioTank>();
 		spawn.add(bouclier);

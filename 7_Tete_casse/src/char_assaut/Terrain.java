@@ -16,7 +16,6 @@ import java.io.Serializable;
 public class Terrain implements Serializable {
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
-
 	/** La gravité qui appartient au terrain */
 	private double gravite;
 	/** Déclaration */

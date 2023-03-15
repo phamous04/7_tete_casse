@@ -20,7 +20,7 @@ public class Jeu_Tank extends JFrame {
 	private ZoneAnimationTank char_assault = new ZoneAnimationTank();
 
 	/**
-	 * Launch the application.
+	 * Lancement de l'application.
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -37,7 +37,7 @@ public class Jeu_Tank extends JFrame {
 	}// fin méthode
 
 	/**
-	 * Create the frame.
+	 * Création du cadre.
 	 */
 	public Jeu_Tank() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
