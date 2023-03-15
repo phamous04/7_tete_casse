@@ -1,5 +1,6 @@
 package char_assaut;
 
+import java.awt.Graphics2D;
 import java.io.Serializable;
 
 import javax.swing.JButton;
@@ -7,8 +8,10 @@ import javax.swing.JLabel;
 import javax.swing.JTextArea;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import interfaces.Dessinable;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
+import interfaces.Dessinable;
 
 /**
  * Classe enregistrant les données du jeu de char d'assaut.
@@ -31,7 +34,7 @@ public class DonnesTank implements Serializable{
 	private double y2 = 1 + 40;
 	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta = 0;
-
+	
 
 	public double getXTank() {
 		return xTank;
@@ -75,6 +78,7 @@ public class DonnesTank implements Serializable{
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}
+
 
 	
 

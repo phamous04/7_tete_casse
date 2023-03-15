@@ -37,7 +37,7 @@ public class AppPrincipale7 extends JFrame {
 	/** Instance de la zone d'animation du curling */
 	private ZoneAnimationCurling curling;
 
-	private DonnesTank donnesTank = new DonnesTank();
+	private DonnesTank donnesTank;
 
 
 	/**
@@ -74,6 +74,7 @@ public class AppPrincipale7 extends JFrame {
 	 */
 	// Ismaïl Boukari
 	public AppPrincipale7() {
+		donnesTank = new DonnesTank();
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 		
 		tank = new ZoneAnimationTank();

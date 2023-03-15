@@ -91,19 +91,19 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Largeur du char d'assaut */
 	private final double largeurDuTank = 40;
 	/** Position du char d'assaut en x */
-	private double xTank = 1;
+	private double xTank;
 	/** Position du char d'assaut en y */
-	private double yTank = (hauteurDuComposantEnMetres * 6) - 10;
+	private double yTank;
 	/** La position en x du premier coin du char d'assaut. */
-	private double x1 = 1;
+	private double x1;
 	/** La position en x du deuxième coin du char d'assaut. */
-	private double x2 = 1 + 40;
+	private double x2;
 	/** La position en y du premier coin du char d'assaut. */
-	private double y1 = 1;
+	private double y1;
 	/** La position en y du deuxième coin du char d'assaut. */
-	private double y2 = 1 + 40;
+	private double y2;
 	/** Angle de rotation lié au déplacement du char d'assaut. */
-	private double theta = 0;
+	private double theta;
 	// /** Position du char d'assaut en x */
 	// private double xTank;
 	// /** Position du char d'assaut en y */
@@ -118,7 +118,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// private double y2;
 	// /** Angle de rotation lié au déplacement du char d'assaut. */
 	// private double theta;
-
 
 	/** Objet boulet de canon normal */
 
@@ -206,13 +205,25 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private AmelioTank degat;
 	private JComboBox comboBox;
 
-	private DonnesTank donneesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
+	private DonnesTank donnesTank;
 
 	/**
 	 * Création du constructeur.
 	 */
 	// Par Michel Vuu
 	public ZoneAnimationTank() {
+		donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
+
+		this.xTank = donnesTank.getXTank();
+		this.yTank = donnesTank.getYTank();
+		this.theta = donnesTank.getTheta();
+		this.x1 = donnesTank.getX1();
+		this.x2 = donnesTank.getX2();
+		this.y1 = donnesTank.getY1();
+		this.y2 = donnesTank.getY2();
+
+		System.out.println("Constructeur " + xTank);
+
 		etiquettesDonnesSciences();
 
 		instProf();
@@ -337,6 +348,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
+
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -354,19 +366,21 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			premiereFois = false;
 		} // fin if
 
-		System.out.println(xTank);
-
-		donneesTank.setXTank(xTank);
-		donneesTank.setYTank(yTank);
-		donneesTank.setTheta(theta);
-		donneesTank.setX1(x1);
-		donneesTank.setX2(x2);
-		donneesTank.setY1(y1);
-		donneesTank.setY2(y2);
-
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
+
+		xTank = donnesTank.getXTank();
+		yTank = donnesTank.getYTank();
+		x1 = donnesTank.getX1();
+		y1 = donnesTank.getY1();
+		x2 = donnesTank.getX2();
+		y2 = donnesTank.getY2();
+		theta = donnesTank.getTheta();
+		
+		System.out.println(xTank);
+
+
 		bouletCanonNormal.dessiner(g2d);
 		canon.dessiner(g2d);
 		actuEtiquettes();
@@ -381,14 +395,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonNormal.dessiner(g2d);
 			dessinerFlechVec();
 		}
-
-		xTank = donneesTank.getXTank();
-		yTank = donneesTank.getYTank();
-		theta = donneesTank.getTheta();
-		x1 = donneesTank.getX1();
-		x2 = donneesTank.getX2();
-		y1 = donneesTank.getY1();
-		y2 = donneesTank.getY2();
 
 	}// fin méthode
 
@@ -407,8 +413,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					x1 += deplacement;
 					x2 += deplacement;
 
-					donneesTank.setX1(x1);
-					donneesTank.setX2(x2);
+					donnesTank.setX1(x1);
+					donnesTank.setX2(x2);
 
 					firePropertyChange("x1", null, x1);
 					firePropertyChange("x2", null, x2);
@@ -419,8 +425,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					x1 -= deplacement;
 					x2 -= deplacement;
 
-					donneesTank.setX1(x1);
-					donneesTank.setX2(x2);
+					donnesTank.setX1(x1);
+					donnesTank.setX2(x2);
 
 					firePropertyChange("x1", null, x1);
 					firePropertyChange("x2", null, x2);
@@ -495,10 +501,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			calculerUneIterationPhysique(deltaT);
 			textAreaPositionBoulet.setText("postion boulet: " + "\n" + bouletCanonNormal.getPosition().toString());
 			textAreaVitesseBoulet.setText("vitesse boulet" + "\n" + bouletCanonNormal.getVitesse().toString());
-			repaint();
+
 
 			try {
 				Thread.sleep(tempsDuSleep);
+
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			} // fin try-catch
@@ -603,9 +610,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		xTank = x1 + (hauteurDuTank * Math.sin(theta)); // un peu de trigonométrie (hauteur)
 		yTank = y1 - (hauteurDuTank * Math.cos(theta)); // un peu de trigonométrie (hauteur)
 
-		donneesTank.setTheta(theta);
-		donneesTank.setXTank(xTank);
-		donneesTank.setYTank(yTank);
+		donnesTank.setTheta(theta);
+		donnesTank.setXTank(xTank);
+		donnesTank.setYTank(yTank);
 
 		firePropertyChange("xTank", null, xTank);
 		firePropertyChange("yTank", null, yTank);
@@ -707,14 +714,15 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
 						JOptionPane.INFORMATION_MESSAGE);
 
-				donneesTank.setXTank(xTank);
-				donneesTank.setYTank(yTank);
-				donneesTank.setTheta(theta);
-				donneesTank.setX1(x1);
-				donneesTank.setX2(x2);
-				donneesTank.setY1(y1);
-				donneesTank.setY2(y2);
+				donnesTank.setXTank(xTank);
+				donnesTank.setYTank(yTank);
+				donnesTank.setTheta(theta);
+				donnesTank.setX1(x1);
+				donnesTank.setX2(x2);
+				donnesTank.setY1(y1);
+				donnesTank.setY2(y2);
 
+				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 				GestionnaireDesDonnes.getInstance().sauvegarder();
 
 				requestFocusInWindow();
@@ -747,6 +755,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				spnVitesse.setValue((int) 100);
 				spnVitesse.setEnabled(true);
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
+
 				repaint();
 				requestFocusInWindow();
 			}// fin méthode

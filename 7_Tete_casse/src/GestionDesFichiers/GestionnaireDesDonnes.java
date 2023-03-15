@@ -84,7 +84,9 @@ public class GestionnaireDesDonnes extends JPanel {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
                 sauvegarde = (Sauvegarde) ois.readObject();
 
-                this.donnesTank = sauvegarde.getDonnesTank();
+                donnesTank = sauvegarde.getDonnesTank();
+                
+
 
                 System.out.println(donnesTank.getXTank());
 

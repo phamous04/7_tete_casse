@@ -19,6 +19,10 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseMotionAdapter;
 
+/**
+ * @author Liangchen Liu
+ * 
+ */
 public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
     /** Étiquette d'indice */
     private JLabel lblInfoEtudiant;
