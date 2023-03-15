@@ -205,6 +205,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private AmelioTank tirs;
 	private AmelioTank degat;
 	private JComboBox cboTypeTirs;
+	private TankEnnemi char_ennemi;
 
 	private DonnesTank donneesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
 
@@ -310,6 +311,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				9.8, pixelsParMetre);
 
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
+		
+		char_ennemi = new TankEnnemi(800, yTank, largeurDuTank,hauteurDuTank, 200,50,100,3,pixelsParMetre);
+		
 		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
 		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
@@ -361,7 +365,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		bouletCanonNormal.dessiner(g2d);
 		canon.dessiner(g2d);
 		actuEtiquettes();
-
+		char_ennemi.dessiner(g2d);
+		adjustTankOnCurve();
 		if (etatTire) {
 			bouletCanonNormal.setPosition(
 					new SVector3d(bouletCanonNormal.getPosition().getX(), bouletCanonNormal.getPosition().getY(), 0));
@@ -589,7 +594,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		xTank = x1 + (hauteurDuTank * Math.sin(theta)); // un peu de trigonométrie (hauteur)
 		yTank = y1 - (hauteurDuTank * Math.cos(theta)); // un peu de trigonométrie (hauteur)
-
+		
 		// donneesTank.setTheta(theta);
 		// donneesTank.setXTank(xTank);
 		// donneesTank.setYTank(yTank);
