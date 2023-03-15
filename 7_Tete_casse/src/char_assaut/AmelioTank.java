@@ -83,5 +83,5 @@ public class AmelioTank {
 	public void setTypeAmelioration(TypeAmelioration typeAmelioration) {
 		this.typeAmelioration = typeAmelioration;
 	}
-
+	
 }
