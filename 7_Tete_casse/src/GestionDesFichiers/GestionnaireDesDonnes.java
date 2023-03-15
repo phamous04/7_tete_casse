@@ -82,9 +82,11 @@ public class GestionnaireDesDonnes extends JPanel {
 
             try {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
-                sauvegarde = (Sauvegarde) ois.readObject();
+                // sauvegarde = (Sauvegarde) ois.readObject();
 
-                donnesTank = sauvegarde.getDonnesTank();
+                // donnesTank = sauvegarde.getDonnesTank();
+
+                donnesTank = (DonnesTank) ois.readObject();
                 
 
 
@@ -145,11 +147,15 @@ public class GestionnaireDesDonnes extends JPanel {
         try {
             oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
-            sauvegarde.setDonnesTank(donnesTank);
+            // sauvegarde.setDonnesTank(donnesTank);
 
-            oos.writeObject(sauvegarde);
+            // oos.writeObject(sauvegarde);
 
-            System.out.println(sauvegarde.getDonnesTank().getXTank());
+            // System.out.println(sauvegarde.getDonnesTank().getXTank());
+
+            System.out.println(donnesTank.getXTank());
+            oos.writeObject(donnesTank);
+            System.out.println(donnesTank.getXTank());
 
             System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
                     + fichierDeTravail.toString() + " est pret pour la lecture!");

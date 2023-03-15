@@ -215,14 +215,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Par Michel Vuu
 	public ZoneAnimationTank() {
 		donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
-
-		this.xTank = donnesTank.getXTank();
-		this.yTank = donnesTank.getYTank();
-		this.theta = donnesTank.getTheta();
-		this.x1 = donnesTank.getX1();
-		this.x2 = donnesTank.getX2();
-		this.y1 = donnesTank.getY1();
-		this.y2 = donnesTank.getY2();
+		chargerLesDonnees();
 
 		System.out.println("Constructeur " + xTank);
 
@@ -342,6 +335,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Michel Vuu
 	@Override
 	public void paintComponent(Graphics g) {
+		donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
+
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
 
@@ -361,31 +356,13 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			char_assaut.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
 		} // fin if
+
 		amelioApparition();
-		// System.out.println(xTank);
-
-		// donneesTank.setXTank(xTank);
-		// donneesTank.setYTank(yTank);
-		// donneesTank.setTheta(theta);
-		// donneesTank.setX1(x1);
-		// donneesTank.setX2(x2);
-		// donneesTank.setY1(y1);
-		// donneesTank.setY2(y2);
-
+		chargerLesDonnees();
+		
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
-
-		xTank = donnesTank.getXTank();
-		yTank = donnesTank.getYTank();
-		x1 = donnesTank.getX1();
-		y1 = donnesTank.getY1();
-		x2 = donnesTank.getX2();
-		y2 = donnesTank.getY2();
-		theta = donnesTank.getTheta();
-		
-		System.out.println(xTank);
-
 
 		bouletCanonNormal.dessiner(g2d);
 		canon.dessiner(g2d);
@@ -635,9 +612,22 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	}// fin méthode
 
 	/**
+	 * Méthode pour charger les données de la classe DonneesTank
+	 */
+	// Par Liangchen Liu
+	private void chargerLesDonnees() {
+		xTank = donnesTank.getXTank();
+		yTank = donnesTank.getYTank();
+		x1 = donnesTank.getX1();
+		y1 = donnesTank.getY1();
+		x2 = donnesTank.getX2();
+		y2 = donnesTank.getY2();
+		theta = donnesTank.getTheta();
+	}// fin méthode
+
+	/**
 	 * Méthode pour instancier les étiquettes de données scientifiques
 	 */
-
 	// Par Liangchen Liu
 	private void etiquettesDonnesSciences() {
 		lblXTank = new JLabel("New label");
@@ -717,15 +707,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
 						JOptionPane.INFORMATION_MESSAGE);
 
-				donnesTank.setXTank(xTank);
-				donnesTank.setYTank(yTank);
-				donnesTank.setTheta(theta);
-				donnesTank.setX1(x1);
-				donnesTank.setX2(x2);
-				donnesTank.setY1(y1);
-				donnesTank.setY2(y2);
-
-				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 				GestionnaireDesDonnes.getInstance().sauvegarder();
 
 				requestFocusInWindow();
@@ -749,6 +730,17 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				y1 = Y1;
 				y2 = Y2;
 				theta = THETA_INI;
+			
+				donnesTank.setXTank(xTank);
+				donnesTank.setYTank(yTank);
+				donnesTank.setTheta(theta);
+				donnesTank.setX1(x1);
+				donnesTank.setX2(x2);
+				donnesTank.setY1(y1);
+				donnesTank.setY2(y2);
+
+				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+
 				etatTire = false;
 				arreter();
 				angleTir = 20;
