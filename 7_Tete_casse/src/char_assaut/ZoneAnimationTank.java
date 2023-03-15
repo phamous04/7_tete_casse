@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.util.ArrayList;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -196,14 +197,15 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			+ "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n ";
 
 	private AmelioTank pointsDeVie;
-	private JComboBox typeTerrain;
+	private JComboBox cboTypeTerrain;
 	private double gravite = TypePlaneteTerrain.TERRE.getGravite();
 	private JSpinner spnVitesse;
 	private AmelioTank bouclier;
 	private AmelioTank carburant;
 	private AmelioTank tirs;
 	private AmelioTank degat;
-	private JComboBox comboBox;
+	private JComboBox cboTypeTirs;
+	private TankEnnemi char_ennemi;
 
 	private DonnesTank donnesTank;
 
@@ -282,17 +284,17 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		lblInfoEtudiant.setBounds(117, 137, 38, 45);
 		add(lblInfoEtudiant);
 
-		typeTerrain = new JComboBox();
-		typeTerrain.addActionListener(new ActionListener() {
+		cboTypeTerrain = new JComboBox();
+		cboTypeTerrain.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				typeTerrainSelectionne();
 				requestFocusInWindow();
 			}
 		});
-		typeTerrain.setModel(new DefaultComboBoxModel(new String[] { "Terre", "Mars", "Mecure", "Lune" }));
-		typeTerrain.setBounds(10, 600, 151, 22);
+		cboTypeTerrain.setModel(new DefaultComboBoxModel(new String[] { "Terre", "Mars", "Mecure", "Lune" }));
+		cboTypeTerrain.setBounds(10, 600, 151, 22);
 
-		add(typeTerrain);
+		add(cboTypeTerrain);
 
 		spnVitesse = new JSpinner();
 		spnVitesse.addChangeListener(new ChangeListener() {
@@ -308,28 +310,22 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		spnVitesse.setBounds(588, 621, 72, 20);
 		add(spnVitesse);
 
-		comboBox = new JComboBox();
-		comboBox.setBounds(207, 600, 174, 22);
-		add(comboBox);
+		cboTypeTirs = new JComboBox();
+		cboTypeTirs.setModel(new DefaultComboBoxModel(new String[] { "Tir normal", "Tir rebondissant" }));
+		cboTypeTirs.setBounds(207, 600, 174, 22);
+		add(cboTypeTirs);
 
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				gravite, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
 
-		pointsDeVie = new AmelioTank(300, 300, 45, 45, TypeAmelioration.PLUS_VIE, "Amelioration points de vie.png");
-
-		bouclier = new AmelioTank(250, 250, 45, 45, TypeAmelioration.BOUCLIER, "bouclier.png");
-
-		carburant = new AmelioTank(200, 200, 45, 45, TypeAmelioration.PLUS_CABURANT, "carburant.png");
-
-		tirs = new AmelioTank(100, 100, 45, 45, TypeAmelioration.DEUXIEME_TIR, "tir.png");
-
-		degat = new AmelioTank(500, 500, 45, 45, TypeAmelioration.PLUS_DEGAT, "degat.png");
-
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				9.8, pixelsParMetre);
 
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
+		
+		char_ennemi = new TankEnnemi(800, yTank, largeurDuTank,hauteurDuTank, 200,50,100,3,pixelsParMetre);
+		
 		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
 		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
@@ -365,6 +361,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			char_assaut.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
 		} // fin if
+		amelioApparition();
+		// System.out.println(xTank);
+
+		// donneesTank.setXTank(xTank);
+		// donneesTank.setYTank(yTank);
+		// donneesTank.setTheta(theta);
+		// donneesTank.setX1(x1);
+		// donneesTank.setX2(x2);
+		// donneesTank.setY1(y1);
+		// donneesTank.setY2(y2);
 
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
@@ -384,11 +390,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		bouletCanonNormal.dessiner(g2d);
 		canon.dessiner(g2d);
 		actuEtiquettes();
-		pointsDeVie.dessiner(g2d);
-		bouclier.dessiner(g2d);
-		carburant.dessiner(g2d);
-		tirs.dessiner(g2d);
-		degat.dessiner(g2d);
+		char_ennemi.dessiner(g2d);
+		adjustTankOnCurve();
 		if (etatTire) {
 			bouletCanonNormal.setPosition(
 					new SVector3d(bouletCanonNormal.getPosition().getX(), bouletCanonNormal.getPosition().getY(), 0));
@@ -408,39 +411,39 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
-			case KeyEvent.VK_RIGHT:
-				if ((x2 + deplacement) < xMaxSeparator) {
-					x1 += deplacement;
-					x2 += deplacement;
+		case KeyEvent.VK_RIGHT:
+			if ((x2 + deplacement) < xMaxSeparator) {
+				x1 += deplacement;
+				x2 += deplacement;
 
 					donnesTank.setX1(x1);
 					donnesTank.setX2(x2);
 
-					firePropertyChange("x1", null, x1);
-					firePropertyChange("x2", null, x2);
-				} // fin if
-				break;
-			case KeyEvent.VK_LEFT:
-				if ((x1 - deplacement) > 0) {
-					x1 -= deplacement;
-					x2 -= deplacement;
+				firePropertyChange("x1", null, x1);
+				firePropertyChange("x2", null, x2);
+			} // fin if
+			break;
+		case KeyEvent.VK_LEFT:
+			if ((x1 - deplacement) > 0) {
+				x1 -= deplacement;
+				x2 -= deplacement;
 
 					donnesTank.setX1(x1);
 					donnesTank.setX2(x2);
 
-					firePropertyChange("x1", null, x1);
-					firePropertyChange("x2", null, x2);
-				} // fin if
-				break;
-			case KeyEvent.VK_UP:
-				changerAngleTirHaut();
-				break;
-			case KeyEvent.VK_DOWN:
-				changerAngleTirBas();
-				break;
-			case KeyEvent.VK_SPACE:
-				demarrer();
-				break;
+				firePropertyChange("x1", null, x1);
+				firePropertyChange("x2", null, x2);
+			} // fin if
+			break;
+		case KeyEvent.VK_UP:
+			changerAngleTirHaut();
+			break;
+		case KeyEvent.VK_DOWN:
+			changerAngleTirBas();
+			break;
+		case KeyEvent.VK_SPACE:
+			demarrer();
+			break;
 		}// fin switch
 	}// fin méthode
 
@@ -755,7 +758,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				spnVitesse.setValue((int) 100);
 				spnVitesse.setEnabled(true);
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
-
+				cboTypeTerrain.setSelectedIndex(0);
 				repaint();
 				requestFocusInWindow();
 			}// fin méthode
@@ -1003,33 +1006,81 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * Méthode qui permet de changer le type de terrain à celui d'une autre planète,
 	 * qui a une gravité associé
 	 */
-	public void typeTerrainSelectionne() {
-		switch (typeTerrain.getSelectedIndex()) {
-			case (0):
-				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
-				terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
-				gravite = TypePlaneteTerrain.TERRE.getGravite();
+	private void typeTerrainSelectionne() {
+		switch (cboTypeTerrain.getSelectedIndex()) {
+		case (0):
+			terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
+			terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
+			gravite = TypePlaneteTerrain.TERRE.getGravite();
+			repaint();
+			break;
+		case (1):
+			terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
+			terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
+			gravite = TypePlaneteTerrain.MARS.getGravite();
+			repaint();
+			break;
+		case (2):
+			terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
+			terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
+			gravite = TypePlaneteTerrain.MERCURE.getGravite();
+			repaint();
+			break;
+		case (3):
+			terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
+			terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
+			gravite = TypePlaneteTerrain.LUNE.getGravite();
+			repaint();
+			break;
+		}
 
-				repaint();
-				break;
-			case (1):
-				terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
-				terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
-				gravite = TypePlaneteTerrain.MARS.getGravite();
-				repaint();
-				break;
-			case (2):
-				terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
-				terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
-				gravite = TypePlaneteTerrain.MERCURE.getGravite();
-				repaint();
-				break;
-			case (3):
-				terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
-				terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
-				gravite = TypePlaneteTerrain.LUNE.getGravite();
-				repaint();
-				break;
+	}
+
+	/**
+	 * Méthode qui s'occupe de l'apparition des améliorations
+	 */
+	private void amelioApparition() {
+		ArrayList<AmelioTank> spawn = new ArrayList<AmelioTank>();
+		spawn.add(bouclier);
+		spawn.add(degat);
+		spawn.add(pointsDeVie);
+		spawn.add(carburant);
+		spawn.add(tirs);
+
+		int maxAmelio = 4;
+		int minAmelio = 0;
+		int rangeAmelio = maxAmelio - minAmelio + 1;
+		int randAmelio = (int) (Math.random() * rangeAmelio) + minAmelio;
+
+		int maxX = 1100;
+		int minX = 0;
+		int maxY = 0;
+		int minY = 375;
+		int rangeSpawnX = maxX - minX + 1;
+		int rangeSpawnY = maxY - minY + 1;
+		int randX = (int) (Math.random() * rangeSpawnX) + minX;
+		int randY = (int) (Math.random() * rangeSpawnY) + minY;
+
+		if (randAmelio == spawn.indexOf(bouclier)) {
+			bouclier = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.BOUCLIER, "bouclier.png");
+			bouclier.dessiner(g2d);
+		}
+		if (randAmelio == spawn.indexOf(degat)) {
+			degat = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_DEGAT, "degat.png");
+			degat.dessiner(g2d);
+		}
+		if (randAmelio == spawn.indexOf(pointsDeVie)) {
+			pointsDeVie = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_VIE,
+					"Amelioration points de vie.png");
+			pointsDeVie.dessiner(g2d);
+		}
+		if (randAmelio == spawn.indexOf(carburant)) {
+			carburant = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_CABURANT, "carburant.png");
+			carburant.dessiner(g2d);
+		}
+		if (randAmelio == spawn.indexOf(tirs)) {
+			tirs = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.DEUXIEME_TIR, "tir.png");
+			tirs.dessiner(g2d);
 		}
 
 	}

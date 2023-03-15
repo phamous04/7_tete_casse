@@ -13,12 +13,12 @@ public enum TypeAmelioration {
 
 	TypeAmelioration(int montant) {
 		this.montant = montant;
-	
+
 	}
-	
+
 	public int getMontant() {
 		return montant;
 	}
-
+	/** Valeur pour chaque amelioration*/
 	private final int montant;
 }// fin classe
