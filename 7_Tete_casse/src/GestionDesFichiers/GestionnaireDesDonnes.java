@@ -82,15 +82,10 @@ public class GestionnaireDesDonnes extends JPanel {
 
             try {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
-                // sauvegarde = (Sauvegarde) ois.readObject();
+                sauvegarde = (Sauvegarde) ois.readObject();
 
-                // donnesTank = sauvegarde.getDonnesTank();
+                donnesTank = sauvegarde.getDonnesTank();
 
-                donnesTank = (DonnesTank) ois.readObject();
-                
-
-
-                System.out.println(donnesTank.getXTank());
 
             } // fin try
 
@@ -147,15 +142,9 @@ public class GestionnaireDesDonnes extends JPanel {
         try {
             oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
-            // sauvegarde.setDonnesTank(donnesTank);
+            sauvegarde.setDonnesTank(donnesTank);
 
-            // oos.writeObject(sauvegarde);
-
-            // System.out.println(sauvegarde.getDonnesTank().getXTank());
-
-            System.out.println(donnesTank.getXTank());
-            oos.writeObject(donnesTank);
-            System.out.println(donnesTank.getXTank());
+            oos.writeObject(sauvegarde);
 
             System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
                     + fichierDeTravail.toString() + " est pret pour la lecture!");
@@ -176,23 +165,25 @@ public class GestionnaireDesDonnes extends JPanel {
 
     }// fin de la méthode
 
+    /**
+     * Méthode pour obtenir la classe des données du tank
+     * 
+     * @return la classe des données du tank
+     */
+    // Par Liangchen Liu
     public DonnesTank getDonnesTank() {
         return donnesTank;
     }
 
+    /**
+     * Méthode pour définir la classe des données du tank
+     * 
+     * @param donnesTank la classe des données du tank
+     */
+    // Par Liangchen Liu
     public void setDonnesTank(DonnesTank donnesTank) {
         this.donnesTank = donnesTank;
     }
-
-    /**
-     * Méthode pour charger les données du tank
-     */
-    // Par Liangchen Liu
-    private void chargerTank() {
-
-        JOptionPane.showMessageDialog(null, "Le chargement a ete effectue avec succes!");
-
-    }// fin méthode
 
     /**
      * Méthode pour obtenir le niveau de sauvegarde

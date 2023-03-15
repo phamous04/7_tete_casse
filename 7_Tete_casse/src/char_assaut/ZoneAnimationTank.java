@@ -217,8 +217,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
 		chargerLesDonnees();
 
-		System.out.println("Constructeur " + xTank);
-
 		etiquettesDonnesSciences();
 
 		instProf();

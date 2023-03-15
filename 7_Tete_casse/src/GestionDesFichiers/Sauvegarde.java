@@ -22,11 +22,8 @@ public class Sauvegarde implements Serializable {
     /**
      * Creation du constructeur
      * 
-     * @param tank instance de ZoneAnimationTank
      */
     public Sauvegarde() {
-        // this.curling = curling;
-        // this.tank = tank;
 
     }// fin constructeur
 
@@ -54,60 +51,5 @@ public class Sauvegarde implements Serializable {
     public void setDonnesCircuit(DonnesCircuit donnesCircuit) {
         this.donnesCircuit = donnesCircuit;
     }
-
-    // /**
-    //  * Méthode pour déterminer le niveau à sauvegarder
-    //  */
-    // public void determinerNiveau() {
-    //     switch (niveau) {
-    //         case 1:
-    //             sauvCircuit();
-    //             break;
-
-    //         case 2:
-    //             sauvCurling();
-    //             break;
-
-    //         case 3:
-    //             sauvPeche();
-    //             break;
-
-    //         case 4:
-    //             sauvTank();
-    //             break;
-
-    //     }// fin switch
-    // }// fin méthode
-
-    // /**
-    //  * Méthode pour sauvegarder les données du jeu de circuits
-    //  */
-    // public void sauvCircuit() {
-
-    // }// fin méthode
-
-    // /**
-    //  * Méthode pour sauvegarder les données du jeu de curling
-    //  */
-    // public void sauvCurling() {
-
-    // }// fin méthode
-
-    // /**
-    //  * Méthode pour sauvegarder les données du jeu de pêche
-    //  */
-    // public void sauvPeche() {
-
-    // }// fin méthode
-
-    // /**
-    //  * Méthode pour sauvegarder les données du jeu de char d'assault
-    //  */
-    // public void sauvTank() {
-
-
-    // }// fin méthode
-
-
 
 }// fin classe
