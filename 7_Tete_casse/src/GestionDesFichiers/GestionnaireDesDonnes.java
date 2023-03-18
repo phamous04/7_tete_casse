@@ -15,6 +15,8 @@ import javax.swing.JPanel;
 
 import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
+import circuit.DonnesCircuit;
+import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
 
 /**
@@ -43,6 +45,8 @@ public class GestionnaireDesDonnes extends JPanel {
     private Sauvegarde sauvegarde = new Sauvegarde();
 
     private DonnesTank donnesTank;
+    private DonnesCircuit donnesCircuit;
+    private DonnesCurling donnesCurling;
 
     private static GestionnaireDesDonnes instance = null;
 
@@ -85,6 +89,8 @@ public class GestionnaireDesDonnes extends JPanel {
                 sauvegarde = (Sauvegarde) ois.readObject();
 
                 donnesTank = sauvegarde.getDonnesTank();
+                donnesCircuit = sauvegarde.getDonnesCircuit();
+                donnesCurling = sauvegarde.getDonnesCurling();
 
 
             } // fin try
@@ -143,6 +149,8 @@ public class GestionnaireDesDonnes extends JPanel {
             oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
             sauvegarde.setDonnesTank(donnesTank);
+            sauvegarde.setDonnesCircuit(donnesCircuit);
+            sauvegarde.setDonnesCurling(donnesCurling);
 
             oos.writeObject(sauvegarde);
 
