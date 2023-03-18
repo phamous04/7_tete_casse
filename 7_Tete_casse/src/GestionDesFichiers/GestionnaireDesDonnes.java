@@ -18,6 +18,7 @@ import char_assaut.ZoneAnimationTank;
 import circuit.DonnesCircuit;
 import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
+import peche.DonnesPeche;
 
 /**
  * Classe offrant une méthode pour charge les données d'un fichier binaire et
@@ -47,6 +48,7 @@ public class GestionnaireDesDonnes extends JPanel {
     private DonnesTank donnesTank;
     private DonnesCircuit donnesCircuit;
     private DonnesCurling donnesCurling;
+    private DonnesPeche donnesPeche;
 
     private static GestionnaireDesDonnes instance = null;
 
@@ -91,6 +93,7 @@ public class GestionnaireDesDonnes extends JPanel {
                 donnesTank = sauvegarde.getDonnesTank();
                 donnesCircuit = sauvegarde.getDonnesCircuit();
                 donnesCurling = sauvegarde.getDonnesCurling();
+                donnesPeche = sauvegarde.getDonnesPeche();
 
 
             } // fin try
@@ -151,6 +154,7 @@ public class GestionnaireDesDonnes extends JPanel {
             sauvegarde.setDonnesTank(donnesTank);
             sauvegarde.setDonnesCircuit(donnesCircuit);
             sauvegarde.setDonnesCurling(donnesCurling);
+            sauvegarde.setDonnesPeche(donnesPeche);
 
             oos.writeObject(sauvegarde);
 
@@ -172,6 +176,32 @@ public class GestionnaireDesDonnes extends JPanel {
         } // fin finally
 
     }// fin de la méthode
+
+    
+
+    public DonnesPeche getDonnesPeche() {
+        return donnesPeche;
+    }
+
+    public void setDonnesPeche(DonnesPeche donnesPeche) {
+        this.donnesPeche = donnesPeche;
+    }
+
+    public DonnesCircuit getDonnesCircuit() {
+        return donnesCircuit;
+    }
+
+    public void setDonnesCircuit(DonnesCircuit donnesCircuit) {
+        this.donnesCircuit = donnesCircuit;
+    }
+
+    public DonnesCurling getDonnesCurling() {
+        return donnesCurling;
+    }
+
+    public void setDonnesCurling(DonnesCurling donnesCurling) {
+        this.donnesCurling = donnesCurling;
+    }
 
     /**
      * Méthode pour obtenir la classe des données du tank

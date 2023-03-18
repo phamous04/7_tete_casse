@@ -5,6 +5,9 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import GestionDesFichiers.GestionnaireDesDonnes;
+
 import javax.swing.JButton;
 
 /**
@@ -17,7 +20,9 @@ public class Jeu_Tank extends JFrame {
 	/** Version de séralisation de la classe */
     private static final long serialVersionUID = 104L;
 	private JPanel contentPane;
-	private ZoneAnimationTank char_assault = new ZoneAnimationTank();
+	private ZoneAnimationTank char_assault;
+
+	private DonnesTank donnesTank;
 
 	/**
 	 * Lancement de l'application.
@@ -40,6 +45,11 @@ public class Jeu_Tank extends JFrame {
 	 * Création du cadre.
 	 */
 	public Jeu_Tank() {
+		donnesTank = new DonnesTank();
+		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+
+		char_assault = new ZoneAnimationTank();
+
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
 		contentPane = new JPanel();

@@ -122,7 +122,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 	/** Objet boulet de canon normal */
 
-	private transient BouletCanonNormal bouletCanonNormal;
+	private BouletCanonNormal bouletCanonNormal;
 	/** État du jeu où on observe le boulet de canon se faire tirer */
 	private boolean etatTire = false;
 	/** Accéleration de la gravité terreste */

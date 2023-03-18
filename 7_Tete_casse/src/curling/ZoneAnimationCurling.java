@@ -52,19 +52,18 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private Particule particule;
 
+    private DonnesCurling donnesCurling;
+
+    private double xParticule;
+    private double yParticule;
+
     /** Les instructions lié à la touche "p" du clavier */
-    private final String INSTRUCTIONS = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
-            + "- Cliquer sur le bouton retour (première flèche en haut à gauche) pour revenir au menu principal \n "
-            + "- Cliquer sur le bouton sauvegarder pour sauvegarder votre progression \n "
-            + "- Cliquer sur le bouton reinitialiser pour réinitialiser la position du char d'assaut \n "
-            + "- Survoler le bouton informations (troisième en haut à gauche) où les informations vont être affichées dans une fenêtre pop-up qui disparait quand l'utilisateur enlève la souris de l'icône d'information."
-            + "- Vous pouvez bouger le char d'assaut à un autre endroit et cliquer sur sauvegarder. Quand vous allez charger la sauvegarde, le char devrait être au même endroit que vous l'avez sauvegardé \n "
-            + "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n "
-            + "- Cliquer sur le bouton \"TIRER\" pour tirer le boulet \n "
-            + "- Cliquer sur le bouton \"Arret\" pour arrêter le boulet \n "
-            + "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n ";
+    private final String INSTRUCTIONS = "Instructions: \n";
 
     public ZoneAnimationCurling() {
+        donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
+        chargerLesDonnees();
+
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseDragged(java.awt.event.MouseEvent e) {
@@ -93,7 +92,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblInfoEtudiant.setBounds(117, 137, 38, 45);
         add(lblInfoEtudiant);
 
-        particule = new Particule();
+        particule = new Particule(xParticule, yParticule);
 
     }
 
@@ -105,6 +104,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Michel Vuu
     @Override
     public void paintComponent(Graphics g) {
+        donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
+
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
         g2d.setColor(Color.black);
@@ -119,6 +120,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             premiereFois = false;
         } // fin if
+
+        chargerLesDonnees();
 
         particule.dessiner(g2d);
 
@@ -136,8 +139,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     @Override
     public void run() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'run'");
+        donnesCurling.setXParticule(100);
+        donnesCurling.setYParticule(100);
+
 
     }// fin methode
 
@@ -164,6 +168,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private void calculerUneIterationPhysique(double deltaT) {
         tempsTotal += deltaT;
         // bouletCanonNormal.avancerUnPas(deltaT);
+
+    }// fin méthode
+
+    /**
+     * Méthode pour charger les données de la classe DonneesTank
+     */
+    // Par Liangchen Liu
+    private void chargerLesDonnees() {
+        xParticule = donnesCurling.getXParticule();
+        yParticule = donnesCurling.getYParticule();
 
     }// fin méthode
 
@@ -206,8 +220,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
                         JOptionPane.INFORMATION_MESSAGE);
 
-                gestionFichier.setNiveauSauvegarde(NIVEAU);
-                gestionFichier.sauvegarder();
+                GestionnaireDesDonnes.getInstance().sauvegarder();
 
                 requestFocusInWindow();
             }// fin méthode
@@ -223,6 +236,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnReinitialiser.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent arg0) {
+                // xTank = POSITION_INI_TANK_X;
+                // yTank = POSITION_INI_TANK_Y;
+                // x1 = X1;
+                // x2 = X2;
+                // y1 = Y1;
+                // y2 = Y2;
+                // theta = THETA_INI;
+
+                // donnesTank.setXTank(xTank);
+                // donnesTank.setYTank(yTank);
+                // donnesTank.setTheta(theta);
+                // donnesTank.setX1(x1);
+                // donnesTank.setX2(x2);
+                // donnesTank.setY1(y1);
+                // donnesTank.setY2(y2);
+
+                // GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 
                 repaint();
                 requestFocusInWindow();

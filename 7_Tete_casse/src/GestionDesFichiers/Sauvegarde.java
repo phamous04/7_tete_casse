@@ -7,6 +7,7 @@ import char_assaut.ZoneAnimationTank;
 import circuit.DonnesCircuit;
 import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
+import peche.DonnesPeche;
 
 /**
  * Classe avec les données des jeux
@@ -20,6 +21,7 @@ public class Sauvegarde implements Serializable {
     private DonnesCircuit donnesCircuit;
     private DonnesTank donnesTank;
     private DonnesCurling donnesCurling;
+    private DonnesPeche donnesPeche;
 
     /**
      * Creation du constructeur
@@ -28,6 +30,20 @@ public class Sauvegarde implements Serializable {
     public Sauvegarde() {
 
     }// fin constructeur
+
+    
+
+    public DonnesPeche getDonnesPeche() {
+        return donnesPeche;
+    }
+
+
+
+    public void setDonnesPeche(DonnesPeche donnesPeche) {
+        this.donnesPeche = donnesPeche;
+    }
+
+
 
     public DonnesTank getDonnesTank() {
         return donnesTank;

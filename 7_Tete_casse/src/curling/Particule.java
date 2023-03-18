@@ -15,8 +15,14 @@ public class Particule implements Dessinable, Selectionnable {
     private Ellipse2D.Double particule;
     private Shape particuleBouge;
 
-    public Particule() {
+    private double x;
+    private double y;
+    private double largeur = 100;
+    private double hauteur = 100;
 
+    public Particule(double x, double y) {
+        this.x = x;
+        this.y = y;
 
         creerLaGeometrie();
     }
@@ -24,11 +30,7 @@ public class Particule implements Dessinable, Selectionnable {
     private void creerLaGeometrie() {
         AffineTransform mat = new AffineTransform();
 
-
-        particule = new Ellipse2D.Double(200,200, 100, 100);
-
-        
-
+        particule = new Ellipse2D.Double(x, y, largeur, hauteur);
 
     }
 
