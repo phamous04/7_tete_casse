@@ -5,6 +5,8 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Shape;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
@@ -18,6 +20,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
 import outils.OutilsImage;
+import javax.swing.JButton;
 
 /**
  * 
@@ -69,50 +72,59 @@ public class Circuit extends InterfaceCircuit {
 	/** Un rectangle fantome pour le resistor */
 	private Rectangle2D.Double resFantome;
 
-	private boolean resSelectionnee = false;
+	private boolean resSelec = false;
 	private int posXRes = 150;
 	private int posYRes = 50;
 	private ArrayList<Resistance> lesResistors;
+	private Resistance curRes;
 
-	private int posXAmp = 100;
-	private int posYAmp = 50;
+	private int posXAmp = 1025;
+	private int posYAmp = 200;
 
 	private int posXSource = 200;
-	private int posYSource = 50;
+	private int posYSource = 200;
+
 	private int xMaxSeperator = 1300;
 	private int yMaxSeperator = 500;
 
-	
-	private double xPrecedent, yPrecedent;
+	private double xPre, yPre;
 	private int cellSpacing;
 	private Ellipse2D.Double pointDeSelection;
+	
+	
+	
+		
 
 	/**
 	 * Crée le panneau.
 	 */
 	public Circuit() {
-		pointDeSelection = new Ellipse2D.Double(25-2.5f, 25-2.5f, 5, 5);
+		pointDeSelection = new Ellipse2D.Double(25 - 2.5f, 25 - 2.5f, 5, 5);
 		setBackground(Color.white);
 		creerObjetsDessinables();
-		lesResistors = new ArrayList<Resistance>();
+		
+		JButton btnRes1 = new JButton("Resistor 1");
+		btnRes1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
+				lesResistors.add(curRes);
+				repaint();
+			}
+		});
+		btnRes1.setBounds(63, 540, 89, 23);
+		add(btnRes1);
+		
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseDragged(MouseEvent e) {
-				if (resSelectionnee) {
-					posXRes += e.getX() - xPrecedent;
-					res.setX(posXRes);
-
-					posYRes += e.getY() - yPrecedent;
-					res.setY(posYRes);
-
-					xPrecedent = e.getX();
-					yPrecedent = e.getY();
+				if(curRes !=null) {
+					curRes.setX(e.getX());
+					curRes.setY(e.getY());
 					repaint();
-
 				}
 			} // fin drag
-			
+
 			@Override
 			public void mouseMoved(MouseEvent e) {
 				System.out.println("X:" + e.getX());
@@ -123,16 +135,17 @@ public class Circuit extends InterfaceCircuit {
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
-				if (res.contient(e.getX(), e.getY())) {
-					resSelectionnee = true;
-					xPrecedent = e.getX();
-					yPrecedent = e.getY();
-				}
+				curRes = getResPos(e.getX(), e.getY());
+					/*if (res.contient(e.getX(), e.getY())) {
+						resSelec = true;
+						xPre = e.getX();
+						yPre = e.getY();
+					}*/
 			}
-
 			@Override
 			public void mouseReleased(MouseEvent arg0) {
-				resSelectionnee = false;
+				resSelec = false;
+				curRes = null;
 				repaint();
 			}
 		});
@@ -146,10 +159,9 @@ public class Circuit extends InterfaceCircuit {
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
 
 		res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
-		resFantome = new Rectangle2D.Double(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE);
-		lesResistors.add(res);
+		lesResistors = new ArrayList<Resistance>();
+		addRes();
 	} // Fin méthode
-
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -162,7 +174,7 @@ public class Circuit extends InterfaceCircuit {
 		Graphics2D g2d = (Graphics2D) g;
 
 		AffineTransform mat = new AffineTransform();
-		pixelsParUniteX = (getWidth() - (getWidth()-xMaxSeperator)) / (xMax - xMin);
+		pixelsParUniteX = (getWidth() - (getWidth() - xMaxSeperator)) / (xMax - xMin);
 		pixelsParUniteY = getHeight() / (yMax - yMin);
 
 		creerGrid();
@@ -173,56 +185,77 @@ public class Circuit extends InterfaceCircuit {
 		g2d.fill(mat.createTransformedShape(pointDeSelection));
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
-		/*for (Resistance res : lesResistors) {
-			res.dessiner(g2d);
-		}*/
 		res.dessiner(g2d);
+		for (Resistance res : lesResistors) {
+			res.dessiner(g2d);
+		}
+
 	} // Fin méthode
+	
+	private Resistance getResPos(double xPos, double yPos) {
+		for (Resistance res: lesResistors) {
+			if(res.contient(xPos, yPos)){
+				return res;
+			}
+		}
+		return null;
+	}
+
+	private Resistance nouveauRes() {
+		Rectangle2D.Double resFant = new Rectangle2D.Double(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE);
+		return (new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png"));
+	}
+
+	public void addRes() {
+		curRes = nouveauRes();
+		lesResistors.add(res);
+
+		repaint();
+	}
 
 	/**
 	 * Creation du Path2D formant la grille
 	 */
 	private void creerGrid() {
 		cellSpacing = 25;
-		int numberOfCells = xMaxSeperator/cellSpacing;
+		int numberOfCells = xMaxSeperator / cellSpacing;
 		gridX = new Path2D.Double();
-		for (int k = 0; k <= xMaxSeperator/cellSpacing; k++) {
-			gridX.moveTo(k*cellSpacing, 0);
-			gridX.lineTo(k*cellSpacing, yMaxSeperator);
+		for (int k = 0; k <= xMaxSeperator / cellSpacing; k++) {
+			gridX.moveTo(k * cellSpacing, 0);
+			gridX.lineTo(k * cellSpacing, yMaxSeperator);
 		} // fin pour
 		gridY = new Path2D.Double();
-		
-		for (int k = 0; k < yMaxSeperator/cellSpacing; k++) {
-			gridY.moveTo(0, k*cellSpacing);
-			gridY.lineTo(xMaxSeperator, k*cellSpacing);
+
+		for (int k = 0; k < yMaxSeperator / cellSpacing; k++) {
+			gridY.moveTo(0, k * cellSpacing);
+			gridY.lineTo(xMaxSeperator, k * cellSpacing);
 		} // fin pour
 	} // Fin méthode
-	
+
 	private void pointSelection(int x, int y) {
-		int nX,nY;
-		
-		if (y >yMaxSeperator) {
+		int nX, nY;
+
+		if (y > yMaxSeperator) {
 			y = yMaxSeperator;
 		}
-		double a = (double)x/cellSpacing;
-		int b = x/cellSpacing;
-		if ((a-b)>= 0.5f) {
-			nX = (int)(x/cellSpacing) + 1;
+		double a = (double) x / cellSpacing;
+		int b = x / cellSpacing;
+		if ((a - b) >= 0.5f) {
+			nX = (int) (x / cellSpacing) + 1;
 		} else {
-			nX = (int)(x/cellSpacing);
+			nX = (int) (x / cellSpacing);
 		}
-		
-		a = (double)y/cellSpacing;
-		b = y/cellSpacing;
-		if ((a-b)>= 0.5f) {
-			nY = (int)(y/cellSpacing) + 1;
-		} else {
-			nY = (int)(y/cellSpacing);
-		}
-		
-		pointDeSelection.setFrame(nX*cellSpacing-2.5f, nY*cellSpacing-2.5f, 5, 5);
-		repaint();
-		
-	}
 
+		a = (double) y / cellSpacing;
+		b = y / cellSpacing;
+		if ((a - b) >= 0.5f) {
+			nY = (int) (y / cellSpacing) + 1;
+		} else {
+			nY = (int) (y / cellSpacing);
+		}
+
+		pointDeSelection.setFrame(nX * cellSpacing - 2.5f, nY * cellSpacing - 2.5f, 5, 5);
+		repaint();
+
+	}
 }
