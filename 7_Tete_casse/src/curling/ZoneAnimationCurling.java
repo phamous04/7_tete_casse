@@ -6,20 +6,27 @@ import javax.swing.JOptionPane;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.ZoneAnimationTank;
 import interfaces.Selectionnable;
-import javafx.scene.input.MouseEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
+import java.awt.geom.AffineTransform;
+
 import menus.InterfaceGenerale;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Shape;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseMotionAdapter;
 
 /**
+ * 
  * @author Liangchen Liu
  * 
  */
@@ -51,11 +58,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double tempsTotal = 0;
 
     private Particule particule;
+    private Shape particuleTranfo;
 
     private DonnesCurling donnesCurling;
 
     private double xParticule;
     private double yParticule;
+
+    private boolean particuleSelectionnee = false;
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
@@ -66,13 +76,32 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
-            public void mouseDragged(java.awt.event.MouseEvent e) {
-                if (contains(e.getX(), e.getY())) {
-                    System.out.println(e.getX() + " " + e.getY());
+            public void mouseDragged(MouseEvent e) {
+                if (particuleSelectionnee) {
+					repaint();
 
                 }
             }
         });
+
+        addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				if (particule.contient(e.getX(), e.getY())) {
+					particuleSelectionnee = true;
+                    particule.setParticuleSelectionne(particuleSelectionnee);
+	
+					repaint();
+				}
+			} // fin pressed
+
+			@Override
+			public void mouseReleased(MouseEvent arg0) {
+				particuleSelectionnee = false;
+                particule.setParticuleSelectionne(particuleSelectionnee);
+				repaint();
+			} // fin released
+		});
 
         instProf();
         infoJoueur();
@@ -105,42 +134,18 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     @Override
     public void paintComponent(Graphics g) {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
-
+        chargerLesDonnees();
+        
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
-        g2d.setColor(Color.black);
-        if (premiereFois) {
-            pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
-            hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
-
-            // terrain.setxMin(x);
-            // terrain.setxMax(xMaxSeparator);
-            // terrain.setPixelsParMetre(pixelsParMetre);
-            // char_assaut.setPixelsParMetre(pixelsParMetre);
-
-            premiereFois = false;
-        } // fin if
-
-        chargerLesDonnees();
+        
 
         particule.dessiner(g2d);
-
-        // terrain.dessiner(g2d);
-        // adjustTankOnCurve();
-        // char_assaut.dessiner(g2d);
-        // bouletCanonNormal.dessiner(g2d);
-        // actuEtiquettes();
-        // if(etatTire) {
-        // bouletCanonNormal.setPosition(new
-        // SVector3d(bouletCanonNormal.getPosition().getX(),bouletCanonNormal.getPosition().getY(),0));
-        // bouletCanonNormal.dessiner(g2d);
 
     }// fin methode
 
     @Override
     public void run() {
-        donnesCurling.setXParticule(100);
-        donnesCurling.setYParticule(100);
 
 
     }// fin methode

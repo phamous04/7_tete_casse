@@ -6,7 +6,11 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import GestionDesFichiers.GestionnaireDesDonnes;
+
 public class Jeu_Circuit extends JFrame {
+
+	DonnesCircuit donnesCircuit;
 
 	private JPanel contentPane;
 
@@ -30,6 +34,10 @@ public class Jeu_Circuit extends JFrame {
 	 * Création du cadre.
 	 */
 	public Jeu_Circuit() {
+		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
+        GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
+
+
 		setResizable(false);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(0, 0, 1317, 700);
