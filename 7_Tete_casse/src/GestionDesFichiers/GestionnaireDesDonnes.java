@@ -15,7 +15,10 @@ import javax.swing.JPanel;
 
 import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
+import circuit.DonnesCircuit;
+import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
+import peche.DonnesPeche;
 
 /**
  * Classe offrant une méthode pour charge les données d'un fichier binaire et
@@ -43,6 +46,9 @@ public class GestionnaireDesDonnes extends JPanel {
     private Sauvegarde sauvegarde = new Sauvegarde();
 
     private DonnesTank donnesTank;
+    private DonnesCircuit donnesCircuit;
+    private DonnesCurling donnesCurling;
+    private DonnesPeche donnesPeche;
 
     private static GestionnaireDesDonnes instance = null;
 
@@ -84,9 +90,11 @@ public class GestionnaireDesDonnes extends JPanel {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
                 sauvegarde = (Sauvegarde) ois.readObject();
 
-                this.donnesTank = sauvegarde.getDonnesTank();
+                donnesTank = sauvegarde.getDonnesTank();
+                donnesCircuit = sauvegarde.getDonnesCircuit();
+                donnesCurling = sauvegarde.getDonnesCurling();
+                donnesPeche = sauvegarde.getDonnesPeche();
 
-                System.out.println(donnesTank.getXTank());
 
             } // fin try
 
@@ -144,10 +152,11 @@ public class GestionnaireDesDonnes extends JPanel {
             oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
             sauvegarde.setDonnesTank(donnesTank);
+            sauvegarde.setDonnesCircuit(donnesCircuit);
+            sauvegarde.setDonnesCurling(donnesCurling);
+            sauvegarde.setDonnesPeche(donnesPeche);
 
             oos.writeObject(sauvegarde);
-
-            System.out.println(sauvegarde.getDonnesTank().getXTank());
 
             System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
                     + fichierDeTravail.toString() + " est pret pour la lecture!");
@@ -168,23 +177,51 @@ public class GestionnaireDesDonnes extends JPanel {
 
     }// fin de la méthode
 
+    
+
+    public DonnesPeche getDonnesPeche() {
+        return donnesPeche;
+    }
+
+    public void setDonnesPeche(DonnesPeche donnesPeche) {
+        this.donnesPeche = donnesPeche;
+    }
+
+    public DonnesCircuit getDonnesCircuit() {
+        return donnesCircuit;
+    }
+
+    public void setDonnesCircuit(DonnesCircuit donnesCircuit) {
+        this.donnesCircuit = donnesCircuit;
+    }
+
+    public DonnesCurling getDonnesCurling() {
+        return donnesCurling;
+    }
+
+    public void setDonnesCurling(DonnesCurling donnesCurling) {
+        this.donnesCurling = donnesCurling;
+    }
+
+    /**
+     * Méthode pour obtenir la classe des données du tank
+     * 
+     * @return la classe des données du tank
+     */
+    // Par Liangchen Liu
     public DonnesTank getDonnesTank() {
         return donnesTank;
     }
 
+    /**
+     * Méthode pour définir la classe des données du tank
+     * 
+     * @param donnesTank la classe des données du tank
+     */
+    // Par Liangchen Liu
     public void setDonnesTank(DonnesTank donnesTank) {
         this.donnesTank = donnesTank;
     }
-
-    /**
-     * Méthode pour charger les données du tank
-     */
-    // Par Liangchen Liu
-    private void chargerTank() {
-
-        JOptionPane.showMessageDialog(null, "Le chargement a ete effectue avec succes!");
-
-    }// fin méthode
 
     /**
      * Méthode pour obtenir le niveau de sauvegarde

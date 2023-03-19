@@ -5,7 +5,9 @@ import java.io.Serializable;
 import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
 import circuit.DonnesCircuit;
+import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
+import peche.DonnesPeche;
 
 /**
  * Classe avec les données des jeux
@@ -16,19 +18,32 @@ public class Sauvegarde implements Serializable {
     /** Version de séralisation de la classe */
     private static final long serialVersionUID = 100L;
 
-    private DonnesTank donnesTank;
     private DonnesCircuit donnesCircuit;
+    private DonnesTank donnesTank;
+    private DonnesCurling donnesCurling;
+    private DonnesPeche donnesPeche;
 
     /**
      * Creation du constructeur
      * 
-     * @param tank instance de ZoneAnimationTank
      */
     public Sauvegarde() {
-        // this.curling = curling;
-        // this.tank = tank;
 
     }// fin constructeur
+
+    
+
+    public DonnesPeche getDonnesPeche() {
+        return donnesPeche;
+    }
+
+
+
+    public void setDonnesPeche(DonnesPeche donnesPeche) {
+        this.donnesPeche = donnesPeche;
+    }
+
+
 
     public DonnesTank getDonnesTank() {
         return donnesTank;
@@ -55,59 +70,14 @@ public class Sauvegarde implements Serializable {
         this.donnesCircuit = donnesCircuit;
     }
 
-    // /**
-    //  * Méthode pour déterminer le niveau à sauvegarder
-    //  */
-    // public void determinerNiveau() {
-    //     switch (niveau) {
-    //         case 1:
-    //             sauvCircuit();
-    //             break;
+    public DonnesCurling getDonnesCurling() {
+        return donnesCurling;
+    }
 
-    //         case 2:
-    //             sauvCurling();
-    //             break;
+    public void setDonnesCurling(DonnesCurling donnesCurling) {
+        this.donnesCurling = donnesCurling;
+    }
 
-    //         case 3:
-    //             sauvPeche();
-    //             break;
-
-    //         case 4:
-    //             sauvTank();
-    //             break;
-
-    //     }// fin switch
-    // }// fin méthode
-
-    // /**
-    //  * Méthode pour sauvegarder les données du jeu de circuits
-    //  */
-    // public void sauvCircuit() {
-
-    // }// fin méthode
-
-    // /**
-    //  * Méthode pour sauvegarder les données du jeu de curling
-    //  */
-    // public void sauvCurling() {
-
-    // }// fin méthode
-
-    // /**
-    //  * Méthode pour sauvegarder les données du jeu de pêche
-    //  */
-    // public void sauvPeche() {
-
-    // }// fin méthode
-
-    // /**
-    //  * Méthode pour sauvegarder les données du jeu de char d'assault
-    //  */
-    // public void sauvTank() {
-
-
-    // }// fin méthode
-
-
+    
 
 }// fin classe

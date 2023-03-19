@@ -13,8 +13,11 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
+import circuit.DonnesCircuit;
+import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
 import parametres.Parametres;
+import peche.DonnesPeche;
 import selecteur_niveau.SelecteurDeNiveau;
 
 /**
@@ -37,8 +40,10 @@ public class AppPrincipale7 extends JFrame {
 	/** Instance de la zone d'animation du curling */
 	private ZoneAnimationCurling curling;
 
-	private DonnesTank donnesTank = new DonnesTank();
-
+	private DonnesTank donnesTank;
+	private DonnesCircuit donnesCircuit;
+	private DonnesCurling donnesCurling;
+	private DonnesPeche donnesPeche;
 
 	/**
 	 * Lancer l'application.
@@ -74,10 +79,19 @@ public class AppPrincipale7 extends JFrame {
 	 */
 	// Ismaïl Boukari
 	public AppPrincipale7() {
+		donnesTank = new DonnesTank();
+		donnesCircuit = new DonnesCircuit();
+		donnesCurling = new DonnesCurling();
+		donnesPeche = new DonnesPeche();
+
+		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit); 
+		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 		
 		tank = new ZoneAnimationTank();
 		curling = new ZoneAnimationCurling();
+
 		
 		menuAccueil = new MenuPrincipale();
 		params = new Parametres();

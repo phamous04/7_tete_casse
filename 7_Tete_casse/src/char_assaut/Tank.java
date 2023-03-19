@@ -39,7 +39,7 @@ public class Tank implements Dessinable,Serializable {
 	private double theta = 0;
 
 	/**
-	 * Crée un tank
+	 * Constructeur
 	 * 
 	 * @param x              Position en x du char d'assaut
 	 * @param y              Position en y du char d'assaut
