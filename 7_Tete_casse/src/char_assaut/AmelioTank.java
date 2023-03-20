@@ -6,25 +6,27 @@ import java.awt.geom.RoundRectangle2D;
 
 import outils.OutilsImage;
 
-public class AmelioPointsDeVie {
+public class AmelioTank {
 	private int x;
 	private int y;
 	private int largeur;
 	private int hauteur;
-	private int pointDeVie;
+	private TypeAmelioration typeAmelioration;
 	private RoundRectangle2D.Double rectangle;
 	private final int arc = 15;
 	private Image image = null;
 
-	public AmelioPointsDeVie(int x, int y, int largeur, int hauteur, int pointDeVie, String image) {
+	public AmelioTank(int x, int y, int largeur, int hauteur, TypeAmelioration typeAmelioration, String image) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
+		this.setTypeAmelioration(typeAmelioration);
 		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		creerLaGeometrie();
 	}
 
-	public void creerLaGeometrie() {
+	private void creerLaGeometrie() {
 		rectangle = new RoundRectangle2D.Double(this.x, this.y, this.largeur, this.hauteur, this.arc, this.arc);
 	}
 
@@ -66,14 +68,6 @@ public class AmelioPointsDeVie {
 		this.hauteur = hauteur;
 	}
 
-	public int getPointDeVie() {
-		return pointDeVie;
-	}
-
-	public void setPointDeVie(int pointDeVie) {
-		this.pointDeVie = pointDeVie;
-	}
-
 	public Image getImage() {
 		return image;
 	}
@@ -82,4 +76,12 @@ public class AmelioPointsDeVie {
 		this.image = image;
 	}
 
+	public TypeAmelioration getTypeAmelioration() {
+		return typeAmelioration;
+	}
+
+	public void setTypeAmelioration(TypeAmelioration typeAmelioration) {
+		this.typeAmelioration = typeAmelioration;
+	}
+	
 }

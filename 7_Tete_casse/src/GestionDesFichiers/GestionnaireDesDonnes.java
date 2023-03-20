@@ -13,7 +13,12 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
+import circuit.DonnesCircuit;
+import curling.DonnesCurling;
+import curling.ZoneAnimationCurling;
+import peche.DonnesPeche;
 
 /**
  * Classe offrant une méthode pour charge les données d'un fichier binaire et
@@ -22,15 +27,13 @@ import char_assaut.ZoneAnimationTank;
  * @author Caroline Houle
  * @author Liangchen Liu
  */
-public class GestionnaireDesFichiers extends JPanel {
+public class GestionnaireDesDonnes extends JPanel {
     /** Instance JFileChooser */
     private JFileChooser fileChooser;
     /** Variable offrant le nom du dossier sur le bureau */
     private String sousDossierSurBureau = "Tête cassée";
     /** Variable avec le nom du fichier binaire (objet) */
     private String nomFichBin = "Sauv.dat";
-    /** Instance de ZoneAnimationTank */
-    private ZoneAnimationTank tank;
 
     /**
      * Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en
@@ -40,17 +43,30 @@ public class GestionnaireDesFichiers extends JPanel {
     /** Variable indiquant à quel niveau la sauvegarde a été faite */
     private int niveauSauvegarde = 0;
     /** Instance de Sauvegarde */
-    private Sauvegarde sauvegarde;
+    private Sauvegarde sauvegarde = new Sauvegarde();
+
+    private DonnesTank donnesTank;
+    private DonnesCircuit donnesCircuit;
+    private DonnesCurling donnesCurling;
+    private DonnesPeche donnesPeche;
+
+    private static GestionnaireDesDonnes instance = null;
+
+    public static GestionnaireDesDonnes getInstance() {
+        if (instance == null) {
+            instance = new GestionnaireDesDonnes();
+        }
+
+        return instance;
+
+    }
 
     /**
      * Création du constructeur.
      * 
-     * @param tank instance de ZoneAnimationTank
      */
     // Par Liangchen Liu
-    public GestionnaireDesFichiers(ZoneAnimationTank tank) {
-        this.tank = tank;
-        sauvegarde = new Sauvegarde(tank);
+    public GestionnaireDesDonnes() {
 
     }
 
@@ -74,26 +90,11 @@ public class GestionnaireDesFichiers extends JPanel {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
                 sauvegarde = (Sauvegarde) ois.readObject();
 
-                // Switch pour déterminer quels donnés charger(tanks, circuits ou autres)
-                switch (sauvegarde.getNiveau()) {
-                    case 1:
+                donnesTank = sauvegarde.getDonnesTank();
+                donnesCircuit = sauvegarde.getDonnesCircuit();
+                donnesCurling = sauvegarde.getDonnesCurling();
+                donnesPeche = sauvegarde.getDonnesPeche();
 
-                        break;
-
-                    case 2:
-
-                        break;
-
-                    case 3:
-
-                        break;
-
-                    case 4:
-                        chargerTank();
-
-                        break;
-
-                }// fin switch
 
             } // fin try
 
@@ -135,7 +136,7 @@ public class GestionnaireDesFichiers extends JPanel {
     /**
      * Méthode pour créer une sauvegarde avec des fichiers binaires
      */
-    // Par Liangchen Liu 
+    // Par Liangchen Liu
     public void sauvegarder() {
         File dossier = new File(System.getProperty("user.home"), "Desktop" + "\\" + sousDossierSurBureau);
 
@@ -150,8 +151,10 @@ public class GestionnaireDesFichiers extends JPanel {
         try {
             oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
-            sauvegarde.setNiveau(niveauSauvegarde);
-            sauvegarde.determinerNiveau();
+            sauvegarde.setDonnesTank(donnesTank);
+            sauvegarde.setDonnesCircuit(donnesCircuit);
+            sauvegarde.setDonnesCurling(donnesCurling);
+            sauvegarde.setDonnesPeche(donnesPeche);
 
             oos.writeObject(sauvegarde);
 
@@ -174,23 +177,51 @@ public class GestionnaireDesFichiers extends JPanel {
 
     }// fin de la méthode
 
+    
+
+    public DonnesPeche getDonnesPeche() {
+        return donnesPeche;
+    }
+
+    public void setDonnesPeche(DonnesPeche donnesPeche) {
+        this.donnesPeche = donnesPeche;
+    }
+
+    public DonnesCircuit getDonnesCircuit() {
+        return donnesCircuit;
+    }
+
+    public void setDonnesCircuit(DonnesCircuit donnesCircuit) {
+        this.donnesCircuit = donnesCircuit;
+    }
+
+    public DonnesCurling getDonnesCurling() {
+        return donnesCurling;
+    }
+
+    public void setDonnesCurling(DonnesCurling donnesCurling) {
+        this.donnesCurling = donnesCurling;
+    }
+
     /**
-     * Méthode pour charger les données du tank
+     * Méthode pour obtenir la classe des données du tank
+     * 
+     * @return la classe des données du tank
      */
     // Par Liangchen Liu
-    private void chargerTank() {
-        tank.setXTank(sauvegarde.getPositionXTank());
-        tank.setYTank(sauvegarde.getPositionYTank());
-        tank.setX1(sauvegarde.getX1());
-        tank.setX2(sauvegarde.getX2());
-        tank.setY1(sauvegarde.getY1());
-        tank.setY2(sauvegarde.getY2());
-        tank.setTheta(sauvegarde.getTheta());
-        repaint();
+    public DonnesTank getDonnesTank() {
+        return donnesTank;
+    }
 
-        JOptionPane.showMessageDialog(null, "Le chargement a ete effectue avec succes!");
-
-    }// fin méthode
+    /**
+     * Méthode pour définir la classe des données du tank
+     * 
+     * @param donnesTank la classe des données du tank
+     */
+    // Par Liangchen Liu
+    public void setDonnesTank(DonnesTank donnesTank) {
+        this.donnesTank = donnesTank;
+    }
 
     /**
      * Méthode pour obtenir le niveau de sauvegarde

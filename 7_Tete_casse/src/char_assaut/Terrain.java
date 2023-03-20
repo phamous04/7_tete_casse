@@ -16,7 +16,6 @@ import java.io.Serializable;
 public class Terrain implements Serializable {
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
-
 	/** La gravité qui appartient au terrain */
 	private double gravite;
 	/** Déclaration */
@@ -35,7 +34,7 @@ public class Terrain implements Serializable {
 	private double amplitude = 10;
 	/** La période de la fonction utilisée pour la création du terrain courbé */
 	private double periode = 45;
-
+	
 	private TypePlaneteTerrain typeDeTerrain = TypePlaneteTerrain.TERRE;
 
 	/**

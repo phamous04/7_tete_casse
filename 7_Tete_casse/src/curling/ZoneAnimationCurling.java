@@ -3,27 +3,41 @@ package curling;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
-import GestionDesFichiers.GestionnaireDesFichiers;
+import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.ZoneAnimationTank;
+import interfaces.Selectionnable;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
+import java.awt.geom.AffineTransform;
+
 import menus.InterfaceGenerale;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.Shape;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseMotionAdapter;
 
+/**
+ * 
+ * @author Liangchen Liu
+ * 
+ */
 public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
     /** Étiquette d'indice */
     private JLabel lblInfoEtudiant;
 
-    private ZoneAnimationTank tank = new ZoneAnimationTank();
-
     // private static ZoneAnimationCurling curling = new ZoneAnimationCurling();
     /** Gestionnaire des fichiers. */
-    private GestionnaireDesFichiers gestionFichier = new GestionnaireDesFichiers(tank);
+    private GestionnaireDesDonnes gestionFichier = new GestionnaireDesDonnes();
 
     private final int NIVEAU = 2;
 
@@ -44,19 +58,111 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Temps total écoulé depuis le début de la simulation */
     private double tempsTotal = 0;
 
+    private Graphics2D g2d;
+
+    private Particule particule;
+    private Shape particuleTranfo;
+
+    private FlecheVectorielle flecheVit;
+
+    private DonnesCurling donnesCurling;
+
+    private double xParticule;
+    private double yParticule;
+    private double largeurParticule = 50;
+    private double hauteurParticule = 50;
+
+    private double xParticuleMilieu;
+    private double yParticuleMilieu;
+
+    private double distanceFleche;
+
+    private double x1Fleche;
+    private double x2Fleche;
+    private double y1Fleche;
+    private double y2Fleche;
+
+    private double x3Fleche;
+    private double y3Fleche;
+
+    private boolean particuleSelectionnee = false;
+
     /** Les instructions lié à la touche "p" du clavier */
-    private final String INSTRUCTIONS = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
-            + "- Cliquer sur le bouton retour (première flèche en haut à gauche) pour revenir au menu principal \n "
-            + "- Cliquer sur le bouton sauvegarder pour sauvegarder votre progression \n "
-            + "- Cliquer sur le bouton reinitialiser pour réinitialiser la position du char d'assaut \n "
-            + "- Survoler le bouton informations (troisième en haut à gauche) où les informations vont être affichées dans une fenêtre pop-up qui disparait quand l'utilisateur enlève la souris de l'icône d'information."
-            + "- Vous pouvez bouger le char d'assaut à un autre endroit et cliquer sur sauvegarder. Quand vous allez charger la sauvegarde, le char devrait être au même endroit que vous l'avez sauvegardé \n "
-            + "- La position du char d'aussault ne sera pas réinitialisé si vous quittez et revenez dans le panel \n "
-            + "- Cliquer sur le bouton \"TIRER\" pour tirer le boulet \n "
-            + "- Cliquer sur le bouton \"Arret\" pour arrêter le boulet \n "
-            + "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n ";
+    private final String INSTRUCTIONS = "Instructions: \n";
 
     public ZoneAnimationCurling() {
+        donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
+        chargerLesDonnees();
+
+        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+
+        addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                if (particuleSelectionnee) {
+                    // Les mettres en varaibles
+                    x2Fleche = xParticuleMilieu;
+                    y2Fleche = yParticuleMilieu;
+                    x1Fleche = e.getX();
+                    y1Fleche = e.getY();
+
+                    flecheVit.setX2(x2Fleche);
+                    flecheVit.setY2(yParticuleMilieu);
+                    flecheVit.setX1(x1Fleche);
+                    flecheVit.setY1(y1Fleche);
+
+                    repaint();
+
+                    x3Fleche = x2Fleche - e.getX();
+
+                    if (e.getY() < y2Fleche) {
+                        y3Fleche = e.getY() - y2Fleche;
+
+                    } else {
+                        y3Fleche = y2Fleche - e.getY();
+
+                    }
+
+                    distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
+
+                    if (distanceFleche >= 100) {
+                        System.out.println("a");
+                        flecheVit.setLongueurFleche(100);
+
+                    } else {
+
+                        System.out.println("b");
+
+                    }
+
+                }
+
+            }
+        });
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                if (particule.contient(e.getX(), e.getY())) {
+
+                    particuleSelectionnee = true;
+                    particule.setParticuleSelectionne(particuleSelectionnee);
+
+                    repaint();
+                }
+            } // fin pressed
+
+            @Override
+            public void mouseReleased(MouseEvent arg0) {
+                particuleSelectionnee = false;
+                particule.setParticuleSelectionne(particuleSelectionnee);
+
+                flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+
+                repaint();
+            } // fin released
+        });
+
         instProf();
         infoJoueur();
         sauv();
@@ -65,12 +171,20 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         exProf();
         prochImg();
 
+        setBackground(Color.white);
+        setPreferredSize(new Dimension(1300, 700));
+
         lblInfoEtudiant = new JLabel("Allo");
         lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
         lblInfoEtudiant.setEnabled(true);
         lblInfoEtudiant.setVisible(false);
         lblInfoEtudiant.setBounds(117, 137, 38, 45);
         add(lblInfoEtudiant);
+
+        xParticuleMilieu = xParticule;
+        yParticuleMilieu = yParticule + (hauteurParticule / 2);
+
+        particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
 
     }
 
@@ -82,37 +196,34 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Michel Vuu
     @Override
     public void paintComponent(Graphics g) {
+        donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
+        chargerLesDonnees();
+
         super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D) g;
-        g2d.setColor(Color.black);
-        if (premiereFois) {
-            pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
-            hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
+        g2d = (Graphics2D) g;
 
-            // terrain.setxMin(x);
-            // terrain.setxMax(xMaxSeparator);
-            // terrain.setPixelsParMetre(pixelsParMetre);
-            // char_assaut.setPixelsParMetre(pixelsParMetre);
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-            premiereFois = false;
-        } // fin if
+        particule.dessiner(g2d);
 
-        // terrain.dessiner(g2d);
-        // adjustTankOnCurve();
-        // char_assaut.dessiner(g2d);
-        // bouletCanonNormal.dessiner(g2d);
-        // actuEtiquettes();
-        // if(etatTire) {
-        // bouletCanonNormal.setPosition(new
-        // SVector3d(bouletCanonNormal.getPosition().getX(),bouletCanonNormal.getPosition().getY(),0));
-        // bouletCanonNormal.dessiner(g2d);
+        if (distanceFleche >= 100) {
+            System.out.println("a");
+
+            flecheVit.setLongueurFleche(100);
+            flecheVit.dessiner(g2d);
+            repaint();
+
+        } else {
+
+            System.out.println("b");
+
+            dessinerFlechVec();
+        }
 
     }// fin methode
 
     @Override
     public void run() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'run'");
 
     }// fin methode
 
@@ -143,12 +254,34 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }// fin méthode
 
     /**
+     * Méthode pour charger les données de la classe DonneesTank
+     */
+    // Par Liangchen Liu
+    private void chargerLesDonnees() {
+        xParticule = donnesCurling.getXParticule();
+        yParticule = donnesCurling.getYParticule();
+
+    }// fin méthode
+
+    /**
      * Demande l'arret du thread (prochain tour de boucle)
      */
     // Caroline Houle
     public void arreter() {
         enCoursDAnimation = false;
     }// fin methode
+
+    private void dessinerFlechVec() {
+        g2d.setStroke(new BasicStroke(2));
+        flecheVit.setCouleurFleche(Color.red);
+        flecheVit.redimensionneCorps(1);
+        flecheVit.setAngleTete(90);
+        flecheVit.setLongueurTraitDeTete(5);
+        flecheVit.setPixelsParMetre(pixelsParMetre);
+
+        flecheVit.dessiner(g2d);
+
+    }
 
     /**
      * Méthode pour faire apparaitre les instructions pour le professeur
@@ -181,8 +314,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
                         JOptionPane.INFORMATION_MESSAGE);
 
-                gestionFichier.setNiveauSauvegarde(NIVEAU);
-                gestionFichier.sauvegarder();
+                GestionnaireDesDonnes.getInstance().sauvegarder();
 
                 requestFocusInWindow();
             }// fin méthode
@@ -198,6 +330,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnReinitialiser.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent arg0) {
+                // xTank = POSITION_INI_TANK_X;
+                // yTank = POSITION_INI_TANK_Y;
+                // x1 = X1;
+                // x2 = X2;
+                // y1 = Y1;
+                // y2 = Y2;
+                // theta = THETA_INI;
+
+                // donnesTank.setXTank(xTank);
+                // donnesTank.setYTank(yTank);
+                // donnesTank.setTheta(theta);
+                // donnesTank.setX1(x1);
+                // donnesTank.setX2(x2);
+                // donnesTank.setY1(y1);
+                // donnesTank.setY2(y2);
+
+                // GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 
                 repaint();
                 requestFocusInWindow();
@@ -272,4 +421,5 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });// fin listener
 
     }// fin méthode
+
 }

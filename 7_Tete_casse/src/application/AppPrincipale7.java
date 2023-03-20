@@ -10,9 +10,14 @@ import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatDarkLaf;
 
+import GestionDesFichiers.GestionnaireDesDonnes;
+import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
+import circuit.DonnesCircuit;
+import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
 import parametres.Parametres;
+import peche.DonnesPeche;
 import selecteur_niveau.SelecteurDeNiveau;
 
 /**
@@ -34,6 +39,11 @@ public class AppPrincipale7 extends JFrame {
 	private ZoneAnimationTank tank;
 	/** Instance de la zone d'animation du curling */
 	private ZoneAnimationCurling curling;
+
+	private DonnesTank donnesTank;
+	private DonnesCircuit donnesCircuit;
+	private DonnesCurling donnesCurling;
+	private DonnesPeche donnesPeche;
 
 	/**
 	 * Lancer l'application.
@@ -69,12 +79,24 @@ public class AppPrincipale7 extends JFrame {
 	 */
 	// Ismaïl Boukari
 	public AppPrincipale7() {
+		donnesTank = new DonnesTank();
+		donnesCircuit = new DonnesCircuit();
+		donnesCurling = new DonnesCurling();
+		donnesPeche = new DonnesPeche();
+
+		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit); 
+		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
+		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+		
 		tank = new ZoneAnimationTank();
 		curling = new ZoneAnimationCurling();
 
-		menuAccueil = new MenuPrincipale(tank);
+		
+		menuAccueil = new MenuPrincipale();
 		params = new Parametres();
 		selecNiveau = new SelecteurDeNiveau();
+		
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
@@ -171,7 +193,7 @@ public class AppPrincipale7 extends JFrame {
 					case "curling":
 						selecNiveau.setVisible(false);
 						curling.setVisible(true);
-						setContentPane(tank);
+						setContentPane(curling);
 						curling.requestFocusInWindow();
 
 						break;
