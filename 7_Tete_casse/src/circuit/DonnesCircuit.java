@@ -1,5 +1,7 @@
 package circuit;
 
-public class DonnesCircuit {
+import java.io.Serializable;
+
+public class DonnesCircuit implements Serializable {
     
 }
