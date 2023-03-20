@@ -19,6 +19,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.Shape;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -57,13 +58,32 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Temps total écoulé depuis le début de la simulation */
     private double tempsTotal = 0;
 
+    private Graphics2D g2d;
+
     private Particule particule;
     private Shape particuleTranfo;
+
+    private FlecheVectorielle flecheVit;
 
     private DonnesCurling donnesCurling;
 
     private double xParticule;
     private double yParticule;
+    private double largeurParticule = 50;
+    private double hauteurParticule = 50;
+
+    private double xParticuleMilieu;
+    private double yParticuleMilieu;
+
+    private double distanceFleche;
+
+    private double x1Fleche;
+    private double x2Fleche;
+    private double y1Fleche;
+    private double y2Fleche;
+
+    private double x3Fleche;
+    private double y3Fleche;
 
     private boolean particuleSelectionnee = false;
 
@@ -74,34 +94,74 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
 
+        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent e) {
                 if (particuleSelectionnee) {
-					repaint();
+                    // Les mettres en varaibles
+                    x2Fleche = xParticuleMilieu;
+                    y2Fleche = yParticuleMilieu;
+                    x1Fleche = e.getX();
+                    y1Fleche = e.getY();
+
+                    flecheVit.setX2(x2Fleche);
+                    flecheVit.setY2(yParticuleMilieu);
+                    flecheVit.setX1(x1Fleche);
+                    flecheVit.setY1(y1Fleche);
+
+                    repaint();
+
+                    x3Fleche = x2Fleche - e.getX();
+
+                    if (e.getY() < y2Fleche) {
+                        y3Fleche = e.getY() - y2Fleche;
+
+                    } else {
+                        y3Fleche = y2Fleche - e.getY();
+
+                    }
+
+                    distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
+
+                    if (distanceFleche >= 100) {
+                        System.out.println("a");
+                        flecheVit.setLongueurFleche(100);
+
+                    } else {
+
+                        System.out.println("b");
+
+                    }
 
                 }
+
             }
         });
 
         addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				if (particule.contient(e.getX(), e.getY())) {
-					particuleSelectionnee = true;
-                    particule.setParticuleSelectionne(particuleSelectionnee);
-	
-					repaint();
-				}
-			} // fin pressed
+            @Override
+            public void mousePressed(MouseEvent e) {
+                if (particule.contient(e.getX(), e.getY())) {
 
-			@Override
-			public void mouseReleased(MouseEvent arg0) {
-				particuleSelectionnee = false;
+                    particuleSelectionnee = true;
+                    particule.setParticuleSelectionne(particuleSelectionnee);
+
+                    repaint();
+                }
+            } // fin pressed
+
+            @Override
+            public void mouseReleased(MouseEvent arg0) {
+                particuleSelectionnee = false;
                 particule.setParticuleSelectionne(particuleSelectionnee);
-				repaint();
-			} // fin released
-		});
+
+                flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+
+                repaint();
+            } // fin released
+        });
 
         instProf();
         infoJoueur();
@@ -121,7 +181,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblInfoEtudiant.setBounds(117, 137, 38, 45);
         add(lblInfoEtudiant);
 
-        particule = new Particule(xParticule, yParticule);
+        xParticuleMilieu = xParticule;
+        yParticuleMilieu = yParticule + (hauteurParticule / 2);
+
+        particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
 
     }
 
@@ -135,18 +198,32 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void paintComponent(Graphics g) {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
-        
+
         super.paintComponent(g);
-        Graphics2D g2d = (Graphics2D) g;
-        
+        g2d = (Graphics2D) g;
+
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
         particule.dessiner(g2d);
+
+        if (distanceFleche >= 100) {
+            System.out.println("a");
+
+            flecheVit.setLongueurFleche(100);
+            flecheVit.dessiner(g2d);
+            repaint();
+
+        } else {
+
+            System.out.println("b");
+
+            dessinerFlechVec();
+        }
 
     }// fin methode
 
     @Override
     public void run() {
-
 
     }// fin methode
 
@@ -193,6 +270,18 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void arreter() {
         enCoursDAnimation = false;
     }// fin methode
+
+    private void dessinerFlechVec() {
+        g2d.setStroke(new BasicStroke(2));
+        flecheVit.setCouleurFleche(Color.red);
+        flecheVit.redimensionneCorps(1);
+        flecheVit.setAngleTete(90);
+        flecheVit.setLongueurTraitDeTete(5);
+        flecheVit.setPixelsParMetre(pixelsParMetre);
+
+        flecheVit.dessiner(g2d);
+
+    }
 
     /**
      * Méthode pour faire apparaitre les instructions pour le professeur

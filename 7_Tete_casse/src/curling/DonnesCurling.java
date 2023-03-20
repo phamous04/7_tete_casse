@@ -8,8 +8,8 @@ import java.io.Serializable;
  * @author Liangchen Liu
  */
 public class DonnesCurling implements Serializable{
-    private double xParticule = 100;
-    private double yParticule = 200;
+    private double xParticule = 500;
+    private double yParticule = 300;
 
 
     public double getXParticule() {

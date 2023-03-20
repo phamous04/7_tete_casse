@@ -44,6 +44,8 @@ public class FlecheVectorielle implements Dessinable {
 	
 	private Color couleurFleche;
 
+	private double longueurFleche;
+
 	/**
 	 * Cree une fleche en specifiant son origine ainsi qu'un vecteur qui indique ses
 	 * composantes (longueurs des d�placements en x et en y pour d�terminer ou se
@@ -98,7 +100,7 @@ public class FlecheVectorielle implements Dessinable {
 		 * confond avec le corps de la fl�che. En ajoutant des rotations a ce trait au
 		 * moment du dessin on obtiendra la positionde la pointe de la fleche.
 		 */
-		double longueurFleche = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+		longueurFleche = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
 		double dxPetitTrait = longueurTraitDeTete * (x2 - x1) / longueurFleche;
 		double dyPetitTrait = longueurTraitDeTete * (y2 - y1) / longueurFleche;
 		double x3 = x2 - dxPetitTrait;
@@ -127,6 +129,46 @@ public class FlecheVectorielle implements Dessinable {
 		g2dCopie.draw(mat.createTransformedShape(traitDeTete)); // deuxieme trait qui formeront la tete de la fleche
 			
 	}// fin
+
+	public double getLongueurFleche() {
+		return longueurFleche;
+	}
+
+	public void setLongueurFleche(double longueurFleche) {
+		this.longueurFleche = longueurFleche;
+	}
+
+	public double getX1() {
+		return x1;
+	}
+
+	public void setX1(double x1) {
+		this.x1 = x1;
+	}
+
+	public double getY1() {
+		return y1;
+	}
+
+	public void setY1(double y1) {
+		this.y1 = y1;
+	}
+
+	public double getX2() {
+		return x2;
+	}
+
+	public void setX2(double x2) {
+		this.x2 = x2;
+	}
+
+	public double getY2() {
+		return y2;
+	}
+
+	public void setY2(double y2) {
+		this.y2 = y2;
+	}
 
 	/**
 	 * Permet de modifier la longueur du corps en multipliant le tout par un facteur

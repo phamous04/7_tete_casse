@@ -15,16 +15,19 @@ public class Particule implements Dessinable, Selectionnable {
 
     private Ellipse2D.Double particule;
 
+
     private double x;
     private double y;
-    private double largeur = 100;
-    private double hauteur = 100;
+    private double largeur;
+    private double hauteur;
 
     private boolean particuleSelectionne;
 
-    public Particule(double x, double y) {
+    public Particule(double x, double y, double largeur, double hauteur) {
         this.x = x;
         this.y = y;
+        this.largeur = largeur;
+        this.hauteur = hauteur;
 
         creerLaGeometrie();
     }
@@ -50,7 +53,13 @@ public class Particule implements Dessinable, Selectionnable {
 
     @Override
     public boolean contient(double xPix, double yPix) {
-        return true;
+        if (particule.contains(xPix, yPix)) {
+            return true;
+            
+        } else {
+            return false;
+
+        }
     }
 
 
