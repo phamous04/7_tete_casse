@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.geom.Path2D;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -31,6 +32,8 @@ import java.awt.event.ActionEvent;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ChangeEvent;
+import javax.swing.JRadioButton;
+import javax.swing.ButtonGroup;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu Char_assaut.
@@ -129,6 +132,12 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Somme des forces appliqué sur le boulet de canon */
 	private SVector3d sommeDesForces = new SVector3d(0, accelG * masse, 0);
 
+	private boolean afficherFlecheVitesse = true;
+	private boolean afficherFlecheAccel = false;
+	private boolean afficherFlecheForce = false;
+
+	private TrajectoireProjectile trajectoireProjectile;
+
 	/** objet canon */
 	private Canon canon;
 	private double xCanon = xTank;
@@ -166,9 +175,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private JButton btnArret;
 	/** Bouton qui début l'état de tir */
 	private JButton btnTire;
-	
+
 	/**Objet de type Graphics2D permettant de pouvoir dessiner plusieurs choses*/
-		private Graphics2D g2d;
+	private Graphics2D g2d;
 
 	/** Les instructions lié à la touche "p" du clavier */
 	private String instructions = "- Bouger le char d'aussaut avec les touches directionnelles (gauches/droite) du clavier \n "
@@ -186,6 +195,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private JComboBox typeTerrain;
 	private double gravite = TypePlaneteTerrain.TERRE.getGravite();
 	private JSpinner spnVitesse;
+	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private JRadioButton rdbtnVecteurForce;
+	private JRadioButton rdbtnVecteurAccel;
+	private JRadioButton rdbtnVecteurVitesse;
 
 
 	/**
@@ -262,13 +275,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		typeTerrain.setBounds(10, 600, 151, 22);
 
 		add(typeTerrain);
-		
+
 		spnVitesse = new JSpinner();
 		spnVitesse.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				vitesseInit=(int) spnVitesse.getValue();
 				vitesse=new SVector3d(((Math.cos(angleTir*Math.PI/180))*vitesseInit), ((Math.sin(angleTir*Math.PI/180))*vitesseInit*-1),0);
 				bouletCanonNormal.setVitesse(vitesse);
+				trajectoireProjectile = new TrajectoireProjectile(xTank,yTank,-angleTir,gravite,vitesseInit,pixelsParMetre);
 				requestFocusInWindow();
 			}
 		});
@@ -276,10 +290,50 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		spnVitesse.setBounds(588, 621, 72, 20);
 		add(spnVitesse);
 
+		rdbtnVecteurVitesse = new JRadioButton("Vecteur Vitesse");
+		rdbtnVecteurVitesse.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
+				afficherFlecheAccel= rdbtnVecteurAccel.isSelected();
+				afficherFlecheForce = rdbtnVecteurForce.isSelected();
+				requestFocusInWindow();
+			}
+		});
+		buttonGroup.add(rdbtnVecteurVitesse);
+		rdbtnVecteurVitesse.setSelected(true);
+		rdbtnVecteurVitesse.setBounds(1136, 554, 127, 21);
+		add(rdbtnVecteurVitesse);
+
+		rdbtnVecteurAccel = new JRadioButton("Vecteur Accélération");
+		rdbtnVecteurAccel.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
+				afficherFlecheAccel= rdbtnVecteurAccel.isSelected();
+				afficherFlecheForce = rdbtnVecteurForce.isSelected();
+				requestFocusInWindow();
+			}
+		});
+		buttonGroup.add(rdbtnVecteurAccel);
+		rdbtnVecteurAccel.setBounds(1136, 586, 127, 21);
+		add(rdbtnVecteurAccel);
+
+		rdbtnVecteurForce = new JRadioButton("Vecteur Forces");
+		rdbtnVecteurForce.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
+				afficherFlecheAccel= rdbtnVecteurAccel.isSelected();
+				afficherFlecheForce = rdbtnVecteurForce.isSelected();
+				requestFocusInWindow();
+			}
+		});
+		buttonGroup.add(rdbtnVecteurForce);
+		rdbtnVecteurForce.setBounds(1136, 620, 127, 21);
+		add(rdbtnVecteurForce);
+
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				gravite, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
-		
+
 		pointsDeVie = new AmelioPointsDeVie(300, 300, 40, 40, 200, "Amelioration points de vie.png");
 
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
@@ -290,6 +344,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
 		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
 				diametre, angleTir, vitesseInit);
+		trajectoireProjectile = new TrajectoireProjectile(xTank,yTank,angleTir,gravite,vitesseInit,pixelsParMetre);
 		canon = new Canon(xCanon, yCanon, largeurCanon, longueurCanon, angleTir);
 
 	}// fin constructeur
@@ -326,6 +381,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		char_assaut.dessiner(g2d);
 		bouletCanonNormal.dessiner(g2d);
 		canon.dessiner(g2d);
+		trajectoireProjectile.dessiner(g2d);
 		actuEtiquettes();
 		pointsDeVie.dessiner(g2d);
 		if (etatTire) {
@@ -333,6 +389,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					new SVector3d(bouletCanonNormal.getPosition().getX(), bouletCanonNormal.getPosition().getY(), 0));
 			bouletCanonNormal.dessiner(g2d);
 			dessinerFlechVec();
+			trajectoireProjectile.dessiner(g2d);
 		}
 	}// fin méthode
 
@@ -350,7 +407,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if ((x2 + deplacement) < xMaxSeparator) {
 				x1 += deplacement;
 				x2 += deplacement;
-
+				trajectoireProjectile = new TrajectoireProjectile(xTank,yTank,-angleTir,gravite,vitesseInit,pixelsParMetre);
 				firePropertyChange("x1", null, x1);
 				firePropertyChange("x2", null, x2);
 			} // fin if
@@ -359,11 +416,13 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if ((x1 - deplacement) > 0) {
 				x1 -= deplacement;
 				x2 -= deplacement;
+				trajectoireProjectile = new TrajectoireProjectile(xTank,yTank,-angleTir,gravite,vitesseInit,pixelsParMetre);
 				firePropertyChange("x1", null, x1);
 				firePropertyChange("x2", null, x2);
 			} // fin if
 			break;
 		case KeyEvent.VK_UP:
+			
 			changerAngleTirHaut();
 			break;
 		case KeyEvent.VK_DOWN:
@@ -396,6 +455,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonNormal.setVitesse(vitesse);
 			canon.setAngle(angleTir);
 		} // fin else
+		trajectoireProjectile = new TrajectoireProjectile(xTank,yTank,-angleTir,gravite,vitesseInit,pixelsParMetre);
 	}// fin méthode
 
 	/**
@@ -419,6 +479,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonNormal.setVitesse(vitesse);
 			canon.setAngle(angleTir);
 		} // fin else
+		trajectoireProjectile = new TrajectoireProjectile(xTank,yTank,-angleTir,gravite,vitesseInit,pixelsParMetre);
 	}// fin méthode
 
 	/**
@@ -467,7 +528,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		bouletCanonNormal.avancerUnPas(deltaT);
 	}// fin méthode
 
-	
+
 	/**
 	 * Méthode qui dessine la vitesse du projectile sous forme de flèche vectorielle
 	 */
@@ -481,7 +542,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		flecheVitBouletTotal.setAngleTete(90);
 		flecheVitBouletTotal.setLongueurTraitDeTete(5);
 		flecheVitBouletTotal.setPixelsParMetre(pixelsParMetre);
-		
+
 		FlecheVectorielle flecheVitBouletX = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+5, bouletCanonNormal.getPosition().getY()+5,
 				new SVector3d (bouletCanonNormal.getVitesse().getX(),0,0));
 		flecheVitBouletX.setCouleurFleche(Color.BLUE);
@@ -489,25 +550,67 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		flecheVitBouletX.setAngleTete(90);
 		flecheVitBouletX.setLongueurTraitDeTete(5);
 		flecheVitBouletX.setPixelsParMetre(pixelsParMetre);
-		
+
 		FlecheVectorielle flecheVitBouletY = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+5, bouletCanonNormal.getPosition().getY()+5,
 				new SVector3d (0,bouletCanonNormal.getVitesse().getY(),0));
-		
+
 		flecheVitBouletY.setCouleurFleche(Color.GREEN);
 		flecheVitBouletY.redimensionneCorps(1);
 		flecheVitBouletY.setAngleTete(90);
 		flecheVitBouletY.setLongueurTraitDeTete(5);
 		flecheVitBouletY.setPixelsParMetre(pixelsParMetre);
+
+		FlecheVectorielle flecheAccBouletTotal = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+5, bouletCanonNormal.getPosition().getY()+5,
+				bouletCanonNormal.getAcceleration());
 		
-		flecheVitBouletX.dessiner(g2d);
-		flecheVitBouletY.dessiner(g2d);
-		flecheVitBouletTotal.dessiner(g2d);
-	}
-	
-	private void dessinerTrajectoire() {
+		flecheAccBouletTotal.setCouleurFleche(Color.BLACK);
+		flecheAccBouletTotal.redimensionneCorps(1);
+		flecheAccBouletTotal.setAngleTete(90);
+		flecheAccBouletTotal.setLongueurTraitDeTete(5);
+		flecheAccBouletTotal.setPixelsParMetre(pixelsParMetre);
+
+		FlecheVectorielle flecheAccBouletY = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+5, bouletCanonNormal.getPosition().getY()+5,
+				new SVector3d (0,bouletCanonNormal.getAcceleration().getY(),0));
 		
+		flecheAccBouletY.setCouleurFleche(Color.BLACK);
+		flecheAccBouletY.redimensionneCorps(1);
+		flecheAccBouletY.setAngleTete(90);
+		flecheAccBouletY.setLongueurTraitDeTete(5);
+		flecheAccBouletY.setPixelsParMetre(pixelsParMetre);
+
+		FlecheVectorielle flecheAccBouletX = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+5, bouletCanonNormal.getPosition().getY()+5,
+				new SVector3d (bouletCanonNormal.getAcceleration().getX(),0,0));
+		
+		flecheAccBouletX.setCouleurFleche(Color.BLACK);
+		flecheAccBouletX.redimensionneCorps(1);
+		flecheAccBouletX.setAngleTete(90);
+		flecheAccBouletX.setLongueurTraitDeTete(5);
+		flecheAccBouletX.setPixelsParMetre(pixelsParMetre);
+
+		FlecheVectorielle flecheForce = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+5, bouletCanonNormal.getPosition().getY()+5,
+				bouletCanonNormal.getSommeDesForces());
+		flecheForce.setCouleurFleche(Color.BLACK);
+		flecheForce.redimensionneCorps(1);
+		flecheForce.setAngleTete(90);
+		flecheForce.setLongueurTraitDeTete(5);
+		flecheForce.setPixelsParMetre(pixelsParMetre);
+
+		if(afficherFlecheVitesse) {
+			flecheVitBouletX.dessiner(g2d);
+			flecheVitBouletY.dessiner(g2d);
+			flecheVitBouletTotal.dessiner(g2d);
+		}
+		if(afficherFlecheAccel) {
+			flecheAccBouletTotal.dessiner(g2d);
+			flecheAccBouletX.dessiner(g2d);
+			flecheAccBouletY.dessiner(g2d);
+		}
+		if(afficherFlecheForce) {
+			flecheForce.dessiner(g2d);
+		}
 	}
-	
+
+
 	/**
 	 * Demande l'arret du thread (prochain tour de boucle)
 	 */
@@ -915,7 +1018,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}// fin méthode
-	
+
 	/**
 	 * Méthode qui permet de changer le type de terrain à celui d'une autre planète, qui a une gravité associé
 	 */
@@ -923,29 +1026,29 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		switch (typeTerrain.getSelectedIndex()) {
 		case (0):
 			terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
-			terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
-			gravite = TypePlaneteTerrain.TERRE.getGravite();
+		terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
+		gravite = TypePlaneteTerrain.TERRE.getGravite();
 
-			repaint();
-			break;
+		repaint();
+		break;
 		case (1):
 			terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
-			terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
-			gravite = TypePlaneteTerrain.MARS.getGravite();
-			repaint();
-			break;
+		terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
+		gravite = TypePlaneteTerrain.MARS.getGravite();
+		repaint();
+		break;
 		case (2):
 			terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
-			terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
-			gravite = TypePlaneteTerrain.MERCURE.getGravite();
-			repaint();
-			break;
+		terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
+		gravite = TypePlaneteTerrain.MERCURE.getGravite();
+		repaint();
+		break;
 		case (3):
 			terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
-			terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
-			gravite = TypePlaneteTerrain.LUNE.getGravite();
-			repaint();
-			break;
+		terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
+		gravite = TypePlaneteTerrain.LUNE.getGravite();
+		repaint();
+		break;
 		}
 
 	}
