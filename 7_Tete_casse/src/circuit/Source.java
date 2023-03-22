@@ -63,7 +63,7 @@ public class Source extends Fil implements Selectionnable {
 	 * 
 	 * @return La position en x
 	 */
-	public int getX() {
+	public double getX() {
 		return x;
 	}//Fin méthode
 
@@ -81,7 +81,7 @@ public class Source extends Fil implements Selectionnable {
 	 * 
 	 * @return La position en y de la source
 	 */
-	public int getY() {
+	public double getY() {
 		return y;
 	}//Fin méthode
 

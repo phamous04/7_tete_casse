@@ -34,7 +34,7 @@ public class RectangleNiveau implements Dessinable, Selectionnable {
 	private final int arc = 15;
 	
 	/**
-	 * Rectangle arroundi
+	 * Rectangle arrondi
 	 */
 	private RoundRectangle2D.Double rectangle;
 	

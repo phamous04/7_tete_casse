@@ -13,6 +13,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
+import circuit.Circuit;
 import circuit.DonnesCircuit;
 import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
@@ -39,6 +40,8 @@ public class AppPrincipale7 extends JFrame {
 	private ZoneAnimationTank tank;
 	/** Instance de la zone d'animation du curling */
 	private ZoneAnimationCurling curling;
+
+	private Circuit circuit;
 
 	private DonnesTank donnesTank;
 	private DonnesCircuit donnesCircuit;
@@ -84,19 +87,18 @@ public class AppPrincipale7 extends JFrame {
 		donnesCurling = new DonnesCurling();
 		donnesPeche = new DonnesPeche();
 
-		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit); 
+		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
-		
+
 		tank = new ZoneAnimationTank();
 		curling = new ZoneAnimationCurling();
+		circuit = new Circuit();
 
-		
 		menuAccueil = new MenuPrincipale();
 		params = new Parametres();
 		selecNiveau = new SelecteurDeNiveau();
-		
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
@@ -115,6 +117,7 @@ public class AppPrincipale7 extends JFrame {
 		paramsPropChange();
 		selecNiveauPropChange();
 
+		circuitPropChange();
 		tankPropChange();
 		curlingPropChange();
 
@@ -187,6 +190,10 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "circuit":
+						selecNiveau.setVisible(false);
+						setContentPane(circuit);
+						circuit.setVisible(true);
+						circuit.requestFocusInWindow();
 
 						break;
 
@@ -293,6 +300,27 @@ public class AppPrincipale7 extends JFrame {
 				switch (evt.getPropertyName()) {
 					case "selecNiveau":
 						curling.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
+						selecNiveau.requestFocusInWindow();
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
+		});
+
+	}// fin méthode
+	/**
+	 * Méthode qui permet de changer de panel dans le jeu de curling
+	 */
+	// Par Liangchen Liu
+	private void circuitPropChange() {
+		circuit.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "selecNiveau":
+						circuit.setVisible(false);
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();

@@ -1,17 +1,6 @@
 package char_assaut;
 
-import java.awt.Graphics2D;
 import java.io.Serializable;
-
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JTextArea;
-
-import GestionDesFichiers.GestionnaireDesDonnes;
-import interfaces.Dessinable;
-import menus.InterfaceGenerale;
-import moteurPhysique.SVector3d;
-import interfaces.Dessinable;
 
 /**
  * Classe enregistrant les données du jeu de char d'assaut.
@@ -19,6 +8,8 @@ import interfaces.Dessinable;
  * @author Liangchen Liu
  */
 public class DonnesTank implements Serializable{
+	private static final long serialVersionUID = 104L;
+
 	private double hauteurDuComposantEnMetres;
 	/** Position du char d'assaut en x */
 	private double xTank = 1;

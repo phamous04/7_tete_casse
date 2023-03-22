@@ -138,6 +138,4 @@ public class InterfaceCircuit extends JPanel{
 		add(btnSuppComp);
 
 	}// fin constructeur
-
-
 }// fin classe

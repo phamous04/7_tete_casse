@@ -159,16 +159,16 @@ public class SelecteurDeNiveau extends JPanel {
 		btnReturn.setBorder(null);
 		add(btnReturn);
 		
-//		JButton btnCircuit = new JButton("Circuit");
-//		btnCircuit.addMouseListener(new MouseAdapter() {
-//			@Override
-//			public void mousePressed(MouseEvent e) {
-//				pcs.firePropertyChange("circuit",1,-1);
-//			}
-//		});
-//		btnCircuit.setBounds(espacementHorizontalRectangle+50, espacementVerticalRectangle, 89, 23);
-//		add(btnCircuit);
-//		
+		JButton btnCircuit = new JButton("Circuit");
+		btnCircuit.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				firePropertyChange("circuit",1,-1);
+			}
+		});
+		btnCircuit.setBounds(espacementHorizontalRectangle+50, espacementVerticalRectangle, 89, 23);
+		add(btnCircuit);
+		
 		JButton btnCurling = new JButton("Curling");
 		btnCurling.addMouseListener(new MouseAdapter() {
 			@Override

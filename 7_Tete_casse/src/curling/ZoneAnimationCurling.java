@@ -1,18 +1,5 @@
 package curling;
 
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-
-import GestionDesFichiers.GestionnaireDesDonnes;
-import char_assaut.ZoneAnimationTank;
-import interfaces.Selectionnable;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionAdapter;
-import java.awt.geom.AffineTransform;
-
-import menus.InterfaceGenerale;
-
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -20,11 +7,20 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import java.awt.Shape;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import GestionDesFichiers.GestionnaireDesDonnes;
+import menus.InterfaceGenerale;
+import moteurPhysique.SVector3d;
 
 /**
  * 
@@ -35,20 +31,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Étiquette d'indice */
     private JLabel lblInfoEtudiant;
 
-    // private static ZoneAnimationCurling curling = new ZoneAnimationCurling();
-    /** Gestionnaire des fichiers. */
-    private GestionnaireDesDonnes gestionFichier = new GestionnaireDesDonnes();
-
-    private final int NIVEAU = 2;
-
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 10;
     /** Indique si l'animation est en cours d'exécution. */
     private boolean enCoursDAnimation = false;
     /** L'intervalle de temps */
-    private double deltaT = 0.015;
-    /** Indique si c'est la première fois que l'animation est exécutée. */
-    private boolean premiereFois = true;
+    private double deltaT = 1;
     /** Largeur du composant en mètres */
     private double largeurDuComposantEnMetres = 200;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
@@ -60,32 +48,50 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private Graphics2D g2d;
 
+    //Instances des éléments visuels
     private Particule particule;
-    private Shape particuleTranfo;
-
+    private PlaqueEtChamps plaqueHaut;
+    private PlaqueEtChamps plaqueBas;
     private FlecheVectorielle flecheVit;
 
+    //Instances des classes à fonctions divers 
     private DonnesCurling donnesCurling;
 
+    //Instances des variables pour la particule
     private double xParticule;
     private double yParticule;
-    private double largeurParticule = 50;
-    private double hauteurParticule = 50;
-
     private double xParticuleMilieu;
     private double yParticuleMilieu;
+    private final double X_PARTICULE_INITIALE = 150;
+    private final double Y_PARTICULE_INITIALE = 250;
+   
+    private float masse = 100;
+    private double diametre = 30;
+    private double vitesseInit;
+    private SVector3d posParticule;
+    private SVector3d vitParticule = new SVector3d(0, 0, 0);
+    private SVector3d acceleration = new SVector3d(0, 0, 0);
+    private SVector3d sommeDesForces = new SVector3d(0, 0, 0);
 
+    //Instances des variables pour la fleche
     private double distanceFleche;
-
     private double x1Fleche;
     private double x2Fleche;
     private double y1Fleche;
     private double y2Fleche;
-
     private double x3Fleche;
     private double y3Fleche;
 
+    //Instances des variables pour la plaque
+    private double xPlaqueHaut = 300;
+    private double yPlaqueHaut = 150;
+    private double xPlaqueBas = 300;
+    private double yPlaqueBas = 350;
+    private double largeurPlaque = 500;
+    private double hauteurPlaque = 20;
+
     private boolean particuleSelectionnee = false;
+    private boolean particuleLancee = false;
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
@@ -94,13 +100,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
 
-        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
-
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent e) {
-                if (particuleSelectionnee) {
-                    // Les mettres en varaibles
+                if (particuleSelectionnee && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
                     x2Fleche = xParticuleMilieu;
                     y2Fleche = yParticuleMilieu;
                     x1Fleche = e.getX();
@@ -110,8 +113,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     flecheVit.setY2(yParticuleMilieu);
                     flecheVit.setX1(x1Fleche);
                     flecheVit.setY1(y1Fleche);
-
-                    repaint();
 
                     x3Fleche = x2Fleche - e.getX();
 
@@ -126,15 +127,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
 
                     if (distanceFleche >= 100) {
-                        System.out.println("a");
-                        flecheVit.setLongueurFleche(100);
-
-                    } else {
-
-                        System.out.println("b");
+                        distanceFleche = 100;
 
                     }
 
+                    vitesseInit = distanceFleche * 0.1;
+                    vitParticule = new SVector3d(vitesseInit, 0, 0);
+                    particule.setVitesse(vitParticule);
+
+                    particuleLancee = true;
+                    repaint();
                 }
 
             }
@@ -143,23 +145,32 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                if (particule.contient(e.getX(), e.getY())) {
+                if (particule.contient(e.getX(), e.getY()) && !enCoursDAnimation
+                        && xParticule == X_PARTICULE_INITIALE) {
 
                     particuleSelectionnee = true;
                     particule.setParticuleSelectionne(particuleSelectionnee);
 
                     repaint();
+
                 }
+
             } // fin pressed
 
             @Override
             public void mouseReleased(MouseEvent arg0) {
-                particuleSelectionnee = false;
-                particule.setParticuleSelectionne(particuleSelectionnee);
+                System.out.println(xParticule);
+                if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE && particuleLancee) {
+                    particuleSelectionnee = false;
+                    particule.setParticuleSelectionne(particuleSelectionnee);
 
-                flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+                    flecheVit.setLongueurFleche(0);
+                    flecheVit = new FlecheVectorielle(0, 0, 0, 0);
 
-                repaint();
+                    demarrer();
+                    repaint();
+                }
+
             } // fin released
         });
 
@@ -182,10 +193,18 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblInfoEtudiant);
 
         xParticuleMilieu = xParticule;
-        yParticuleMilieu = yParticule + (hauteurParticule / 2);
+        yParticuleMilieu = yParticule + (diametre / 2);
 
-        particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
+        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+        posParticule = new SVector3d(xParticule, yParticule, 0);
 
+        vitParticule = new SVector3d(20, 0, 0);
+        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre, vitesseInit,
+                masse, deltaT);
+
+        plaqueHaut = new PlaqueEtChamps(xPlaqueHaut, yPlaqueHaut, largeurPlaque, hauteurPlaque);
+        plaqueBas = new PlaqueEtChamps(xPlaqueBas, yPlaqueBas, largeurPlaque, hauteurPlaque);
+        
     }
 
     /**
@@ -204,10 +223,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
+
         particule.dessiner(g2d);
 
+        plaqueHaut.dessiner(g2d);
+        plaqueBas.dessiner(g2d);
+
         if (distanceFleche >= 100) {
-            System.out.println("a");
 
             flecheVit.setLongueurFleche(100);
             flecheVit.dessiner(g2d);
@@ -215,20 +237,32 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         } else {
 
-            System.out.println("b");
-
             dessinerFlechVec();
+
+            repaint();
         }
 
     }// fin methode
 
     @Override
     public void run() {
+        while (enCoursDAnimation) {
+            calculerUneIterationPhysique(deltaT);
+
+            try {
+                Thread.sleep(tempsDuSleep);
+
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            } // fin try-catch
+        } // fin while
+        System.out.println("Le thread est mort...!");
 
     }// fin methode
 
     /**
      * Demarre le thread s'il n'est pas deja demarre
+     * 
      */
     // Par Caroline Houle
     public void demarrer() {
@@ -236,7 +270,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             Thread proc = new Thread(this);
             proc.start();
             enCoursDAnimation = true;
-            // bouletCanonNormal.f(deltaT, posTank, vitesse, acceleration);
+            particule.f(deltaT, posParticule, vitParticule, acceleration);
 
         } // fin if
     }// fin methode
@@ -249,9 +283,43 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Jason Yin
     private void calculerUneIterationPhysique(double deltaT) {
         tempsTotal += deltaT;
-        // bouletCanonNormal.avancerUnPas(deltaT);
+        particule.avancerUnPas(deltaT);
+
+        donnesCurling.setXParticule(particule.getX());
 
     }// fin méthode
+
+    // /**
+    // * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et
+    // le
+    // * boulet
+    // *
+    // */
+    // // Jason Yin
+    // private void changerAngleTirBas() {
+    // angleTir -= 5;
+    // if (angleTir > 20) {
+    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    // bouletCanonNormal.setVitesse(vitesse);
+    // canon.setAngle(angleTir);
+    // } // fin if
+    // else {
+    // angleTir = 20;
+    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    // bouletCanonNormal.setVitesse(vitesse);
+    // canon.setAngle(angleTir);
+    // } // fin else
+    // }// fin méthode
+
+    /**
+     * Demande l'arret du thread (prochain tour de boucle)
+     */
+    // Caroline Houle
+    public void arreter() {
+        enCoursDAnimation = false;
+    }// fin methode
 
     /**
      * Méthode pour charger les données de la classe DonneesTank
@@ -262,14 +330,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         yParticule = donnesCurling.getYParticule();
 
     }// fin méthode
-
-    /**
-     * Demande l'arret du thread (prochain tour de boucle)
-     */
-    // Caroline Houle
-    public void arreter() {
-        enCoursDAnimation = false;
-    }// fin methode
 
     private void dessinerFlechVec() {
         g2d.setStroke(new BasicStroke(2));
@@ -291,13 +351,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                repaint();
-
                 if (e.getKeyCode() == KeyEvent.VK_P) {
                     JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
                             JOptionPane.INFORMATION_MESSAGE);
                     requestFocusInWindow();
                 } // fin if
+
+                if (e.getKeyCode() == KeyEvent.VK_S) {
+                    arreter();
+                } // fin if
+
             }// fin méthode
 
         });// fin listener
@@ -311,12 +374,29 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnSauvegarder.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent arg0) {
-                JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
-                        JOptionPane.INFORMATION_MESSAGE);
+                if (!enCoursDAnimation) {
+                    JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+                            JOptionPane.INFORMATION_MESSAGE);
 
-                GestionnaireDesDonnes.getInstance().sauvegarder();
+                    donnesCurling.setXParticule(xParticule);
+                    donnesCurling.setYParticule(yParticule);
 
-                requestFocusInWindow();
+                    System.out.println(xParticule);
+
+                    GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+                    GestionnaireDesDonnes.getInstance().sauvegarder();
+
+                    requestFocusInWindow();
+
+                } else {
+                    JOptionPane.showMessageDialog(null,
+                            "Veuillez attendre que l'animation termine avant de sauvegarder", "Notification",
+                            JOptionPane.INFORMATION_MESSAGE);
+
+                    requestFocusInWindow();
+                }
+
             }// fin méthode
         });// fin listener
 
@@ -329,24 +409,21 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private void reini() {
         btnReinitialiser.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(java.awt.event.ActionEvent arg0) {
-                // xTank = POSITION_INI_TANK_X;
-                // yTank = POSITION_INI_TANK_Y;
-                // x1 = X1;
-                // x2 = X2;
-                // y1 = Y1;
-                // y2 = Y2;
-                // theta = THETA_INI;
+            public void actionPerformed(ActionEvent arg0) {
+                enCoursDAnimation = false;
+                particuleLancee = false;
+                particuleSelectionnee = false;
+                xParticule = X_PARTICULE_INITIALE;
+                yParticule = Y_PARTICULE_INITIALE;
 
-                // donnesTank.setXTank(xTank);
-                // donnesTank.setYTank(yTank);
-                // donnesTank.setTheta(theta);
-                // donnesTank.setX1(x1);
-                // donnesTank.setX2(x2);
-                // donnesTank.setY1(y1);
-                // donnesTank.setY2(y2);
+                particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre,
+                        vitesseInit,
+                        masse, deltaT);
 
-                // GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+                donnesCurling.setXParticule(xParticule);
+                donnesCurling.setYParticule(yParticule);
+
+                GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
                 repaint();
                 requestFocusInWindow();
@@ -361,7 +438,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Par Liangchen Liu
     private void aide() {
         btnAide.addActionListener(new ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent arg0) {
+            public void actionPerformed(ActionEvent arg0) {
                 JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
                         JOptionPane.INFORMATION_MESSAGE);
 
@@ -377,7 +454,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void infoJoueur() {
-        btnInformations.addMouseListener(new java.awt.event.MouseAdapter() {
+        btnInformations.addMouseListener(new MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 lblInfoEtudiant.setVisible(true);
             }

@@ -1,7 +1,9 @@
 package circuit;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Line2D;
+import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import interfaces.Dessinable;
@@ -22,11 +24,11 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	/** Le potentiel électrique du fil */
 	private double potentiel;
 	/** La géométrie du fil */
-	private Line2D.Double fils = null;
+	private Rectangle2D.Double fil = null;
 	/** Les coordonnées x et y de l'extrémité de départ du fil */
-	private double x1, x2;
+	private double x, width;
 	/** Les coordonnées x et y de l'extrémité d'arrivée du fil */
-	private double y1, y2;
+	private double y, height;
 
 	/**
 	 * Crée un nouveau fil avec le courant et le potentiel donnés. Les coordonnées
@@ -49,23 +51,33 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * @param courant Le courant traversant le fil.
 	 * @param potentiel Le potentiel électrique du fil.
 	 */
-	public Fil(double x1, double y1, double x2, double y2, double courant, double potentiel) {
-		this.x1 = x1;
-		this.y1 = y1;
-		this.x2 = x2;
-		this.y2 = y2;
+	public Fil(double x, double y, double width, double height, double courant, double potentiel) {
+		this.x = x;
+		this.y = y;
+		this.width = width;
+		this.height = height;
 		this.courant = courant;
 		this.potentiel = potentiel;
 
 		creerLaGeometrie();
 	} //Fin constructeur
+	
+	public Fil(Fil fil) {
+		this.x = fil.getX();
+		this.y = fil.getY();
+		this.width = fil.getWidth();
+		this.height = fil.getHeight();
+		this.courant = fil.getCourant();
+		this.potentiel = fil.getPotentiel();
 
+		creerLaGeometrie();
+	}
+	
 	/**
 	 * Cette méthode crée la géométrie du fil.
 	 */
 	private void creerLaGeometrie() {
-		fils = new Line2D.Double(x1, y1, x2, y2);
-
+		fil = new Rectangle2D.Double(x, y, width, height);
 	}//Fin méthode
 
 	/**
@@ -73,7 +85,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
-		g2d.draw(fils);
+		Graphics2D g2dCopie = g2d;
+		g2dCopie.setColor(Color.BLACK);
+		g2dCopie.fill(fil);
 
 	}//Fin méthode
 
@@ -122,8 +136,43 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 */
 	@Override
 	public boolean contient(double xPix, double yPix) {
-
-		return fils.contains(xPix, yPix);
+		return fil.contains(xPix, yPix);
 	}//Fin méthode
+	
+	public double getX() {
+		return x;
+	}
+
+	public double getWidth() {
+		return width;
+	}
+
+	public double getY() {
+		return y;
+	}
+
+	public double getHeight() {
+		return height;
+	}
+
+	public void setX(double x) {
+		this.x = x;
+		creerLaGeometrie();
+	}
+
+	public void setWidth(double width) {
+		this.width = width;
+		creerLaGeometrie();
+	}
+
+	public void setY(double y) {
+		this.y = y;
+		creerLaGeometrie();
+	}
+
+	public void setHeight(double height) {
+		this.height = height;
+		creerLaGeometrie();
+	}
 
 }
