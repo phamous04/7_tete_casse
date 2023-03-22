@@ -48,23 +48,24 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private Graphics2D g2d;
 
-    //Instances des éléments visuels
+    // Instances des éléments visuels
     private Particule particule;
     private PlaqueEtChamps plaqueHaut;
     private PlaqueEtChamps plaqueBas;
+    private ZoneChampElectrique zoneChampElectrique;
     private FlecheVectorielle flecheVit;
 
-    //Instances des classes à fonctions divers 
+    // Instances des classes à fonctions divers
     private DonnesCurling donnesCurling;
 
-    //Instances des variables pour la particule
+    // Instances des variables pour la particule
     private double xParticule;
     private double yParticule;
     private double xParticuleMilieu;
     private double yParticuleMilieu;
     private final double X_PARTICULE_INITIALE = 150;
     private final double Y_PARTICULE_INITIALE = 250;
-   
+
     private float masse = 100;
     private double diametre = 30;
     private double vitesseInit;
@@ -73,7 +74,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private SVector3d acceleration = new SVector3d(0, 0, 0);
     private SVector3d sommeDesForces = new SVector3d(0, 0, 0);
 
-    //Instances des variables pour la fleche
+    // Instances des variables pour la fleche
     private double distanceFleche;
     private double x1Fleche;
     private double x2Fleche;
@@ -82,10 +83,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double x3Fleche;
     private double y3Fleche;
 
-    //Instances des variables pour la plaque
-    private double xPlaqueHaut = 300;
+    // Instances des variables pour la plaque
+    private double xPlaqueHorizontale = 300;
     private double yPlaqueHaut = 150;
-    private double xPlaqueBas = 300;
     private double yPlaqueBas = 350;
     private double largeurPlaque = 500;
     private double hauteurPlaque = 20;
@@ -202,9 +202,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre, vitesseInit,
                 masse, deltaT);
 
-        plaqueHaut = new PlaqueEtChamps(xPlaqueHaut, yPlaqueHaut, largeurPlaque, hauteurPlaque);
-        plaqueBas = new PlaqueEtChamps(xPlaqueBas, yPlaqueBas, largeurPlaque, hauteurPlaque);
-        
+        plaqueHaut = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueHaut, largeurPlaque, hauteurPlaque);
+        plaqueBas = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueBas, largeurPlaque, hauteurPlaque);
+
+        zoneChampElectrique = new ZoneChampElectrique(xPlaqueHorizontale, yPlaqueHaut + hauteurPlaque,
+                largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque));
+
     }
 
     /**
@@ -223,11 +226,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-
-        particule.dessiner(g2d);
-
+        
         plaqueHaut.dessiner(g2d);
         plaqueBas.dessiner(g2d);
+        
+        zoneChampElectrique.dessiner(g2d);
+
+        particule.dessiner(g2d);
 
         if (distanceFleche >= 100) {
 
