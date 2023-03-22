@@ -280,16 +280,31 @@ public class Circuit extends InterfaceCircuit {
 		if (clicks == 2) {
 			System.out.println("Clicks:" + 2);
 			int dx = (int)(selection.getX()-selectionPrecedente.getX());
-			System.out.println("Longueur du fil:" + dx);
-			if (dx>0) {
-				fils.get(fils.size()-1).setWidth(dx+4);
-			} else if (dx<0) {
-				fils.get(fils.size()-1).setX(fils.get(fils.size()-1).getX() + dx);
-				fils.get(fils.size()-1).setWidth(Math.abs(dx)+4);
+			int dy = (int)(selection.getY()-selectionPrecedente.getY());
+
+			System.out.println("Longueur du fil dx:" + dx);
+			System.out.println("Longueur du fil dy:" + dx);
+			if (Math.abs(dx) > Math.abs(dy)) {
+				if (dx>0) {
+					fils.get(fils.size()-1).setWidth(dx+4);
+				} else if (dx<0) {
+					fils.get(fils.size()-1).setX(fils.get(fils.size()-1).getX() + dx);
+					fils.get(fils.size()-1).setWidth(Math.abs(dx)+4);
+				} else {
+					fils.remove(fils.size()-1);
+				}
+				clicks =0;
 			} else {
-				fils.remove(fils.size()-1);
+				if (dy>0) {
+					fils.get(fils.size()-1).setHeight(dy+4);
+				} else if (dy<0) {
+					fils.get(fils.size()-1).setY(fils.get(fils.size()-1).getY() + dy);
+					fils.get(fils.size()-1).setHeight(Math.abs(dy)+4);
+				} else {
+					fils.remove(fils.size()-1);
+				}
+				clicks =0;		
 			}
-			clicks =0;
 		}
 		repaint();
 	}
