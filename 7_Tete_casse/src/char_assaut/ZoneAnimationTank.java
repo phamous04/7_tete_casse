@@ -334,6 +334,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	@Override
 	public void paintComponent(Graphics g) {
 		donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
+		chargerLesDonnees();
 
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
@@ -356,7 +357,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		} // fin if
 
 		amelioApparition();
-		chargerLesDonnees();
 		
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
@@ -513,6 +513,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void calculerUneIterationPhysique(double deltaT) {
 		tempsTotal += deltaT;
 		bouletCanonNormal.avancerUnPas(deltaT);
+
+		repaint();
 	}// fin méthode
 
 	/**
@@ -705,6 +707,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
 						JOptionPane.INFORMATION_MESSAGE);
 
+				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 				GestionnaireDesDonnes.getInstance().sauvegarder();
 
 				requestFocusInWindow();

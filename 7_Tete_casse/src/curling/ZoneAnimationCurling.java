@@ -36,11 +36,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Étiquette d'indice */
     private JLabel lblInfoEtudiant;
 
-    // private static ZoneAnimationCurling curling = new ZoneAnimationCurling();
-    /** Gestionnaire des fichiers. */
-    private GestionnaireDesDonnes gestionFichier = new GestionnaireDesDonnes();
-
-    private final int NIVEAU = 2;
 
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 10;
@@ -90,6 +85,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double y3Fleche;
 
     private boolean particuleSelectionnee = false;
+    private boolean particuleLancee = false;
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
@@ -132,6 +128,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
                     }
 
+                    particuleLancee = true;
                     repaint();
                 }
 
@@ -155,7 +152,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             @Override
             public void mouseReleased(MouseEvent arg0) {
                 System.out.println(xParticule);
-                if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
+                if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE && particuleLancee) {
                     particuleSelectionnee = false;
                     particule.setParticuleSelectionne(particuleSelectionnee);
 
@@ -204,12 +201,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     @Override
     public void paintComponent(Graphics g) {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
-        chargerLesDonnees();
 
         super.paintComponent(g);
         g2d = (Graphics2D) g;
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        chargerLesDonnees();
 
         particule.dessiner(g2d);
 
@@ -334,19 +332,28 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnSauvegarder.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(java.awt.event.ActionEvent arg0) {
-                JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
-                        JOptionPane.INFORMATION_MESSAGE);
+                if (!enCoursDAnimation) {
+                    JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+                            JOptionPane.INFORMATION_MESSAGE);
+    
+                    donnesCurling.setXParticule(xParticule);
+                    donnesCurling.setYParticule(yParticule);
+    
+                    System.out.println(xParticule);
+    
+                    GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+    
+                    GestionnaireDesDonnes.getInstance().sauvegarder();
+    
+                    requestFocusInWindow();
+                    
+                }else {
+                    JOptionPane.showMessageDialog(null, "Veuillez attendre que l'animation termine avant de sauvegarder", "Notification",
+                            JOptionPane.INFORMATION_MESSAGE);
 
-                donnesCurling.setXParticule(xParticule);
-                donnesCurling.setYParticule(yParticule);
+                    requestFocusInWindow();
+                }
 
-                System.out.println(xParticule);
-
-                GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
-
-                GestionnaireDesDonnes.getInstance().sauvegarder();
-
-                requestFocusInWindow();
             }// fin méthode
         });// fin listener
 
@@ -360,6 +367,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnReinitialiser.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent arg0) {
+                enCoursDAnimation = false;
+                particuleLancee = false;
+                particuleSelectionnee = false;
                 xParticule = X_PARTICULE_INITIALE;
                 yParticule = Y_PARTICULE_INITIALE;
 
