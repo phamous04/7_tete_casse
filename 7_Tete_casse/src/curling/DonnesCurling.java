@@ -10,8 +10,8 @@ import java.io.Serializable;
 public class DonnesCurling implements Serializable{
     private static final long serialVersionUID = 102L;
 
-    private double xParticule = 500;
-    private double yParticule = 300;
+    private double xParticule = 150;
+    private double yParticule = 250;
 
 
     public double getXParticule() {

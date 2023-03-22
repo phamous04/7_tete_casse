@@ -22,7 +22,7 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
     private boolean particuleSelectionne;
 
     /**
-     * Crée un boulet de canon
+     * Crée une particule avec les paramètres donnés.
      * 
      * @param position      Position du boulet de canon
      * @param vitesse       Vitesse du boulet de canon
@@ -36,8 +36,10 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
             double diametre, double vitesseInit, float masse, double dt) {
 
         super(position, vitesse, acceleration, sommeDesForce, masse, dt);
+        this.x = position.getX();
         this.diametre = diametre;
         this.vitesseInit = vitesseInit;
+
 
         creerLaGeometrie();
     }// fin constructeur
@@ -69,6 +71,7 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
      */
     public void avancerUnPas(double deltaT) {
         this.step();
+        this.x = position.getX();
         creerLaGeometrie();
 
     }// fin méthode
