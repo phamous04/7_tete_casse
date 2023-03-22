@@ -87,7 +87,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 *
 	 * @return la coordonnée x du coin supérieur gauche de la résistance
 	 */
-	public int getX() {
+	public double getX() {
 		return x;
 	}//Fin méthode
 
@@ -108,7 +108,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @return la coordonnée y de l'angle supérieur gauche de la résistance
 	 */
-	public int getY() {
+	public double getY() {
 		return y;
 	}//Fin méthode
 
