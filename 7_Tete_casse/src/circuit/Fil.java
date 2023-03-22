@@ -61,7 +61,17 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 		creerLaGeometrie();
 	} //Fin constructeur
+	
+	public Fil(Fil fil) {
+		this.x = fil.getX();
+		this.y = fil.getY();
+		this.width = fil.getWidth();
+		this.height = fil.getHeight();
+		this.courant = fil.getCourant();
+		this.potentiel = fil.getPotentiel();
 
+		creerLaGeometrie();
+	}
 	
 	/**
 	 * Cette méthode crée la géométrie du fil.
