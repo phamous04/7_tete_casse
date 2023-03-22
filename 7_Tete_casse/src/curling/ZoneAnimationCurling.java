@@ -36,7 +36,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Étiquette d'indice */
     private JLabel lblInfoEtudiant;
 
-
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 10;
     /** Indique si l'animation est en cours d'exécution. */
@@ -138,7 +137,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                if (particule.contient(e.getX(), e.getY()) && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
+                if (particule.contient(e.getX(), e.getY()) && !enCoursDAnimation
+                        && xParticule == X_PARTICULE_INITIALE) {
 
                     particuleSelectionnee = true;
                     particule.setParticuleSelectionne(particuleSelectionnee);
@@ -162,7 +162,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     demarrer();
                     repaint();
                 }
-
 
             } // fin released
         });
@@ -271,6 +270,29 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    // /**
+    //  * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et le
+    //  * boulet
+    //  * 
+    //  */
+    // // Jason Yin
+    // private void changerAngleTirBas() {
+    //     angleTir -= 5;
+    //     if (angleTir > 20) {
+    //         vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    //                 ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    //         bouletCanonNormal.setVitesse(vitesse);
+    //         canon.setAngle(angleTir);
+    //     } // fin if
+    //     else {
+    //         angleTir = 20;
+    //         vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    //                 ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    //         bouletCanonNormal.setVitesse(vitesse);
+    //         canon.setAngle(angleTir);
+    //     } // fin else
+    // }// fin méthode
+
     /**
      * Demande l'arret du thread (prochain tour de boucle)
      */
@@ -335,20 +357,21 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 if (!enCoursDAnimation) {
                     JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
                             JOptionPane.INFORMATION_MESSAGE);
-    
+
                     donnesCurling.setXParticule(xParticule);
                     donnesCurling.setYParticule(yParticule);
-    
+
                     System.out.println(xParticule);
-    
+
                     GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
-    
+
                     GestionnaireDesDonnes.getInstance().sauvegarder();
-    
+
                     requestFocusInWindow();
-                    
-                }else {
-                    JOptionPane.showMessageDialog(null, "Veuillez attendre que l'animation termine avant de sauvegarder", "Notification",
+
+                } else {
+                    JOptionPane.showMessageDialog(null,
+                            "Veuillez attendre que l'animation termine avant de sauvegarder", "Notification",
                             JOptionPane.INFORMATION_MESSAGE);
 
                     requestFocusInWindow();
