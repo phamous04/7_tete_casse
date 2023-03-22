@@ -4,6 +4,7 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Point;
 import java.awt.Shape;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,11 +15,13 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
+import java.io.File;
 import java.util.ArrayList;
 
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
+import interfaces.Dessinable;
 import outils.OutilsImage;
 import javax.swing.JButton;
 
@@ -90,16 +93,17 @@ public class Circuit extends InterfaceCircuit {
 	private double xPre, yPre;
 	private int cellSpacing;
 	private Ellipse2D.Double pointDeSelection;
+	private Point selection = new Point(0,0);
+	private Point selectionPrecedente = new Point(0,0);
+	private ArrayList<Fil> fils = new ArrayList<Fil>();
 	
-	
-	
-		
+	byte clicks = 0;
 
 	/**
 	 * Crée le panneau.
 	 */
 	public Circuit() {
-		pointDeSelection = new Ellipse2D.Double(25 - 2.5f, 25 - 2.5f, 5, 5);
+		pointDeSelection = new Ellipse2D.Double(0-2.5d, 0-2.5d, 5, 5);
 		setBackground(Color.white);
 		creerObjetsDessinables();
 		
@@ -127,8 +131,6 @@ public class Circuit extends InterfaceCircuit {
 
 			@Override
 			public void mouseMoved(MouseEvent e) {
-				System.out.println("X:" + e.getX());
-				System.out.println("Y:" + e.getY());
 				pointSelection(e.getX(), e.getY());
 			}
 		});
@@ -136,11 +138,15 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				curRes = getResPos(e.getX(), e.getY());
-					/*if (res.contient(e.getX(), e.getY())) {
+				if (res.contient(e.getX(), e.getY())) {
 						resSelec = true;
 						xPre = e.getX();
 						yPre = e.getY();
-					}*/
+				}
+				else {
+					clicks++;
+					creationFilAuPointDeSelection();
+				}
 			}
 			@Override
 			public void mouseReleased(MouseEvent arg0) {
@@ -159,6 +165,7 @@ public class Circuit extends InterfaceCircuit {
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
 
 		res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
+
 		lesResistors = new ArrayList<Resistance>();
 		addRes();
 	} // Fin méthode
@@ -183,6 +190,11 @@ public class Circuit extends InterfaceCircuit {
 		g2d.draw(mat.createTransformedShape(gridY));
 		g2d.setColor(Color.red);
 		g2d.fill(mat.createTransformedShape(pointDeSelection));
+		Fil fil = new Fil((7*cellSpacing)-(2), (7*cellSpacing)-(2), (3*cellSpacing)+(4), 4,0,0);
+		for (int i =0;i<fils.size();i++) {
+			fils.get(i).dessiner(g2d);
+		}
+		fil.dessiner(g2d);
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
 		res.dessiner(g2d);
@@ -218,7 +230,6 @@ public class Circuit extends InterfaceCircuit {
 	 */
 	private void creerGrid() {
 		cellSpacing = 25;
-		int numberOfCells = xMaxSeperator / cellSpacing;
 		gridX = new Path2D.Double();
 		for (int k = 0; k <= xMaxSeperator / cellSpacing; k++) {
 			gridX.moveTo(k * cellSpacing, 0);
@@ -245,17 +256,43 @@ public class Circuit extends InterfaceCircuit {
 		} else {
 			nX = (int) (x / cellSpacing);
 		}
-
-		a = (double) y / cellSpacing;
-		b = y / cellSpacing;
-		if ((a - b) >= 0.5f) {
-			nY = (int) (y / cellSpacing) + 1;
+		
+		a = (double)y/cellSpacing;
+		b = y/cellSpacing;
+		if ((a-b)>= 0.5f) {
+			nY = (int)(y/cellSpacing) + 1;
 		} else {
-			nY = (int) (y / cellSpacing);
+			nY = (int)(y/cellSpacing);
 		}
+		
+		pointDeSelection.setFrame(nX*cellSpacing-2.5f, nY*cellSpacing-2.5f, 5, 5);
+		selection.move(nX*cellSpacing, nY*cellSpacing);
 
-		pointDeSelection.setFrame(nX * cellSpacing - 2.5f, nY * cellSpacing - 2.5f, 5, 5);
 		repaint();
-
+		
 	}
+	
+	private void creationFilAuPointDeSelection() {
+		if (clicks == 1) {
+			fils.add(new Fil(selection.getX()-2, selection.getY()-2, 4,4,0,0));
+			selectionPrecedente = new Point(selection);
+		} 
+		if (clicks == 2) {
+			System.out.println("Clicks:" + 2);
+			int dx = (int)(selection.getX()-selectionPrecedente.getX());
+			System.out.println("Longueur du fil:" + dx);
+			if (dx>0) {
+				fils.get(fils.size()-1).setWidth(dx+4);
+			} else if (dx<0) {
+				fils.get(fils.size()-1).setX(fils.get(fils.size()-1).getX() + dx);
+				fils.get(fils.size()-1).setWidth(Math.abs(dx)+4);
+			} else {
+				fils.remove(fils.size()-1);
+			}
+			clicks =0;
+		}
+		repaint();
+	}
+	
+
 }
