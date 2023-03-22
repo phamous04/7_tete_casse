@@ -1,0 +1,447 @@
+package curling;
+
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import GestionDesFichiers.GestionnaireDesDonnes;
+import char_assaut.ZoneAnimationTank;
+import interfaces.Selectionnable;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
+import java.awt.geom.AffineTransform;
+
+import menus.InterfaceGenerale;
+
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.Shape;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseMotionAdapter;
+
+/**
+ * 
+ * @author Liangchen Liu
+ * 
+ */
+public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
+    /** Étiquette d'indice */
+    private JLabel lblInfoEtudiant;
+
+    // private static ZoneAnimationCurling curling = new ZoneAnimationCurling();
+    /** Gestionnaire des fichiers. */
+    private GestionnaireDesDonnes gestionFichier = new GestionnaireDesDonnes();
+
+    private final int NIVEAU = 2;
+
+    /** Temps de repos de l'animation */
+    private int tempsDuSleep = 10;
+    /** Indique si l'animation est en cours d'exécution. */
+    private boolean enCoursDAnimation = false;
+    /** L'intervalle de temps */
+    private double deltaT = 1;
+    /** Indique si c'est la première fois que l'animation est exécutée. */
+    private boolean premiereFois = true;
+    /** Largeur du composant en mètres */
+    private double largeurDuComposantEnMetres = 200;
+    /** Facteur de mise à l'échelle utilisé lors du dessin. */
+    private double pixelsParMetre;
+    /** Hauteur du composant en mètres */
+    private double hauteurDuComposantEnMetres;
+    /** Temps total écoulé depuis le début de la simulation */
+    private double tempsTotal = 0;
+
+    private Graphics2D g2d;
+
+    private Particule particule;
+    private Shape particuleTranfo;
+
+    private FlecheVectorielle flecheVit;
+
+    private DonnesCurling donnesCurling;
+
+    private final double X_PARTICULE_INITIALE = 500;
+    private final double Y_PARTICULE_INITIALE = 300;
+
+    private double xParticule;
+    private double yParticule;
+    private double largeurParticule = 50;
+    private double hauteurParticule = 50;
+
+    private double xParticuleMilieu;
+    private double yParticuleMilieu;
+
+    private double distanceFleche;
+
+    private double x1Fleche;
+    private double x2Fleche;
+    private double y1Fleche;
+    private double y2Fleche;
+
+    private double x3Fleche;
+    private double y3Fleche;
+
+    private boolean particuleSelectionnee = false;
+
+    /** Les instructions lié à la touche "p" du clavier */
+    private final String INSTRUCTIONS = "Instructions: \n";
+
+    public ZoneAnimationCurling() {
+        donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
+        chargerLesDonnees();
+
+        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+
+        addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                if (particuleSelectionnee && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
+                    // Les mettres en varaibles
+                    x2Fleche = xParticuleMilieu;
+                    y2Fleche = yParticuleMilieu;
+                    x1Fleche = e.getX();
+                    y1Fleche = e.getY();
+
+                    flecheVit.setX2(x2Fleche);
+                    flecheVit.setY2(yParticuleMilieu);
+                    flecheVit.setX1(x1Fleche);
+                    flecheVit.setY1(y1Fleche);
+
+                    x3Fleche = x2Fleche - e.getX();
+
+                    if (e.getY() < y2Fleche) {
+                        y3Fleche = e.getY() - y2Fleche;
+
+                    } else {
+                        y3Fleche = y2Fleche - e.getY();
+
+                    }
+
+                    distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
+
+                    if (distanceFleche >= 100) {
+                        flecheVit.setLongueurFleche(100);
+
+                    }
+
+                    repaint();
+                }
+
+            }
+        });
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                if (particule.contient(e.getX(), e.getY()) && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
+
+                    particuleSelectionnee = true;
+                    particule.setParticuleSelectionne(particuleSelectionnee);
+
+                    repaint();
+
+                }
+
+            } // fin pressed
+
+            @Override
+            public void mouseReleased(MouseEvent arg0) {
+                System.out.println(xParticule);
+                if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
+                    particuleSelectionnee = false;
+                    particule.setParticuleSelectionne(particuleSelectionnee);
+
+                    flecheVit.setLongueurFleche(0);
+                    flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+
+                    demarrer();
+                    repaint();
+                }
+
+
+            } // fin released
+        });
+
+        instProf();
+        infoJoueur();
+        sauv();
+        reini();
+        aide();
+        exProf();
+        prochImg();
+
+        setBackground(Color.white);
+        setPreferredSize(new Dimension(1300, 700));
+
+        lblInfoEtudiant = new JLabel("Allo");
+        lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
+        lblInfoEtudiant.setEnabled(true);
+        lblInfoEtudiant.setVisible(false);
+        lblInfoEtudiant.setBounds(117, 137, 38, 45);
+        add(lblInfoEtudiant);
+
+        xParticuleMilieu = xParticule;
+        yParticuleMilieu = yParticule + (hauteurParticule / 2);
+
+        particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
+
+    }
+
+    /**
+     * On redéfinit la methode de dessin
+     * 
+     * @param g Le contexte graphique
+     */
+    // Michel Vuu
+    @Override
+    public void paintComponent(Graphics g) {
+        donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
+        chargerLesDonnees();
+
+        super.paintComponent(g);
+        g2d = (Graphics2D) g;
+
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        particule.dessiner(g2d);
+
+        if (distanceFleche >= 100) {
+
+            flecheVit.setLongueurFleche(100);
+            flecheVit.dessiner(g2d);
+            repaint();
+
+        } else {
+
+            dessinerFlechVec();
+
+            repaint();
+        }
+
+    }// fin methode
+
+    @Override
+    public void run() {
+        while (enCoursDAnimation) {
+            calculerUneIterationPhysique(deltaT);
+
+            try {
+                Thread.sleep(tempsDuSleep);
+
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            } // fin try-catch
+        } // fin while
+        System.out.println("Le thread est mort...!");
+
+    }// fin methode
+
+    /**
+     * Demarre le thread s'il n'est pas deja demarre
+     * 
+     */
+    // Par Caroline Houle
+    public void demarrer() {
+        if (!enCoursDAnimation) {
+            Thread proc = new Thread(this);
+            proc.start();
+            enCoursDAnimation = true;
+            // bouletCanonNormal.f(deltaT, posTank, vitesse, acceleration);
+
+        } // fin if
+    }// fin methode
+
+    /**
+     * Calcul des nouvelles positions pour tous les objets de la scène
+     * 
+     * @param deltaT L'intervalle de temps
+     */
+    // Jason Yin
+    private void calculerUneIterationPhysique(double deltaT) {
+        tempsTotal += deltaT;
+        particule.avancerUnPas(deltaT);
+
+        donnesCurling.setXParticule(particule.getX());
+
+    }// fin méthode
+
+    /**
+     * Demande l'arret du thread (prochain tour de boucle)
+     */
+    // Caroline Houle
+    public void arreter() {
+        enCoursDAnimation = false;
+    }// fin methode
+
+    /**
+     * Méthode pour charger les données de la classe DonneesTank
+     */
+    // Par Liangchen Liu
+    private void chargerLesDonnees() {
+        xParticule = donnesCurling.getXParticule();
+        yParticule = donnesCurling.getYParticule();
+
+    }// fin méthode
+
+    private void dessinerFlechVec() {
+        g2d.setStroke(new BasicStroke(2));
+        flecheVit.setCouleurFleche(Color.red);
+        flecheVit.redimensionneCorps(1);
+        flecheVit.setAngleTete(90);
+        flecheVit.setLongueurTraitDeTete(5);
+        flecheVit.setPixelsParMetre(pixelsParMetre);
+
+        flecheVit.dessiner(g2d);
+
+    }
+
+    /**
+     * Méthode pour faire apparaitre les instructions pour le professeur
+     */
+    // Par Liangchen Liu
+    private void instProf() {
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_P) {
+                    JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
+                            JOptionPane.INFORMATION_MESSAGE);
+                    requestFocusInWindow();
+                } // fin if
+
+                if (e.getKeyCode() == KeyEvent.VK_S) {
+                    arreter();
+                } // fin if
+
+            }// fin méthode
+
+        });// fin listener
+    }// fin méthode
+
+    /**
+     * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton
+     */
+    // Par Liangchen Liu
+    private void sauv() {
+        btnSauvegarder.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(java.awt.event.ActionEvent arg0) {
+                JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+                        JOptionPane.INFORMATION_MESSAGE);
+
+                donnesCurling.setXParticule(xParticule);
+                donnesCurling.setYParticule(yParticule);
+
+                System.out.println(xParticule);
+
+                GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+                GestionnaireDesDonnes.getInstance().sauvegarder();
+
+                requestFocusInWindow();
+            }// fin méthode
+        });// fin listener
+
+    }// fin méthode
+
+    /**
+     * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton
+     */
+    // Par Liangchen Liu
+    private void reini() {
+        btnReinitialiser.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent arg0) {
+                xParticule = X_PARTICULE_INITIALE;
+                yParticule = Y_PARTICULE_INITIALE;
+
+                particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
+
+                donnesCurling.setXParticule(xParticule);
+                donnesCurling.setYParticule(yParticule);
+
+                GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+                repaint();
+                requestFocusInWindow();
+            }// fin méthode
+        });// fin listener
+
+    }// fin méthode
+
+    /**
+     * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
+     */
+    // Par Liangchen Liu
+    private void aide() {
+        btnAide.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent arg0) {
+                JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
+                        JOptionPane.INFORMATION_MESSAGE);
+
+                repaint();
+                requestFocusInWindow();
+            }// fin méthode
+        });// fin listener
+
+    }// fin méthode
+
+    /**
+     * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
+     */
+    // Par Liangchen Liu
+    private void infoJoueur() {
+        btnInformations.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                lblInfoEtudiant.setVisible(true);
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                lblInfoEtudiant.setVisible(false);
+            }// fin méthode
+        });// fin listener
+
+    }// fin méthode
+
+    /**
+     * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
+     * sur le bouton
+     */
+    // Par Liangchen Liu
+    private void exProf() {
+        btnExProf.addActionListener(new ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent arg0) {
+                JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
+                        JOptionPane.INFORMATION_MESSAGE);
+
+                repaint();
+                requestFocusInWindow();
+            }// fin méthode
+        });// fin listener
+
+    }// fin méthode
+
+    /**
+     * Méthode pour passer au prochaine image lors du clic sur le bouton
+     */
+    // Par Liangchen Liu
+    private void prochImg() {
+        btnProchImg.addActionListener(new ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent arg0) {
+                calculerUneIterationPhysique(deltaT);
+                repaint();
+                requestFocusInWindow();
+            }// fin méthode
+        });// fin listener
+
+    }// fin méthode
+
+}

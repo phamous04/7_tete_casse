@@ -15,8 +15,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-import GestionDesFichiers.GestionnaireDesFichiers;
+import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.ZoneAnimationTank;
+import curling.ZoneAnimationCurling;
 import outils.OutilsImage;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -31,10 +32,7 @@ import java.awt.event.KeyEvent;
 public class MenuPrincipale extends JPanel {
 
 	/** Instance de la classe chargerLesFichiers */
-	private GestionnaireDesFichiers chargerLesFichiers;
-
-	/** Instance de la classe ZoneAnimationTank */
-	ZoneAnimationTank tank;
+	private GestionnaireDesDonnes chargerLesFichiers;
 
 	private JLabel titreMenuPrincipal;
 	private JButton btnNouvellePartie;
@@ -65,14 +63,14 @@ public class MenuPrincipale extends JPanel {
 	private int espacementBoutonSettings = 10;
 	/** Les instructions lié à la touche "p" du clavier */
 	private String instructions = "- Cliquer sur le bouton \"Nouvelle partie\" pour commencer une nouvelle partie où l'utilisateur va être redirigé vers de sélecteur de niveaux. \n"
-			+ "- Cliquer sur le bonton \"Continuer une partie\" pour ouvrir l'écran de JFileChooser et choisir un fichier de sauvegarde, qui est disponible su le bureau qui se nomme \"Tête cassée\". Si le fichier est bon, l'application emmnènera directement l'utilisateur vers le sélecteur de niveaux\n" 
+			+ "- Cliquer sur le bonton \"Continuer une partie\" pour ouvrir l'écran de JFileChooser et choisir un fichier de sauvegarde, qui est disponible su le bureau qui se nomme \"Tête cassée\". Si le fichier est bon, l'application emmnènera directement l'utilisateur vers le sélecteur de niveaux\n"
 			+ "- Cliquer sur le bouton image (en haut à droite) pour ouvrir l'écran des paramètres. \n";
 
 	/**
 	 * Constructeur de la scène
 	 */
 	// Par Ismaïl Boukari
-	public MenuPrincipale(ZoneAnimationTank tank) {
+	public MenuPrincipale() {
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -80,12 +78,11 @@ public class MenuPrincipale extends JPanel {
 					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
 							JOptionPane.INFORMATION_MESSAGE);
 					requestFocusInWindow();
-				}// fin if
+				} // fin if
 			}// fin méthode
 		});// fin listener
 
-		this.tank = tank;
-		chargerLesFichiers = new GestionnaireDesFichiers(tank);
+		chargerLesFichiers = GestionnaireDesDonnes.getInstance();
 
 		setFocusable(true);
 		requestFocusInWindow();
@@ -183,10 +180,9 @@ public class MenuPrincipale extends JPanel {
 		if (chargerLesFichiers.getReponse() == JFileChooser.APPROVE_OPTION) {
 			firePropertyChange("nouvellePartie", 0, 1);
 
-		}// fin if
+		} // fin if
 
 	}// fin méthode
-
 
 	/**
 	 * Méthode ouvrant un menu qui montre le classement des joueurs.

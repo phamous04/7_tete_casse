@@ -5,6 +5,9 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import GestionDesFichiers.GestionnaireDesDonnes;
+
 import javax.swing.JButton;
 
 /**
@@ -17,10 +20,12 @@ public class Jeu_Tank extends JFrame {
 	/** Version de séralisation de la classe */
     private static final long serialVersionUID = 104L;
 	private JPanel contentPane;
-	private ZoneAnimationTank char_assault = new ZoneAnimationTank();
+	private ZoneAnimationTank char_assault;
+
+	private DonnesTank donnesTank;
 
 	/**
-	 * Launch the application.
+	 * Lancement de l'application.
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -37,18 +42,19 @@ public class Jeu_Tank extends JFrame {
 	}// fin méthode
 
 	/**
-	 * Create the frame.
+	 * Création du cadre.
 	 */
 	public Jeu_Tank() {
+		donnesTank = new DonnesTank();
+		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+
+		char_assault = new ZoneAnimationTank();
+
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(char_assault);
 		char_assault.setLayout(null);
-		
-		JButton btnTire = new JButton("TIREZ!!!");
-		btnTire.setBounds(947, 565, 168, 83);
-		char_assault.add(btnTire);
 	}// fin méthode
 }// fin classe

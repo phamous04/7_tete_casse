@@ -39,7 +39,7 @@ public abstract class ObjectProperties {
 	*/
 	public float getMasse() {
 		return masse;
-	}
+	}// fin methode
 
 	/**
 	 * 
@@ -49,7 +49,7 @@ public abstract class ObjectProperties {
 	 */
 	public SVector3d getVitesse() {
 		return vitesse;
-	}
+	}// fin methode
 
 	/**
 	 * 
@@ -59,7 +59,7 @@ public abstract class ObjectProperties {
 	 */
 	public SVector3d getAcceleration() {
 		return acceleration;
-	}
+	}// fin methode
 
 	/**
 	 * 
@@ -69,7 +69,7 @@ public abstract class ObjectProperties {
 	 */
 	public SVector3d getSommeDesForce() {
 		return sommeDesForces;
-	}
+	}// fin methode
 
 	/**
 	 * 
@@ -79,7 +79,7 @@ public abstract class ObjectProperties {
 	 */
 	public SVector3d getPosition() {
 		return position;
-	}
+	}// fin methode
 
 	/**
 	 * 
@@ -89,7 +89,7 @@ public abstract class ObjectProperties {
 	 */
 	public void setVitesse(SVector3d vitesse) {
 		this.vitesse = vitesse;
-	}
+	}// fin methode
 
 	/**
 	 * 
@@ -99,7 +99,7 @@ public abstract class ObjectProperties {
 	 */
 	public void setAcceleration(SVector3d acceleration) {
 		this.acceleration = acceleration;
-	}
+	}// fin methode
 
 	/**
 	 * 
@@ -109,7 +109,7 @@ public abstract class ObjectProperties {
 	 */
 	public void setSommeDesForce(SVector3d sommeDesForce) {
 		this.sommeDesForces = sommeDesForce;
-	}
+	}// fin methode
 
 	/**
 	 * 
@@ -119,7 +119,7 @@ public abstract class ObjectProperties {
 	 */
 	public void setPosition(SVector3d position) {
 		this.position = position;
-	}
+	}// fin methode
 	
 	/**
 
@@ -128,6 +128,6 @@ public abstract class ObjectProperties {
 	*/
 	public void setMasse(float masse) {
 		this.masse = masse;
-	}
+	}// fin methode
 
-}
+}// fin classe
