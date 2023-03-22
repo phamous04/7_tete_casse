@@ -25,9 +25,7 @@ import java.util.StringTokenizer;
  * @since 2014-12-16
  * @version 2017-12-20 (version labo : Le ray tracer v2.1)
  */
-public class SVector3d implements Serializable {
-	/** Version de séralisation de la classe */
-    private static final long serialVersionUID = 110L;
+public class SVector3d {
 
 	//---------------
 	// CONSTANTES  //

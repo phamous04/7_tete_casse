@@ -7,11 +7,15 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import GestionDesFichiers.GestionnaireDesDonnes;
+
 public class Jeu_curling extends JFrame {
 
 	private JPanel contentPane;
-	// private ZoneAnimationCurling curling = ZoneAnimationCurling.getInstance();
-	private ZoneAnimationCurling curling = new ZoneAnimationCurling();
+
+	private ZoneAnimationCurling curling;
+
+	DonnesCurling donnesCurling = new DonnesCurling();
 
 	/**
 	 * Launch the application.
@@ -34,7 +38,11 @@ public class Jeu_curling extends JFrame {
 	 * Create the frame.
 	 */
 	public Jeu_curling() {
-		
+		donnesCurling = new DonnesCurling();
+		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+		curling = new ZoneAnimationCurling();
+
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 700);
 		contentPane = new JPanel();

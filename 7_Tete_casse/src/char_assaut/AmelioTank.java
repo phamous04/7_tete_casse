@@ -21,11 +21,12 @@ public class AmelioTank {
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		this.typeAmelioration = typeAmelioration;
+		this.setTypeAmelioration(typeAmelioration);
 		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		creerLaGeometrie();
 	}
 
-	public void creerLaGeometrie() {
+	private void creerLaGeometrie() {
 		rectangle = new RoundRectangle2D.Double(this.x, this.y, this.largeur, this.hauteur, this.arc, this.arc);
 	}
 
@@ -75,4 +76,12 @@ public class AmelioTank {
 		this.image = image;
 	}
 
+	public TypeAmelioration getTypeAmelioration() {
+		return typeAmelioration;
+	}
+
+	public void setTypeAmelioration(TypeAmelioration typeAmelioration) {
+		this.typeAmelioration = typeAmelioration;
+	}
+	
 }
