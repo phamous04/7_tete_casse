@@ -8,6 +8,8 @@ import java.io.Serializable;
  * @author Liangchen Liu
  */
 public class DonnesCurling implements Serializable{
+    private static final long serialVersionUID = 102L;
+
     private double xParticule = 500;
     private double yParticule = 300;
 
