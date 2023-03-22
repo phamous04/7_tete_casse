@@ -12,6 +12,7 @@ import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.AffineTransform;
 
 import menus.InterfaceGenerale;
+import moteurPhysique.SVector3d;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -42,8 +43,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private boolean enCoursDAnimation = false;
     /** L'intervalle de temps */
     private double deltaT = 1;
-    /** Indique si c'est la première fois que l'animation est exécutée. */
-    private boolean premiereFois = true;
     /** Largeur du composant en mètres */
     private double largeurDuComposantEnMetres = 200;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
@@ -56,7 +55,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private Graphics2D g2d;
 
     private Particule particule;
-    private Shape particuleTranfo;
 
     private FlecheVectorielle flecheVit;
 
@@ -67,13 +65,22 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private double xParticule;
     private double yParticule;
-    private double largeurParticule = 50;
-    private double hauteurParticule = 50;
+
+    private SVector3d posParticule;
+    private SVector3d vitParticule = new SVector3d(0, 0, 0);;
+
+    private float masse = 100;
+    private double diametre = 50;
+    // private double angleTir = 20;
+    private double vitesseInit = 100;
+    private SVector3d acceleration = new SVector3d(0, 0, 0);
+    private SVector3d sommeDesForces = new SVector3d(0, 0, 0);
 
     private double xParticuleMilieu;
     private double yParticuleMilieu;
 
     private double distanceFleche;
+    private double implusion;
 
     private double x1Fleche;
     private double x2Fleche;
@@ -92,8 +99,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public ZoneAnimationCurling() {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
-
-        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
 
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
@@ -123,9 +128,17 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
 
                     if (distanceFleche >= 100) {
-                        flecheVit.setLongueurFleche(100);
+                        distanceFleche = 100;
 
                     }
+
+                    vitesseInit = distanceFleche * 0.1;
+                    System.out.println(flecheVit.getLongueurFleche());
+                    System.out.println(vitesseInit);
+
+                    vitParticule = new SVector3d(vitesseInit, 0, 0);
+                    particule.setVitesse(vitParticule);
+                    System.out.println(particule.getVitesse());
 
                     particuleLancee = true;
                     repaint();
@@ -185,9 +198,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblInfoEtudiant);
 
         xParticuleMilieu = xParticule;
-        yParticuleMilieu = yParticule + (hauteurParticule / 2);
+        yParticuleMilieu = yParticule + (diametre / 2);
 
-        particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
+        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+        posParticule = new SVector3d(xParticule, yParticule, 0);
+
+        vitParticule = new SVector3d(20, 0, 0);
+        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre, vitesseInit,
+                masse, deltaT);
 
     }
 
@@ -251,7 +269,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             Thread proc = new Thread(this);
             proc.start();
             enCoursDAnimation = true;
-            // bouletCanonNormal.f(deltaT, posTank, vitesse, acceleration);
+            particule.f(deltaT, posParticule, vitParticule, acceleration);
 
         } // fin if
     }// fin methode
@@ -271,26 +289,27 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }// fin méthode
 
     // /**
-    //  * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et le
-    //  * boulet
-    //  * 
-    //  */
+    // * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et
+    // le
+    // * boulet
+    // *
+    // */
     // // Jason Yin
     // private void changerAngleTirBas() {
-    //     angleTir -= 5;
-    //     if (angleTir > 20) {
-    //         vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-    //                 ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-    //         bouletCanonNormal.setVitesse(vitesse);
-    //         canon.setAngle(angleTir);
-    //     } // fin if
-    //     else {
-    //         angleTir = 20;
-    //         vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-    //                 ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-    //         bouletCanonNormal.setVitesse(vitesse);
-    //         canon.setAngle(angleTir);
-    //     } // fin else
+    // angleTir -= 5;
+    // if (angleTir > 20) {
+    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    // bouletCanonNormal.setVitesse(vitesse);
+    // canon.setAngle(angleTir);
+    // } // fin if
+    // else {
+    // angleTir = 20;
+    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    // bouletCanonNormal.setVitesse(vitesse);
+    // canon.setAngle(angleTir);
+    // } // fin else
     // }// fin méthode
 
     /**
@@ -396,7 +415,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 xParticule = X_PARTICULE_INITIALE;
                 yParticule = Y_PARTICULE_INITIALE;
 
-                particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
+                particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre,
+                        vitesseInit,
+                        masse, deltaT);
 
                 donnesCurling.setXParticule(xParticule);
                 donnesCurling.setYParticule(yParticule);

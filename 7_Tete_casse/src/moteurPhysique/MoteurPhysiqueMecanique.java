@@ -12,7 +12,7 @@ package moteurPhysique;
 public class MoteurPhysiqueMecanique {
 	
 	
-	private static final double EPSILON = 1e-10; //tolerance utilisee dans les comparaisons reelles avec zer
+	private static final double EPSILON = 1e-10; //tolerance utilisee dans les comparaisons reelles avec zero
 
 	/**
 	 * Calcule et retourne l'acceleration en utilisant F=ma
