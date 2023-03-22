@@ -9,7 +9,7 @@ public class TankEnnemi extends Tank implements Dessinable, Serializable {
 	/** Nombre de points de vie du char d'assaut */
 	private int pointDeVie;
 	/** Niveau de carburant que contient le char d'assaut */
-	private int carburant;
+	private int carburant=100;
 	/** Nombre de points de bouclier du char d'assaut */
 	private int bouclier;
 	/** Nombre de projectiles que le char d'assaut possède */
