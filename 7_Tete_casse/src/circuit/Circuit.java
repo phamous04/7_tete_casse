@@ -96,6 +96,8 @@ public class Circuit extends InterfaceCircuit {
 	private Point selection = new Point(0,0);
 	private Point selectionPrecedente = new Point(0,0);
 	private ArrayList<Fil> fils = new ArrayList<Fil>();
+	private boolean premiereFoisMouseMoved = true;
+	private Fil filCourant;
 	
 	byte clicks = 0;
 
@@ -132,6 +134,7 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mouseMoved(MouseEvent e) {
 				pointSelection(e.getX(), e.getY());
+				gestionMouseMoved();
 			}
 		});
 		addMouseListener(new MouseAdapter() {
@@ -276,23 +279,71 @@ public class Circuit extends InterfaceCircuit {
 		if (clicks == 1) {
 			fils.add(new Fil(selection.getX()-2, selection.getY()-2, 4,4,0,0));
 			selectionPrecedente = new Point(selection);
+			filCourant = fils.get(fils.size()-1);
 		} 
 		if (clicks == 2) {
 			System.out.println("Clicks:" + 2);
 			int dx = (int)(selection.getX()-selectionPrecedente.getX());
-			System.out.println("Longueur du fil:" + dx);
-			if (dx>0) {
-				fils.get(fils.size()-1).setWidth(dx+4);
-			} else if (dx<0) {
-				fils.get(fils.size()-1).setX(fils.get(fils.size()-1).getX() + dx);
-				fils.get(fils.size()-1).setWidth(Math.abs(dx)+4);
+			int dy = (int)(selection.getY()-selectionPrecedente.getY());
+
+			System.out.println("Longueur du fil dx:" + dx);
+			System.out.println("Longueur du fil dy:" + dx);
+			fils.set(fils.size()-1, new Fil(filCourant));
+			if (Math.abs(dx) > Math.abs(dy)) {
+				if (dx>0) {
+					fils.get(fils.size()-1).setWidth(dx+4);
+				} else if (dx<0) {
+					fils.get(fils.size()-1).setX(fils.get(fils.size()-1).getX() + dx);
+					fils.get(fils.size()-1).setWidth(Math.abs(dx)+4);
+				} else {
+					fils.remove(fils.size()-1);
+				}
+				clicks =0;
 			} else {
-				fils.remove(fils.size()-1);
+				if (dy>0) {
+					fils.get(fils.size()-1).setHeight(dy+4);
+				} else if (dy<0) {
+					fils.get(fils.size()-1).setY(fils.get(fils.size()-1).getY() + dy);
+					fils.get(fils.size()-1).setHeight(Math.abs(dy)+4);
+				} else {
+					fils.remove(fils.size()-1);
+				}
+				clicks =0;		
 			}
-			clicks =0;
 		}
+		premiereFoisMouseMoved = true;
 		repaint();
 	}
 	
+	private void gestionMouseMoved() {
+		if (clicks == 1) {
+			if (premiereFoisMouseMoved) {
+				filCourant = fils.get(fils.size()-1);
+				premiereFoisMouseMoved = false;
+			}
+			System.out.println("Clicks:" + 1);
+			int dx = (int)(selection.getX()-selectionPrecedente.getX());
+			int dy = (int)(selection.getY()-selectionPrecedente.getY());
+			fils.set(fils.size()-1, new Fil(filCourant));
+			System.out.println("Longueur du fil dx (mouse moved):" + dx);
+			System.out.println("Longueur du fil dy (mouse moved):" + dx);
+			if (Math.abs(dx) > Math.abs(dy)) {
+				if (dx>0) {
+					fils.get(fils.size()-1).setWidth(dx+4);
+				} else if (dx<0) {
+					fils.get(fils.size()-1).setX(fils.get(fils.size()-1).getX() + dx);
+					fils.get(fils.size()-1).setWidth(Math.abs(dx)+4);
+				}
+			}
+			else {
+				if (dy>0) {
+					fils.get(fils.size()-1).setHeight(dy+4);
+				} else if (dy<0) {
+					fils.get(fils.size()-1).setY(fils.get(fils.size()-1).getY() + dy);
+					fils.get(fils.size()-1).setHeight(Math.abs(dy)+4);
+				}
+			}
+		}
+	}
 
 }

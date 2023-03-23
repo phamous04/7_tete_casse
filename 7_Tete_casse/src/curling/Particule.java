@@ -1,42 +1,52 @@
 package curling;
 
-import java.awt.Graphics2D;
-import java.awt.Shape;
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.geom.Ellipse2D;
 
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
+import moteurPhysique.RK4;
+import moteurPhysique.SVector3d;
 
-import java.awt.geom.AffineTransform;
-import java.awt.geom.Ellipse2D;
-
-import GestionDesFichiers.GestionnaireDesDonnes;
-
-public class Particule implements Dessinable, Selectionnable {
+public class Particule extends RK4 implements Dessinable, Selectionnable {
 
     private Ellipse2D.Double particule;
 
-
     private double x;
     private double y;
-    private double largeur;
-    private double hauteur;
+    private double diametre;
+    private double vitesseInit;
 
     private boolean particuleSelectionne;
 
-    public Particule(double x, double y, double largeur, double hauteur) {
-        this.x = x;
-        this.y = y;
-        this.largeur = largeur;
-        this.hauteur = hauteur;
+    /**
+     * Crée une particule avec les paramètres donnés.
+     * 
+     * @param position      Position du boulet de canon
+     * @param vitesse       Vitesse du boulet de canon
+     * @param acceleration  Accélération du boulet de canon
+     * @param sommeDesForce Somme des forces appliquées du boulet de canon
+     * @param masse         Masse du boulet de canon
+     * @param dt            Différence de temps entre les incrémentations de la
+     *                      simulation
+     */
+    public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
+            double diametre, double vitesseInit, float masse, double dt) {
+
+        super(position, vitesse, acceleration, sommeDesForce, masse, dt);
+        this.x = position.getX();
+        this.diametre = diametre;
+        this.vitesseInit = vitesseInit;
+
 
         creerLaGeometrie();
-    }
+    }// fin constructeur
 
     private void creerLaGeometrie() {
 
-        particule = new Ellipse2D.Double(x, y, largeur, hauteur);
+        particule = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
 
     }
 
@@ -60,7 +70,8 @@ public class Particule implements Dessinable, Selectionnable {
      * @param deltaT intervalle de temps (pas)
      */
     public void avancerUnPas(double deltaT) {
-        this.x += deltaT;
+        this.step();
+        this.x = position.getX();
         creerLaGeometrie();
 
     }// fin méthode

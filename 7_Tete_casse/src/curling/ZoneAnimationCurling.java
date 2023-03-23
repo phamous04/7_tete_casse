@@ -1,18 +1,5 @@
 package curling;
 
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-
-import GestionDesFichiers.GestionnaireDesDonnes;
-import char_assaut.ZoneAnimationTank;
-import interfaces.Selectionnable;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionAdapter;
-import java.awt.geom.AffineTransform;
-
-import menus.InterfaceGenerale;
-
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -20,12 +7,20 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
-import java.awt.Shape;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import GestionDesFichiers.GestionnaireDesDonnes;
+import menus.InterfaceGenerale;
+import moteurPhysique.SVector3d;
 
 /**
  * 
@@ -42,8 +37,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private boolean enCoursDAnimation = false;
     /** L'intervalle de temps */
     private double deltaT = 1;
-    /** Indique si c'est la première fois que l'animation est exécutée. */
-    private boolean premiereFois = true;
     /** Largeur du composant en mètres */
     private double largeurDuComposantEnMetres = 200;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
@@ -55,33 +48,47 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private Graphics2D g2d;
 
+    // Instances des éléments visuels
     private Particule particule;
-    private Shape particuleTranfo;
-
+    private PlaqueEtChamps plaqueHaut;
+    private PlaqueEtChamps plaqueBas;
+    private ZoneChampElectrique zoneChampElectrique;
     private FlecheVectorielle flecheVit;
 
+    // Instances des classes à fonctions divers
     private DonnesCurling donnesCurling;
 
-    private final double X_PARTICULE_INITIALE = 500;
-    private final double Y_PARTICULE_INITIALE = 300;
-
+    // Instances des variables pour la particule
     private double xParticule;
     private double yParticule;
-    private double largeurParticule = 50;
-    private double hauteurParticule = 50;
-
     private double xParticuleMilieu;
     private double yParticuleMilieu;
+    private final double X_PARTICULE_INITIALE = 150;
+    private final double Y_PARTICULE_INITIALE = 250;
 
+    private float masse = 100;
+    private double diametre = 30;
+    private double vitesseInit;
+    private SVector3d posParticule;
+    private SVector3d vitParticule = new SVector3d(0, 0, 0);
+    private SVector3d acceleration = new SVector3d(0, 0, 0);
+    private SVector3d sommeDesForces = new SVector3d(0, 0, 0);
+
+    // Instances des variables pour la fleche
     private double distanceFleche;
-
     private double x1Fleche;
     private double x2Fleche;
     private double y1Fleche;
     private double y2Fleche;
-
     private double x3Fleche;
     private double y3Fleche;
+
+    // Instances des variables pour la plaque
+    private double xPlaqueHorizontale = 300;
+    private double yPlaqueHaut = 150;
+    private double yPlaqueBas = 350;
+    private double largeurPlaque = 500;
+    private double hauteurPlaque = 20;
 
     private boolean particuleSelectionnee = false;
     private boolean particuleLancee = false;
@@ -93,13 +100,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
 
-        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
-
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent e) {
                 if (particuleSelectionnee && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
-                    // Les mettres en varaibles
                     x2Fleche = xParticuleMilieu;
                     y2Fleche = yParticuleMilieu;
                     x1Fleche = e.getX();
@@ -123,9 +127,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
 
                     if (distanceFleche >= 100) {
-                        flecheVit.setLongueurFleche(100);
+                        distanceFleche = 100;
 
                     }
+
+                    vitesseInit = distanceFleche * 0.1;
+                    vitParticule = new SVector3d(vitesseInit, 0, 0);
+                    particule.setVitesse(vitParticule);
 
                     particuleLancee = true;
                     repaint();
@@ -185,9 +193,20 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblInfoEtudiant);
 
         xParticuleMilieu = xParticule;
-        yParticuleMilieu = yParticule + (hauteurParticule / 2);
+        yParticuleMilieu = yParticule + (diametre / 2);
 
-        particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
+        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+        posParticule = new SVector3d(xParticule, yParticule, 0);
+
+        vitParticule = new SVector3d(20, 0, 0);
+        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre, vitesseInit,
+                masse, deltaT);
+
+        plaqueHaut = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueHaut, largeurPlaque, hauteurPlaque);
+        plaqueBas = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueBas, largeurPlaque, hauteurPlaque);
+
+        zoneChampElectrique = new ZoneChampElectrique(xPlaqueHorizontale, yPlaqueHaut + hauteurPlaque,
+                largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque));
 
     }
 
@@ -200,13 +219,18 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     @Override
     public void paintComponent(Graphics g) {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
+        chargerLesDonnees();
 
         super.paintComponent(g);
         g2d = (Graphics2D) g;
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        chargerLesDonnees();
+        
+        plaqueHaut.dessiner(g2d);
+        plaqueBas.dessiner(g2d);
+        
+        zoneChampElectrique.dessiner(g2d);
 
         particule.dessiner(g2d);
 
@@ -251,7 +275,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             Thread proc = new Thread(this);
             proc.start();
             enCoursDAnimation = true;
-            // bouletCanonNormal.f(deltaT, posTank, vitesse, acceleration);
+            particule.f(deltaT, posParticule, vitParticule, acceleration);
 
         } // fin if
     }// fin methode
@@ -271,26 +295,27 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }// fin méthode
 
     // /**
-    //  * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et le
-    //  * boulet
-    //  * 
-    //  */
+    // * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et
+    // le
+    // * boulet
+    // *
+    // */
     // // Jason Yin
     // private void changerAngleTirBas() {
-    //     angleTir -= 5;
-    //     if (angleTir > 20) {
-    //         vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-    //                 ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-    //         bouletCanonNormal.setVitesse(vitesse);
-    //         canon.setAngle(angleTir);
-    //     } // fin if
-    //     else {
-    //         angleTir = 20;
-    //         vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-    //                 ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-    //         bouletCanonNormal.setVitesse(vitesse);
-    //         canon.setAngle(angleTir);
-    //     } // fin else
+    // angleTir -= 5;
+    // if (angleTir > 20) {
+    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    // bouletCanonNormal.setVitesse(vitesse);
+    // canon.setAngle(angleTir);
+    // } // fin if
+    // else {
+    // angleTir = 20;
+    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    // bouletCanonNormal.setVitesse(vitesse);
+    // canon.setAngle(angleTir);
+    // } // fin else
     // }// fin méthode
 
     /**
@@ -396,7 +421,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 xParticule = X_PARTICULE_INITIALE;
                 yParticule = Y_PARTICULE_INITIALE;
 
-                particule = new Particule(xParticule, yParticule, largeurParticule, hauteurParticule);
+                particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre,
+                        vitesseInit,
+                        masse, deltaT);
 
                 donnesCurling.setXParticule(xParticule);
                 donnesCurling.setYParticule(yParticule);
