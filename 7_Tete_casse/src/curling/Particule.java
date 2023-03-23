@@ -21,6 +21,8 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
 
     private boolean particuleSelectionne;
 
+    private Color couleur;
+
     /**
      * Crée une particule avec les paramètres donnés.
      * 
@@ -45,7 +47,6 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
     }// fin constructeur
 
     private void creerLaGeometrie() {
-
         particule = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
 
     }
@@ -54,12 +55,12 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
         Graphics2D g2dCopie = (Graphics2D) g2d.create();
 
         if (particuleSelectionne) {
-            g2d.setStroke(new BasicStroke(4));
-            g2d.setColor(Color.black);
-            g2d.draw(particule);
+            g2dCopie.setStroke(new BasicStroke(4));
+            g2dCopie.setColor(Color.black);
+            g2dCopie.draw(particule);
         }
 
-        g2dCopie.setColor(Color.blue);
+        g2dCopie.setColor(Color.BLUE);
         g2dCopie.fill(particule);
     }
 
@@ -85,6 +86,24 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
             return false;
 
         }
+    }
+
+    
+
+    public Color getCouleur() {
+        return couleur; 
+    }
+
+    public void setCouleur(Color couleur) {
+        this.couleur = couleur;
+    }
+
+    public Ellipse2D.Double getParticule() {
+        return particule;
+    }
+
+    public void setParticule(Ellipse2D.Double particule) {
+        this.particule = particule;
     }
 
     public boolean getParticuleSelectionne() {

@@ -14,6 +14,9 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.Rectangle2D;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -21,6 +24,11 @@ import javax.swing.JOptionPane;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
+import javax.swing.JButton;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ChangeEvent;
 
 /**
  * 
@@ -28,8 +36,11 @@ import moteurPhysique.SVector3d;
  * 
  */
 public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
+    // Composants JSwing
     /** Étiquette d'indice */
     private JLabel lblInfoEtudiant;
+    private JSpinner spinnerChampM;
+    private JSpinner spinnerChampE;
 
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 10;
@@ -74,6 +85,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private SVector3d acceleration = new SVector3d(0, 0, 0);
     private SVector3d sommeDesForces = new SVector3d(0, 0, 0);
 
+    private double ionsProtons = 1.6E-19;
+    private double ionsElectrons = -1.6E-19;
+    private Ellipse2D.Double particuleForme;
+
     // Instances des variables pour la fleche
     private double distanceFleche;
     private double x1Fleche;
@@ -92,6 +107,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private boolean particuleSelectionnee = false;
     private boolean particuleLancee = false;
+
+    //Instances des variables pour la zone de champ électrique et magnétique
+    private Rectangle2D.Double zoneChampElectriqueForme;
+
+    // Instances des variables pour claculer la vitesse de la particule après le
+    // sélecteur de vitesse
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
@@ -182,6 +203,30 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         exProf();
         prochImg();
 
+        composantsJSwing();
+
+        xParticuleMilieu = xParticule;
+        yParticuleMilieu = yParticule + (diametre / 2);
+
+        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
+        posParticule = new SVector3d(xParticule, yParticule, 0);
+
+        vitParticule = new SVector3d(0, 0, 0);
+        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre, vitesseInit,
+                masse, deltaT);
+
+        plaqueHaut = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueHaut, largeurPlaque, hauteurPlaque);
+        plaqueBas = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueBas, largeurPlaque, hauteurPlaque);
+
+        zoneChampElectrique = new ZoneChampElectrique(xPlaqueHorizontale, yPlaqueHaut + hauteurPlaque,
+                largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque));
+
+        particuleForme = particule.getParticule();
+        zoneChampElectriqueForme = zoneChampElectrique.getZoneChampElectrique();
+
+    }
+
+    private void composantsJSwing() {
         setBackground(Color.white);
         setPreferredSize(new Dimension(1300, 700));
 
@@ -192,21 +237,25 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblInfoEtudiant.setBounds(117, 137, 38, 45);
         add(lblInfoEtudiant);
 
-        xParticuleMilieu = xParticule;
-        yParticuleMilieu = yParticule + (diametre / 2);
+        spinnerChampM = new JSpinner();
+        spinnerChampM.addChangeListener(new ChangeListener() {
+            public void stateChanged(ChangeEvent e) {
 
-        flecheVit = new FlecheVectorielle(0, 0, 0, 0);
-        posParticule = new SVector3d(xParticule, yParticule, 0);
+            }
+        });
+        spinnerChampM.setModel(new SpinnerNumberModel(0.002, null, null, 0.001));
+        spinnerChampM.setBounds(404, 589, 190, 36);
+        add(spinnerChampM);
 
-        vitParticule = new SVector3d(20, 0, 0);
-        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre, vitesseInit,
-                masse, deltaT);
+        spinnerChampE = new JSpinner();
+        spinnerChampE.addChangeListener(new ChangeListener() {
+            public void stateChanged(ChangeEvent e) {
 
-        plaqueHaut = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueHaut, largeurPlaque, hauteurPlaque);
-        plaqueBas = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueBas, largeurPlaque, hauteurPlaque);
-
-        zoneChampElectrique = new ZoneChampElectrique(xPlaqueHorizontale, yPlaqueHaut + hauteurPlaque,
-                largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque));
+            }
+        });
+        spinnerChampE.setModel(new SpinnerNumberModel(500, null, null, 1));
+        spinnerChampE.setBounds(731, 589, 190, 36);
+        add(spinnerChampE);
 
     }
 
@@ -226,26 +275,62 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        
         plaqueHaut.dessiner(g2d);
         plaqueBas.dessiner(g2d);
-        
+
         zoneChampElectrique.dessiner(g2d);
 
-        particule.dessiner(g2d);
+        particule.dessiner(g2d);        
 
         if (distanceFleche >= 100) {
 
             flecheVit.setLongueurFleche(100);
             flecheVit.dessiner(g2d);
-            repaint();
+        
 
         } else {
 
             dessinerFlechVec();
 
-            repaint();
+        
         }
+
+        if (enCoursDAnimation|| particuleSelectionnee) {
+            spinnerChampE.setEnabled(false);
+            spinnerChampM.setEnabled(false);
+
+        } else {
+            spinnerChampE.setEnabled(true);
+            spinnerChampM.setEnabled(true);
+        }
+
+        particuleForme = particule.getParticule();
+        zoneChampElectriqueForme = zoneChampElectrique.getZoneChampElectrique();
+
+        Area aireParticule = new Area(particuleForme);
+        Area aireZone = new Area(zoneChampElectriqueForme);
+        Area total = new Area(aireParticule);
+        total.subtract(aireZone);
+
+        Area zoneParticule = new Area(aireParticule);
+        zoneParticule.intersect(aireZone);
+
+        if (!zoneParticule.isEmpty()) {
+            g2d.setColor(Color.yellow);
+            particule.setParticule(particuleForme);
+            particule.dessiner(g2d);
+            g2d.fill(particuleForme);
+
+        }
+        if (total.isEmpty()) {
+            g2d.setColor(Color.green);
+            particule.setParticule(particuleForme);
+            particule.dessiner(g2d);
+            g2d.fill(particuleForme);
+
+        }
+
+        repaint();
 
     }// fin methode
 
@@ -425,6 +510,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         vitesseInit,
                         masse, deltaT);
 
+                particule.setVitesse(new SVector3d(0, 0, 0));
                 donnesCurling.setXParticule(xParticule);
                 donnesCurling.setYParticule(yParticule);
 
@@ -503,5 +589,4 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });// fin listener
 
     }// fin méthode
-
 }
