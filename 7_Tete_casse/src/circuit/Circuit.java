@@ -31,7 +31,7 @@ import javax.swing.JButton;
  * des ampoules, des résistances et des sources, ainsi qu'une grille.
  * 
  * @author Tin Pham
- * 
+ * @author Ismaïl Boukari
  *
  */
 public class Circuit extends InterfaceCircuit {
@@ -98,6 +98,10 @@ public class Circuit extends InterfaceCircuit {
 	private ArrayList<Fil> fils = new ArrayList<Fil>();
 	private boolean premiereFoisMouseMoved = true;
 	private Fil filCourant;
+	private Fil filSourceInferieur;
+	private Fil filSourceSuperieur;
+	private Fil filAmpoule;
+	
 	
 	byte clicks = 0;
 
@@ -166,9 +170,13 @@ public class Circuit extends InterfaceCircuit {
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
-
 		res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
-
+		filSourceSuperieur = new Fil(225-2,75-2,4,129,0,10);
+		filSourceInferieur = new Fil(225-2,250-2,4,129,0,0);
+		filAmpoule = new Fil(1050-2,75-2,4,304,0,0);
+		fils.add(filSourceInferieur);
+		fils.add(filSourceSuperieur);
+		fils.add(filAmpoule);
 		lesResistors = new ArrayList<Resistance>();
 		addRes();
 	} // Fin méthode
@@ -193,11 +201,11 @@ public class Circuit extends InterfaceCircuit {
 		g2d.draw(mat.createTransformedShape(gridY));
 		g2d.setColor(Color.red);
 		g2d.fill(mat.createTransformedShape(pointDeSelection));
-		Fil fil = new Fil((7*cellSpacing)-(2), (7*cellSpacing)-(2), (3*cellSpacing)+(4), 4,0,0);
+		// Fil fil = new Fil((7*cellSpacing)-(2), (7*cellSpacing)-(2), (3*cellSpacing)+(4), 4,0,0);
+		// fil.dessiner(g2d);
 		for (int i =0;i<fils.size();i++) {
 			fils.get(i).dessiner(g2d);
 		}
-		fil.dessiner(g2d);
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
 		res.dessiner(g2d);
@@ -287,30 +295,45 @@ public class Circuit extends InterfaceCircuit {
 			int dy = (int)(selection.getY()-selectionPrecedente.getY());
 
 			System.out.println("Longueur du fil dx:" + dx);
-			System.out.println("Longueur du fil dy:" + dx);
+			System.out.println("Longueur du fil dy:" + dy);
+			System.out.println("Origine: " + selectionPrecedente.toString());
+			System.out.println("Destination: " + selection.toString());
+			
 			fils.set(fils.size()-1, new Fil(filCourant));
 			if (Math.abs(dx) > Math.abs(dy)) {
 				if (dx>0) {
-					fils.get(fils.size()-1).setWidth(dx+4);
+					getLastCreatedWire().setWidth(dx+4);
+					getLastCreatedWire().setOrigine(selection);
+					getLastCreatedWire().setDestination(selectionPrecedente);
 				} else if (dx<0) {
-					fils.get(fils.size()-1).setX(fils.get(fils.size()-1).getX() + dx);
-					fils.get(fils.size()-1).setWidth(Math.abs(dx)+4);
+					getLastCreatedWire().setX(fils.get(fils.size()-1).getX() + dx);
+					getLastCreatedWire().setWidth(Math.abs(dx)+4);
+					getLastCreatedWire().setOrigine(selectionPrecedente);
+					getLastCreatedWire().setDestination(selection);
+					
 				} else {
 					fils.remove(fils.size()-1);
 				}
 				clicks =0;
 			} else {
 				if (dy>0) {
-					fils.get(fils.size()-1).setHeight(dy+4);
+					getLastCreatedWire().setHeight(dy+4);
+					getLastCreatedWire().setOrigine(selection);
+					getLastCreatedWire().setDestination(selectionPrecedente);
 				} else if (dy<0) {
-					fils.get(fils.size()-1).setY(fils.get(fils.size()-1).getY() + dy);
-					fils.get(fils.size()-1).setHeight(Math.abs(dy)+4);
+					getLastCreatedWire().setY(fils.get(fils.size()-1).getY() + dy);
+					getLastCreatedWire().setHeight(Math.abs(dy)+4);
+					getLastCreatedWire().setOrigine(selectionPrecedente);
+					getLastCreatedWire().setDestination(selection);
 				} else {
 					fils.remove(fils.size()-1);
 				}
 				clicks =0;		
 			}
+			System.out.println("Width: " + fils.get(fils.size()-1).getWidth());
+			System.out.println("Height: " + fils.get(fils.size()-1).getHeight());
 		}
+		
 		premiereFoisMouseMoved = true;
 		repaint();
 	}
@@ -321,12 +344,9 @@ public class Circuit extends InterfaceCircuit {
 				filCourant = fils.get(fils.size()-1);
 				premiereFoisMouseMoved = false;
 			}
-			System.out.println("Clicks:" + 1);
 			int dx = (int)(selection.getX()-selectionPrecedente.getX());
 			int dy = (int)(selection.getY()-selectionPrecedente.getY());
 			fils.set(fils.size()-1, new Fil(filCourant));
-			System.out.println("Longueur du fil dx (mouse moved):" + dx);
-			System.out.println("Longueur du fil dy (mouse moved):" + dx);
 			if (Math.abs(dx) > Math.abs(dy)) {
 				if (dx>0) {
 					fils.get(fils.size()-1).setWidth(dx+4);
@@ -345,5 +365,10 @@ public class Circuit extends InterfaceCircuit {
 			}
 		}
 	}
+	
+	private Fil getLastCreatedWire() {
+		return fils.get(fils.size()-1);
+	}
+	
 
 }
