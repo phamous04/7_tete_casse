@@ -6,30 +6,9 @@ import java.io.Serializable;
 import interfaces.Dessinable;
 
 public class TankEnnemi extends Tank implements Dessinable, Serializable {
-	/** Nombre de points de vie du char d'assaut */
-	private int pointDeVie;
-	/** Niveau de carburant que contient le char d'assaut */
-	private int carburant;
-	/** Nombre de points de bouclier du char d'assaut */
-	private int bouclier;
-	/** Nombre de projectiles que le char d'assaut possède */
-	private int nbProjectile;
-	/** Position en x du char d'assaut */
-	private double x;
-	/** Position en y du char d'assaut */
-	private double y;
-	/** Largeur du char d'assaut */
-	private double largeur;
-	/** Longueur du char d'assaut */
-	private double hauteur;
-	/** Initiation du char d'assaut */
-	private Rectangle2D.Double tank = null;
-	/** Facteur de mise à l'échelle utilisé lors du dessin du char d'assaut. */
-	private double pixelsParMetre = 1;
-	/** L'angle de rotation lié au déplacement du char d'assaut */
-	private double theta = 0;
 
-	public TankEnnemi(double x, double y, double largeur, double hauteur, int pointDeVie, int carburant, int bouclier, int nbProjectile, double pixelsParMetre) {
+	public TankEnnemi(double x, double y, double largeur, double hauteur, int pointDeVie, int carburant, int bouclier,
+			int nbProjectile, double pixelsParMetre) {
 		super(x, y, largeur, hauteur, pointDeVie, carburant, bouclier, nbProjectile, pixelsParMetre);
 		creerLaGeometrie();
 	}
@@ -76,6 +55,7 @@ public class TankEnnemi extends Tank implements Dessinable, Serializable {
 
 	public void setX(double x) {
 		this.x = x;
+		creerLaGeometrie();
 	}
 
 	public double getY() {
@@ -84,6 +64,7 @@ public class TankEnnemi extends Tank implements Dessinable, Serializable {
 
 	public void setY(double y) {
 		this.y = y;
+		creerLaGeometrie();
 	}
 
 	public double getLargeur() {
@@ -92,6 +73,7 @@ public class TankEnnemi extends Tank implements Dessinable, Serializable {
 
 	public void setLargeur(double largeur) {
 		this.largeur = largeur;
+		creerLaGeometrie();
 	}
 
 	public double getHauteur() {
@@ -100,6 +82,7 @@ public class TankEnnemi extends Tank implements Dessinable, Serializable {
 
 	public void setHauteur(double hauteur) {
 		this.hauteur = hauteur;
+		creerLaGeometrie();
 	}
 
 	public Rectangle2D.Double getTank() {
@@ -125,5 +108,5 @@ public class TankEnnemi extends Tank implements Dessinable, Serializable {
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}
-	
+
 }

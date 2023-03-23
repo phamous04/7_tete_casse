@@ -16,27 +16,27 @@ import interfaces.Dessinable;
 public class Tank implements Dessinable,Serializable {
 	
 	/** Nombre de points de vie du char d'assaut */
-	private int pointDeVie;
+	protected int pointDeVie;
 	/** Niveau de carburant que contient le char d'assaut */
-	private int carburant;
+	protected int carburant;
 	/** Nombre de points de bouclier du char d'assaut */
-	private int bouclier;
+	protected int bouclier;
 	/** Nombre de projectiles que le char d'assaut possède */
-	private int nbProjectile;
+	protected int nbProjectile;
 	/** Position en x du char d'assaut */
-	private double x;
+	protected double x;
 	/** Position en y du char d'assaut */
-	private double y;
+	protected double y;
 	/** Largeur du char d'assaut */
-	private double largeur;
+	protected double largeur;
 	/** Longueur du char d'assaut */
-	private double hauteur;
+	protected double hauteur;
 	/** Initiation du char d'assaut */
-	private Rectangle2D.Double tank = null;
+	protected Rectangle2D.Double tank = null;
 	/** Facteur de mise à l'échelle utilisé lors du dessin du char d'assaut. */
-	private double pixelsParMetre = 1;
+	protected double pixelsParMetre = 1;
 	/** L'angle de rotation lié au déplacement du char d'assaut */
-	private double theta = 0;
+	protected double theta = 0;
 
 	/**
 	 * Constructeur
