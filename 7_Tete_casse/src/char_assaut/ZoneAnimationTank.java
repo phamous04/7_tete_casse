@@ -804,9 +804,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		char_ennemi.setX(xTankEnnemi);
 		char_ennemi.setY(yTankEnnemi);
 		posTankEnnemi = new SVector3d(char_ennemi.getX(), char_ennemi.getY(), 0);
-		canonEnnemi.setAngle(-thetaEnnemi - angleTirEnnemi * (Math.PI / 180));
-		canonEnnemi.setX(xTankEnnemi);
-		canonEnnemi.setY(yTankEnnemi);
+		//canonEnnemi.setAngle(-thetaEnnemi - angleTirEnnemi * (Math.PI / 180));
+		//	canonEnnemi.setX(xTankEnnemi);
+		//	canonEnnemi.setY(yTankEnnemi);
 	}// fin méthode
 
 	/**
