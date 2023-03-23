@@ -2,6 +2,7 @@ package circuit;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Point;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
@@ -29,7 +30,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	private double x, width;
 	/** Les coordonnées x et y de l'extrémité d'arrivée du fil */
 	private double y, height;
-
+	
+	private Point origine;
+	private Point destination;
 	/**
 	 * Crée un nouveau fil avec le courant et le potentiel donnés. Les coordonnées
 	 * des extrémités ne sont pas spécifiées.
@@ -69,7 +72,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.height = fil.getHeight();
 		this.courant = fil.getCourant();
 		this.potentiel = fil.getPotentiel();
-
+		this.origine = fil.getOrigine();
+		this.destination = fil.getDestination();
 		creerLaGeometrie();
 	}
 	
@@ -173,6 +177,22 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	public void setHeight(double height) {
 		this.height = height;
 		creerLaGeometrie();
+	}
+
+	public Point getOrigine() {
+		return origine;
+	}
+
+	public void setOrigine(Point origine) {
+		this.origine = origine;
+	}
+
+	public Point getDestination() {
+		return destination;
+	}
+
+	public void setDestination(Point destination) {
+		this.destination = destination;
 	}
 
 }
