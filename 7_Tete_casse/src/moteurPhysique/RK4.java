@@ -8,49 +8,45 @@ package moteurPhysique;
  * @author Ismaïl Boukari
  *
  */
-public class RK4 extends ObjectProperties {
+public abstract class RK4 {
 
 	/**
 	 * Pente (accélération) évaluée au début de l'interval.
 	 */
-	protected SVector3d k1;
+	private static SVector3d k1;
 	/**
 	 * Pente (accélération) évaluée à la moitié de l'interval (utilise k1).
 	 */
-	protected SVector3d k2;
+	private static SVector3d k2;
 	/**
 	 * Pente (accélération) évaluée à la moitié de l'interval (utilise k2).
 	 */
-	protected SVector3d k3;
+	private static SVector3d k3;
 	/**
 	 * Pente (accélération) évaluée à la fin de l'interval (utilise k3).
 	 */
-	protected SVector3d k4;
-	/**
-	 * Pas de de temps ( pas de simulation )
-	 */
-	protected double dt;
+	private static SVector3d k4;
 
-	/**
-	 * 
-	 * Constructeur de la classe RK4.
-	 * 
-	 * @param position       La position de l'objet.
-	 * @param vitesse        La vitesse de l'objet.
-	 * @param acceleration   L'accélération de l'objet.
-	 * @param sommeDesForces La somme des forces appliquées à l'objet.
-	 * @param masse          La masse de l'objet.
-	 * @param dt             Le pas de temps utilisé pour l'intégration.
-	 */
-	public RK4(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces, float masse,
-			double dt) {
-		this.position = position;
-		this.vitesse = vitesse;
-		this.acceleration = acceleration;
-		this.sommeDesForces = sommeDesForces;
-		this.masse = masse;
-		this.dt = dt;
-	}// fin constructeur
+//	/**
+//	 * 
+//	 * Constructeur de la classe RK4.
+//	 * 
+//	 * @param position       La position de l'objet.
+//	 * @param vitesse        La vitesse de l'objet.
+//	 * @param acceleration   L'accélération de l'objet.
+//	 * @param sommeDesForces La somme des forces appliquées à l'objet.
+//	 * @param masse          La masse de l'objet.
+//	 * @param dt             Le pas de temps utilisé pour l'intégration.
+//	 */
+//	public RK4(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces, float masse,
+//			double dt) {
+//		this.position = position;
+//		this.vitesse = vitesse;
+//		this.acceleration = acceleration;
+//		this.sommeDesForces = sommeDesForces;
+//		this.masse = masse;
+//		this.dt = dt;
+//	}// fin constructeur
 
 	/**
 	 * 
@@ -61,7 +57,7 @@ public class RK4 extends ObjectProperties {
 	 * @param masse          La masse de l'objet.
 	 * @return La nouvelle accélération de l'objet.
 	 */
-	public SVector3d calculAccel(SVector3d sommeDesForces, float masse) {
+	public static SVector3d calculAccel(SVector3d sommeDesForces, double masse) {
 		SVector3d nouvelleAccel = null;
 		try {
 			nouvelleAccel = MoteurPhysiqueMecanique.calculAcceleration(sommeDesForces, masse);
@@ -82,7 +78,7 @@ public class RK4 extends ObjectProperties {
 	 * @param acceleration L'accélération actuelle de l'objet.
 	 * @return La nouvelle vitesse de l'objet.
 	 */
-	public SVector3d calculVitesse(double dt, SVector3d vitesse, SVector3d acceleration) {
+	public static SVector3d calculVitesse(double dt, SVector3d vitesse, SVector3d acceleration) {
 		SVector3d nouvelleVitesse = null;
 		try {
 			nouvelleVitesse = MoteurPhysiqueMecanique.calculVitesse(dt, vitesse, acceleration);
@@ -103,7 +99,7 @@ public class RK4 extends ObjectProperties {
 	 * @param vitesse  la vitesse actuelle de l'objet.
 	 * @return la nouvelle position de l'objet.
 	 */
-	public SVector3d calculPos(double dt, SVector3d position, SVector3d vitesse) {
+	public static SVector3d calculPos(double dt, SVector3d position, SVector3d vitesse) {
 		SVector3d nouvellePos = null;
 		try {
 
@@ -130,9 +126,9 @@ public class RK4 extends ObjectProperties {
 	 * @param acceleration L'accélération actuelle de l'objet.
 	 * @return La nouvelle accélération calculée a partir de la somme des forces.
 	 */
-	public SVector3d f(double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration) {
-		SVector3d nouvelAccel = calculAccel(this.sommeDesForces, this.masse);
-		this.acceleration = nouvelAccel;
+	public static SVector3d f(Objet objet, double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration) {
+		SVector3d nouvelAccel = calculAccel(objet.getSommeDesForce(), objet.getMasse());
+		objet.setAcceleration(nouvelAccel);
 		return nouvelAccel;
 	}// fin methode
 
@@ -140,23 +136,22 @@ public class RK4 extends ObjectProperties {
 	 * Méthode faisant une itération de l'algorithme RK4. Elle évalue les pentes
 	 * k1,k2,k3,k4 et calcule la vitesse et la position à partir de ces dernières.
 	 */
-	public void step() {
-
+	public static void step(Objet objet, double dt) {
 		SVector3d vitesse_temp, pos_temp;
-		this.k1 = f(0, this.position, this.vitesse, this.acceleration);
-		vitesse_temp = this.vitesse.add(k1.multiply(dt / 2));
-		pos_temp = this.position.add(vitesse_temp.multiply(dt / 2));
-		this.k2 = f(dt / 2, pos_temp, vitesse_temp, this.acceleration);
-		vitesse_temp = this.vitesse.add(k2.multiply(dt / 2));
-		pos_temp = this.position.add(vitesse_temp.multiply(dt / 2));
-		this.k3 = f(dt / 2, pos_temp, vitesse_temp, this.acceleration);
-		vitesse_temp = this.vitesse.add(k3.multiply(dt));
-		pos_temp = this.position.add(vitesse_temp.multiply(dt));
-		this.k4 = f(dt, pos_temp, vitesse_temp, this.acceleration);
+		k1 = f(objet, 0, objet.getPosition(), objet.getVitesse(), objet.getAcceleration());
+		vitesse_temp = objet.getVitesse().add(k1.multiply(dt / 2));
+		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt / 2));
+		k2 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration());
+		vitesse_temp = objet.getVitesse().add(k2.multiply(dt / 2));
+		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt / 2));
+		k3 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration());
+		vitesse_temp = objet.getVitesse().add(k3.multiply(dt));
+		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt));
+		k4 = f(objet, dt, pos_temp, vitesse_temp, objet.getAcceleration());
 
-		this.vitesse = this.vitesse
-				.add(k1.add(k2.multiply(2)).add(k3.multiply(2)).add(k4.multiply(4)).multiply(1.0 / 6).multiply(dt));
-		this.position = this.position.add(vitesse.multiply(dt));
+		objet.setVitesse(objet.getVitesse()
+				.add(k1.add(k2.multiply(2)).add(k3.multiply(2)).add(k4.multiply(4)).multiply(1.0 / 6).multiply(dt)));
+		objet.setPosition(objet.getPosition().add(objet.getVitesse().multiply(dt)));
 	}// fin methode
 
 }// fin classe

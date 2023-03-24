@@ -19,7 +19,6 @@ public class TestMoteurPhysiqueElecMag {
 		
 		ParticuleTest part= new ParticuleTest(pos,vit,acc,new SVector3d(0,0,0),masse,deltaT,charge);
 		
-part.f(deltaT,pos, vit, acc);
 		
 		System.out.println("\nSituation initiale");
 		System.out.println("   somme des forces= \t" + 0);
@@ -32,7 +31,7 @@ part.f(deltaT,pos, vit, acc);
 			
 			System.out.println("\nTour= " + j + " au temps " + tempsTotal + " ms");
 			
-			part.step();
+			RK4.step(part, deltaT);
 			
 			System.out.println("   somme des forces= \t" + 0);
 			System.out.println("   acceleration= \t" + part.getAcceleration());

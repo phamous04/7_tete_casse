@@ -7,10 +7,11 @@ import java.awt.geom.Ellipse2D;
 
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
+import moteurPhysique.Objet;
 import moteurPhysique.RK4;
 import moteurPhysique.SVector3d;
 
-public class Particule extends RK4 implements Dessinable, Selectionnable {
+public class Particule extends Objet implements Dessinable, Selectionnable {
 
     private Ellipse2D.Double particule;
 
@@ -35,7 +36,7 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
     public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
             double diametre, double vitesseInit, float masse, double dt) {
 
-        super(position, vitesse, acceleration, sommeDesForce, masse, dt);
+        super(position, vitesse, acceleration, sommeDesForce, masse);
         this.x = position.getX();
         this.diametre = diametre;
         this.vitesseInit = vitesseInit;

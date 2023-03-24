@@ -630,7 +630,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			Thread proc = new Thread(this);
 			proc.start();
 			enCoursDAnimation = true;
-			bouletCanonNormal.f(deltaT, posTank, vitesse, acceleration);
 		} // fin if
 	}// fin methode
 

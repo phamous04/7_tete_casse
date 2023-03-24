@@ -33,6 +33,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	
 	private Point origine;
 	private Point destination;
+	private Node origineNode;
+	private Node destinationNode;
 	/**
 	 * Crée un nouveau fil avec le courant et le potentiel donnés. Les coordonnées
 	 * des extrémités ne sont pas spécifiées.
@@ -193,6 +195,22 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 	public void setDestination(Point destination) {
 		this.destination = destination;
+	}
+
+	public Node getOrigineNode() {
+		return origineNode;
+	}
+
+	public void setOrigineNode(Node origineNode) {
+		this.origineNode = origineNode;
+	}
+
+	public Node getDestinationNode() {
+		return destinationNode;
+	}
+
+	public void setDestinationNode(Node destinationNode) {
+		this.destinationNode = destinationNode;
 	}
 
 }

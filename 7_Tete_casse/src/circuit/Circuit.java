@@ -171,12 +171,7 @@ public class Circuit extends InterfaceCircuit {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
 		res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
-		filSourceSuperieur = new Fil(225-2,75-2,4,129,0,10);
-		filSourceInferieur = new Fil(225-2,250-2,4,129,0,0);
-		filAmpoule = new Fil(1050-2,75-2,4,304,0,0);
-		fils.add(filSourceInferieur);
-		fils.add(filSourceSuperieur);
-		fils.add(filAmpoule);
+		initialisationDesFils();
 		lesResistors = new ArrayList<Resistance>();
 		addRes();
 	} // Fin méthode
@@ -370,5 +365,24 @@ public class Circuit extends InterfaceCircuit {
 		return fils.get(fils.size()-1);
 	}
 	
+	private void initialisationDesFils() {
+		filSourceInferieur = new Fil(225-2,250-2,4,129,0,0);
+		filSourceInferieur.setOrigine(new Point(225,250+125));
+		filSourceInferieur.setDestination(new Point(225,250));
+		filSourceInferieur.setOrigineNode(new Node(filSourceInferieur.getOrigine(),0,0));
+		filSourceInferieur.setDestinationNode(new Node(filSourceInferieur.getDestination(),0,0));
+		filSourceSuperieur = new Fil(225-2,75-2,4,129,0,10);
+		filSourceSuperieur.setOrigine(new Point(225,75+125));
+		filSourceSuperieur.setDestination(new Point(225,75));
+		filSourceSuperieur.setOrigineNode(new Node(filSourceSuperieur.getOrigine(),0,10));
+		filSourceSuperieur.setDestinationNode(new Node(filSourceSuperieur.getDestination(),0,10));
+
+		filAmpoule = new Fil(1050-2,75-2,4,304,0,0);
+		
+		fils.add(filSourceInferieur);
+		fils.add(filSourceSuperieur);
+		fils.add(filAmpoule);
+		
+	}
 
 }

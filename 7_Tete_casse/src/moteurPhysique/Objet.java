@@ -9,7 +9,7 @@ package moteurPhysique;
  * @author Ismaïl Boukari
  *
  */
-public abstract class ObjectProperties {
+public  class Objet {
 
 	/**
 	 * Vitesse de l'objet.
@@ -30,14 +30,21 @@ public abstract class ObjectProperties {
 	/**
 	 * Masse de l'objet en kilogrammes.
 	 */
-	protected float masse;
-
+	protected double masse;
+	
+	public Objet(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces, double masse) {
+		this.vitesse = vitesse;
+		this.acceleration = acceleration;
+		this.sommeDesForces = sommeDesForces;
+		this.position = position;
+		this.masse = masse;
+	}
 	/**
 
 	Renvoie la masse de l'objet en kilogrammes.
 	@return la masse de l'objet en kilogrammes
 	*/
-	public float getMasse() {
+	public double getMasse() {
 		return masse;
 	}// fin methode
 
@@ -126,7 +133,7 @@ public abstract class ObjectProperties {
 	Définit la masse de l'objet en utilisant une valeur en kilogrammes.
 	@param masse la nouvelle masse de l'objet en kilogrammes
 	*/
-	public void setMasse(float masse) {
+	public void setMasse(double masse) {
 		this.masse = masse;
 	}// fin methode
 
