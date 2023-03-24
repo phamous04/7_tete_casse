@@ -27,17 +27,35 @@ public class MoteurPhysiqueElecMag {
 	 */
 	public static SVector3d calculSelecteurDeVitesse(SVector3d champMag, SVector3d champElec, double charge) {
 		SVector3d vitesse;
-		if (charge < EPSILON) {
-			vitesse = (champMag.cross(champElec)).multiply(-1);
-		} // fin if
-		else if (charge > EPSILON) {
-			vitesse = champMag.cross(champElec);
-		} // fin else if
-		else {
-			vitesse = new SVector3d(0, 0, 0);
-		} // fin else
+		
+		vitesse = champElec.multiply(charge);
+
 		return vitesse;
 	}// fin méthode
+
+	// /**
+	//  * Calcul et retourne la vitesse d'une particule entre deux plaques chargés
+	//  * électriquement et
+	//  * un champ magnétique
+	//  * 
+	//  * @param champMag  Le champs magnétique en Z
+	//  * @param champElec Le champ magnétiqeu en Y
+	//  * @param charge    Charge de la particule
+	//  * @return La vitesse de la particule
+	//  */
+	// public static SVector3d calculSelecteurDeVitesse(SVector3d champMag, SVector3d champElec, double charge) {
+	// 	SVector3d vitesse;
+	// 	if (charge < EPSILON) {
+	// 		vitesse = (champMag.cross(champElec)).multiply(-1);
+	// 	} // fin if
+	// 	else if (charge > EPSILON) {
+	// 		vitesse = champMag.cross(champElec);
+	// 	} // fin else if
+	// 	else {
+	// 		vitesse = new SVector3d(0, 0, 0);
+	// 	} // fin else
+	// 	return vitesse;
+	// }// fin méthode
 
 	/**
 	 * Calcul et retourne la résistance équivalente de plusieurs résisteurs

@@ -109,20 +109,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private double y2;
 	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta;
-	// /** Position du char d'assaut en x */
-	// private double xTank;
-	// /** Position du char d'assaut en y */
-	// private double yTank;
-	// /** La position en x du premier coin du char d'assaut. */
-	// private double x1;
-	// /** La position en x du deuxième coin du char d'assaut. */
-	// private double x2;
-	// /** La position en y du premier coin du char d'assaut. */
-	// private double y1;
-	// /** La position en y du deuxième coin du char d'assaut. */
-	// private double y2;
-	// /** Angle de rotation lié au déplacement du char d'assaut. */
-	// private double theta;
 
 	/** Objet boulet de canon normal */
 
