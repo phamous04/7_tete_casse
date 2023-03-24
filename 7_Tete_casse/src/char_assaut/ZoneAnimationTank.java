@@ -450,8 +450,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		amelioApparition();
 
-		chargerLesDonnees();
-
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);

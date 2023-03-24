@@ -309,7 +309,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             g2d.setColor(Color.green);
             particule.setParticule(particuleForme);
 
-            particule.step();
 
             particule.dessiner(g2d);
             g2d.fill(particuleForme);

@@ -8,7 +8,6 @@ import interfaces.Dessinable;
 import moteurPhysique.MoteurPhysiqueElecMag;
 
 
-
 public class PlaqueEtChamps implements Dessinable{
 
     private MoteurPhysiqueElecMag moteurPhysiqueElecMag = new MoteurPhysiqueElecMag();
