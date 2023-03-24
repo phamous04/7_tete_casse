@@ -57,7 +57,7 @@ public abstract class RK4 {
 	 * @param masse          La masse de l'objet.
 	 * @return La nouvelle accélération de l'objet.
 	 */
-	public static SVector3d calculAccel(SVector3d sommeDesForces, double masse) {
+	private static SVector3d calculAccel(SVector3d sommeDesForces, double masse) {
 		SVector3d nouvelleAccel = null;
 		try {
 			nouvelleAccel = MoteurPhysiqueMecanique.calculAcceleration(sommeDesForces, masse);
@@ -78,7 +78,7 @@ public abstract class RK4 {
 	 * @param acceleration L'accélération actuelle de l'objet.
 	 * @return La nouvelle vitesse de l'objet.
 	 */
-	public static SVector3d calculVitesse(double dt, SVector3d vitesse, SVector3d acceleration) {
+	private static SVector3d calculVitesse(double dt, SVector3d vitesse, SVector3d acceleration) {
 		SVector3d nouvelleVitesse = null;
 		try {
 			nouvelleVitesse = MoteurPhysiqueMecanique.calculVitesse(dt, vitesse, acceleration);
@@ -99,7 +99,7 @@ public abstract class RK4 {
 	 * @param vitesse  la vitesse actuelle de l'objet.
 	 * @return la nouvelle position de l'objet.
 	 */
-	public static SVector3d calculPos(double dt, SVector3d position, SVector3d vitesse) {
+	private static SVector3d calculPos(double dt, SVector3d position, SVector3d vitesse) {
 		SVector3d nouvellePos = null;
 		try {
 
@@ -126,7 +126,7 @@ public abstract class RK4 {
 	 * @param acceleration L'accélération actuelle de l'objet.
 	 * @return La nouvelle accélération calculée a partir de la somme des forces.
 	 */
-	public static SVector3d f(Objet objet, double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration) {
+	private static SVector3d f(Objet objet, double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration) {
 		SVector3d nouvelAccel = calculAccel(objet.getSommeDesForce(), objet.getMasse());
 		objet.setAcceleration(nouvelAccel);
 		return nouvelAccel;

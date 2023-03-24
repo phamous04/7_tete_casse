@@ -8,7 +8,7 @@ import interfaces.Dessinable;
 
 public class ZoneChampElectrique implements Dessinable {
 
-    private Rectangle2D zoneChampElectrique;
+    private Rectangle2D.Double zoneChampElectrique;
 
     private double x;
     private double y;
@@ -37,4 +37,14 @@ public class ZoneChampElectrique implements Dessinable {
         g2dCopie.fill(zoneChampElectrique); 
 
     }
+
+    public Rectangle2D.Double getZoneChampElectrique() {
+        return zoneChampElectrique;
+    }
+
+    public void setZoneChampElectrique(Rectangle2D.Double zoneChampElectrique) {
+        this.zoneChampElectrique = zoneChampElectrique;
+    }
+
+    
 }

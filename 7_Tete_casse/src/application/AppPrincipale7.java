@@ -93,7 +93,7 @@ public class AppPrincipale7 extends JFrame {
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 
 		tank = new ZoneAnimationTank();
-		//curling = new ZoneAnimationCurling();
+		curling = new ZoneAnimationCurling();
 		circuit = new Circuit();
 
 		menuAccueil = new MenuPrincipale();
@@ -119,7 +119,7 @@ public class AppPrincipale7 extends JFrame {
 
 		circuitPropChange();
 		tankPropChange();
-		//curlingPropChange();
+		curlingPropChange();
 
 	}// fin constructeur
 
