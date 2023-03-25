@@ -33,10 +33,10 @@ public class InterfaceCircuit extends JPanel{
 	private JSeparator separatorHoriontale;
 	private JButton btnSuppComp;
 	private JButton btnExProf;
-	private JButton btnReinitialiser;
+	protected JButton btnReinitialiser;
 	private JButton btnAide;
 	private JButton btnInformations;
-	private JButton btnSauvegarder;
+	protected JButton btnSauvegarder;
 	private JButton btnReturn;
 
 

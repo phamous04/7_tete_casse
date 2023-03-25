@@ -4,13 +4,13 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Ellipse2D;
-
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
+import moteurPhysique.Objet;
 import moteurPhysique.RK4;
 import moteurPhysique.SVector3d;
 
-public class Particule extends RK4 implements Dessinable, Selectionnable {
+public class Particule extends Objet implements Dessinable, Selectionnable {
 
     private Ellipse2D.Double particule;
 
@@ -19,7 +19,13 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
     private double diametre;
     private double vitesseInit;
 
+    private SVector3d champE;
+    private SVector3d champM;
+    private double chargeQ;
+
     private boolean particuleSelectionne;
+
+    private Color couleur;
 
     /**
      * Crée une particule avec les paramètres donnés.
@@ -35,17 +41,15 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
     public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
             double diametre, double vitesseInit, float masse, double dt) {
 
-        super(position, vitesse, acceleration, sommeDesForce, masse, dt);
+        super(position, vitesse, acceleration, sommeDesForce, masse);
         this.x = position.getX();
         this.diametre = diametre;
         this.vitesseInit = vitesseInit;
-
 
         creerLaGeometrie();
     }// fin constructeur
 
     private void creerLaGeometrie() {
-
         particule = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
 
     }
@@ -54,12 +58,12 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
         Graphics2D g2dCopie = (Graphics2D) g2d.create();
 
         if (particuleSelectionne) {
-            g2d.setStroke(new BasicStroke(4));
-            g2d.setColor(Color.black);
-            g2d.draw(particule);
+            g2dCopie.setStroke(new BasicStroke(4));
+            g2dCopie.setColor(Color.black);
+            g2dCopie.draw(particule);
         }
 
-        g2dCopie.setColor(Color.blue);
+        g2dCopie.setColor(Color.BLUE);
         g2dCopie.fill(particule);
     }
 
@@ -70,8 +74,7 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
      * @param deltaT intervalle de temps (pas)
      */
     public void avancerUnPas(double deltaT) {
-        this.step();
-        this.x = position.getX();
+        RK4Curling.step(this, deltaT, champE, champM, chargeQ);
         creerLaGeometrie();
 
     }// fin méthode
@@ -85,6 +88,22 @@ public class Particule extends RK4 implements Dessinable, Selectionnable {
             return false;
 
         }
+    }
+
+    public Color getCouleur() {
+        return couleur;
+    }
+
+    public void setCouleur(Color couleur) {
+        this.couleur = couleur;
+    }
+
+    public Ellipse2D.Double getParticule() {
+        return particule;
+    }
+
+    public void setParticule(Ellipse2D.Double particule) {
+        this.particule = particule;
     }
 
     public boolean getParticuleSelectionne() {

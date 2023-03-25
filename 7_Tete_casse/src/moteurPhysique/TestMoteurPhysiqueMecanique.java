@@ -36,9 +36,7 @@ public class TestMoteurPhysiqueMecanique{
 		fTotale= fGrav.add(fInit);
 		
 		ProjectileATester projectile= new ProjectileATester(pos,vit,acc,fGrav,masse,deltaT);
-		
-		projectile.f(deltaT,pos, vit, acc);
-		
+				
 		System.out.println("\nSituation initiale");
 		System.out.println("   somme des forces= \t" + fTotale);
 		System.out.println("   acceleration= \t" + projectile.getAcceleration());
@@ -49,12 +47,12 @@ public class TestMoteurPhysiqueMecanique{
 			tempsTotal += deltaT;
 			
 			System.out.println("\nTour= " + j + " au temps " + tempsTotal + " ms");
-			projectile.step();
+			RK4.step(projectile, deltaT);
 			
-			System.out.println("   somme des forces= \t\t" + fTotale);
-			System.out.println("   acceleration= \t\t" + projectile.getAcceleration());
-			System.out.println("   vitesse= " + "\t\t\t" + projectile.getVitesse());
-			System.out.println("   position= " + "" + projectile.getPosition());
+			System.out.println("   somme des forces= " + fTotale);
+			System.out.println("   acceleration= " + projectile.getAcceleration());
+			System.out.println("   vitesse= " + projectile.getVitesse());
+			System.out.println("   position= " + projectile.getPosition());
 
 		}//fin boucle de test
 	}
