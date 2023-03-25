@@ -2,6 +2,7 @@ package char_assaut;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 
 import interfaces.Dessinable;
@@ -21,6 +22,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	private double angle;
 	private double pixelsParMetre = 1;
 	private double vitesseInit;
+	private Area aireBoulet;
 
 	/**
 	 * Crée un boulet de canon normal
@@ -50,6 +52,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 
 	private void creerLaGeometrie() {
 		boulet = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
+		aireBoulet= new Area(boulet);
 	}//fin de méthode
 
 	/**
@@ -58,11 +61,11 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
+		
 		g2dPrive.scale(pixelsParMetre, pixelsParMetre);
 		g2dPrive.setColor(Color.cyan);
-		g2dPrive.fill(boulet);		
+		g2dPrive.fill(boulet);	
 	}//fin de méthode
-
 
 	/**
 	 * Calcule la nouvelle vitesse et la nouvelle position de la balle apres
@@ -73,6 +76,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		this.step();
 		creerLaGeometrie();
 	}//fin méthode
+	
 	
 	public SVector3d getPosition() {
 		return position;
@@ -114,5 +118,14 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 
 	public void setMasse(float masse) {
 		this.masse = masse;
+	}
+
+
+	public Area getAireBoulet() {
+		return aireBoulet;
+	}
+
+	public void setAireBoulet(Area aireBoulet) {
+		this.aireBoulet = aireBoulet;
 	}
 }//fin classe

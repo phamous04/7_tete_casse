@@ -2,6 +2,7 @@ package char_assaut;
 
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 
@@ -12,6 +13,7 @@ public class TrajectoireProjectile {
 	private double vitesseX;
 	private double vitesseY;
 	private Path2D.Double ligneBrisee;
+	private Area aireTest;
 	private int nbSegmentsPourApproximer;
 	private double pixelsParMetre=1;
 	private double xMin;
@@ -21,7 +23,8 @@ public class TrajectoireProjectile {
 	private double yInit;
 	private double angle;
 	private double temps;
-	
+	private boolean estDehors =false;
+
 	public TrajectoireProjectile(double x,double y,double angle,
 			double gravite,double vitesse,double pixelsParMetre) {
 		this.x = x;
@@ -49,14 +52,14 @@ public class TrajectoireProjectile {
 		for (int k = 1; k < nbSegmentsPourApproximer + 1; k++) {
 
 			x = xMin + k * (xMax - xMin) / nbSegmentsPourApproximer; // on calcule le nouveau x, un peu plus loin,
-																		// où on évaluera la fonction de nouveau
+			// où on évaluera la fonction de nouveau
 
 			y = evalFonction(x); // modifier cette ligne!!!
 			ligneBrisee.lineTo(x, y); // modifier cette ligne!!!
 
 		} // fin for
 	}// fin méthode
-	
+
 	public double evalFonction(double x) {
 		double y;
 
@@ -64,28 +67,34 @@ public class TrajectoireProjectile {
 
 		return (y);
 	}// fin méthode
-	
+
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
-		for ( int i = 0; i<1000;i++) {
-			g2dCopie.fill(new Ellipse2D.Double(x,y,5,5));
-			temps +=0.1;
-			x=xInit+ vitesseX*temps;
-			y= evalFonction(temps);
+		estDehors = true;
+		int nbDessin =0;
+		for(int i =0;i<500;i++){
+			//if(estDehors) {
+				Ellipse2D.Double cerclePredict = new Ellipse2D.Double(x,y,5,5);
+				g2dCopie.fill(cerclePredict);
+				temps +=0.1;
+				x=xInit+ vitesseX*temps;
+				y= evalFonction(temps);
+				//Area aireInterieur = new Area (cerclePredict);
+				//Area aireTestSub = aireTest;
+			System.out.println("dessine " + i+ " fois");
+				//aireInterieur.subtract(aireTestSub);
+				//if(aireInterieur.isEmpty()) {
+					//System.out.println("stopped");
+					//estDehors=false;
+				
 		}
 	}// fin méthode
-	
-	private double formuleQuad() {
-		double rac1,rac2;
-		double resultat=0;
-		rac1=(-vitesse + (Math.sqrt(vitesse*vitesse-4*gravite*xMin)/2*gravite));
-		rac2=(-vitesse - (Math.sqrt(vitesse*vitesse-4*gravite*xMin)/2*gravite));
-		if(rac1>rac2) {
-			resultat=rac1;
-		}else {
-			resultat=rac2;
-		}
-		return resultat;
+
+	public Area getAireTest() {
+		return aireTest;
 	}
-	
+	public void setAireTest(Area aireTest) {
+		this.aireTest = aireTest;
+	}
+
 }

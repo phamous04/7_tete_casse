@@ -1,7 +1,9 @@
 package char_assaut;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Area;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
 import java.io.Serializable;
@@ -34,6 +36,8 @@ public class Terrain implements Serializable {
 	private double amplitude = 10;
 	/** La période de la fonction utilisée pour la création du terrain courbé */
 	private double periode = 45;
+	/** Aire du terrain */
+	private Area aireTerrain;
 	
 	private TypePlaneteTerrain typeDeTerrain = TypePlaneteTerrain.TERRE;
 
@@ -79,6 +83,10 @@ public class Terrain implements Serializable {
 			ligneBrisee.lineTo(x, y); // modifier cette ligne!!!
 
 		} // fin for
+		ligneBrisee.lineTo(x, y+150);
+		ligneBrisee.lineTo(0, y+150);
+		ligneBrisee.closePath();
+		aireTerrain = new Area (ligneBrisee);
 	}// fin méthode
 
 	/**
@@ -104,7 +112,8 @@ public class Terrain implements Serializable {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
-		g2dCopie.draw(ligneBrisee);
+		g2dCopie.setColor(Color.GRAY);
+		g2dCopie.fill(ligneBrisee);
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		mat.translate(-xMin, y);
@@ -217,5 +226,14 @@ public class Terrain implements Serializable {
 	public void setTypeDeTerrain(TypePlaneteTerrain typeDeTerrain) {
 		this.typeDeTerrain = typeDeTerrain;
 	}
+
+	public Area getAireTerrain() {
+		return aireTerrain;
+	}
+
+	public void setAireTerrain(Area aireTerrain) {
+		this.aireTerrain = aireTerrain;
+	}
+	
 
 }// fin classe
