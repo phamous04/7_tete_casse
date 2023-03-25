@@ -17,7 +17,7 @@ import outils.OutilsImage;
 public class Resistance extends Fil implements Selectionnable {
 
 	/** La résistance de la résistance */
-	private double resistance;
+	private TypeResistance resistance;
 	/** La coordonnée x du coin supérieur gauche de la résistance */
 	private int x;
 	/** La coordonnée y du coin supérieur gauche de la résistance */
@@ -43,7 +43,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * @param resistance la résistance de la résistance
 	 * @param image      le chemin d'accès à l'image de la résistance
 	 */
-	public Resistance(int x, int y, int largeur, int hauteur, double courant, double potentiel, double resistance,
+	public Resistance(int x, int y, int largeur, int hauteur, double courant, double potentiel, TypeResistance resistance,
 			String image) {
 		super(courant, potentiel);
 		this.x = x;
@@ -68,7 +68,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 *
 	 * @return la résistance de la résistance
 	 */
-	public double getResistance() {
+	public TypeResistance getResistance() {
 		return resistance;
 	}//Fin méthode
 
@@ -77,7 +77,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 *
 	 * @param resistance la nouvelle résistance de la résistance
 	 */
-	public void setResistance(double resistance) {
+	public void setResistance(TypeResistance resistance) {
 		this.resistance = resistance;
 	}//Fin méthode
 

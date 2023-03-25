@@ -5,9 +5,23 @@ package circuit;
  * Chaque type de résistance a un niveau de résistance.
  * 
  * @author Michel Vuu
+ * @author Tin Pham
  *
  */
 public enum TypeResistance {
 
-	RES_FAIBLE, RES_MOYEN, RES_FORT;
+	//Michel Vuu
+	RES_FAIBLE(2.0), RES_MOYEN(5.0), RES_FORT(10.0);
+	
+	//Tin Pham
+	private TypeResistance(double resistance) {
+		this.resistance = resistance;
+	}
+	
+	//Tin Pham
+	public double getResistance() {
+		return resistance;
+	}
+	//Tin Pham
+	private final double resistance;
 }
