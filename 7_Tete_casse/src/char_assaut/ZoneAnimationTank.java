@@ -238,12 +238,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private double y4;
 	private double thetaEnnemi;
 	private Canon canonEnnemi;
-	private double xCanonEnnemi = xTankEnnemi + largeurDuTank;
-	private double yCanonEnnemi = yTankEnnemi - largeurDuTank;
-	private SVector3d posTankEnnemi;
-	private double angleTirEnnemi = -5;
+	private double xCanonEnnemi = xTankEnnemi;
+	private double yCanonEnnemi = yTankEnnemi;
+	private double angleTirEnnemi = 145;
 	private JLabel lblAjusterVitesse;
 	private JButton btnFinTourEnnemi;
+
+	private double petitAjustementCanonEnnemi = 10;
+	private BouletCanonNormal bouletCanonEnnemi;
+	private int petitAjustementBouletEnnemi = 5;
+	private SVector3d posTankEnnemi = new SVector3d(xTankEnnemi, yTankEnnemi, 0);
 
 	/**
 	 * Création du constructeur.
@@ -419,11 +423,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
 				diametre, angleTir, vitesseInit);
 		canon = new Canon(xCanon, yCanon, largeurCanon, longueurCanon, angleTir);
-		adjustTankOnCurve();
+		// adjustTankOnCurve();
 		trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
 				pixelsParMetre);
 
-		canonEnnemi = new Canon(xCanonEnnemi, yCanonEnnemi, largeurCanon, longueurCanon, angleTir);
+		canonEnnemi = new Canon(xCanonEnnemi, yCanonEnnemi, largeurCanon, longueurCanon, angleTirEnnemi);
+
+		bouletCanonEnnemi = new BouletCanonNormal(posTankEnnemi, vitesse, acceleration, sommeDesForces, masse, deltaT,
+				diametre, angleTir, vitesseInit);
 
 		carburantJoueur = char_assaut.getCarburant();
 		carburantEnnemi = char_ennemi.getCarburant();
@@ -475,10 +482,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		actuEtiquettes();
 
 		char_ennemi.dessiner(g2d);
-
 		canonEnnemi.dessiner(g2d);
 
 		bouletCanonNormal.dessiner(g2d);
+		bouletCanonEnnemi.dessiner(g2d);
 		adjustTankOnCurve();
 		System.out.println("etat tire: " + etatTire);
 
@@ -803,10 +810,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		char_ennemi.setAngleOfRotation(thetaEnnemi);
 		char_ennemi.setX(xTankEnnemi);
 		char_ennemi.setY(yTankEnnemi);
-		posTankEnnemi = new SVector3d(char_ennemi.getX(), char_ennemi.getY(), 0);
-		//canonEnnemi.setAngle(-thetaEnnemi - angleTirEnnemi * (Math.PI / 180));
-		//	canonEnnemi.setX(xTankEnnemi);
-		//	canonEnnemi.setY(yTankEnnemi);
+
+		canonEnnemi.setAngle(-thetaEnnemi - angleTirEnnemi * (Math.PI / 180));
+		canonEnnemi.setX(x4);
+		canonEnnemi.setY(y4 - hauteurDuTank + petitAjustementCanonEnnemi);
+		posTankEnnemi = new SVector3d(canonEnnemi.getX() - petitAjustementBouletEnnemi, char_ennemi.getY() + petitAjustementBouletEnnemi, 0);
+		if (!etatTire) {
+			bouletCanonEnnemi.setPosition(posTankEnnemi);
+		}
 	}// fin méthode
 
 	/**
