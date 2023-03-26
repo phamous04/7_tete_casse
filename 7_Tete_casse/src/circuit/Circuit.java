@@ -122,20 +122,52 @@ public class Circuit extends InterfaceCircuit {
 		JButton btnRes1 = new JButton("Resistor 1");
 		btnRes1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
+				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FAIBLE, "resistor.png");
 				lesResistors.add(curRes);
 				repaint();
 			}
 		});
-		btnRes1.setBounds(63, 540, 89, 23);
+		btnRes1.setBounds(292, 540, 89, 23);
 		add(btnRes1);
+		
+		JButton btnRes2 = new JButton("Resistor 2");
+		btnRes2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_MOYEN, "resistor_moyen.png");
+				lesResistors.add(curRes);
+				repaint();
+			}
+		});
+		
+		btnRes2.setBounds(469, 540, 89, 23);
+		add(btnRes2);
+		
+		JButton btnRes3 = new JButton("Resistor 3");
+		btnRes3.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FORT, "resistor_fort.png");
+				lesResistors.add(curRes);
+				repaint();
+			}
+		});
+		btnRes3.setBounds(644, 540, 89, 23);
+		add(btnRes3);
+		
+		JButton btnFil = new JButton("Fil");
+		btnFil.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+			}
+		});
+		btnFil.setBounds(95, 540, 89, 23);
+		add(btnFil);
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseDragged(MouseEvent e) {
 				if (curRes != null) {
-					curRes.setX(e.getX());
-					curRes.setY(e.getY());
+					curRes.setX((e.getX()/cellSpacing) * cellSpacing);
+					curRes.setY((e.getY()/cellSpacing) * cellSpacing);
 					repaint();
 				}
 			} // fin drag
@@ -178,7 +210,7 @@ public class Circuit extends InterfaceCircuit {
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
-		res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png");
+		res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FAIBLE, "resistor.png");
 		initialisationDesFils();
 		lesResistors = new ArrayList<Resistance>();
 		addRes();
@@ -280,7 +312,7 @@ public class Circuit extends InterfaceCircuit {
 
 	private Resistance nouveauRes() {
 		Rectangle2D.Double resFant = new Rectangle2D.Double(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE);
-		return (new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, 0, "resistor.png"));
+		return (new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FAIBLE, "resistor.png"));
 	}
 
 	public void addRes() {
@@ -454,5 +486,4 @@ public class Circuit extends InterfaceCircuit {
 		fils.add(filSourceSuperieur);
 		fils.add(filAmpoule);	
 	}
-
 }
