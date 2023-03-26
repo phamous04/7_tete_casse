@@ -88,9 +88,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
         this.vitesse = getVitesse();
         this.acceleration = getAcceleration();
 
-
         creerLaGeometrie();
-
 
     }// fin méthode
 
@@ -103,6 +101,14 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
             return false;
 
         }
+    }
+
+    public SVector3d getSommeDesForces() {
+        return sommeDesForces;
+    }
+
+    public void setSommeDesForces(SVector3d sommeDesForce) {
+        this.sommeDesForces = sommeDesForce;
     }
 
     public SVector3d getChampE() {
