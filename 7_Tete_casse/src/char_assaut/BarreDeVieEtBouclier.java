@@ -65,8 +65,7 @@ public class BarreDeVieEtBouclier implements Dessinable {
 		double largeurBarreBouclierPerdu = ((-(nbBouclier-NB_POINT_BOUCLIER_INIT)*largeurBarreBouclier)/NB_POINT_BOUCLIER_INIT);
 		double xBarreBouclierPerdu = xBouclier+largeurBarreBouclier-largeurBarreBouclierPerdu;
 		barreBouclierPerdu = new Rectangle2D.Double(xBarreBouclierPerdu,yPointDeVie,largeurBarreBouclierPerdu,hauteurBarreBouclier);
-		System.out.println("largeurViePerdu: "+ largeurBarreDeViePerdue);
-		System.out.println("largeur: "+largeurBarreDeVie);
+	
 	}
 	
 	public double getNbPointDeVie() {

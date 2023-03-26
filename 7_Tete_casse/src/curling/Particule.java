@@ -3,6 +3,7 @@ package curling;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
@@ -18,6 +19,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
     private double y;
     private double diametre;
     private double vitesseInit;
+    private double pixelsParMetre;
 
     private SVector3d champE;
     private SVector3d champM;
@@ -39,12 +41,16 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      *                      simulation
      */
     public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
-            double diametre, double vitesseInit, float masse, double dt) {
+            double diametre, double vitesseInit, float masse, double dt, double pixelsParMetre) {
 
         super(position, vitesse, acceleration, sommeDesForce, masse);
-        this.x = position.getX();
+        this.position = position;
+        this.vitesse = vitesse;
+        this.acceleration = acceleration;
+        this.sommeDesForces = sommeDesForce;
         this.diametre = diametre;
         this.vitesseInit = vitesseInit;
+        this.pixelsParMetre = pixelsParMetre;
 
         creerLaGeometrie();
     }// fin constructeur
@@ -56,6 +62,8 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
 
     public void dessiner(Graphics2D g2d) {
         Graphics2D g2dCopie = (Graphics2D) g2d.create();
+        AffineTransform mat = new AffineTransform();
+        mat.scale(pixelsParMetre, pixelsParMetre);
 
         if (particuleSelectionne) {
             g2dCopie.setStroke(new BasicStroke(4));
@@ -73,8 +81,13 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      * 
      * @param deltaT intervalle de temps (pas)
      */
+
     public void avancerUnPas(double deltaT) {
         RK4Curling.step(this, deltaT, champE, champM, chargeQ);
+        this.position = getPosition();
+        this.vitesse = getVitesse();
+        this.acceleration = getAcceleration();
+
         creerLaGeometrie();
 
     }// fin méthode
@@ -88,6 +101,38 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
             return false;
 
         }
+    }
+
+    public SVector3d getSommeDesForces() {
+        return sommeDesForces;
+    }
+
+    public void setSommeDesForces(SVector3d sommeDesForce) {
+        this.sommeDesForces = sommeDesForce;
+    }
+
+    public SVector3d getChampE() {
+        return champE;
+    }
+
+    public void setChampE(SVector3d champE) {
+        this.champE = champE;
+    }
+
+    public SVector3d getChampM() {
+        return champM;
+    }
+
+    public void setChampM(SVector3d champM) {
+        this.champM = champM;
+    }
+
+    public double getChargeQ() {
+        return chargeQ;
+    }
+
+    public void setChargeQ(double chargeQ) {
+        this.chargeQ = chargeQ;
     }
 
     public Color getCouleur() {

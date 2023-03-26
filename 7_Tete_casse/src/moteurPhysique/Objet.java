@@ -9,14 +9,14 @@ package moteurPhysique;
  * @author Ismaïl Boukari
  *
  */
-public  class Objet {
+public class Objet {
 
 	/**
 	 * Vitesse de l'objet.
 	 */
 	protected SVector3d vitesse;
 	/**
-	 *  Acceleration de l'objet.
+	 * Acceleration de l'objet.
 	 */
 	protected SVector3d acceleration;
 	/**
@@ -24,26 +24,29 @@ public  class Objet {
 	 */
 	protected SVector3d sommeDesForces;
 	/**
-	 *  Position de l'objet.
+	 * Position de l'objet.
 	 */
 	protected SVector3d position;
 	/**
 	 * Masse de l'objet en kilogrammes.
 	 */
 	protected double masse;
-	
-	public Objet(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces, double masse) {
+
+	public Objet(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces,
+			double masse) {
 		this.vitesse = vitesse;
 		this.acceleration = acceleration;
 		this.sommeDesForces = sommeDesForces;
 		this.position = position;
 		this.masse = masse;
 	}
-	/**
 
-	Renvoie la masse de l'objet en kilogrammes.
-	@return la masse de l'objet en kilogrammes
-	*/
+	/**
+	 *
+	 * Renvoie la masse de l'objet en kilogrammes.
+	 * 
+	 * @return la masse de l'objet en kilogrammes
+	 */
 	public double getMasse() {
 		return masse;
 	}// fin methode
@@ -127,12 +130,13 @@ public  class Objet {
 	public void setPosition(SVector3d position) {
 		this.position = position;
 	}// fin methode
-	
-	/**
 
-	Définit la masse de l'objet en utilisant une valeur en kilogrammes.
-	@param masse la nouvelle masse de l'objet en kilogrammes
-	*/
+	/**
+	 * 
+	 * Définit la masse de l'objet en utilisant une valeur en kilogrammes.
+	 * 
+	 * @param masse la nouvelle masse de l'objet en kilogrammes
+	 */
 	public void setMasse(double masse) {
 		this.masse = masse;
 	}// fin methode

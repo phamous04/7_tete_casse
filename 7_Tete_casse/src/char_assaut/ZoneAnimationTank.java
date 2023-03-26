@@ -246,7 +246,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private BouletCanonNormal bouletCanonEnnemi;
 	private int petitAjustementBouletEnnemi = 5;
 	private SVector3d posTankEnnemi = new SVector3d(xTankEnnemi, yTankEnnemi, 0);
+
 	private JLabel lblCarburantJoueur;
+
+	private SVector3d vitesseEnnemi = new SVector3d(0, 0, 0);
+
 
 	/**
 	 * Création du constructeur.
@@ -403,6 +407,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		});
 		btnFinTourEnnemi.setBounds(1018, 566, 97, 25);
 		add(btnFinTourEnnemi);
+
 		
 		lblCarburantJoueur = new JLabel("Niveau de carburant: 100 ");
 		lblCarburantJoueur.setBounds(414, 590, 127, 14);
@@ -412,23 +417,39 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		lblPointDeVieJoueur.setHorizontalAlignment(SwingConstants.LEFT);
 		lblPointDeVieJoueur.setBounds(414, 623, 46, 14);
 		add(lblPointDeVieJoueur);
+
+
+		JLabel lblTypeTerrain = new JLabel("Type de terrain :");
+		lblTypeTerrain.setBounds(10, 567, 130, 23);
+		add(lblTypeTerrain);
+
+		JLabel lblTypeDeTir = new JLabel("Type de tir :");
+		lblTypeDeTir.setBounds(205, 567, 176, 22);
+		add(lblTypeDeTir);
+
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				gravite, pixelsParMetre);
+
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, nbPointDeVie, carburantJoueur, nbBouclier, 3, pixelsParMetre);
+
 
 		char_ennemi = new TankEnnemi(xTankEnnemi, yTankEnnemi, largeurDuTank, hauteurDuTank, 200, 50, 100, 3,
 				pixelsParMetre);
 
 		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+
 		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
 				diametre, angleTir, vitesseInit);
+
 		canon = new Canon(xCanon, yCanon, largeurCanon, longueurCanon, angleTir);
 
 		canonEnnemi = new Canon(xCanonEnnemi, yCanonEnnemi, largeurCanon, longueurCanon, angleTirEnnemi);
 
-		bouletCanonEnnemi = new BouletCanonNormal(posTankEnnemi, vitesse, acceleration, sommeDesForces, masse, deltaT,
-				diametre, angleTir, vitesseInit);
+		vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * -vitesseInit),
+				((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInit), 0);
+		bouletCanonEnnemi = new BouletCanonNormal(posTankEnnemi, vitesseEnnemi, acceleration, sommeDesForces, masse,
+				deltaT, diametre, angleTir, vitesseInit);
 
 		carburantJoueur = char_assaut.getCarburant();
 		carburantEnnemi	= char_ennemi.getCarburant();
@@ -529,7 +550,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 				trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
 						pixelsParMetre);
+				//Code temporaire
+				if(nbPointDeVie>10) {
 				nbPointDeVie-=10;
+				}
 				barreDeVieEtBouclier = new BarreDeVieEtBouclier ( nbPointDeVie, nbBouclier,xTank,yTank-50,xTank,yTank-55,largeurBarreVieBouclier);	
 				donnesTank.setX1(x1);
 				donnesTank.setX2(x2);
@@ -834,7 +858,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		canonEnnemi.setAngle(-thetaEnnemi - angleTirEnnemi * (Math.PI / 180));
 		canonEnnemi.setX(x4);
 		canonEnnemi.setY(y4 - hauteurDuTank + petitAjustementCanonEnnemi);
-		posTankEnnemi = new SVector3d(canonEnnemi.getX() - petitAjustementBouletEnnemi, char_ennemi.getY() + petitAjustementBouletEnnemi, 0);
+		posTankEnnemi = new SVector3d(canonEnnemi.getX() - petitAjustementBouletEnnemi,
+				char_ennemi.getY() + petitAjustementBouletEnnemi, 0);
 		if (!etatTire) {
 			bouletCanonEnnemi.setPosition(posTankEnnemi);
 		}
@@ -1276,40 +1301,41 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		int maxAmelio = 4;
 		int minAmelio = 0;
-		int rangeAmelio = maxAmelio - minAmelio + 1;
-		int randAmelio = (int) (Math.random() * rangeAmelio) + minAmelio;
+		int rangeAmelio = spawn.size();
+		int randAmelio = (int) (Math.random() * rangeAmelio);
 
 		int maxX = 1100;
 		int minX = 0;
 		int maxY = 0;
-		int minY = 375;
+		int minY = 360;
 		int rangeSpawnX = maxX - minX + 1;
 		int rangeSpawnY = maxY - minY + 1;
 		int randX = (int) (Math.random() * rangeSpawnX) + minX;
 		int randY = (int) (Math.random() * rangeSpawnY) + minY;
 
-		if (randAmelio == spawn.indexOf(bouclier)) {
-			bouclier = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.BOUCLIER, "bouclier.png");
-			bouclier.dessiner(g2d);
+		if (tourJoueur) {
+			if (randAmelio == spawn.indexOf(bouclier)) {
+				bouclier = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.BOUCLIER, "bouclier.png");
+				bouclier.dessiner(g2d);
+			}
+			if (randAmelio == spawn.indexOf(degat)) {
+				degat = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_DEGAT, "degat.png");
+				degat.dessiner(g2d);
+			}
+			if (randAmelio == spawn.indexOf(pointsDeVie)) {
+				pointsDeVie = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_VIE,
+						"Amelioration points de vie.png");
+				pointsDeVie.dessiner(g2d);
+			}
+			if (randAmelio == spawn.indexOf(carburant)) {
+				carburant = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_CABURANT, "carburant.png");
+				carburant.dessiner(g2d);
+			}
+			if (randAmelio == spawn.indexOf(tirs)) {
+				tirs = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.DEUXIEME_TIR, "tir.png");
+				tirs.dessiner(g2d);
+			}
 		}
-		if (randAmelio == spawn.indexOf(degat)) {
-			degat = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_DEGAT, "degat.png");
-			degat.dessiner(g2d);
-		}
-		if (randAmelio == spawn.indexOf(pointsDeVie)) {
-			pointsDeVie = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_VIE,
-					"Amelioration points de vie.png");
-			pointsDeVie.dessiner(g2d);
-		}
-		if (randAmelio == spawn.indexOf(carburant)) {
-			carburant = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_CABURANT, "carburant.png");
-			carburant.dessiner(g2d);
-		}
-		if (randAmelio == spawn.indexOf(tirs)) {
-			tirs = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.DEUXIEME_TIR, "tir.png");
-			tirs.dessiner(g2d);
-		}
-
 	}
 
 	private void tirDuJoueur() {
@@ -1392,5 +1418,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		}
 		return tourFini;
+	}
+
+	private void typeDeTirSelectionne() {
+		switch (cboTypeTirs.getSelectedIndex()) {
+		case (0):
+
+			break;
+		case (1):
+
+			break;
+		}
 	}
 }// fin classe
