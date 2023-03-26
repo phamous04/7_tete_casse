@@ -437,12 +437,17 @@ public class Circuit extends InterfaceCircuit {
 		filSourceInferieur.setDestination(new Point(225,250));
 		filSourceInferieur.setOrigineNode(new Node(filSourceInferieur.getOrigine(),0,0));
 		filSourceInferieur.setDestinationNode(new Node(filSourceInferieur.getDestination(),0,0));
+		
 		filSourceSuperieur = new Fil(225-2,75-2,4,129,0,10);
 		filSourceSuperieur.setOrigine(new Point(225,75+125));
 		filSourceSuperieur.setDestination(new Point(225,75));
 		filSourceSuperieur.setOrigineNode(new Node(filSourceSuperieur.getOrigine(),0,10));
 		filSourceSuperieur.setDestinationNode(new Node(filSourceSuperieur.getDestination(),0,10));
-
+		
+		filSourceInferieur.getOrigineNode().setNext(filSourceInferieur.getDestinationNode());
+		filSourceInferieur.getDestinationNode().setNext(filSourceSuperieur.getOrigineNode());
+		filSourceSuperieur.getOrigineNode().setNext(filSourceSuperieur.getDestinationNode());
+		
 		filAmpoule = new Fil(1050-2,75-2,4,304,0,0);
 		
 		fils.add(filSourceInferieur);
