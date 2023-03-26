@@ -70,8 +70,8 @@ public class TrajectoireProjectile {
 
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
-		estDehors = true;
-		int nbDessin =0;
+		//estDehors = true;
+		
 		for(int i =0;i<500;i++){
 			//if(estDehors) {
 				Ellipse2D.Double cerclePredict = new Ellipse2D.Double(x,y,5,5);
@@ -81,12 +81,12 @@ public class TrajectoireProjectile {
 				y= evalFonction(temps);
 				//Area aireInterieur = new Area (cerclePredict);
 				//Area aireTestSub = aireTest;
-			System.out.println("dessine " + i+ " fois");
+			//System.out.println("dessine " + i+ " fois");
 				//aireInterieur.subtract(aireTestSub);
 				//if(aireInterieur.isEmpty()) {
 					//System.out.println("stopped");
 					//estDehors=false;
-				
+			
 		}
 	}// fin méthode
 

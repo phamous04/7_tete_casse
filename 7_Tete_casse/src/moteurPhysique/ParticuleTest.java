@@ -6,7 +6,7 @@ package moteurPhysique;
  *
  */
 
-public class ParticuleTest extends RK4 {
+public class ParticuleTest extends Objet {
 
 	private float charge;
 
@@ -22,7 +22,7 @@ public class ParticuleTest extends RK4 {
 	 */
 	public ParticuleTest(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
 			float masse, double dt, float charge) {
-		super(position, vitesse, acceleration, sommeDesForce, masse, dt);
+		super(position, vitesse, acceleration, sommeDesForce, masse);
 		this.charge = charge;
 	}
 	public SVector3d getPosition() {
@@ -49,10 +49,10 @@ public class ParticuleTest extends RK4 {
 	public void setSommeDesForces(SVector3d sommeDesForce) {
 		this.sommeDesForces = sommeDesForce;
 	}
-	public float getMasse() {
+	public double getMasse() {
 		return masse;
 	}
-	public void setMasse(float masse) {
+	public void setMasse(double masse) {
 		this.masse = masse;
 	}
 	public float getCharge() {

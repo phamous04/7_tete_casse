@@ -8,7 +8,7 @@ import moteurPhysique.*;
  *
  */
 
-public class BouletDeCanon extends RK4{
+public class BouletDeCanon extends Objet{
 
 	/**
 	 * Crée un boulet de canon
@@ -20,8 +20,8 @@ public class BouletDeCanon extends RK4{
 	 * @param dt Différence de temps entre les incrémentations de la simulation
 	 */
 	public BouletDeCanon(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
-			float masse, double dt) {
-		super(position, vitesse, acceleration, sommeDesForce, masse, dt);
+			double masse) {
+		super(position, vitesse, acceleration, sommeDesForce, masse);
 	}//fin constructeur
 
 	public SVector3d getPosition() {
@@ -48,7 +48,7 @@ public class BouletDeCanon extends RK4{
 	public void setSommeDesForces(SVector3d sommeDesForce) {
 		this.sommeDesForces = sommeDesForce;
 	}
-	public float getMasse() {
+	public double getMasse() {
 		return masse;
 	}
 	public void setMasse(float masse) {

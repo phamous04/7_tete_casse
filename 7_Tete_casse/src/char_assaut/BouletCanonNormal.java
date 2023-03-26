@@ -37,8 +37,8 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	 * @param vitesseInit Vitesse de tir initial du boulet de canon
 	 */
 	public BouletCanonNormal(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
-			float masse, double dt, double diametre, double angle, double vitesseInit) {
-		super(position, vitesse, acceleration, sommeDesForce, masse, dt);
+			double masse, double dt, double diametre, double angle, double vitesseInit) {
+		super(position, vitesse, acceleration, sommeDesForce, masse);
 		this.diametre = diametre;
 		this.angle = angle;
 		this.vitesseInit = vitesseInit;
@@ -73,7 +73,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	 * @param deltaT intervalle de temps (pas)
 	 */
 	public void avancerUnPas(double deltaT) {
-		this.step();
+		RK4.step(this,deltaT);
 		creerLaGeometrie();
 	}//fin méthode
 	
@@ -112,11 +112,11 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		this.sommeDesForces = sommeDesForce;
 	}
 
-	public float getMasse() {
+	public double getMasse() {
 		return masse;
 	}
 
-	public void setMasse(float masse) {
+	public void setMasse(double masse) {
 		this.masse = masse;
 	}
 
