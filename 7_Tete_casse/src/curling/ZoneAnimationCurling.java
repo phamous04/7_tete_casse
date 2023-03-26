@@ -48,9 +48,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Indique si l'animation est en cours d'exécution. */
     private boolean enCoursDAnimation = false;
     /** L'intervalle de temps */
-    private double deltaT = 0.15;
+    private double deltaT = 0.1;
     /** Largeur du composant en mètres */
-    private double largeurDuComposantEnMetres = 200;
+    private double largeurDuComposantEnMetres = 2;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
     private double pixelsParMetre;
     /** Hauteur du composant en mètres */
@@ -227,13 +227,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         vitParticule = new SVector3d(0, 0, 0);
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre, vitesseInit,
-                masse, deltaT);
+                masse, deltaT, pixelsParMetre);
 
-        plaqueHaut = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueHaut, largeurPlaque, hauteurPlaque);
-        plaqueBas = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueBas, largeurPlaque, hauteurPlaque);
+        plaqueHaut = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueHaut, largeurPlaque, hauteurPlaque, pixelsParMetre);
+        plaqueBas = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueBas, largeurPlaque, hauteurPlaque, pixelsParMetre);
 
         zoneChampElectrique = new ZoneChampElectrique(xPlaqueHorizontale, yPlaqueHaut + hauteurPlaque,
-                largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque));
+                largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque), pixelsParMetre);
 
         particuleForme = particule.getParticule();
         zoneChampElectriqueForme = zoneChampElectrique.getZoneChampElectrique();
@@ -269,7 +269,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         particule.dessiner(g2d);
 
         if (distanceFleche >= 100) {
-
             flecheVit.setLongueurFleche(100);
             flecheVit.dessiner(g2d);
 
@@ -541,8 +540,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         yParticule = Y_PARTICULE_INITIALE;
 
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre,
-                vitesseInit,
-                masse, deltaT);
+                vitesseInit, masse, deltaT, pixelsParMetre);
 
         particule.setVitesse(new SVector3d(0, 0, 0));
         particule.setChampM(new SVector3d(0, 0, 0));

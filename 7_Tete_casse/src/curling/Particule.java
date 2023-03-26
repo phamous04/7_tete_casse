@@ -3,6 +3,7 @@ package curling;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
@@ -18,6 +19,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
     private double y;
     private double diametre;
     private double vitesseInit;
+    private double pixelsParMetre;
 
     private SVector3d champE;
     private SVector3d champM;
@@ -39,7 +41,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      *                      simulation
      */
     public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
-            double diametre, double vitesseInit, float masse, double dt) {
+            double diametre, double vitesseInit, float masse, double dt, double pixelsParMetre) {
 
         super(position, vitesse, acceleration, sommeDesForce, masse);
         this.position = position;
@@ -48,7 +50,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
         this.sommeDesForces = sommeDesForce;
         this.diametre = diametre;
         this.vitesseInit = vitesseInit;
-
+        this.pixelsParMetre = pixelsParMetre;
 
         creerLaGeometrie();
     }// fin constructeur
@@ -60,6 +62,8 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
 
     public void dessiner(Graphics2D g2d) {
         Graphics2D g2dCopie = (Graphics2D) g2d.create();
+        AffineTransform mat = new AffineTransform();
+        mat.scale(pixelsParMetre, pixelsParMetre);
 
         if (particuleSelectionne) {
             g2dCopie.setStroke(new BasicStroke(4));
