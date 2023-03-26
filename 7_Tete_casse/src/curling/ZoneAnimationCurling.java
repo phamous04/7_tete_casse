@@ -81,8 +81,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Instances des variables pour la particule
     private double xParticule;
     private double yParticule;
-    private double xParticuleMilieu;
-    private double yParticuleMilieu;
     private final double X_PARTICULE_INITIALE = 150;
     private final double Y_PARTICULE_INITIALE = 250;
 
@@ -147,24 +145,36 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             @Override
             public void mouseDragged(MouseEvent e) {
                 if (particuleSelectionnee && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
-                    x2Fleche = xParticuleMilieu;
-                    y2Fleche = yParticuleMilieu;
+                    double xRef = X_PARTICULE_INITIALE;
+                    double yRef = Y_PARTICULE_INITIALE;
+
+                    x2Fleche = xParticule + diametre / 2;
+                    y2Fleche = yParticule + diametre / 2;
                     x1Fleche = e.getX();
                     y1Fleche = e.getY();
 
                     flecheVit.setX2(x2Fleche);
-                    flecheVit.setY2(yParticuleMilieu);
+                    flecheVit.setY2(y2Fleche);
                     flecheVit.setX1(x1Fleche);
                     flecheVit.setY1(y1Fleche);
 
                     x3Fleche = x2Fleche - e.getX();
 
-                    if (e.getY() < y2Fleche) {
-                        y3Fleche = e.getY() - y2Fleche;
-
-                    } else {
+                    if (e.getX() > xRef && e.getY() > yRef) {
+                        x3Fleche = x2Fleche - e.getX();
                         y3Fleche = y2Fleche - e.getY();
-
+                    }
+                    if (e.getX() < xRef && e.getY() < yRef) {
+                        x3Fleche = x2Fleche - e.getX();
+                        y3Fleche = y2Fleche - e.getY();
+                    }
+                    if (e.getX() > xRef && e.getY() < yRef) {
+                        x3Fleche = x2Fleche - e.getX();
+                        y3Fleche = y2Fleche - e.getY();
+                    }
+                    if (e.getX() < xRef && e.getY() > yRef) {
+                        x3Fleche = x2Fleche - e.getX();
+                        y3Fleche = y2Fleche - e.getY();
                     }
 
                     distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
@@ -172,14 +182,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     if (distanceFleche >= 100) {
                         distanceFleche = 100;
 
+                        vitParticule = new SVector3d(x3Fleche * 0.2, y3Fleche * 0.2, 0);
+                        particule.setVitesse(vitParticule);
+                    } else {
+                        vitParticule = new SVector3d(x3Fleche * 0.2, y3Fleche * 0.2, 0);
+                        particule.setVitesse(vitParticule);
+
                     }
-
-                    vitesseInit = distanceFleche * 0.2;
-                    vitParticule = new SVector3d(vitesseInit, 0, 0);
-                    particule.setVitesse(vitParticule);
-
                     particuleLancee = true;
                     repaint();
+
                 }
 
             }
@@ -230,9 +242,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         donnesCurling.setChampM(champM);
         donnesCurling.setChampE(champE);
-
-        xParticuleMilieu = xParticule;
-        yParticuleMilieu = yParticule + (diametre / 2);
 
         flecheVit = new FlecheVectorielle(0, 0, 0, 0);
         posParticule = new SVector3d(xParticule, yParticule, 0);
@@ -343,8 +352,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zonePlaqueBas.intersect(airePlaqueBasForme);
 
         if (!zonePlaqueBas.isEmpty()) {
-
             reini();
+
         }
 
         Area airePlaqueHautForme = new Area(plaqueHautForme);
@@ -434,109 +443,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         champM = donnesCurling.getChampM();
 
     }// fin méthode
-
-    /**
-     * Méthode pour dessiner la flèche de la vitesse initialle
-     */
-    // Par Liangchen Liu
-    private void dessinerFlechVecIni() {
-        g2d.setStroke(new BasicStroke(2));
-        flecheVit.setCouleurFleche(Color.red);
-        flecheVit.redimensionneCorps(1);
-        flecheVit.setAngleTete(90);
-        flecheVit.setLongueurTraitDeTete(5);
-        flecheVit.setPixelsParMetre(pixelsParMetre);
-
-        flecheVit.dessiner(g2d);
-
-    }
-
-    /**
-     * Méthode pour dessiner la flèche de la vitesse initialle
-     */
-    // Par Liangchen Liu
-    private void dessinerFlechVecLance() {
-        FlecheVectorielle flecheVitParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
-                particule.getPosition().getY() + diametre / 2, particule.getVitesse());
-        g2d.setStroke(new BasicStroke(2));
-        flecheVitParticuleTotal.setCouleurFleche(Color.red);
-        flecheVitParticuleTotal.redimensionneCorps(facteurRedim);
-        flecheVitParticuleTotal.setAngleTete(90);
-        flecheVitParticuleTotal.setLongueurTraitDeTete(5);
-        flecheVitParticuleTotal.setPixelsParMetre(pixelsParMetre);
-
-        FlecheVectorielle flecheVitParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
-                particule.getPosition().getY() + diametre / 2, new SVector3d(particule.getVitesse().getX(), 0, 0));
-
-        flecheVitParticuleX.setCouleurFleche(Color.BLUE);
-        flecheVitParticuleX.redimensionneCorps(facteurRedim);
-        flecheVitParticuleX.setAngleTete(90);
-        flecheVitParticuleX.setLongueurTraitDeTete(5);
-        flecheVitParticuleX.setPixelsParMetre(pixelsParMetre);
-
-        FlecheVectorielle flecheVitParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
-                particule.getPosition().getY() + diametre / 2, new SVector3d(0, particule.getVitesse().getY(), 0));
-        flecheVitParticuleY.setCouleurFleche(Color.GREEN);
-        flecheVitParticuleY.redimensionneCorps(facteurRedim);
-        flecheVitParticuleY.setAngleTete(90);
-        flecheVitParticuleY.setLongueurTraitDeTete(5);
-        flecheVitParticuleY.setPixelsParMetre(pixelsParMetre);
-
-        FlecheVectorielle flecheAccParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
-                particule.getPosition().getY() + diametre / 2, particule.getAcceleration());
-
-        flecheAccParticuleTotal.setCouleurFleche(Color.BLACK);
-        flecheAccParticuleTotal.redimensionneCorps(facteurRedim);
-        flecheAccParticuleTotal.setAngleTete(90);
-        flecheAccParticuleTotal.setLongueurTraitDeTete(5);
-        flecheAccParticuleTotal.setPixelsParMetre(pixelsParMetre);
-
-        FlecheVectorielle flecheAccParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
-                particule.getPosition().getY() + diametre / 2,
-                new SVector3d(0, particule.getAcceleration().getY(), 0));
-
-        flecheAccParticuleY.setCouleurFleche(Color.BLACK);
-        flecheAccParticuleY.redimensionneCorps(facteurRedim);
-        flecheAccParticuleY.setAngleTete(90);
-        flecheAccParticuleY.setLongueurTraitDeTete(5);
-        flecheAccParticuleY.setPixelsParMetre(pixelsParMetre);
-
-        FlecheVectorielle flecheAccParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
-                particule.getPosition().getY() + diametre / 2,
-                new SVector3d(particule.getAcceleration().getX(), 0, 0));
-
-        flecheAccParticuleX.setCouleurFleche(Color.BLACK);
-        flecheAccParticuleX.redimensionneCorps(facteurRedim);
-        flecheAccParticuleX.setAngleTete(90);
-        flecheAccParticuleX.setLongueurTraitDeTete(5);
-        flecheAccParticuleX.setPixelsParMetre(pixelsParMetre);
-
-        FlecheVectorielle flecheForce = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
-                particule.getPosition().getY() + diametre / 2, particule.getSommeDesForces());
-        flecheForce.setCouleurFleche(Color.BLACK);
-        flecheForce.redimensionneCorps(facteurRedim);
-        flecheForce.setAngleTete(90);
-        flecheForce.setLongueurTraitDeTete(5);
-        flecheForce.setPixelsParMetre(pixelsParMetre);
-
-        if (afficherFlecheVitesse) {
-            flecheVitParticuleX.dessiner(g2d);
-            flecheVitParticuleY.dessiner(g2d);
-            flecheVitParticuleTotal.dessiner(g2d);
-        }
-        if (afficherFlecheAccel) {
-            flecheAccParticuleTotal.dessiner(g2d);
-            flecheAccParticuleX.dessiner(g2d);
-            flecheAccParticuleY.dessiner(g2d);
-        }
-        if (afficherFlecheForce) {
-            flecheForce.dessiner(g2d);
-        }
-        flecheVitParticuleX.dessiner(g2d);
-        flecheVitParticuleY.dessiner(g2d);
-        flecheVitParticuleTotal.dessiner(g2d);
-
-    }
 
     /**
      * Méthode pour faire apparaitre les instructions pour le professeur
@@ -784,8 +690,111 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });
 
         buttonGroup.add(rdbtnVecteurForce);
-		rdbtnVecteurForce.setBounds(1136, 620, 127, 21);
-		add(rdbtnVecteurForce) ;
+        rdbtnVecteurForce.setBounds(1136, 620, 127, 21);
+        add(rdbtnVecteurForce);
+
+    }
+
+    /**
+     * Méthode pour dessiner la flèche de la vitesse initialle
+     */
+    // Par Liangchen Liu
+    private void dessinerFlechVecIni() {
+        g2d.setStroke(new BasicStroke(2));
+        flecheVit.setCouleurFleche(Color.red);
+        flecheVit.redimensionneCorps(1);
+        flecheVit.setAngleTete(90);
+        flecheVit.setLongueurTraitDeTete(5);
+        flecheVit.setPixelsParMetre(pixelsParMetre);
+
+        flecheVit.dessiner(g2d);
+
+    }
+
+    /**
+     * Méthode pour dessiner la flèche de la vitesse initialle
+     */
+    // Par Liangchen Liu
+    private void dessinerFlechVecLance() {
+        FlecheVectorielle flecheVitParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+                particule.getPosition().getY() + diametre / 2, particule.getVitesse());
+        g2d.setStroke(new BasicStroke(2));
+        flecheVitParticuleTotal.setCouleurFleche(Color.red);
+        flecheVitParticuleTotal.redimensionneCorps(facteurRedim);
+        flecheVitParticuleTotal.setAngleTete(90);
+        flecheVitParticuleTotal.setLongueurTraitDeTete(5);
+        flecheVitParticuleTotal.setPixelsParMetre(pixelsParMetre);
+
+        FlecheVectorielle flecheVitParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+                particule.getPosition().getY() + diametre / 2, new SVector3d(particule.getVitesse().getX(), 0, 0));
+
+        flecheVitParticuleX.setCouleurFleche(Color.BLUE);
+        flecheVitParticuleX.redimensionneCorps(facteurRedim);
+        flecheVitParticuleX.setAngleTete(90);
+        flecheVitParticuleX.setLongueurTraitDeTete(5);
+        flecheVitParticuleX.setPixelsParMetre(pixelsParMetre);
+
+        FlecheVectorielle flecheVitParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+                particule.getPosition().getY() + diametre / 2, new SVector3d(0, particule.getVitesse().getY(), 0));
+        flecheVitParticuleY.setCouleurFleche(Color.GREEN);
+        flecheVitParticuleY.redimensionneCorps(facteurRedim);
+        flecheVitParticuleY.setAngleTete(90);
+        flecheVitParticuleY.setLongueurTraitDeTete(5);
+        flecheVitParticuleY.setPixelsParMetre(pixelsParMetre);
+
+        FlecheVectorielle flecheAccParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+                particule.getPosition().getY() + diametre / 2, particule.getAcceleration());
+
+        flecheAccParticuleTotal.setCouleurFleche(Color.BLACK);
+        flecheAccParticuleTotal.redimensionneCorps(facteurRedim);
+        flecheAccParticuleTotal.setAngleTete(90);
+        flecheAccParticuleTotal.setLongueurTraitDeTete(5);
+        flecheAccParticuleTotal.setPixelsParMetre(pixelsParMetre);
+
+        FlecheVectorielle flecheAccParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+                particule.getPosition().getY() + diametre / 2,
+                new SVector3d(0, particule.getAcceleration().getY(), 0));
+
+        flecheAccParticuleY.setCouleurFleche(Color.BLACK);
+        flecheAccParticuleY.redimensionneCorps(facteurRedim);
+        flecheAccParticuleY.setAngleTete(90);
+        flecheAccParticuleY.setLongueurTraitDeTete(5);
+        flecheAccParticuleY.setPixelsParMetre(pixelsParMetre);
+
+        FlecheVectorielle flecheAccParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+                particule.getPosition().getY() + diametre / 2,
+                new SVector3d(particule.getAcceleration().getX(), 0, 0));
+
+        flecheAccParticuleX.setCouleurFleche(Color.BLACK);
+        flecheAccParticuleX.redimensionneCorps(facteurRedim);
+        flecheAccParticuleX.setAngleTete(90);
+        flecheAccParticuleX.setLongueurTraitDeTete(5);
+        flecheAccParticuleX.setPixelsParMetre(pixelsParMetre);
+
+        FlecheVectorielle flecheForce = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+                particule.getPosition().getY() + diametre / 2, particule.getSommeDesForces());
+        flecheForce.setCouleurFleche(Color.BLACK);
+        flecheForce.redimensionneCorps(facteurRedim);
+        flecheForce.setAngleTete(90);
+        flecheForce.setLongueurTraitDeTete(5);
+        flecheForce.setPixelsParMetre(pixelsParMetre);
+
+        if (afficherFlecheVitesse) {
+            flecheVitParticuleX.dessiner(g2d);
+            flecheVitParticuleY.dessiner(g2d);
+            flecheVitParticuleTotal.dessiner(g2d);
+        }
+        if (afficherFlecheAccel) {
+            flecheAccParticuleTotal.dessiner(g2d);
+            flecheAccParticuleX.dessiner(g2d);
+            flecheAccParticuleY.dessiner(g2d);
+        }
+        if (afficherFlecheForce) {
+            flecheForce.dessiner(g2d);
+        }
+        flecheVitParticuleX.dessiner(g2d);
+        flecheVitParticuleY.dessiner(g2d);
+        flecheVitParticuleTotal.dessiner(g2d);
 
     }
 
