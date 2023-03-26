@@ -42,9 +42,13 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
             double diametre, double vitesseInit, float masse, double dt) {
 
         super(position, vitesse, acceleration, sommeDesForce, masse);
-        this.x = position.getX();
+        this.position = position;
+        this.vitesse = vitesse;
+        this.acceleration = acceleration;
+        this.sommeDesForces = sommeDesForce;
         this.diametre = diametre;
         this.vitesseInit = vitesseInit;
+
 
         creerLaGeometrie();
     }// fin constructeur
@@ -73,9 +77,16 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      * 
      * @param deltaT intervalle de temps (pas)
      */
+
     public void avancerUnPas(double deltaT) {
         RK4Curling.step(this, deltaT, champE, champM, chargeQ);
+        this.position = getPosition();
+        this.vitesse = getVitesse();
+        this.acceleration = getAcceleration();
+
+
         creerLaGeometrie();
+
 
     }// fin méthode
 
@@ -88,6 +99,30 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
             return false;
 
         }
+    }
+
+    public SVector3d getChampE() {
+        return champE;
+    }
+
+    public void setChampE(SVector3d champE) {
+        this.champE = champE;
+    }
+
+    public SVector3d getChampM() {
+        return champM;
+    }
+
+    public void setChampM(SVector3d champM) {
+        this.champM = champM;
+    }
+
+    public double getChargeQ() {
+        return chargeQ;
+    }
+
+    public void setChargeQ(double chargeQ) {
+        this.chargeQ = chargeQ;
     }
 
     public Color getCouleur() {

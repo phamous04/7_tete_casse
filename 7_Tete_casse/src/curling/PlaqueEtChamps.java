@@ -7,12 +7,9 @@ import java.awt.Graphics2D;
 import interfaces.Dessinable;
 import moteurPhysique.MoteurPhysiqueElecMag;
 
+public class PlaqueEtChamps implements Dessinable {
 
-public class PlaqueEtChamps implements Dessinable{
-
-    private MoteurPhysiqueElecMag moteurPhysiqueElecMag = new MoteurPhysiqueElecMag();
-
-    private Rectangle2D plaques;
+    private Rectangle2D.Double plaques;
 
     private double x;
     private double y;
@@ -25,7 +22,6 @@ public class PlaqueEtChamps implements Dessinable{
         this.largeur = largeur;
         this.hauteur = hauteur;
 
-
         creerLaGeometrie();
     }
 
@@ -36,10 +32,18 @@ public class PlaqueEtChamps implements Dessinable{
 
     @Override
     public void dessiner(Graphics2D g2d) {
-       Graphics2D g2dCopie = (Graphics2D) g2d.create();
+        Graphics2D g2dCopie = (Graphics2D) g2d.create();
 
-       g2dCopie.setColor(Color.darkGray);
-       g2dCopie.fill(plaques);
+        g2dCopie.setColor(Color.darkGray);
+        g2dCopie.fill(plaques);
+    }
+
+    public Rectangle2D.Double getPlaques() {
+        return plaques;
+    }
+
+    public void setPlaques(Rectangle2D.Double plaques) {
+        this.plaques = plaques;
     }
 
 }

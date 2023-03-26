@@ -48,7 +48,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Indique si l'animation est en cours d'exécution. */
     private boolean enCoursDAnimation = false;
     /** L'intervalle de temps */
-    private double deltaT = 1;
+    private double deltaT = 0.15;
     /** Largeur du composant en mètres */
     private double largeurDuComposantEnMetres = 200;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
@@ -86,7 +86,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private SVector3d acceleration = new SVector3d(0, 0, 0);
     private SVector3d sommeDesForces = new SVector3d(0, 0, 0);
 
-    private double ionsProtons = 1.6E-19;
+    private double ionsProtons = 1;
+    // private double ionsProtons = 1.6E-19;
     private double ionsElectrons = -1.6E-19;
     private Ellipse2D.Double particuleForme;
 
@@ -112,13 +113,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Instances des variables pour la zone de champ électrique et magnétique
 
     private Rectangle2D.Double zoneChampElectriqueForme;
+    private Rectangle2D.Double plaqueHautForme;
+    private Rectangle2D.Double plaqueBasForme;
     private SVector3d champM;
     private SVector3d champE;
     private SVector3d forceMagnetique;
     private SVector3d forceElectrique;
-
-    // Instances des variables pour claculer la vitesse de la particule après le
-    // sélecteur de vitesse
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
@@ -162,7 +162,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
                     }
 
-                    vitesseInit = distanceFleche * 0.1;
+                    vitesseInit = distanceFleche * 0.2;
                     vitParticule = new SVector3d(vitesseInit, 0, 0);
                     particule.setVitesse(vitParticule);
 
@@ -190,7 +190,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             @Override
             public void mouseReleased(MouseEvent arg0) {
-                System.out.println(xParticule);
+                System.out.println(particule.getPosition());
+
                 if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE && particuleLancee) {
                     particuleSelectionnee = false;
                     particule.setParticuleSelectionne(particuleSelectionnee);
@@ -208,15 +209,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         instProf();
         infoJoueur();
         sauv();
-        reini();
+        btnReini();
         aide();
         exProf();
         prochImg();
 
         composantsJSwing();
-
-        champM = new SVector3d(0, 0, -5);
-        champE = new SVector3d(0, 500, 0);
 
         donnesCurling.setChampM(champM);
         donnesCurling.setChampE(champE);
@@ -239,6 +237,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         particuleForme = particule.getParticule();
         zoneChampElectriqueForme = zoneChampElectrique.getZoneChampElectrique();
+        plaqueHautForme = plaqueHaut.getPlaques();
+
+        particule.setChampM(new SVector3d(0, 0, 0));
+        particule.setChampE(new SVector3d(0, 0, 0));
 
     }
 
@@ -289,17 +291,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         particuleForme = particule.getParticule();
         zoneChampElectriqueForme = zoneChampElectrique.getZoneChampElectrique();
 
+        plaqueHautForme = plaqueHaut.getPlaques();
+        plaqueBasForme = plaqueBas.getPlaques();
+
         Area aireParticule = new Area(particuleForme);
-        Area aireZone = new Area(zoneChampElectriqueForme);
+        Area aireZoneChampElectriqueMagnetique = new Area(zoneChampElectriqueForme);
         Area total = new Area(aireParticule);
-        total.subtract(aireZone);
+        total.subtract(aireZoneChampElectriqueMagnetique);
 
         Area zoneParticule = new Area(aireParticule);
-        zoneParticule.intersect(aireZone);
+        zoneParticule.intersect(aireZoneChampElectriqueMagnetique);
 
         if (!zoneParticule.isEmpty()) {
             g2d.setColor(Color.yellow);
             particule.setParticule(particuleForme);
+
+            particule.setChampM(champM);
+            particule.setChampE(champE);
 
             particule.dessiner(g2d);
             g2d.fill(particuleForme);
@@ -309,11 +317,39 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             g2d.setColor(Color.green);
             particule.setParticule(particuleForme);
 
+            particule.setChampM(champM);
+            particule.setChampE(champE);
 
             particule.dessiner(g2d);
             g2d.fill(particuleForme);
 
         }
+
+        Area airePlaqueBasForme = new Area(plaqueBasForme);
+        total.subtract(airePlaqueBasForme);
+
+        Area zonePlaqueBas = new Area(aireParticule);
+        zonePlaqueBas.intersect(airePlaqueBasForme);
+
+        if (!zonePlaqueBas.isEmpty()) {
+
+            reini();
+        }
+
+        Area airePlaqueHautForme = new Area(plaqueHautForme);
+        total.subtract(airePlaqueHautForme);
+
+        Area zonePlaqueHaut = new Area(aireParticule);
+        zonePlaqueHaut.intersect(airePlaqueHautForme);
+
+        if (!zonePlaqueHaut.isEmpty()) {
+
+            reini();
+        }
+
+        particule.setChampM(new SVector3d(0, 0, 0));
+        particule.setChampE(new SVector3d(0, 0, 0));
+        particule.setChargeQ(ionsProtons);
 
         repaint();
 
@@ -360,6 +396,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         particule.avancerUnPas(deltaT);
 
         donnesCurling.setXParticule(particule.getX());
+        donnesCurling.setYParticule(particule.getY());
 
     }// fin méthode
 
@@ -486,34 +523,42 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton
      */
     // Par Liangchen Liu
-    private void reini() {
+    private void btnReini() {
         btnReinitialiser.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent arg0) {
-                enCoursDAnimation = false;
-                particuleLancee = false;
-                particuleSelectionnee = false;
-                xParticule = X_PARTICULE_INITIALE;
-                yParticule = Y_PARTICULE_INITIALE;
-
-                particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre,
-                        vitesseInit,
-                        masse, deltaT);
-
-                particule.setVitesse(new SVector3d(0, 0, 0));
-                donnesCurling.setXParticule(xParticule);
-                donnesCurling.setYParticule(yParticule);
-                donnesCurling.setChampE(champE);
-                donnesCurling.setChampM(champM);
-
-                GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
-
-                repaint();
-                requestFocusInWindow();
+                reini();
             }// fin méthode
         });// fin listener
 
     }// fin méthode
+
+    private void reini() {
+        enCoursDAnimation = false;
+        particuleLancee = false;
+        particuleSelectionnee = false;
+        xParticule = X_PARTICULE_INITIALE;
+        yParticule = Y_PARTICULE_INITIALE;
+
+        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametre,
+                vitesseInit,
+                masse, deltaT);
+
+        particule.setVitesse(new SVector3d(0, 0, 0));
+        particule.setChampM(new SVector3d(0, 0, 0));
+        particule.setChampE(new SVector3d(0, 0, 0));
+
+        donnesCurling.setXParticule(xParticule);
+        donnesCurling.setYParticule(yParticule);
+        donnesCurling.setChampE(champE);
+        donnesCurling.setChampM(champM);
+
+        GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+        repaint();
+        requestFocusInWindow();
+
+    }
 
     /**
      * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
@@ -601,6 +646,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         spinnerChampM.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 champM = new SVector3d(0, 0, (Double) spinnerChampM.getValue());
+                donnesCurling.setChampM(champM);
 
             }
         });
@@ -612,6 +658,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         spinnerChampE.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 champE = new SVector3d(0, (Double) spinnerChampE.getValue(), 0);
+                donnesCurling.setChampE(champE);
 
             }
         });

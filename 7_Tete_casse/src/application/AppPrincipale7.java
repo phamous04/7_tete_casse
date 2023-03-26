@@ -223,52 +223,6 @@ public class AppPrincipale7 extends JFrame {
 	}// fin méthode
 
 	/**
-	 * Méthode qui permet de changer de panel dans le jeu des circuits
-	 */
-	// Par Liangchen Liu
-	// private void circuitPropChange() {
-	// this.tank.addPropertyChangeListener(new PropertyChangeListener() {
-	// public void propertyChange(PropertyChangeEvent evt) {
-	// switch (evt.getPropertyName()) {
-	// case "selecNiveau":
-	// interfaceCircuitTest.setVisible(false);
-	// selecNiveau.setVisible(true);
-	// setContentPane(selecNiveau);
-	// selecNiveau.requestFocusInWindow();
-
-	// break;
-
-	// case "sauvegarder":
-
-	// break;
-
-	// case "informations":
-
-	// break;
-
-	// case "aide":
-
-	// break;
-
-	// case "reinitialiser":
-
-	// break;
-
-	// case "exProf":
-
-	// break;
-
-	// case "suppComp":
-
-	// break;
-
-	// }// fin switch
-	// }// fin propertyChange
-	// });
-
-	// }// fin méthode
-
-	/**
 	 * Méthode qui permet de changer de panel dans le jeu des chars d'assault
 	 */
 	// Par Liangchen Liu
