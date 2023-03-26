@@ -23,7 +23,7 @@ public class Terrain implements Serializable {
 	/** Nombre de segments pour approximer lié à la fonction dessiné */
 	private int nbSegmentsPourApproximer;
 	/** Facteur de mise à l'échelle utilisé lors du dessin du terrain. */
-	private double pixelsParMetre = 1;
+	private double pixelsParMetre;
 	/** La position minimale du terrain courbé en x */
 	private double xMin;
 	/** La position maximale du terrain courbé en x */
