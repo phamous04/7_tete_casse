@@ -403,20 +403,15 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				gravite, pixelsParMetre);
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
 
-		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
-				9.8, pixelsParMetre);
-
-		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
-
 		char_ennemi = new TankEnnemi(xTankEnnemi, yTankEnnemi, largeurDuTank, hauteurDuTank, 200, 50, 100, 3,
 				pixelsParMetre);
 
-		char_ennemi = new TankEnnemi(800, yTank, largeurDuTank, hauteurDuTank, 200, 50, 100, 3, pixelsParMetre);
-
 		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+
 		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
 				diametre, angleTir, vitesseInit);
+
 		canon = new Canon(xCanon, yCanon, largeurCanon, longueurCanon, angleTir);
 		// adjustTankOnCurve();
 		trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
@@ -424,11 +419,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		canonEnnemi = new Canon(xCanonEnnemi, yCanonEnnemi, largeurCanon, longueurCanon, angleTirEnnemi);
 
-		vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * -vitesseInit), ((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInit), 0);
-		bouletCanonEnnemi = new BouletCanonNormal(posTankEnnemi, vitesseEnnemi, acceleration, sommeDesForces, masse, deltaT,
-				diametre, angleTir, vitesseInit);
+		vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * -vitesseInit),
+				((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInit), 0);
+		bouletCanonEnnemi = new BouletCanonNormal(posTankEnnemi, vitesseEnnemi, acceleration, sommeDesForces, masse,
+				deltaT, diametre, angleTir, vitesseInit);
 
-		
 		carburantJoueur = char_assaut.getCarburant();
 		carburantEnnemi = char_ennemi.getCarburant();
 
@@ -1327,5 +1322,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			System.out.println("statut ennemi:" + tourEnnemi);
 		}
 		return tourFini;
+	}
+
+	private void typeDeTirSelectionne() {
+		switch (cboTypeTirs.getSelectedIndex()) {
+		case (0):
+
+			break;
+		case (1):
+
+			break;
+		}
 	}
 }// fin classe

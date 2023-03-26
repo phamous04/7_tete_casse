@@ -34,7 +34,7 @@ public class Tank implements Dessinable,Serializable {
 	/** Initiation du char d'assaut */
 	protected Rectangle2D.Double tank = null;
 	/** Facteur de mise à l'échelle utilisé lors du dessin du char d'assaut. */
-	protected double pixelsParMetre = 1;
+	protected double pixelsParMetre;
 	/** L'angle de rotation lié au déplacement du char d'assaut */
 	protected double theta = 0;
 
