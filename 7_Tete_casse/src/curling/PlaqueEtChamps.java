@@ -40,6 +40,8 @@ public class PlaqueEtChamps implements Dessinable {
         mat.scale(pixelsParMetre, pixelsParMetre);
         
         g2dCopie.setColor(Color.darkGray);
+        // g2dCopie.scale(pixelsParMetre, pixelsParMetre);
+        // g2dCopie.fill(mat.createTransformedShape(plaques));
         g2dCopie.fill(plaques);
     }
 

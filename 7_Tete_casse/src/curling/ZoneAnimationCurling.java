@@ -50,7 +50,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** L'intervalle de temps */
     private double deltaT = 0.1;
     /** Largeur du composant en mètres */
-    private double largeurDuComposantEnMetres = 2;
+    private double largeurDuComposantEnMetres = 200;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
     private double pixelsParMetre;
     /** Hauteur du composant en mètres */
@@ -399,30 +399,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
-    // /**
-    // * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et
-    // le
-    // * boulet
-    // *
-    // */
-    // // Jason Yin
-    // private void changerAngleTirBas() {
-    // angleTir -= 5;
-    // if (angleTir > 20) {
-    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-    // bouletCanonNormal.setVitesse(vitesse);
-    // canon.setAngle(angleTir);
-    // } // fin if
-    // else {
-    // angleTir = 20;
-    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-    // bouletCanonNormal.setVitesse(vitesse);
-    // canon.setAngle(angleTir);
-    // } // fin else
-    // }// fin méthode
-
     /**
      * Demande l'arret du thread (prochain tour de boucle)
      */
@@ -665,5 +641,29 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(spinnerChampE);
 
     }
+
+        // /**
+    // * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et
+    // le
+    // * boulet
+    // *
+    // */
+    // // Jason Yin
+    // private void changerAngleTirBas() {
+    // angleTir -= 5;
+    // if (angleTir > 20) {
+    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    // bouletCanonNormal.setVitesse(vitesse);
+    // canon.setAngle(angleTir);
+    // } // fin if
+    // else {
+    // angleTir = 20;
+    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+    // bouletCanonNormal.setVitesse(vitesse);
+    // canon.setAngle(angleTir);
+    // } // fin else
+    // }// fin méthode
 
 }
