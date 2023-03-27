@@ -45,6 +45,16 @@ public class PlaqueEtChamps implements Dessinable {
         g2dCopie.fill(plaques);
     }
 
+    
+
+    public double getPixelsParMetre() {
+        return pixelsParMetre;
+    }
+
+    public void setPixelsParMetre(double pixelsParMetre) {
+        this.pixelsParMetre = pixelsParMetre;
+    }
+
     public Rectangle2D.Double getPlaques() {
         return plaques;
     }
