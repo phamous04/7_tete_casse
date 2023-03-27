@@ -1,7 +1,7 @@
 package moteurPhysique;
 
 import peche.Aimant;
-import peche.ObjetAttirable;
+import peche.ObjetEau;
 
 /**
  * Cette classe regroupera les calculs physiques lié au notions d'électricité
@@ -87,7 +87,7 @@ public class MoteurPhysiqueElecMag {
 	 * @param objet  L'objet qui reçoit la force
 	 * @return La force magnétique sur un objet
 	 */
-	public static SVector3d calculAttractMagnetique(Aimant aimant, ObjetAttirable objet) {
+	public static SVector3d calculAttractMagnetique(Aimant aimant, ObjetEau objet) {
 		return ((objet.getVitesseInit().cross(aimant.getChampMag()).multiply(objet.getCharge())));
 	}// fin méthode
 
