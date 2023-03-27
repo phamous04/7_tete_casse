@@ -64,7 +64,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		
 		g2dPrive.scale(pixelsParMetre, pixelsParMetre);
 		g2dPrive.setColor(Color.cyan);
-		g2dPrive.fill(boulet);	
+		g2dPrive.fill(boulet);
 	}//fin de méthode
 
 	/**
@@ -127,5 +127,5 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 
 	public void setAireBoulet(Area aireBoulet) {
 		this.aireBoulet = aireBoulet;
-	}
+	}	
 }//fin classe
