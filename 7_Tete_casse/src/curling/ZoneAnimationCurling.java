@@ -98,6 +98,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private Ellipse2D.Double particuleForme;
 
     // Instances des variables pour la fleche
+
+    FlecheVectorielle flecheVitParticuleTotal;
+    FlecheVectorielle flecheVitParticuleX;
+    FlecheVectorielle flecheVitParticuleY;
+    FlecheVectorielle flecheAccParticuleTotal;
+    FlecheVectorielle flecheAccParticuleY;
+    FlecheVectorielle flecheAccParticuleX;
+    FlecheVectorielle flecheForce;
     private double distanceFleche;
     private double x1Fleche;
     private double x2Fleche;
@@ -105,6 +113,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double y2Fleche;
     private double x3Fleche;
     private double y3Fleche;
+    private boolean flecheMax = false;
+    private boolean afficherFlecheVitesse = true;
+    private boolean afficherFlecheAccel = false;
+    private boolean afficherFlecheForce = false;
 
     private double facteurRedim = 3;
 
@@ -126,10 +138,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private SVector3d champM;
     private SVector3d champE;
 
-    private boolean afficherFlecheVitesse = true;
-    private boolean afficherFlecheAccel = false;
-    private boolean afficherFlecheForce = false;
-
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
 
@@ -145,8 +153,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             @Override
             public void mouseDragged(MouseEvent e) {
                 if (particuleSelectionnee && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
-                    double xRef = X_PARTICULE_INITIALE;
-                    double yRef = Y_PARTICULE_INITIALE;
+                    double xRef = xParticule + diametre / 2;
+                    double yRef = yParticule + diametre / 2;
 
                     x2Fleche = xParticule + diametre / 2;
                     y2Fleche = yParticule + diametre / 2;
@@ -159,42 +167,37 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     flecheVit.setY1(y1Fleche);
 
                     x3Fleche = x2Fleche - e.getX();
-
-                    if (e.getX() > xRef && e.getY() > yRef) {
-                        x3Fleche = x2Fleche - e.getX();
-                        y3Fleche = y2Fleche - e.getY();
-                    }
-                    if (e.getX() < xRef && e.getY() < yRef) {
-                        x3Fleche = x2Fleche - e.getX();
-                        y3Fleche = y2Fleche - e.getY();
-                    }
-                    if (e.getX() > xRef && e.getY() < yRef) {
-                        x3Fleche = x2Fleche - e.getX();
-                        y3Fleche = y2Fleche - e.getY();
-                    }
-                    if (e.getX() < xRef && e.getY() > yRef) {
-                        x3Fleche = x2Fleche - e.getX();
-                        y3Fleche = y2Fleche - e.getY();
-                    }
+                    y3Fleche = y2Fleche - e.getY();
 
                     distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
 
                     if (distanceFleche >= 100) {
-                        distanceFleche = 100;
+                        double angle = Math.atan2(y3Fleche, x3Fleche);
 
-                        vitParticule = new SVector3d(x3Fleche * 0.2, y3Fleche * 0.2, 0);
+                        double xTemp = Math.cos(angle) * 100;
+                        double yTemp = Math.sin(angle) * 100;
+
+                        flecheVit.setX1(x2Fleche - xTemp);
+                        flecheVit.setY1(y2Fleche - yTemp);
+
+                        vitParticule = new SVector3d(xTemp * 0.2, yTemp * 0.2, 0);
                         particule.setVitesse(vitParticule);
+
+                        flecheMax = true;
                     } else {
                         vitParticule = new SVector3d(x3Fleche * 0.2, y3Fleche * 0.2, 0);
                         particule.setVitesse(vitParticule);
 
+                        flecheMax = false;
                     }
+
                     particuleLancee = true;
                     repaint();
 
                 }
 
             }
+
         });
 
         addMouseListener(new MouseAdapter() {
@@ -289,15 +292,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         particule.dessiner(g2d);
 
-        if (distanceFleche >= 100) {
-            flecheVit.setLongueurFleche(100);
-            flecheVit.dessiner(g2d);
-
-        } else {
-
-            dessinerFlechVecIni();
-
-        }
+        dessinerFlechVecIni();
+        dessinerFlechVecLance();
 
         if (enCoursDAnimation || particuleSelectionnee) {
             spinnerChampE.setEnabled(false);
@@ -372,10 +368,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         particule.setChargeQ(ionsProtons);
 
         repaint();
-
-        if (particuleLancee) {
-            dessinerFlechVecLance();
-        }
 
     }// fin methode
 
@@ -716,7 +708,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void dessinerFlechVecLance() {
-        FlecheVectorielle flecheVitParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+        flecheVitParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
                 particule.getPosition().getY() + diametre / 2, particule.getVitesse());
         g2d.setStroke(new BasicStroke(2));
         flecheVitParticuleTotal.setCouleurFleche(Color.red);
@@ -725,7 +717,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheVitParticuleTotal.setLongueurTraitDeTete(5);
         flecheVitParticuleTotal.setPixelsParMetre(pixelsParMetre);
 
-        FlecheVectorielle flecheVitParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+        flecheVitParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
                 particule.getPosition().getY() + diametre / 2, new SVector3d(particule.getVitesse().getX(), 0, 0));
 
         flecheVitParticuleX.setCouleurFleche(Color.BLUE);
@@ -734,7 +726,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheVitParticuleX.setLongueurTraitDeTete(5);
         flecheVitParticuleX.setPixelsParMetre(pixelsParMetre);
 
-        FlecheVectorielle flecheVitParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+        flecheVitParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
                 particule.getPosition().getY() + diametre / 2, new SVector3d(0, particule.getVitesse().getY(), 0));
         flecheVitParticuleY.setCouleurFleche(Color.GREEN);
         flecheVitParticuleY.redimensionneCorps(facteurRedim);
@@ -742,7 +734,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheVitParticuleY.setLongueurTraitDeTete(5);
         flecheVitParticuleY.setPixelsParMetre(pixelsParMetre);
 
-        FlecheVectorielle flecheAccParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+        flecheAccParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
                 particule.getPosition().getY() + diametre / 2, particule.getAcceleration());
 
         flecheAccParticuleTotal.setCouleurFleche(Color.BLACK);
@@ -751,7 +743,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheAccParticuleTotal.setLongueurTraitDeTete(5);
         flecheAccParticuleTotal.setPixelsParMetre(pixelsParMetre);
 
-        FlecheVectorielle flecheAccParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+        flecheAccParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
                 particule.getPosition().getY() + diametre / 2,
                 new SVector3d(0, particule.getAcceleration().getY(), 0));
 
@@ -761,7 +753,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheAccParticuleY.setLongueurTraitDeTete(5);
         flecheAccParticuleY.setPixelsParMetre(pixelsParMetre);
 
-        FlecheVectorielle flecheAccParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
+        flecheAccParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametre / 2,
                 particule.getPosition().getY() + diametre / 2,
                 new SVector3d(particule.getAcceleration().getX(), 0, 0));
 
