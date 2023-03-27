@@ -98,7 +98,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private Ellipse2D.Double particuleForme;
 
     // Instances des variables pour la fleche
-
     FlecheVectorielle flecheVitParticuleTotal;
     FlecheVectorielle flecheVitParticuleX;
     FlecheVectorielle flecheVitParticuleY;
@@ -113,12 +112,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double y2Fleche;
     private double x3Fleche;
     private double y3Fleche;
+    private double facteurRedim = 3;
     private boolean flecheMax = false;
     private boolean afficherFlecheVitesse = true;
     private boolean afficherFlecheAccel = false;
     private boolean afficherFlecheForce = false;
-
-    private double facteurRedim = 3;
 
     // Instances des variables pour la plaque
     private double xPlaqueHorizontale = 300;
@@ -138,6 +136,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private SVector3d champM;
     private SVector3d champE;
 
+    // Instances de variables pour le but
+    private Rectangle2D.Double zoneButForme;
+    private double xBut = 1105;
+    private double yBut = 0;
+    private double largeurBut = 20;
+    private double hauteurBut = 560;
+    private ZoneBut zoneBut;
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
 
@@ -153,9 +158,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             @Override
             public void mouseDragged(MouseEvent e) {
                 if (particuleSelectionnee && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
-                    double xRef = xParticule + diametre / 2;
-                    double yRef = yParticule + diametre / 2;
-
                     x2Fleche = xParticule + diametre / 2;
                     y2Fleche = yParticule + diametre / 2;
                     x1Fleche = e.getX();
@@ -259,9 +261,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zoneChampElectrique = new ZoneChampElectrique(xPlaqueHorizontale, yPlaqueHaut + hauteurPlaque,
                 largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque), pixelsParMetre);
 
+        zoneBut = new ZoneBut(xBut, yBut, largeurBut, hauteurBut, pixelsParMetre);
+
         particuleForme = particule.getParticule();
         zoneChampElectriqueForme = zoneChampElectrique.getZoneChampElectrique();
         plaqueHautForme = plaqueHaut.getPlaques();
+        plaqueBasForme = plaqueBas.getPlaques();
+        zoneButForme = zoneBut.getZoneBut();
 
         particule.setChampM(new SVector3d(0, 0, 0));
         particule.setChampE(new SVector3d(0, 0, 0));
@@ -286,9 +292,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
         hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 
+        // plaqueHaut.setPixelsParMetre(pixelsParMetre);
+
         plaqueHaut.dessiner(g2d);
         plaqueBas.dessiner(g2d);
         zoneChampElectrique.dessiner(g2d);
+
+        zoneBut.dessiner(g2d);
 
         particule.dessiner(g2d);
 
@@ -307,6 +317,41 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         plaqueHautForme = plaqueHaut.getPlaques();
         plaqueBasForme = plaqueBas.getPlaques();
 
+        calculColliZoneChamps();
+        calculColliPlaques();
+        calculColliBut();
+
+        particule.setChampM(new SVector3d(0, 0, 0));
+        particule.setChampE(new SVector3d(0, 0, 0));
+        particule.setChargeQ(ionsProtons);
+
+        if (particuleSelectionnee || particuleLancee) {
+            dessinerFlechVecIni();
+            dessinerFlechVecLance();
+
+        }
+
+        repaint();
+
+    }// fin methode
+
+    private void calculColliBut() {
+        Area aireParticule = new Area(particuleForme);
+        Area aireZoneBut = new Area(zoneButForme);
+        Area total = new Area(aireParticule);
+        total.subtract(aireZoneBut);
+
+        Area zoneBut = new Area(aireParticule);
+        zoneBut.intersect(aireZoneBut);
+
+        if (!zoneBut.isEmpty()) {
+            reini();
+
+        }
+
+    }
+
+    private void calculColliZoneChamps() {
         Area aireParticule = new Area(particuleForme);
         Area aireZoneChampElectriqueMagnetique = new Area(zoneChampElectriqueForme);
         Area total = new Area(aireParticule);
@@ -338,7 +383,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         }
 
+    }
+
+    private void calculColliPlaques() {
+        Area aireParticule = new Area(particuleForme);
         Area airePlaqueBasForme = new Area(plaqueBasForme);
+        Area total = new Area(aireParticule);
         total.subtract(airePlaqueBasForme);
 
         Area zonePlaqueBas = new Area(aireParticule);
@@ -360,21 +410,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             reini();
         }
 
-        particule.setChampM(new SVector3d(0, 0, 0));
-        particule.setChampE(new SVector3d(0, 0, 0));
-        particule.setChargeQ(ionsProtons);
-
-        
-        if (particuleSelectionnee || particuleLancee) {
-            dessinerFlechVecIni();
-            dessinerFlechVecLance();
-            
-        }
-
-
-        repaint();
-
-    }// fin methode
+    }
 
     @Override
     public void run() {
