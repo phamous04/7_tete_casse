@@ -79,11 +79,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Le temps total écoulé. */
 	private double tempsTotalEcoule = 0;
 	/** Temps de repos de l'animation */
-	private int tempsDuSleep = 8;
+	private int tempsDuSleep = 12;
 	/** Indique si l'animation est en cours d'exécution. */
 	private boolean enCoursDAnimation = false;
 	/** L'intervalle de temps */
-	private double deltaT = 0.03;
+	private double deltaT = 0.05;
 	/** Indique si c'est la première fois que l'animation est exécutée. */
 	private boolean premiereFois = true;
 	/** Largeur du composant en mètres */
@@ -400,7 +400,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		btnFinTourEnnemi.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				carburantEnnemi = 0;
-				gereurTourParTour();
+				tireFini=true;
+				gereurTour();
 				requestFocusInWindow();
 
 			}
@@ -446,8 +447,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		canonEnnemi = new Canon(xCanonEnnemi, yCanonEnnemi, largeurCanon, longueurCanon, angleTirEnnemi);
 
-		vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * -vitesseInit),
-				((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInit), 0);
+		vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * vitesseInit),
+				((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInit*-1), 0);
 		bouletCanonEnnemi = new BouletCanonNormal(posTankEnnemi, vitesseEnnemi, acceleration, sommeDesForces, masse,
 				deltaT, diametre, angleTir, vitesseInit);
 
@@ -497,9 +498,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		chargerLesDonnees();
 
-		amelioApparition();
-
-
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
@@ -519,15 +517,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		adjustTankOnCurve();
 
 		//dessinTrajectoireProjectile();
-		tirDuJoueur();
-		//System.out.println("etat tire: " + etatTire);
-
+		
 		if (etatTire) {
-			bouletCanonNormal.setPosition(
-					new SVector3d(bouletCanonNormal.getPosition().getX(), bouletCanonNormal.getPosition().getY(), 0));
-			bouletCanonNormal.dessiner(g2d);
+			if(tourJoueur) {
+			tirDuJoueur();
 			dessinerFlechVec();
 			//trajectoireProjectile.dessiner(g2d);
+			}
+			if (!tourJoueur) {
+				bouletCanonEnnemi.dessiner(g2d);
+			}
 		}
 		
 
@@ -680,6 +679,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			Thread proc = new Thread(this);
 			proc.start();
 			enCoursDAnimation = true;
+			etatTire=true;
 		} // fin if
 	}// fin methode
 
@@ -691,7 +691,12 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Jason Yin
 	private void calculerUneIterationPhysique(double deltaT) {
 		tempsTotal += deltaT;
+		if(tourJoueur) {
 		bouletCanonNormal.avancerUnPas(deltaT);
+		}
+		if(!tourJoueur) {
+			bouletCanonEnnemi.avancerUnPas(deltaT);
+		}
 		repaint();
 	}// fin méthode
 
@@ -789,6 +794,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Caroline Houle
 	public void arreter() {
 		enCoursDAnimation = false;
+		gereurTour();
 	}// fin methode
 
 	/**
@@ -1350,40 +1356,35 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonNormal.dessiner(g2d);
 				dessinerFlechVec();
 			}
-			if(!aireMouvement.isEmpty()) {
+			if(!aireMouvement.isEmpty() || bouletCanonNormal.getPosition().getX() > xMaxSeparator ) {
 				arreter();
+				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+				bouletCanonNormal.setVitesse(vitesse);
+				bouletCanonNormal.setPosition(
+						new SVector3d(char_assaut.getX(), char_assaut.getY(), 0));
+				bouletCanonNormal.dessiner(g2d);
 				etatTire=false;
 				tireFini=true;
 			}
-			gereurTourParTour();
+			gereurTour();
 		}
 	}
 
+	private void tirEnnemi() {
+		
+	}
 
 	private void gereurCarburant() {
 		if(tourJoueur) {
 			carburantJoueur-=1;
 			lblCarburantJoueur.setText("Niveau de carburant: "+carburantJoueur);
-			gereurTourParTour();
 		}
 	}
 	
 	private void dessinTrajectoireProjectile() {
 		//trajectoireProjectile.setAireTest(terrain.getAireTerrain());
 		trajectoireProjectile.dessiner(g2d);
-	}
-
-
-	private void gereurTourParTour() {
-		if (gereurTour() && tourJoueur) {
-			carburantJoueur = CARBURANT_INIT;
-			System.out.println("Début du tour: " + nbTour + 1);
-		}
-
-		if(gereurTour()&&!tourJoueur) {
-			carburantEnnemi=CARBURANT_INIT;
-			System.out.println("Début du tour: " + nbTour+1);
-		}
 	}
 
 	/**
@@ -1395,18 +1396,22 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Jason Yin
 	private boolean gereurTour() {
 		boolean tourFini = false;
-		if (carburantJoueur < 0 && tourJoueur) {
+		if ( tireFini && tourJoueur) {
 			tourFini = true;
-
+			tireFini=false;
 			tourJoueur=false;
+			carburantEnnemi=CARBURANT_INIT;
 			System.out.println("tourJ fini");
+			
+			demarrer();
 		}
-		if (carburantEnnemi < 0 && !tourJoueur) {
+		if (tireFini && !tourJoueur) {
 
 			tourFini = true;
-
+			tireFini=false;
 			tourJoueur=true;
-
+			carburantJoueur = CARBURANT_INIT;
+			spnVitesse.setEnabled(tourJoueur);
 			System.out.println("tourE fini");
 		}
 
@@ -1415,7 +1420,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			System.out.println("Fin du tour: " + nbTour);
 			System.out.println("statut joueur:" + tourJoueur);
 			System.out.println("statut ennemi:" + !tourJoueur);
-
 		}
 		return tourFini;
 	}
