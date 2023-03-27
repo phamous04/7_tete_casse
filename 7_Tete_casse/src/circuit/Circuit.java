@@ -26,6 +26,9 @@ import interfaces.Dessinable;
 import outils.OutilsImage;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
+import javax.swing.JToggleButton;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ChangeEvent;
 
 /**
  * 
@@ -108,6 +111,8 @@ public class Circuit extends InterfaceCircuit {
 
 	byte clicks = 0;
 
+	private boolean filSelec = false;
+
 	/**
 	 * Crée le panneau.
 	 */
@@ -122,52 +127,62 @@ public class Circuit extends InterfaceCircuit {
 		JButton btnRes1 = new JButton("Resistor 1");
 		btnRes1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FAIBLE, "resistor.png");
+				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FAIBLE,
+						"resistor.png");
 				lesResistors.add(curRes);
 				repaint();
 			}
 		});
 		btnRes1.setBounds(292, 540, 89, 23);
 		add(btnRes1);
-		
+
 		JButton btnRes2 = new JButton("Resistor 2");
 		btnRes2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_MOYEN, "resistor_moyen.png");
+				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_MOYEN,
+						"resistor_moyen.png");
 				lesResistors.add(curRes);
 				repaint();
 			}
 		});
-		
+
 		btnRes2.setBounds(469, 540, 89, 23);
 		add(btnRes2);
-		
+
 		JButton btnRes3 = new JButton("Resistor 3");
 		btnRes3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FORT, "resistor_fort.png");
+				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FORT,
+						"resistor_fort.png");
 				lesResistors.add(curRes);
 				repaint();
 			}
 		});
 		btnRes3.setBounds(644, 540, 89, 23);
 		add(btnRes3);
-		
-		JButton btnFil = new JButton("Fil");
-		btnFil.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
+
+		JToggleButton tglbtnFil = new JToggleButton("Fil");
+		tglbtnFil.addChangeListener(new ChangeListener() {
+			public void stateChanged(ChangeEvent e) {
+				if (!tglbtnFil.isSelected()) {
+					filSelec = false;
+					if (clicks == 1) {
+						clicks = 0;
+					}
+				} else {
+					filSelec = true;
+				}
 			}
 		});
-		btnFil.setBounds(95, 540, 89, 23);
-		add(btnFil);
+		tglbtnFil.setBounds(95, 536, 89, 27);
+		add(tglbtnFil);
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseDragged(MouseEvent e) {
-				if (curRes != null) {
-					curRes.setX((e.getX()/cellSpacing) * cellSpacing);
-					curRes.setY((e.getY()/cellSpacing) * cellSpacing);
+				if (curRes != null && resSelec && !filSelec) {
+					curRes.setX((e.getX() / cellSpacing) * cellSpacing);
+					curRes.setY((e.getY() / cellSpacing) * cellSpacing);
 					repaint();
 				}
 			} // fin drag
@@ -182,11 +197,12 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				curRes = getResPos(e.getX(), e.getY());
-				if (res.contient(e.getX(), e.getY())) {
-					resSelec = true;
-					xPre = e.getX();
-					yPre = e.getY();
-				} else {
+				for (Resistance res : lesResistors) {
+					if (res.contient(e.getX(), e.getY())) {
+						resSelec = true;
+					}
+				}
+				if (filSelec) {
 					clicks++;
 					creationFilAuPointDeSelection();
 				}
@@ -210,10 +226,11 @@ public class Circuit extends InterfaceCircuit {
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
-		res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FAIBLE, "resistor.png");
+		// res = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0,
+		// TypeResistance.RES_FAIBLE, "resistor.png");
 		initialisationDesFils();
 		lesResistors = new ArrayList<Resistance>();
-		addRes();
+		// addRes();
 	} // Fin méthode
 
 	/**
@@ -247,7 +264,7 @@ public class Circuit extends InterfaceCircuit {
 		}
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
-		res.dessiner(g2d);
+		// res.dessiner(g2d);
 		for (Resistance res : lesResistors) {
 			res.dessiner(g2d);
 		}
@@ -288,11 +305,11 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 				fils = new ArrayList<Fil>();
+				lesResistors = new ArrayList<Resistance>();
 
 				donnesCircuit.setFils(fils);
 
 				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
-
 
 				repaint();
 				requestFocusInWindow();
@@ -310,13 +327,15 @@ public class Circuit extends InterfaceCircuit {
 		return null;
 	}
 
-	private Resistance nouveauRes() {
-		Rectangle2D.Double resFant = new Rectangle2D.Double(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE);
-		return (new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FAIBLE, "resistor.png"));
-	}
+	/*
+	 * private Resistance nouveauRes() { Rectangle2D.Double resFant = new
+	 * Rectangle2D.Double(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE); return (new
+	 * Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0,
+	 * TypeResistance.RES_FAIBLE, "resistor.png")); }
+	 */
 
 	public void addRes() {
-		curRes = nouveauRes();
+		// curRes = nouveauRes();
 		lesResistors.add(res);
 
 		repaint();
@@ -462,23 +481,23 @@ public class Circuit extends InterfaceCircuit {
 	private Fil getLastCreatedWire() {
 		return fils.get(fils.size() - 1);
 	}
-	
-	private void initialisationDesFils() {
-		filSourceInferieur = new Fil(225-2,250-2,4,129,0,0);
-		filSourceInferieur.setOrigine(new Point(225,250+125));
-		filSourceInferieur.setDestination(new Point(225,250));
-		filSourceInferieur.setOrigineNode(new Node(filSourceInferieur.getOrigine(),0,0));
-		filSourceInferieur.setDestinationNode(new Node(filSourceInferieur.getDestination(),0,0));
-		filSourceSuperieur = new Fil(225-2,75-2,4,129,0,10);
-		filSourceSuperieur.setOrigine(new Point(225,75+125));
-		filSourceSuperieur.setDestination(new Point(225,75));
-		filSourceSuperieur.setOrigineNode(new Node(filSourceSuperieur.getOrigine(),0,10));
-		filSourceSuperieur.setDestinationNode(new Node(filSourceSuperieur.getDestination(),0,10));
 
-		filAmpoule = new Fil(1050-2,75-2,4,304,0,0);
-		
+	private void initialisationDesFils() {
+		filSourceInferieur = new Fil(225 - 2, 250 - 2, 4, 129, 0, 0);
+		filSourceInferieur.setOrigine(new Point(225, 250 + 125));
+		filSourceInferieur.setDestination(new Point(225, 250));
+		filSourceInferieur.setOrigineNode(new Node(filSourceInferieur.getOrigine(), 0, 0));
+		filSourceInferieur.setDestinationNode(new Node(filSourceInferieur.getDestination(), 0, 0));
+		filSourceSuperieur = new Fil(225 - 2, 75 - 2, 4, 129, 0, 10);
+		filSourceSuperieur.setOrigine(new Point(225, 75 + 125));
+		filSourceSuperieur.setDestination(new Point(225, 75));
+		filSourceSuperieur.setOrigineNode(new Node(filSourceSuperieur.getOrigine(), 0, 10));
+		filSourceSuperieur.setDestinationNode(new Node(filSourceSuperieur.getDestination(), 0, 10));
+
+		filAmpoule = new Fil(1050 - 2, 75 - 2, 4, 304, 0, 0);
+
 		fils.add(filSourceInferieur);
 		fils.add(filSourceSuperieur);
-		fils.add(filAmpoule);	
+		fils.add(filAmpoule);
 	}
 }
