@@ -2,6 +2,7 @@ package circuit;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Point;
 import java.awt.geom.Rectangle2D;
 
 import interfaces.Selectionnable;
@@ -53,6 +54,8 @@ public class Resistance extends Fil implements Selectionnable {
 		this.resistance = resistance;
 		this.resFantome = new Rectangle2D.Double(this.x, this.y, largeur, hauteur);
 		this.resistor = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		this.setOrigine(new Point(x,y-25));
+		this.setDestination(new Point(x+50,y-25));
 
 	} //Fin constructeur
 
@@ -62,24 +65,6 @@ public class Resistance extends Fil implements Selectionnable {
 		g2dPrive.drawImage(resistor, x, y, null);
 
 	}
-
-	/**
-	 * Cette méthode retourne la résistance de la résistance.
-	 *
-	 * @return la résistance de la résistance
-	 */
-	public TypeResistance getResistance() {
-		return resistance;
-	}//Fin méthode
-
-	/**
-	 * Cette méthode modifie la résistance de la résistance.
-	 *
-	 * @param resistance la nouvelle résistance de la résistance
-	 */
-	public void setResistance(TypeResistance resistance) {
-		this.resistance = resistance;
-	}//Fin méthode
 
 	/**
 	 * Cette méthode retourne la coordonnée x du coin supérieur gauche de la
@@ -99,8 +84,9 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setX(int x) {
 		this.x = x;
-		
 		this.resFantome.setFrame(x, y, largeur, hauteur);
+		this.getOrigine().setLocation(x, getOrigine().getY());
+		this.getDestination().setLocation(x+50, getDestination().getY());
 	}//Fin méthode
 
 	/**
@@ -120,8 +106,9 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setY(int y) {
 		this.y = y;
-		
 		this.resFantome.setFrame(x, y, largeur, hauteur);
+		this.getOrigine().setLocation(getOrigine().getX(), y+25);
+		this.getDestination().setLocation(getDestination().getX(), y+25);
 	}//Fin méthode
 
 	/**
@@ -168,7 +155,6 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	@Override
 	public boolean contient(double xPix, double yPix) {
-
 		return resFantome.contains(xPix, yPix);
 	}//Fin méthode
 

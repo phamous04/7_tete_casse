@@ -14,7 +14,6 @@ public class Node {
 	private double courant;
 	private Point position;
 	private Node next;
-	private Node previous;
 
 	
 	public Node (Point position, double voltage, double courant) {
@@ -22,7 +21,6 @@ public class Node {
 		this.courant = courant;
 		this.position = position;
 		next = null;
-		previous = null;
 	}
 
 	public double getVoltage() {
@@ -49,21 +47,13 @@ public class Node {
 		this.position = position;
 	}
 
-	public Node getNext() {
+	public Node next() {
 		return next;
 	}
 
 	public void setNext(Node next) {
 		this.next = next;
-		next.setPrevious(this);
 	}
 
-	public Node getPrevious() {
-		return previous;
-	}
-
-	public void setPrevious(Node previous) {
-		this.previous = previous;
-	}
 	
 }
