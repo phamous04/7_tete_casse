@@ -1,6 +1,7 @@
 package circuit;
 
 import java.awt.Point;
+import java.io.Serializable;
 import java.util.LinkedList;
 
 /**
@@ -8,7 +9,7 @@ import java.util.LinkedList;
  * @author Ismaïl Boukari
  *
  */
-public class Node {
+public class Node implements Serializable{
 	
 	private double voltage;
 	private double courant;

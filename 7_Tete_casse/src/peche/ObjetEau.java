@@ -8,7 +8,7 @@ import moteurPhysique.SVector3d;
  * @author Jason Yin
  *
  */
-public class ObjetAttirable {
+public class ObjetEau {
 	/** Vecteur position */
 	SVector3d position;
 	/** Vecteur vitesse initial */
@@ -26,7 +26,7 @@ public class ObjetAttirable {
 	 * @param masse       Masse des objets attirables
 	 * @param charge      Charge que les objets attirables possède
 	 */
-	public ObjetAttirable(SVector3d position, SVector3d vitesseInit, double masse, double charge) {
+	public ObjetEau(SVector3d position, SVector3d vitesseInit, double masse, double charge) {
 		this.position = position;
 		this.vitesseInit = vitesseInit;
 		this.masse = masse;
