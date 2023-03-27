@@ -364,8 +364,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         particule.setChampE(new SVector3d(0, 0, 0));
         particule.setChargeQ(ionsProtons);
 
-        dessinerFlechVecIni();
-        dessinerFlechVecLance();
+        
+        if (particuleSelectionnee || particuleLancee) {
+            dessinerFlechVecIni();
+            dessinerFlechVecLance();
+            
+        }
+
 
         repaint();
 
