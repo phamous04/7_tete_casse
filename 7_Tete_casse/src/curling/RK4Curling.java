@@ -5,6 +5,11 @@ import moteurPhysique.Objet;
 import moteurPhysique.RK4;
 import moteurPhysique.SVector3d;
 
+/**
+ * 
+ * 
+ * @author Ismaïl Boukari
+ */
 public class RK4Curling extends RK4 {
 	
 	/**
@@ -39,6 +44,7 @@ public class RK4Curling extends RK4 {
 		try {
 			SVector3d forceMagnetique = champMagnetique.cross(vitesse).multiply(chargeParticule);
 			SVector3d forceElectrique = champElectrique.multiply(chargeParticule);
+
 			sommeDesForces = forceMagnetique.add(forceElectrique);
 			nouvelleAccel = MoteurPhysiqueMecanique.calculAcceleration(sommeDesForces, masse);
 		} catch (Exception e) {
@@ -88,6 +94,9 @@ public class RK4Curling extends RK4 {
 		objet.setVitesse(objet.getVitesse()
 				.add(k1.add(k2.multiply(2)).add(k3.multiply(2)).add(k4.multiply(4)).multiply(1.0 / 6).multiply(dt)));
 		objet.setPosition(objet.getPosition().add(objet.getVitesse().multiply(dt)));
+
 	}// fin methode
+
+
 	
 }

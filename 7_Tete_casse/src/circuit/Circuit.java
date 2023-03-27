@@ -26,6 +26,9 @@ import interfaces.Dessinable;
 import outils.OutilsImage;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
+import javax.swing.JToggleButton;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.ChangeEvent;
 
 /**
  * 
@@ -107,6 +110,8 @@ public class Circuit extends InterfaceCircuit {
 	private final int ELECTROMOTANCE_DE_LA_SOURCE = 10;
 	private double courant;
 
+	private boolean filSelec = false;
+
 	/**
 	 * Crée le panneau.
 	 */
@@ -132,7 +137,7 @@ public class Circuit extends InterfaceCircuit {
 		});
 		btnRes1.setBounds(292, 540, 89, 23);
 		add(btnRes1);
-		
+
 		JButton btnRes2 = new JButton("Resistor 2");
 		btnRes2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -143,10 +148,10 @@ public class Circuit extends InterfaceCircuit {
 				repaint();
 			}
 		});
-		
+
 		btnRes2.setBounds(469, 540, 89, 23);
 		add(btnRes2);
-		
+
 		JButton btnRes3 = new JButton("Resistor 3");
 		btnRes3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -159,15 +164,22 @@ public class Circuit extends InterfaceCircuit {
 		});
 		btnRes3.setBounds(644, 540, 89, 23);
 		add(btnRes3);
-		
-		JButton btnFil = new JButton("Fil");
-		btnFil.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
+
+		JToggleButton tglbtnFil = new JToggleButton("Fil");
+		tglbtnFil.addChangeListener(new ChangeListener() {
+			public void stateChanged(ChangeEvent e) {
+				if (!tglbtnFil.isSelected()) {
+					filSelec = false;
+					if (clicks == 1) {
+						clicks = 0;
+					}
+				} else {
+					filSelec = true;
+				}
 			}
 		});
-		btnFil.setBounds(95, 540, 89, 23);
-		add(btnFil);
+		tglbtnFil.setBounds(95, 540, 89, 23);
+		add(tglbtnFil);
 		
 		JButton btnTestCircuit = new JButton("test circuit");
 		btnTestCircuit.addActionListener(new ActionListener() {
@@ -297,11 +309,11 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 				fils = new ArrayList<Fil>();
+				lesResistors = new ArrayList<Resistance>();
 
 				donnesCircuit.setFils(fils);
 
 				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
-
 
 				repaint();
 				requestFocusInWindow();
@@ -496,7 +508,7 @@ public class Circuit extends InterfaceCircuit {
 		
 		fils.add(filSourceInferieur);
 		fils.add(filSourceSuperieur);
-		fils.add(filAmpoule);	
+		fils.add(filAmpoule);
 	}
 	
 	// Ismaïl Boukari
@@ -557,7 +569,6 @@ public class Circuit extends InterfaceCircuit {
 			}
 		}
 		return false;
-		
 	}
 	
 	// Ismaïl Boukari
