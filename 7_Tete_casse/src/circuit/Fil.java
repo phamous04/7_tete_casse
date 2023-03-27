@@ -31,6 +31,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	/** Les coordonnées x et y de l'extrémité d'arrivée du fil */
 	private double y, height;
 	
+	private TypeResistance resistance;
+	
 	private Point origine;
 	private Point destination;
 	private Node origineNode;
@@ -207,6 +209,14 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 	public Node getDestinationNode() {
 		return destinationNode;
+	}
+
+	public TypeResistance getResistanceType() {
+		return resistance;
+	}
+
+	public void setResistanceType(TypeResistance resistance) {
+		this.resistance = resistance;
 	}
 
 	public void setDestinationNode(Node destinationNode) {
