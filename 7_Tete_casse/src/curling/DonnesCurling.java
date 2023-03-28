@@ -15,8 +15,8 @@ public class DonnesCurling implements Serializable {
     private double xParticule = 150;
     private double yParticule = 250;
 
-    private SVector3d champM = new SVector3d(0, 0, -0.002);
-    private SVector3d champE = new SVector3d(0, -500, 0);
+    private SVector3d champM = new SVector3d(0, 0, 50);
+    private SVector3d champE = new SVector3d(0, -1000, 0);
 
     public double getXParticule() {
         return xParticule;

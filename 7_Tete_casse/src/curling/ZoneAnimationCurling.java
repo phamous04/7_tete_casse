@@ -137,12 +137,29 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private SVector3d champE;
 
     // Instances de variables pour le but
-    private Rectangle2D.Double zoneButForme;
-    private double xBut = 1105;
-    private double yBut = 0;
-    private double largeurBut = 20;
-    private double hauteurBut = 560;
-    private ZoneBut zoneBut;
+    private Rectangle2D.Double zoneButFormeExt;
+    private Rectangle2D.Double zoneButFormeMilieu;
+    private double xBut;
+    private double yBut;
+    private double largeurBut;
+    private double hauteurBut;
+    private ZoneBut zoneButExt;
+    private ZoneBut zoneButMilieu;
+
+    private double hauteurZoneAnimation = 560;
+    private double largeurZoneAnimation = 1125;
+
+    private int hauteurExtBut1 = 188;
+    private int hauteurExtBut2 = 372;
+
+    private int hauteurExtButMilieu = 184;
+
+    private double hauteurButMin = 30;
+    private double hauteurButMoyen = 60;
+    private double hauteurButMax = 90;
+
+    private boolean partieTerminee = false;
+
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
 
@@ -153,6 +170,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public ZoneAnimationCurling() {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
+
+        largeurBut = 20;
+        xBut = largeurZoneAnimation - largeurBut;
+        yBut = 30;
+        hauteurBut = 30;
 
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
@@ -219,8 +241,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             @Override
             public void mouseReleased(MouseEvent arg0) {
-                System.out.println(particule.getPosition());
-
                 if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE && particuleLancee) {
                     particuleSelectionnee = false;
                     particule.setParticuleSelectionne(particuleSelectionnee);
@@ -261,13 +281,15 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zoneChampElectrique = new ZoneChampElectrique(xPlaqueHorizontale, yPlaqueHaut + hauteurPlaque,
                 largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque), pixelsParMetre);
 
-        zoneBut = new ZoneBut(xBut, yBut, largeurBut, hauteurBut, pixelsParMetre);
+        zoneButExt = new ZoneBut(xBut, yBut, largeurBut, hauteurBut, pixelsParMetre);
+        zoneButMilieu = new ZoneBut(xBut, yBut + hauteurBut, largeurBut, hauteurBut, pixelsParMetre);
 
         particuleForme = particule.getParticule();
         zoneChampElectriqueForme = zoneChampElectrique.getZoneChampElectrique();
         plaqueHautForme = plaqueHaut.getPlaques();
         plaqueBasForme = plaqueBas.getPlaques();
-        zoneButForme = zoneBut.getZoneBut();
+
+        determinerPositionHauteurBut();
 
         particule.setChampM(new SVector3d(0, 0, 0));
         particule.setChampE(new SVector3d(0, 0, 0));
@@ -298,7 +320,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         plaqueBas.dessiner(g2d);
         zoneChampElectrique.dessiner(g2d);
 
-        zoneBut.dessiner(g2d);
+        zoneButExt.dessiner(g2d);
+        zoneButMilieu.dessiner(g2d);
 
         particule.dessiner(g2d);
 
@@ -335,17 +358,99 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin methode
 
+    private void determinerPositionHauteurBut() {
+        int rExtremiteSection = (int) (Math.random() * 2);
+        int rExtremiteSection1 = (int) (Math.random() * hauteurExtBut1);
+        int rExtremiteSection2 = rExtremiteSection1 + hauteurExtBut2;
+
+        int rLongueurSectionMilieu = (int) (Math.random() * hauteurExtButMilieu + hauteurExtBut1);
+
+        if (rLongueurSectionMilieu + hauteurButMin > hauteurExtBut2) {
+            zoneButMilieu = new ZoneBut(xBut,
+                    rLongueurSectionMilieu - (rLongueurSectionMilieu + hauteurButMin - hauteurExtBut2), largeurBut,
+                    hauteurButMin, pixelsParMetre);
+
+        } else {
+            zoneButMilieu = new ZoneBut(xBut, rLongueurSectionMilieu, largeurBut, hauteurButMin, pixelsParMetre);
+
+        }
+
+        int rLongueur = (int) (Math.random() * 2);
+        if (rExtremiteSection == 1) {
+            if (rLongueur == 1) {
+                if (rExtremiteSection1 + hauteurButMoyen > hauteurExtBut1) {
+                    zoneButExt = new ZoneBut(xBut,
+                            rExtremiteSection1 - (rExtremiteSection1 + hauteurButMoyen - hauteurExtBut1),
+                            largeurBut, hauteurButMoyen, pixelsParMetre);
+
+                } else {
+                    zoneButExt = new ZoneBut(xBut, rExtremiteSection1, largeurBut, hauteurButMoyen, pixelsParMetre);
+
+                }
+
+            } else {
+
+                if (yBut + hauteurButMoyen > rExtremiteSection1) {
+                    zoneButExt = new ZoneBut(xBut,
+                            rExtremiteSection1 - (rExtremiteSection1 + hauteurButMax - hauteurExtBut1),
+                            largeurBut, hauteurButMax, pixelsParMetre);
+
+                } else {
+                    zoneButExt = new ZoneBut(xBut, rExtremiteSection1, largeurBut, hauteurButMax, pixelsParMetre);
+
+                }
+
+            }
+
+        } else {
+            if (rLongueur == 2) {
+                if (rExtremiteSection2 + hauteurButMoyen > hauteurZoneAnimation) {
+                    zoneButExt = new ZoneBut(xBut,
+                            rExtremiteSection2 - (rExtremiteSection2 + hauteurButMoyen - hauteurZoneAnimation),
+                            largeurBut, hauteurButMoyen, pixelsParMetre);
+
+                } else {
+                    zoneButExt = new ZoneBut(xBut, rExtremiteSection2, largeurBut, hauteurButMoyen, pixelsParMetre);
+
+                }
+
+            } else {
+                if (rExtremiteSection2 + hauteurButMax > hauteurZoneAnimation) {
+                    zoneButExt = new ZoneBut(xBut, yBut - (yBut + hauteurButMax - hauteurZoneAnimation), largeurBut,
+                            hauteurButMax, pixelsParMetre);
+
+                } else {
+                    zoneButExt = new ZoneBut(xBut, rExtremiteSection2, largeurBut, hauteurButMax, pixelsParMetre);
+
+                }
+
+            }
+
+        }
+        zoneButFormeMilieu = zoneButMilieu.getZoneBut();
+        zoneButFormeExt = zoneButExt.getZoneBut();
+
+    }
+
     private void calculColliBut() {
         Area aireParticule = new Area(particuleForme);
-        Area aireZoneBut = new Area(zoneButForme);
-        Area total = new Area(aireParticule);
-        total.subtract(aireZoneBut);
+        Area aireZoneButExt = new Area(zoneButFormeExt);
+        Area aireZoneButMilieu = new Area(zoneButFormeMilieu);
 
-        Area zoneBut = new Area(aireParticule);
-        zoneBut.intersect(aireZoneBut);
+        Area totalExt = new Area(aireParticule);
+        totalExt.subtract(aireZoneButExt);
 
-        if (!zoneBut.isEmpty()) {
-            reini();
+        Area zoneButExt = new Area(aireParticule);
+        zoneButExt.intersect(aireZoneButExt);
+
+        Area totalMilieu = new Area(aireParticule);
+        totalMilieu.subtract(aireZoneButMilieu);
+
+        Area zoneButMilieu = new Area(aireParticule);
+        zoneButMilieu.intersect(aireZoneButMilieu);
+
+        if (!zoneButExt.isEmpty() || !zoneButMilieu.isEmpty()) {
+        reini();
 
         }
 
@@ -551,6 +656,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }// fin méthode
 
     private void reini() {
+        partieTerminee = true;
+        determinerPositionHauteurBut();
+
         enCoursDAnimation = false;
         particuleLancee = false;
         particuleSelectionnee = false;

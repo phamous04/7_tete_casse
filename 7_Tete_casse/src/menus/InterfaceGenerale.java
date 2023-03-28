@@ -48,14 +48,14 @@ public class InterfaceGenerale extends JPanel {
 		setLayout(null);
 
 		separatorVerticale = new JSeparator();
-		separatorVerticale.setBounds(1125, 0, 2, 711);
+		separatorVerticale.setBounds(1125, 0, 2, 710);
 		separatorVerticale.setForeground(Color.BLACK);
 		separatorVerticale.setOrientation(SwingConstants.VERTICAL);
 		separatorVerticale.setBackground(Color.BLACK);
 		add(separatorVerticale);
 
 		separatorHoriontale = new JSeparator();
-		separatorHoriontale.setBounds(0, 559, 1127, 2);
+		separatorHoriontale.setBounds(0, 560, 1125, 2);
 		separatorHoriontale.setBackground(Color.BLACK);
 		separatorHoriontale.setForeground(Color.BLACK);
 		add(separatorHoriontale);
