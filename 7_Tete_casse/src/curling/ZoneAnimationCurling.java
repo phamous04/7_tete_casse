@@ -34,6 +34,7 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ChangeEvent;
+import javax.swing.JSlider;
 
 /**
  * 
@@ -56,7 +57,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Indique si l'animation est en cours d'exécution. */
     private boolean enCoursDAnimation = false;
     /** L'intervalle de temps */
-    private double deltaT = 0.05;
+    private double deltaT = 0.08;
     /** Largeur du composant en mètres */
     private double largeurDuComposantEnMetres = 200;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
@@ -162,12 +163,22 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = "Instructions: \n";
+    private JLabel lblChampMTexte;
+    private JLabel lblChampETexte;
+    private JSlider sliderChampM;
+    private JSlider sliderChampE;
 
     /**
      * Constructeur de la scène
      */
     // Par Liangchen Liu
     public ZoneAnimationCurling() {
+        btnProchImg.setBounds(205, 503, 45, 45);
+        btnExProf.setBounds(150, 503, 45, 45);
+        btnReinitialiser.setBounds(95, 503, 45, 45);
+        btnAide.setBounds(40, 503, 45, 45);
+        btnInformations.setBounds(40, 137, 45, 45);
+        btnSauvegarder.setBounds(40, 81, 45, 45);
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
 
@@ -450,7 +461,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zoneButMilieu.intersect(aireZoneButMilieu);
 
         if (!zoneButExt.isEmpty() || !zoneButMilieu.isEmpty()) {
-        reini();
+            reini();
 
         }
 
@@ -763,37 +774,41 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         setPreferredSize(new Dimension(1300, 700));
 
         lblInfoEtudiant = new JLabel("Allo");
+        lblInfoEtudiant.setBounds(117, 137, 38, 45);
         lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
         lblInfoEtudiant.setEnabled(true);
         lblInfoEtudiant.setVisible(false);
-        lblInfoEtudiant.setBounds(117, 137, 38, 45);
+        setLayout(null);
         add(lblInfoEtudiant);
 
         spinnerChampM = new JSpinner();
+        spinnerChampM.setBounds(404, 589, 190, 36);
         spinnerChampM.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 champM = new SVector3d(0, 0, (Double) spinnerChampM.getValue());
                 donnesCurling.setChampM(champM);
+                sliderChampM.setValue((int) champM.getZ());
 
             }
         });
         spinnerChampM.setModel(new SpinnerNumberModel(new Double(champM.getZ()), null, null, new Double(1)));
-        spinnerChampM.setBounds(404, 589, 190, 36);
         add(spinnerChampM);
 
         spinnerChampE = new JSpinner();
+        spinnerChampE.setBounds(731, 589, 190, 36);
         spinnerChampE.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 champE = new SVector3d(0, (Double) spinnerChampE.getValue(), 0);
                 donnesCurling.setChampE(champE);
+                sliderChampE.setValue((int) champE.getY());
 
             }
         });
         spinnerChampE.setModel(new SpinnerNumberModel(champE.getY(), null, null, 1));
-        spinnerChampE.setBounds(731, 589, 190, 36);
         add(spinnerChampE);
 
         rdbtnVecteurVitesse = new JRadioButton("Vecteur Vitesse");
+        rdbtnVecteurVitesse.setBounds(1136, 554, 127, 21);
         rdbtnVecteurVitesse.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
@@ -804,10 +819,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });
         buttonGroup.add(rdbtnVecteurVitesse);
         rdbtnVecteurVitesse.setSelected(true);
-        rdbtnVecteurVitesse.setBounds(1136, 554, 127, 21);
         add(rdbtnVecteurVitesse);
 
         rdbtnVecteurAccel = new JRadioButton("Vecteur Accélération");
+        rdbtnVecteurAccel.setBounds(1136, 586, 127, 21);
         rdbtnVecteurAccel.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
@@ -817,10 +832,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             }
         });
         buttonGroup.add(rdbtnVecteurAccel);
-        rdbtnVecteurAccel.setBounds(1136, 586, 127, 21);
         add(rdbtnVecteurAccel);
 
         rdbtnVecteurForce = new JRadioButton("Vecteur Forces");
+        rdbtnVecteurForce.setBounds(1136, 620, 127, 21);
         rdbtnVecteurForce.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
@@ -831,8 +846,41 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });
 
         buttonGroup.add(rdbtnVecteurForce);
-        rdbtnVecteurForce.setBounds(1136, 620, 127, 21);
         add(rdbtnVecteurForce);
+
+        lblChampMTexte = new JLabel("Champ Magnétique");
+        lblChampMTexte.setBounds(435, 570, 141, 13);
+        add(lblChampMTexte);
+
+        lblChampETexte = new JLabel("Champ Électrique");
+        lblChampETexte.setBounds(780, 570, 109, 13);
+        add(lblChampETexte);
+
+        sliderChampM = new JSlider();
+        sliderChampM.setMinimum(-500);
+        sliderChampM.setMaximum(500);
+        sliderChampM.setBounds(394, 635, 200, 22);
+        sliderChampM.setValue((int) donnesCurling.getChampM().getZ());
+        add(sliderChampM);
+        sliderChampM.addChangeListener(new ChangeListener() {
+            public void stateChanged(ChangeEvent e) {
+                donnesCurling.setChampM(new SVector3d(0, 0, sliderChampM.getValue()));
+                spinnerChampM.setValue((double) sliderChampM.getValue());
+            }
+        });
+
+        sliderChampE = new JSlider();
+        sliderChampE.setMinimum(-1000);
+        sliderChampE.setMaximum(1000);
+        sliderChampE.setBounds(721, 634, 200, 22);
+        sliderChampE.setValue((int) donnesCurling.getChampE().getY());
+        add(sliderChampE);
+        sliderChampE.addChangeListener(new ChangeListener() {
+            public void stateChanged(ChangeEvent e) {
+                donnesCurling.setChampE(new SVector3d(0, sliderChampE.getValue(), 0));
+                spinnerChampE.setValue((double) sliderChampE.getValue());
+            }
+        });
 
     }
 
@@ -938,29 +986,4 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheVitParticuleTotal.dessiner(g2d);
 
     }
-
-    // /**
-    // * Méthode qui effectue un mouvement de rotation vers le bas sur le canon et
-    // le
-    // * boulet
-    // *
-    // */
-    // // Jason Yin
-    // private void changerAngleTirBas() {
-    // angleTir -= 5;
-    // if (angleTir > 20) {
-    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-    // bouletCanonNormal.setVitesse(vitesse);
-    // canon.setAngle(angleTir);
-    // } // fin if
-    // else {
-    // angleTir = 20;
-    // vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-    // ((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-    // bouletCanonNormal.setVitesse(vitesse);
-    // canon.setAngle(angleTir);
-    // } // fin else
-    // }// fin méthode
-
 }
