@@ -31,7 +31,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	/** Les coordonnées x et y de l'extrémité d'arrivée du fil */
 	private double y, height;
 	
-	private TypeResistance resistance;
+	private TypeResistance resistance = TypeResistance.RES_NUL;
 	
 	private Point origine;
 	private Point destination;
