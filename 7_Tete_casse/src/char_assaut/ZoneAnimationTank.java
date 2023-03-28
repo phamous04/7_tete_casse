@@ -1424,6 +1424,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui gère les collisons du tir de l'ennemi
+	 */
+	//Jason Yin
 	private void tirEnnemi() {
 		demarrer();
 		if (etatTire) {
@@ -1475,7 +1479,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		}
 
 	}
-	
+	/**
+	 * Méthode qui gère où les points de dégat iront pour l'ennemi (soient dans le bouclier ou la barre de point de vie
+	 */
+	//Jason Yin
 	private void gereurDegatEnnemi() {
 		if (nbBouclierEnnemi>0) {
 			nbBouclierEnnemi-=10;
@@ -1486,6 +1493,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier ( nbPointDeVieEnnemi,nbBouclierEnnemi,xPointDeVieEnnemi,yPointDeVieEnnemi,xBouclierEnnemi,yBouclierEnnemi,largeurBarreVieBouclier);	
 	}
 
+	/**
+	 * Méthode qui gère où les points de dégat iront pour le joueur (soient dans le bouclier ou la barre de point de vie
+	 */
+	//Jason Yin
 	private void gereurDegatJoueur() {
 			if (nbBouclierJoueur>0) {
 				nbBouclierJoueur-=10;
@@ -1496,6 +1507,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier ( nbPointDeVieJoueur,nbBouclierJoueur,xPointDeVieJoueur,yPointDeVieJoueur,xBouclierJoueur,yBouclierJoueur,largeurBarreVieBouclier);	
 	}
 
+	/**
+	 * Méthode qui gère le carburant du joueur et mets à jour l'étiquette
+	 */
+	//Jason Yin
 	private void gereurCarburant() {
 		if (tourJoueur) {
 			carburantJoueur -= 1;
@@ -1503,6 +1518,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui dessine la trajectoire du projectile et fait en sorte qu'il ne dépasse pas le sol(contient des bug)
+	 */
+	//Jason Yin
 	private void dessinTrajectoireProjectile() {
 		// trajectoireProjectile.setAireTest(terrain.getAireTerrain());
 		trajectoireProjectile.dessiner(g2d);

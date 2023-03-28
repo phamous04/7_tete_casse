@@ -1,10 +1,17 @@
 package char_assaut;
 
 import java.awt.Color;
+
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 
 import interfaces.Dessinable;
+
+/**
+ * Classe qui dessine la barre de vie et de bouclier
+ * @author Jason
+ *
+ */
 
 public class BarreDeVieEtBouclier implements Dessinable {
 	private int nbPointDeVie;
