@@ -290,8 +290,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         plaqueBasForme = plaqueBas.getPlaques();
 
         determinerPositionHauteurBut();
-        zoneButFormeExt = zoneButExt.getZoneBut();
-        zoneButFormeMilieu = zoneButMilieu.getZoneBut();
 
         particule.setChampM(new SVector3d(0, 0, 0));
         particule.setChampE(new SVector3d(0, 0, 0));
@@ -368,13 +366,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         int rLongueurSectionMilieu = (int) (Math.random() * hauteurExtButMilieu + hauteurExtBut1);
 
         if (rLongueurSectionMilieu + hauteurButMin > hauteurExtBut2) {
-            zoneButMilieu = new ZoneBut(xBut, rLongueurSectionMilieu - (rLongueurSectionMilieu + hauteurButMin - hauteurExtBut2), largeurBut, hauteurButMin, pixelsParMetre);
+            zoneButMilieu = new ZoneBut(xBut,
+                    rLongueurSectionMilieu - (rLongueurSectionMilieu + hauteurButMin - hauteurExtBut2), largeurBut,
+                    hauteurButMin, pixelsParMetre);
 
         } else {
             zoneButMilieu = new ZoneBut(xBut, rLongueurSectionMilieu, largeurBut, hauteurButMin, pixelsParMetre);
-            
-        }
 
+        }
 
         int rLongueur = (int) (Math.random() * 2);
         if (rExtremiteSection == 1) {
@@ -428,6 +427,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             }
 
         }
+        zoneButFormeMilieu = zoneButMilieu.getZoneBut();
+        zoneButFormeExt = zoneButExt.getZoneBut();
 
     }
 
@@ -442,18 +443,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         Area zoneButExt = new Area(aireParticule);
         zoneButExt.intersect(aireZoneButExt);
 
-        // Area totalMilieu = new Area(aireParticule);
-        // totalMilieu.subtract(aireZoneButMilieu);
+        Area totalMilieu = new Area(aireParticule);
+        totalMilieu.subtract(aireZoneButMilieu);
 
-        // Area zoneButMilieu = new Area(aireParticule);
-        // zoneButMilieu.intersect(aireZoneButMilieu);
+        Area zoneButMilieu = new Area(aireParticule);
+        zoneButMilieu.intersect(aireZoneButMilieu);
 
-        // if (!zoneButExt.isEmpty() || !zoneButMilieu.isEmpty()) {
-        // reini();
-
-        // }
-        if (!zoneButExt.isEmpty()) {
-            reini();
+        if (!zoneButExt.isEmpty() || !zoneButMilieu.isEmpty()) {
+        reini();
 
         }
 
