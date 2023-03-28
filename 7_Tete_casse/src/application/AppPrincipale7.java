@@ -51,7 +51,6 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Lancer l'application.
 	 */
-	// Ismaïl Boukari
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
