@@ -22,7 +22,7 @@ public class TestMoteurPhysiqueMecanique{
 		SVector3d fInit = new SVector3d(0,0,0);
 		SVector3d fTotale;
 		
-		SVector3d pos = new SVector3d(-0.6299971590503765, 390.1392143591261, 0.0);
+		SVector3d pos = new SVector3d(10, 10, 0.0);
 		double vitX= (Math.cos(angleDeTir*Math.PI/180))*vitesseInit;
 		double vitY= (Math.sin(angleDeTir*Math.PI/180))*vitesseInit;
 		SVector3d vit = new SVector3d(vitX,vitY,0);
