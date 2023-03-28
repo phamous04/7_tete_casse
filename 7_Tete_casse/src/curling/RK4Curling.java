@@ -92,7 +92,7 @@ public class RK4Curling extends RK4 {
 		k4 = f(objet, dt, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique, chargeParticule);
 
 		objet.setVitesse(objet.getVitesse()
-				.add(k1.add(k2.multiply(2)).add(k3.multiply(2)).add(k4.multiply(4)).multiply(1.0 / 6).multiply(dt)));
+				.add(k1.add(k2.multiply(2)).add(k3.multiply(2)).add(k4).multiply(1.0 / 6).multiply(dt)));
 		objet.setPosition(objet.getPosition().add(objet.getVitesse().multiply(dt)));
 
 	}// fin methode

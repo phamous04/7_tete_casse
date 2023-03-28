@@ -18,7 +18,6 @@ import outils.OutilsImage;
 public class Resistance extends Fil implements Selectionnable {
 
 	/** La résistance de la résistance */
-	private TypeResistance resistance;
 	/** La coordonnée x du coin supérieur gauche de la résistance */
 	private int x;
 	/** La coordonnée y du coin supérieur gauche de la résistance */
@@ -51,12 +50,11 @@ public class Resistance extends Fil implements Selectionnable {
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		this.resistance = resistance;
 		this.resFantome = new Rectangle2D.Double(this.x, this.y, largeur, hauteur);
 		this.resistor = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 		this.setOrigine(new Point(x,y-25));
 		this.setDestination(new Point(x+50,y-25));
-
+		setResistanceType(resistance);
 	} //Fin constructeur
 
 	@Override
