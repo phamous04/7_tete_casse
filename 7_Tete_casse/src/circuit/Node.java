@@ -8,13 +8,14 @@ import java.io.Serializable;
 import java.util.LinkedList;
 
 import interfaces.Dessinable;
+import interfaces.Selectionnable;
 
 /**
  * 
  * @author Ismaïl Boukari
  *
  */
-public class Node implements Serializable,Dessinable{
+public class Node implements Serializable,Dessinable,Selectionnable{
 	
 	private double voltage;
 	private double courant;
@@ -22,6 +23,7 @@ public class Node implements Serializable,Dessinable{
 	private Node next;
 	private Ellipse2D.Double cercle;
 	private final double rayon = 10;
+	private boolean afficherVoltage = false;
 	
 	public Node (Point position, double voltage, double courant) {
 		this.voltage = voltage;
@@ -37,9 +39,20 @@ public class Node implements Serializable,Dessinable{
 		g2dCopie.setColor(Color.BLUE);
 		g2dCopie.fill(cercle);
 		g2dCopie.setColor(Color.GREEN);
-		g2dCopie.drawString("V = " + String.format("%." + 3 + "f", voltage), (int)position.getX()-15, (int)position.getY()-15);
+		if (afficherVoltage){
+			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", voltage) + " volt(s)", (int)position.getX()-15, (int)position.getY()-15);
+			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)position.getX()-15, (int)position.getY()-35);
+		}
 	}
 	
+	public boolean isAfficherVoltage() {
+		return afficherVoltage;
+	}
+
+	public void setAfficherVoltage(boolean afficherVoltage) {
+		this.afficherVoltage = afficherVoltage;
+	}
+
 	public double getVoltage() {
 		return voltage;
 	}
@@ -70,6 +83,11 @@ public class Node implements Serializable,Dessinable{
 
 	public void setNext(Node next) {
 		this.next = next;
+	}
+
+	@Override
+	public boolean contient(double xPix, double yPix) {
+		return cercle.contains(xPix, yPix);
 	}
 
 	

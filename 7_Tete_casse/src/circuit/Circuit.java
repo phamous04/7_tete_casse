@@ -116,6 +116,7 @@ public class Circuit extends InterfaceCircuit {
 	/**
 	 * Crée le panneau.
 	 */
+	// Tin Pham
 	public Circuit() {
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		chargerLesDonnees();
@@ -192,6 +193,7 @@ public class Circuit extends InterfaceCircuit {
 					try {
 						calculDesValeursScientifiques();
 						circuitFerme = true;
+						repaint();
 					} catch(Exception e1) {
 						e1.printStackTrace();
 						System.out.println("Erreur dans le calcul des valeurs scientifiques");
@@ -219,7 +221,9 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mouseMoved(MouseEvent e) {
 				pointSelection(e.getX(), e.getY());
+				gestionDeLAffichageDuVoltage(e);
 				gestionMouseMoved();
+				repaint();
 			}
 		});
 		addMouseListener(new MouseAdapter() {
@@ -229,8 +233,10 @@ public class Circuit extends InterfaceCircuit {
 				if (curRes == null) {
 					clicks++;
 					creationFilAuPointDeSelection();
+					repaint();
 				} else {
 					cancelWireCreation();
+					repaint();
 				}
 			}
 
@@ -262,6 +268,7 @@ public class Circuit extends InterfaceCircuit {
 	 * @param g Le contexte graphique
 	 */
 	@Override
+	// Tin Pham
 	public void paintComponent(Graphics g) {
 		
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
@@ -390,8 +397,6 @@ public class Circuit extends InterfaceCircuit {
 		pointDeSelection.setFrame(nX * cellSpacing - 2.5f, nY * cellSpacing - 2.5f, 5, 5);
 		selection.move(nX * cellSpacing, nY * cellSpacing);
 
-		repaint();
-
 	}
 	
 	// Ismaïl Boukari
@@ -455,7 +460,7 @@ public class Circuit extends InterfaceCircuit {
 		}
 
 		premiereFoisMouseMoved = true;
-		repaint();
+		
 	}
 	
 	// Ismaïl Boukari
@@ -657,12 +662,15 @@ public class Circuit extends InterfaceCircuit {
 		} while (currentNode != referenceNode);
 	}
 	
+	// Ismaïl Boukari
 	private void cancelWireCreation() {
 		if (clicks > 0) {
 			clicks = 0;
 			deleteLastCreatedWire();
 		}
 	}
+	
+	// Ismaïl Boukari
 	private void resetNodesOfWires() {
 		for (int i = 0; i < fils.size(); i++) {
 			fils.get(i).setOrigineNode(null);
@@ -670,6 +678,8 @@ public class Circuit extends InterfaceCircuit {
 		}
 		initialisationDesFils();
 	}
+	
+	// Ismaïl Boukari
 	private void drawNodesAndVoltages(Graphics2D g2d) {
 		Node referenceNode = filSourceSuperieur.getDestinationNode();
 		Node currentNode = filSourceSuperieur.getDestinationNode();
@@ -678,5 +688,21 @@ public class Circuit extends InterfaceCircuit {
 			currentNode.dessiner(g2d);
 			currentNode = currentNode.next();
 		} while (currentNode != referenceNode);
+	}
+	
+	// Ismaïl Boukari 
+	private void gestionDeLAffichageDuVoltage(MouseEvent e) {
+		if (circuitFerme) {
+			Node referenceNode = filSourceSuperieur.getDestinationNode();
+			Node currentNode = filSourceSuperieur.getDestinationNode();
+			do {
+				if  (currentNode.contient(e.getX(), e.getY())) {
+					currentNode.setAfficherVoltage(true);
+				} else {
+					currentNode.setAfficherVoltage(false);
+				}
+				currentNode = currentNode.next();
+			} while (currentNode != referenceNode);
+		}
 	}
 }
