@@ -2,6 +2,8 @@ package char_assaut;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Shape;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 
@@ -23,6 +25,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	private double pixelsParMetre = 1;
 	private double vitesseInit;
 	private Area aireBoulet;
+	private Shape bouletTransfo;
 
 	/**
 	 * Crée un boulet de canon normal
@@ -60,10 +63,15 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		aireBoulet= new Area(boulet);
-		g2dPrive.scale(pixelsParMetre, pixelsParMetre);
-		g2dPrive.setColor(Color.cyan);
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
+		bouletTransfo=mat.createTransformedShape(boulet);
+		aireBoulet = new Area(boulet);
+		//aireBoulet= new Area(bouletTransfo);
+		//System.out.println(pixelsParMetre);
+		g2dPrive.setColor(Color.CYAN );
 		g2dPrive.fill(boulet);
+		//g2dPrive.fill(bouletTransfo);
 	}//fin de méthode
 
 	/**
@@ -126,5 +134,14 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 
 	public void setAireBoulet(Area aireBoulet) {
 		this.aireBoulet = aireBoulet;
+	}
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
+
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
 	}	
+	
 }//fin classe

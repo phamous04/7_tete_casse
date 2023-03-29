@@ -41,8 +41,7 @@ public class Poisson {
 	}// fin constructeur
 
 	/**
-	 * Permet de dessiner le poisson, sur le contexte graphique passe en
-	 * parametre.
+	 * Permet de dessiner le poisson, sur le contexte graphique passe en parametre.
 	 * 
 	 * @param g2d Le contexte graphique
 	 */

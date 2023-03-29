@@ -26,6 +26,7 @@ import menus.Badges;
 import menus.Classements;
 import parametres.Parametres;
 import peche.DonnesPeche;
+import peche.Peche;
 import selecteur_niveau.SelecteurDeNiveau;
 
 /**
@@ -49,6 +50,8 @@ public class AppPrincipale7 extends JFrame {
 	private ZoneAnimationCurling curling;
 
 	private Circuit circuit;
+
+	private Peche peche;
 
 	private Classements classements;
 
@@ -115,6 +118,9 @@ public class AppPrincipale7 extends JFrame {
 		circuit = new Circuit();
 		circuit.setBounds(dimensions);
 
+		peche = new Peche();
+		peche.setBounds(dimensions);
+
 		menuAccueil = new MenuPrincipale();
 		menuAccueil.setBounds(dimensions);
 
@@ -151,6 +157,7 @@ public class AppPrincipale7 extends JFrame {
 		circuitPropChange();
 		tankPropChange();
 		curlingPropChange();
+		pechePropChange();
 
 	}// fin constructeur
 
@@ -253,6 +260,10 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "peche":
+						selecNiveau.setVisible(false);
+						peche.setVisible(true);
+						setContentPane(peche);
+						peche.requestFocusInWindow();
 
 						break;
 
@@ -261,6 +272,25 @@ public class AppPrincipale7 extends JFrame {
 						tank.setVisible(true);
 						setContentPane(tank);
 						tank.requestFocusInWindow();
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
+		});
+	}// fin méthode
+
+	
+
+	private void pechePropChange() {
+		peche.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "selecNiveau":
+						peche.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
+						selecNiveau.requestFocusInWindow();
 
 						break;
 
@@ -368,5 +398,5 @@ public class AppPrincipale7 extends JFrame {
 		});
 
 	}// fin méthode
-	
+
 }// fin classe

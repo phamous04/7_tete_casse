@@ -25,8 +25,15 @@ public class DonnesTank implements Serializable{
 	private double y2 = 1 + 40;
 	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta = 0;
+	private double angleTir = 20;
+	private double nbPVJoueur = 100;
+	private double nbBoucJoueur=50;
+	private double nbPVEnnemi=100;
+	private double nbBoucEnnemi=50;
+	private double nbTour=0;
 	
-
+	
+	
 	public double getXTank() {
 		return xTank;
 	}
@@ -70,7 +77,41 @@ public class DonnesTank implements Serializable{
 		this.theta = theta;
 	}
 
-
-	
+	public double getAngleTir() {
+		return angleTir;
+	}
+	public void setAngleTir(double angleTir) {
+		this.angleTir = angleTir;
+	}
+	public double getNbPVJoueur() {
+		return nbPVJoueur;
+	}
+	public void setNbPVJoueur(double nbPVJoueur) {
+		this.nbPVJoueur = nbPVJoueur;
+	}
+	public double getNbBoucJoueur() {
+		return nbBoucJoueur;
+	}
+	public void setNbBoucJoueur(double nbBoucJoueur) {
+		this.nbBoucJoueur = nbBoucJoueur;
+	}
+	public double getNbPVEnnemi() {
+		return nbPVEnnemi;
+	}
+	public void setNbPVEnnemi(double nbPVEnnemi) {
+		this.nbPVEnnemi = nbPVEnnemi;
+	}
+	public double getNbBoucEnnemi() {
+		return nbBoucEnnemi;
+	}
+	public void setNbBoucEnnemi(double nbBoucEnnemi) {
+		this.nbBoucEnnemi = nbBoucEnnemi;
+	}
+	public double getNbTour() {
+		return nbTour;
+	}
+	public void setNbTour(double nbTour) {
+		this.nbTour = nbTour;
+	}
 
 }
