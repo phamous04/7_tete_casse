@@ -192,7 +192,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			+ "- Cliquer sur le bouton \"TIRER\" ou la barre d'espace pour tirer le boulet \n "
 			+ "- Cliquer sur le bouton \"Arret\" pour arrêter le boulet \n "
 			+ "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n "
-			+ "- Bug notable:fleche vectorielle qui ne disparaisse pas et fleche du clavier ne fonctionne pas des fois \n ";
+			+ "- Bug notable:fleche vectorielle qui ne disparaisse pas,fleche du clavier ne fonctionne pas des fois, les boutons Arreter et Avancer un pas ne fonctionne pas pour le tir du tank ennemi et les apparitions des animations ne fonctionne pas comme attendu \n ";
 
 	private AmelioTank pointsDeVie;
 	private JComboBox cboTypeTerrain;
@@ -666,7 +666,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				spnVitesse.setEnabled(false);
 				demarrer();
 			} // fin si
-
 		}// fin switch
 	}// fin méthode
 
