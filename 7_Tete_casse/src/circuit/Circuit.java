@@ -324,8 +324,8 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				curRes = getResPos(e.getX(), e.getY());
-				ampeSelec = isAmpeSelec(e.getX(), e.getY());
-				voltSelec = isVoltSelec(e.getX(), e.getY());
+				//ampeSelec = isAmpeSelec(e.getX(), e.getY());
+				//voltSelec = isVoltSelec(e.getX(), e.getY());
 				
 				if (filSelec) {
 					clicks++;
