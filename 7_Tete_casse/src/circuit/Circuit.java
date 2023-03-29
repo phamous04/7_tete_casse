@@ -231,9 +231,7 @@ public class Circuit extends InterfaceCircuit {
 		btnVoltmetre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cancelWireCreation();
-				curVolt = new Voltmetre(posXvolt, posYvolt, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "voltmetre.png");
-				lesVoltmetres.add(curVolt);
-				fils.add(curVolt);
+				volt = new Voltmetre(posXvolt, posYvolt, IMAGE_SIZE, IMAGE_SIZE, 0, "voltmetre.png");
 				repaint();
 			}
 		});
@@ -244,9 +242,7 @@ public class Circuit extends InterfaceCircuit {
 		btnAmperemetre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cancelWireCreation();
-				curAmpe = new Amperemetre(posXampe, posYampe, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "amperemetre.png");
-				lesAmperemetres.add(curAmpe);
-				fils.add(curAmpe);
+				ampere = new Amperemetre(posXampe, posYampe, IMAGE_SIZE, IMAGE_SIZE, 0, "amperemetre.png");
 				repaint();
 			}
 		});
@@ -260,11 +256,12 @@ public class Circuit extends InterfaceCircuit {
 		lblTimer = new JLabel("00:00:00.000");
 		lblTimer.setBounds(1177, 11, 95, 45);
 		add(lblTimer);
-		//changeTimer();
+		// changeTimer();
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseDragged(MouseEvent e) {
+				pointSelection(e.getX(), e.getY());
 				if (curRes != null && resSelec && !filSelec) {
 					curRes.setX((e.getX() / cellSpacing) * cellSpacing);
 					curRes.setY((e.getY() / cellSpacing) * cellSpacing);
@@ -272,14 +269,14 @@ public class Circuit extends InterfaceCircuit {
 					System.out.println("Destination (drag) = " + curRes.getDestination().toString());
 					repaint();
 				}
-				if (curAmpe != null && ampeSelec && !filSelec) {
-					curAmpe.setX((e.getX() / cellSpacing) * cellSpacing);
-					curAmpe.setY((e.getY() / cellSpacing) * cellSpacing);
+				if (ampere != null && ampeSelec && !filSelec) {
+					ampere.setX((e.getX() / cellSpacing) * cellSpacing);
+					ampere.setY((e.getY() / cellSpacing) * cellSpacing);
 					repaint();
 				}
-				if (curVolt != null && voltSelec && !filSelec) {
-					curVolt.setX((e.getX() / cellSpacing) * cellSpacing);
-					curVolt.setY((e.getY() / cellSpacing) * cellSpacing);
+				if (volt != null && voltSelec && !filSelec) {
+					volt.setX((e.getX() / cellSpacing) * cellSpacing);
+					volt.setY((e.getY() / cellSpacing) * cellSpacing);
 					repaint();
 				}
 			} // fin drag
@@ -304,6 +301,10 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				curRes = getResPos(e.getX(), e.getY());
+				//isAmpeSelec(e.getX(), e.getY());
+				//isVoltSelec(e.getX(), e.getY());
+				
+
 				if (filSelec) {
 					clicks++;
 					creationFilAuPointDeSelection();
@@ -318,6 +319,8 @@ public class Circuit extends InterfaceCircuit {
 			public void mouseReleased(MouseEvent arg0) {
 				gestionDeSuppressionRes();
 				resSelec = false;
+				ampeSelec = false;
+				voltSelec = false;
 				curRes = null;
 				repaint();
 			}
@@ -335,8 +338,6 @@ public class Circuit extends InterfaceCircuit {
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
 		initialisationDesFils();
 		lesResistors = new ArrayList<Resistance>();
-		lesAmperemetres = new ArrayList<Amperemetre>();
-		lesVoltmetres = new ArrayList<Voltmetre>();
 	} // Fin méthode
 
 	/**
@@ -369,6 +370,14 @@ public class Circuit extends InterfaceCircuit {
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
 		drawNodesAndVoltages(g2d);
+
+		if (ampere != null) {
+			ampere.dessiner(g2d);
+		}
+
+		if (volt != null) {
+			volt.dessiner(g2d);
+		}
 	} // Fin méthode
 
 	private String formatTime(long timeInMillis) {
@@ -384,7 +393,7 @@ public class Circuit extends InterfaceCircuit {
 		long elapsedTime = System.currentTimeMillis() - startTime;
 		lblTimer.setText(formatTime(elapsedTime));
 		repaint();
-		
+
 	}
 
 	private void chargerLesDonnees() {
@@ -445,25 +454,21 @@ public class Circuit extends InterfaceCircuit {
 		}
 		return null;
 	}
-	
-	private Amperemetre getAmpePos(double xPos, double yPos) {
-		for(Amperemetre ampere: lesAmperemetres) {
-			if(ampere.contient(xPos, yPos)) {
-				ampeSelec = true;
-				return ampere;
-			}
+
+	private void isAmpeSelec(double xPos, double yPos) {
+		if (ampere.contient(xPos, yPos)) {
+			ampeSelec = true;
+		}else {
+		ampeSelec = false;
 		}
-		return null;
 	}
-	
-	private Voltmetre getVoltPos(double xPos, double yPos) {
-		for(Voltmetre volt: lesVoltmetres) {
-			if(volt.contient(xPos, yPos)) {
-				voltSelec = true;
-				return volt;
-			}
+
+	private void isVoltSelec(double xPos, double yPos) {
+		if (volt.contient(xPos, yPos)) {
+			voltSelec = true;
+		} else {
+		voltSelec = false;	
 		}
-		return null;
 	}
 
 	/**
