@@ -326,8 +326,6 @@ public class Circuit extends InterfaceCircuit {
 				curRes = getResPos(e.getX(), e.getY());
 				//isAmpeSelec(e.getX(), e.getY());
 				//isVoltSelec(e.getX(), e.getY());
-				
-
 				if (filSelec) {
 					clicks++;
 					creationFilAuPointDeSelection();
