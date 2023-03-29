@@ -324,8 +324,9 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				curRes = getResPos(e.getX(), e.getY());
-				//isAmpeSelec(e.getX(), e.getY());
-				//isVoltSelec(e.getX(), e.getY());
+				ampeSelec = isAmpeSelec(e.getX(), e.getY());
+				voltSelec = isVoltSelec(e.getX(), e.getY());
+				
 				if (filSelec) {
 					clicks++;
 					creationFilAuPointDeSelection();
@@ -354,6 +355,7 @@ public class Circuit extends InterfaceCircuit {
 	/**
 	 * Crée les objets dessinables pour le circuit.
 	 */
+	//Tin Pham
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
@@ -388,14 +390,21 @@ public class Circuit extends InterfaceCircuit {
 		// fil.dessiner(g2d);
 		for (int i = 0; i < fils.size(); i++) {
 			fils.get(i).dessiner(g2d);
-		}
+		}//Fin pour
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
 		drawNodesVoltagesCurrent(g2d);
+		
+		if(volt!= null) {
+			volt.dessiner(g2d);
+		}//Fin si
+		if(ampere != null) {
+			ampere.dessiner(g2d);
+		}//Fin si
 	} // Fin méthode
 	
 	/** 
-	 * 
+	 * Méthode qui fait la mise en forme du temps
 	 */
 	// Tin Pham
 	private String formatTime(long timeInMillis) {
@@ -404,10 +413,10 @@ public class Circuit extends InterfaceCircuit {
 		int seconds = (int) ((timeInMillis - hours * 3600000 - minutes * 60000) / 1000);
 		int millis = (int) (timeInMillis - hours * 3600000 - minutes * 60000 - seconds * 1000);
 		return String.format("%02d:%02d:%02d.%03d", hours, minutes, seconds, millis);
-	}
+	}//Fin méthode
 
 	/** 
-	 * 
+	 * Méthode qui change le temps du chronomètre à chaque milliseconde.
 	 */
 	// Tin Pham
 	public void changeTimer() {
@@ -416,7 +425,7 @@ public class Circuit extends InterfaceCircuit {
 		lblTimer.setText(formatTime(elapsedTime));
 		repaint();
 
-	}
+	}//Fin méthode
 	
 	/** 
 	 * Méthode chargeant les données du circuit à partir de la sauvegarde.
@@ -483,28 +492,45 @@ public class Circuit extends InterfaceCircuit {
 			if (res.contient(xPos, yPos)) {
 				resSelec = true;
 				return res;
-			} else {
+			}//Fin si
+			else {
 				resSelec = false;
-			}
-		}
+			}//Fin sinon
+		}//Fin pour
 		return null;
-	}
+	}//Fin méthode
 
-	private void isAmpeSelec(double xPos, double yPos) {
-		if (ampere.contient(xPos, yPos)) {
-			ampeSelec = true;
-		}else {
-		ampeSelec = false;
-		}
-	}
+	/**
+	 * Méthode qui retourne vrai ou faux si l'ampèremètre est sélectionné
+	 * 
+	 * @param xPos position x
+	 * @param yPos postiion y
+	 * @return vrai ou faux
+	 */
+	private boolean isAmpeSelec(double xPos, double yPos) {
+		if (ampere.contient(xPos, yPos) && ampere != null) {
+			return true;
+		}//Fin si
+		else {
+		return false;
+		}//Fin sinon
+	}//Fin méthode
 
-	private void isVoltSelec(double xPos, double yPos) {
-		if (volt.contient(xPos, yPos)) {
-			voltSelec = true;
-		} else {
-		voltSelec = false;	
-		}
-	}
+	/**
+	 * Méthode qui retourne vrai ou faux si le voltmètre est sélectionné
+	 * 
+	 * @param xPos position x
+	 * @param yPos postiion y
+	 * @return vrai ou faux
+	 */
+	private boolean isVoltSelec(double xPos, double yPos) {
+		if (volt.contient(xPos, yPos) && volt != null) {
+			return true;
+		}//Fin si 
+		else {
+		return false;	
+		}//Fin sinon
+	}//Fin méthode
 
 	/**
 	 * Creation du Path2D formant la grille
