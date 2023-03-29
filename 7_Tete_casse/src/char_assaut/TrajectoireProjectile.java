@@ -1,5 +1,6 @@
 package char_assaut;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
@@ -75,6 +76,7 @@ public class TrajectoireProjectile {
 		for(int i =0;i<500;i++){
 			//if(estDehors) {
 				Ellipse2D.Double cerclePredict = new Ellipse2D.Double(x,y,5,5);
+				g2dCopie.setColor(Color.black);
 				g2dCopie.fill(cerclePredict);
 				temps +=0.1;
 				x=xInit+ vitesseX*temps;

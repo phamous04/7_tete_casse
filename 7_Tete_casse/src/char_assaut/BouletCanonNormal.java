@@ -52,7 +52,6 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 
 	private void creerLaGeometrie() {
 		boulet = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
-		aireBoulet= new Area(boulet);
 	}//fin de méthode
 
 	/**
@@ -61,7 +60,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		
+		aireBoulet= new Area(boulet);
 		g2dPrive.scale(pixelsParMetre, pixelsParMetre);
 		g2dPrive.setColor(Color.cyan);
 		g2dPrive.fill(boulet);

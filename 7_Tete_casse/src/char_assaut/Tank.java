@@ -1,6 +1,7 @@
 package char_assaut;
 
 import java.awt.Graphics2D;
+import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
@@ -37,6 +38,8 @@ public class Tank implements Dessinable,Serializable {
 	protected double pixelsParMetre;
 	/** L'angle de rotation lié au déplacement du char d'assaut */
 	protected double theta = 0;
+	
+	protected Area aireTank;
 
 	/**
 	 * Constructeur
@@ -81,6 +84,7 @@ public class Tank implements Dessinable,Serializable {
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
+		aireTank = new Area(tank);
 		g2dCopie.rotate(theta, x, y);
 		g2dCopie.fill(tank);
 
@@ -269,5 +273,13 @@ public class Tank implements Dessinable,Serializable {
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}//fin méthode
+	
+	public Area getAireTank() {
+		return aireTank;
+	}
+
+	public void setAireTank(Area aireTank) {
+		this.aireTank = aireTank;
+	}
 
 }//fin classe

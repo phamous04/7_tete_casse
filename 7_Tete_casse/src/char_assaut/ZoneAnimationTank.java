@@ -12,7 +12,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.Area;
 import java.awt.geom.Path2D;
-
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 
 import javax.swing.JButton;
@@ -148,17 +148,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private double largeurCanon = 10;
 	private double longueurCanon = 30;
 
-	private final int NB_POINT_DE_VIE_INIT = 100;
-	private final int NB_POINT_BOUCLIER_INIT = 50;
-	private int nbPointDeVie = NB_POINT_DE_VIE_INIT;
-	private int nbBouclier = NB_POINT_BOUCLIER_INIT;
-	private double xPointDeVie = xTank;
-	private double yPointDeVie;
-	private double xBouclier = xTank;
-	private double yBouclier;
-	private double largeurBarreVieBouclier = largeurDuTank;
-	private BarreDeVieEtBouclier barreDeVieEtBouclier;
-
 	/** Position du char d'assaut en x initial */
 	private final double POSITION_INI_TANK_X = 1;
 	/** Position du char d'assaut en y initial */
@@ -226,6 +215,28 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private int carburantEnnemi = CARBURANT_INIT;
 	private boolean tireFini = false;
 	private boolean tourJoueur = true;
+
+	private final int NB_POINT_DE_VIE_INIT = 100;
+	private final int NB_POINT_BOUCLIER_INIT = 50;
+
+	private int nbPointDeVieJoueur = NB_POINT_DE_VIE_INIT;
+	private int nbBouclierJoueur = NB_POINT_BOUCLIER_INIT;
+	private double xPointDeVieJoueur;
+	private int espaceEntreTankEtBarre = 50;
+	private double yPointDeVieJoueur;
+	private double xBouclierJoueur;
+	private double yBouclierJoueur;
+	private double largeurBarreVieBouclier = largeurDuTank;
+
+	private int nbPointDeVieEnnemi = NB_POINT_DE_VIE_INIT;
+	private int nbBouclierEnnemi = NB_POINT_BOUCLIER_INIT;
+	private double xPointDeVieEnnemi;
+	private double yPointDeVieEnnemi;
+	private double xBouclierEnnemi;
+	private double yBouclierEnnemi;
+
+	private BarreDeVieEtBouclier barreDeVieEtBouclierJoueur;
+	private BarreDeVieEtBouclier barreDeVieEtBouclierEnnemi;
 
 	private int nbTour = 0;
 	private DonnesTank donnesTank;
@@ -427,11 +438,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				gravite, pixelsParMetre);
 
-		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, nbPointDeVie, carburantJoueur, nbBouclier, 3,
-				pixelsParMetre);
+		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, nbPointDeVieJoueur, carburantJoueur,
+				nbBouclierJoueur, 3, pixelsParMetre);
 
-		char_ennemi = new TankEnnemi(xTankEnnemi, yTankEnnemi, largeurDuTank, hauteurDuTank, 200, 50, 100, 3,
-				pixelsParMetre);
+		char_ennemi = new TankEnnemi(xTankEnnemi, yTankEnnemi, largeurDuTank, hauteurDuTank, nbPointDeVieEnnemi,
+				carburantEnnemi, nbBouclierEnnemi, 3, pixelsParMetre);
 
 		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
@@ -451,14 +462,21 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		carburantJoueur = char_assaut.getCarburant();
 		carburantEnnemi = char_ennemi.getCarburant();
 
-		barreDeVieEtBouclier = new BarreDeVieEtBouclier(nbPointDeVie, nbBouclier, xPointDeVie, yPointDeVie, xBouclier,
-				yBouclier, largeurBarreVieBouclier);
-
 		adjustTankOnCurve();
 		trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
 				pixelsParMetre);
-		barreDeVieEtBouclier = new BarreDeVieEtBouclier(nbPointDeVie, nbBouclier, xPointDeVie, yTank - 50, xBouclier,
-				yTank - 55, largeurBarreVieBouclier);
+		xPointDeVieEnnemi = xTankEnnemi;
+		yPointDeVieEnnemi = yTankEnnemi - espaceEntreTankEtBarre;
+		xBouclierEnnemi = xTankEnnemi;
+		yBouclierEnnemi = yTankEnnemi - espaceEntreTankEtBarre - 5;
+		xPointDeVieJoueur = xTank;
+		yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
+		xBouclierJoueur = xTank;
+		yBouclierJoueur = yTank - espaceEntreTankEtBarre - 5;
+		barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur, xPointDeVieJoueur,
+				yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur, largeurBarreVieBouclier);
+		barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier(nbPointDeVieEnnemi, nbBouclierEnnemi, xPointDeVieEnnemi,
+				yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier);
 	}// fin constructeur
 
 	/**
@@ -509,7 +527,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		bouletCanonNormal.dessiner(g2d);
 		bouletCanonEnnemi.dessiner(g2d);
 
-		barreDeVieEtBouclier.dessiner(g2d);
+		barreDeVieEtBouclierJoueur.dessiner(g2d);
+		barreDeVieEtBouclierEnnemi.dessiner(g2d);
 
 		adjustTankOnCurve();
 
@@ -517,12 +536,15 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		if (etatTire) {
 			if (tourJoueur) {
+
 				tirDuJoueur();
+
 				dessinerFlechVec();
 				trajectoireProjectile.dessiner(g2d);
+
 			}
 			if (!tourJoueur) {
-				bouletCanonEnnemi.dessiner(g2d);
+				tirEnnemi();
 			} // fin si
 		} // fin si
 
@@ -546,12 +568,13 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 				trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
 						pixelsParMetre);
-				// Code temporaire
-				if (nbPointDeVie > 10) {
-					nbPointDeVie -= 10;
-				}
-				barreDeVieEtBouclier = new BarreDeVieEtBouclier(nbPointDeVie, nbBouclier, xTank, yTank - 50, xTank,
-						yTank - 55, largeurBarreVieBouclier);
+				xPointDeVieJoueur = xTank;
+				yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
+				xBouclierJoueur = xTank;
+				yBouclierJoueur = yTank - espaceEntreTankEtBarre - 5;
+				barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
+						xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur,
+						largeurBarreVieBouclier);
 				donnesTank.setX1(x1);
 				donnesTank.setX2(x2);
 
@@ -568,8 +591,13 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 				trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
 						pixelsParMetre);
-				barreDeVieEtBouclier = new BarreDeVieEtBouclier(nbPointDeVie, nbBouclier, xTank, yTank - 50, xTank,
-						yTank - 55, largeurBarreVieBouclier);
+				xPointDeVieJoueur = xTank;
+				yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
+				xBouclierJoueur = xTank;
+				yBouclierJoueur = yTank - espaceEntreTankEtBarre - 5;
+				barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
+						xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur,
+						largeurBarreVieBouclier);
 				donnesTank.setX1(x1);
 				donnesTank.setX2(x2);
 
@@ -783,6 +811,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		flecheVitBouletX.dessiner(g2d);
 		flecheVitBouletY.dessiner(g2d);
 		flecheVitBouletTotal.dessiner(g2d);
+
 	}
 
 	/**
@@ -1011,6 +1040,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				spnVitesse.setEnabled(true);
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
 				cboTypeTerrain.setSelectedIndex(0);
+				carburantJoueur = CARBURANT_INIT;
+				carburantEnnemi = CARBURANT_INIT;
 				repaint();
 				requestFocusInWindow();
 			}// fin méthode
@@ -1343,11 +1374,20 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui gère les collisons du tir du joueur
+	 */
+	// Jason Yin
 	private void tirDuJoueur() {
 		if (etatTire) {
-			Area aireMouvement = bouletCanonNormal.getAireBoulet();
-			Area aireTerrainInter = terrain.getAireTerrain();
+			Area aireBoulet = bouletCanonNormal.getAireBoulet();
+			Area aireTerrain = terrain.getAireTerrain();
+			Area aireEnnemi = char_ennemi.getAireTank();
 
+			Area aireMouvement = new Area(aireBoulet);
+			Area aireTerrainInter = new Area(aireTerrain);
+			Area aireTankEnnemi = new Area(aireEnnemi);
+			Area aireBouletVersLeTank = new Area(aireBoulet);
 			bouletCanonNormal.setPosition(
 					new SVector3d(bouletCanonNormal.getPosition().getX(), bouletCanonNormal.getPosition().getY(), 0));
 			aireMouvement.intersect(aireTerrainInter);
@@ -1355,8 +1395,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonNormal.dessiner(g2d);
 				dessinerFlechVec();
 			}
-			if (!aireMouvement.isEmpty() || bouletCanonNormal.getPosition().getX() > xMaxSeparator) {
-				arreter();
+
+			else if (!aireMouvement.isEmpty() || bouletCanonNormal.getPosition().getX() > xMaxSeparator) {
 				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
 				bouletCanonNormal.setVitesse(vitesse);
@@ -1364,15 +1404,119 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonNormal.dessiner(g2d);
 				etatTire = false;
 				tireFini = true;
+				arreter();
+				repaint();
+				System.out.println("terrain");
 			}
+			aireBouletVersLeTank.intersect(aireTankEnnemi);
+			if (!aireBouletVersLeTank.isEmpty()) {
+				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+				bouletCanonNormal.setVitesse(vitesse);
+				bouletCanonNormal.setPosition(new SVector3d(char_assaut.getX(), char_assaut.getY(), 0));
+				bouletCanonNormal.dessiner(g2d);
+				etatTire = false;
+				tireFini = true;
+				arreter();
+				repaint();
+				gereurDegatEnnemi();
+				System.out.println("Ennemi touche");
+			}
+
 			gereurTour();
 		}
 	}
 
+	/**
+	 * Méthode qui gère les collisons du tir de l'ennemi
+	 */
+	// Jason Yin
 	private void tirEnnemi() {
+		demarrer();
+		if (etatTire) {
+			Area aireBouletEnnemi = bouletCanonEnnemi.getAireBoulet();
+			Area aireTerrain = terrain.getAireTerrain();
+			Area aireJoueur = char_assaut.getAireTank();
+
+			Area aireMouvement = new Area(aireBouletEnnemi);
+			Area aireTerrainInter = new Area(aireTerrain);
+			Area aireTankEnnemi = new Area(aireJoueur);
+			Area aireBouletVersLeTank = new Area(aireBouletEnnemi);
+
+			bouletCanonEnnemi.setPosition(
+					new SVector3d(bouletCanonEnnemi.getPosition().getX(), bouletCanonEnnemi.getPosition().getY(), 0));
+			aireMouvement.intersect(aireTerrainInter);
+			if (aireMouvement.isEmpty()) {
+				bouletCanonEnnemi.dessiner(g2d);
+				dessinerFlechVec();
+			}
+
+			else if (!aireMouvement.isEmpty() || bouletCanonEnnemi.getPosition().getX() < 0) {
+				vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * vitesseInit),
+						((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInit * -1), 0);
+				bouletCanonEnnemi.setVitesse(vitesseEnnemi);
+				bouletCanonEnnemi.setPosition(new SVector3d(char_ennemi.getX(), char_ennemi.getY(), 0));
+				bouletCanonEnnemi.dessiner(g2d);
+				etatTire = false;
+				tireFini = true;
+				arreter();
+				repaint();
+				System.out.println("terrainEnnemi");
+			}
+			aireBouletVersLeTank.intersect(aireTankEnnemi);
+			if (!aireBouletVersLeTank.isEmpty()) {
+				vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * vitesseInit),
+						((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInit * -1), 0);
+				bouletCanonEnnemi.setVitesse(vitesseEnnemi);
+				bouletCanonEnnemi.setPosition(new SVector3d(char_ennemi.getX(), char_ennemi.getY(), 0));
+				bouletCanonEnnemi.dessiner(g2d);
+				etatTire = false;
+				tireFini = true;
+				arreter();
+				repaint();
+				gereurDegatJoueur();
+				System.out.println("Joueur touche");
+			}
+
+			gereurTour();
+		}
 
 	}
 
+	/**
+	 * Méthode qui gère où les points de dégat iront pour l'ennemi (soient dans le
+	 * bouclier ou la barre de point de vie
+	 */
+	// Jason Yin
+	private void gereurDegatEnnemi() {
+		if (nbBouclierEnnemi > 0) {
+			nbBouclierEnnemi -= 10;
+		} else {
+			nbPointDeVieEnnemi -= 10;
+		}
+		barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier(nbPointDeVieEnnemi, nbBouclierEnnemi, xPointDeVieEnnemi,
+				yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier);
+	}
+
+	/**
+	 * Méthode qui gère où les points de dégat iront pour le joueur (soient dans le
+	 * bouclier ou la barre de point de vie
+	 */
+	// Jason Yin
+	private void gereurDegatJoueur() {
+		if (nbBouclierJoueur > 0) {
+			nbBouclierJoueur -= 10;
+		} else {
+			nbPointDeVieJoueur -= 10;
+		}
+		barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur, xPointDeVieJoueur,
+				yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur, largeurBarreVieBouclier);
+	}
+
+	/**
+	 * Méthode qui gère le carburant du joueur et mets à jour l'étiquette
+	 */
+	// Jason Yin
 	private void gereurCarburant() {
 		if (tourJoueur) {
 			carburantJoueur -= 1;
@@ -1380,6 +1524,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui dessine la trajectoire du projectile et fait en sorte qu'il ne
+	 * dépasse pas le sol(contient des bug)
+	 */
+	// Jason Yin
 	private void dessinTrajectoireProjectile() {
 		// trajectoireProjectile.setAireTest(terrain.getAireTerrain());
 		trajectoireProjectile.dessiner(g2d);
@@ -1401,10 +1550,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			carburantEnnemi = CARBURANT_INIT;
 			System.out.println("tourJ fini");
 
-			demarrer();
-		}
-		if (tireFini && !tourJoueur) {
-
+		} else if (tireFini && !tourJoueur) {
 			tourFini = true;
 			tireFini = false;
 			tourJoueur = true;
@@ -1426,7 +1572,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * Méthode qui gère le changement du type de tir que le char d'assaut du joueur
 	 * tira
 	 */
-	//Par Michel Vuu
+	// Par Michel Vuu
 	private void typeDeTirSelectionne() {
 		switch (cboTypeTirs.getSelectedIndex()) {
 		case (0):
