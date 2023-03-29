@@ -269,7 +269,24 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private Graphiques graphiqueVitesse;
 
     /** Les instructions lié à la touche "p" du clavier */
-    private final String INSTRUCTIONS = "Instructions: \n";
+    private final String INSTRUCTIONS = " CHOSES IMPLÉMENTÉES: \n"
+            + "-Cliquez sur la particule (cercle bleu cyan) et le tirer avec la souris avec le bouton gauche d'enfocé pour tirer ce dernier avec une vitesse initialle  \n"
+            + "- Tirez sur les cibles (les rectangles magentas avec une image) avec la particule \n"
+            + "- Modifiez le champ électrique et magnétique avec les deux trouniquets et glissières pour observer une trajectoir différente de la particule \n"
+            + "- Cliquez sur les boutons \"Inverser ...\" pour inverser la charge du champ magnétique ou électrique \n"
+            + "- Modifiez la charge de la particule avec le trouniquet pour observer une trajectoire différente \n"
+            + "- Modifiez la masse de la particule avec le trouniquet pour observer une trajectoire différente \n"
+            + "- Cliquez sur les boutons radons pour changer les vecteurs affichés lorsque la particule est lancée \n"
+            + "- Les images montrant les directions du champ électrique,du champ magnétique et du signes des plaques vont être changées dépendament de la charge des champs et des plaques\n"
+            + "- Lciquez la touche \"s\" pour arrêter l'animation de la particule pour utiliser le bouton tour par tour \n"
+            + "- Cliquez sur les boutons \"Aide\" et \"Professeur\" pour obtenir plus d'informations \n"
+            + "- Survolez le bouton \"Informations\" pour voir les instructions \n"
+            + "CHOSES NON IMPLÉMENTÉES: \n"
+            + "- Les éléments à réinitialiser ne sont pas tous présents \n"
+            + "- Les éléments à sauvegarder ne sont pas tous présents \n"
+            + "- Les donnés scientifiques, le temps, le nombre de tirs restants et le nombre de points \n"
+            + " -Les graphiques pour les vitesses et les accélérations ne sont pas encore implémentés, mais présentes sous les étiquettes de vitesses et d'accélérations\n"
+            + "- Le pixel par mètre n'est pas implémentée, mais l'échelle est présente \n";
 
     /**
      * Constructeur de la scène
@@ -767,6 +784,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     donnesCurling.setChampE(champE);
                     donnesCurling.setChampM(champM);
                     donnesCurling.setChargeQ(chargeQ);
+                    donnesCurling.setMasse(masse);
 
                     GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
