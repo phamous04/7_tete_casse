@@ -6,6 +6,11 @@ import java.awt.geom.Rectangle2D;
 
 import interfaces.Dessinable;
 
+/**
+ * Créer un Canon qui change selon l'angle de tir
+ * @author Jason Yin
+ *
+ */
 public class Canon implements Dessinable{
 
 	private double x,y;
@@ -16,6 +21,14 @@ public class Canon implements Dessinable{
 	
 	private Rectangle2D.Double canon = null;
 
+	/**
+	 * Créer un objet canon
+	 * @param x Position du tank en x
+	 * @param y Position du tank en y
+	 * @param largeur Largeur du tank
+	 * @param longueur Longueur du tank
+	 * @param angle Angle de tir
+	 */
 	public Canon (double x, double y, double largeur, double longueur,double angle) {
 		this.x=x;
 		this.y=y;
@@ -24,13 +37,24 @@ public class Canon implements Dessinable{
 		this.angle=angle;
 		creerLaGeometrie();
 	}
+	/**
+	 * Créer la géométrie du canon
+	 */
 	private void creerLaGeometrie() {
 		canon=new Rectangle2D.Double(x, y, longueur, largeur);
 	}
 	
+	/**
+	 * Calcul l'angle de tir en radian
+	 * @return
+	 */
 	private double calculPositionCanon() {
 		return angle*(Math.PI/180);
 	}
+	/**
+	 * Permet de dessiner la balle, sur le contexte graphique passe en parametre.
+	 * @param g2d contexte graphique
+	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();

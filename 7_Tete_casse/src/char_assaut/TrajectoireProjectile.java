@@ -7,6 +7,12 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 
+/**
+ * Créer la trajector d'un projectile dans un mouvement ballistique
+ * @author Jason Yin
+ *
+ */
+
 public class TrajectoireProjectile {
 
 	private double gravite;
@@ -26,6 +32,15 @@ public class TrajectoireProjectile {
 	private double temps;
 	private boolean estDehors =false;
 
+	/**
+	 * Créer une trajectoire d'un projectile en mouvement ballistique
+	 * @param x Position initial en x
+	 * @param y Position initial en y
+	 * @param angle Angle de tir
+	 * @param gravite Gravité appliqué sur la planète
+	 * @param vitesse Vitesse initial du projectile
+	 * @param pixelsParMetre Facteur de mise à l'échelle
+	 */
 	public TrajectoireProjectile(double x,double y,double angle,
 			double gravite,double vitesse,double pixelsParMetre) {
 		this.x = x;
@@ -41,6 +56,9 @@ public class TrajectoireProjectile {
 		this.pixelsParMetre = pixelsParMetre;
 		this.temps=0;
 	}
+	/**
+	 * Créer la géométrie de la trajectoir
+	 */
 	private void creerLaGeometrie() {
 		double x, y,xMax;
 
@@ -61,6 +79,11 @@ public class TrajectoireProjectile {
 		} // fin for
 	}// fin méthode
 
+	/**
+	 * Calcul une parabole qui sera la trajectoire
+	 * @param x le temps dans la fonction
+	 * @return une position dans un temps donné
+	 */
 	public double evalFonction(double x) {
 		double y;
 
@@ -69,6 +92,10 @@ public class TrajectoireProjectile {
 		return (y);
 	}// fin méthode
 
+	/**
+	 * Permet de dessiner la balle, sur le contexte graphique passe en parametre.
+	 * @param g2d contexte graphique
+	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		//estDehors = true;
