@@ -87,12 +87,14 @@ public class Circuit extends InterfaceCircuit {
 	private int posXampe = 500;
 	private int posYampe = 50;
 	private Amperemetre curAmpe;
+	private boolean ampeSelec = false;
 
 	private ArrayList<Voltmetre> lesVoltmetres;
 	private Voltmetre volt;
 	private int posXvolt = 550;
 	private int posYvolt = 50;
 	private Voltmetre curVolt;
+	private boolean voltSelec = false;
 
 	private int posXAmp = 1025;
 	private int posYAmp = 200;
@@ -242,7 +244,7 @@ public class Circuit extends InterfaceCircuit {
 		btnAmperemetre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cancelWireCreation();
-				curAmpe = new Amperemetre(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "amperemetre.png");
+				curAmpe = new Amperemetre(posXampe, posYampe, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "amperemetre.png");
 				lesAmperemetres.add(curAmpe);
 				fils.add(curAmpe);
 				repaint();
@@ -258,24 +260,24 @@ public class Circuit extends InterfaceCircuit {
 		lblTimer = new JLabel("00:00:00.000");
 		lblTimer.setBounds(1177, 11, 95, 45);
 		add(lblTimer);
-		changeTimer();
+		//changeTimer();
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseDragged(MouseEvent e) {
-				if (curRes != null) {
+				if (curRes != null && resSelec && !filSelec) {
 					curRes.setX((e.getX() / cellSpacing) * cellSpacing);
 					curRes.setY((e.getY() / cellSpacing) * cellSpacing);
 					System.out.println("Origine (drag) = " + curRes.getOrigine().toString());
 					System.out.println("Destination (drag) = " + curRes.getDestination().toString());
 					repaint();
 				}
-				if (curAmpe != null) {
+				if (curAmpe != null && ampeSelec && !filSelec) {
 					curAmpe.setX((e.getX() / cellSpacing) * cellSpacing);
 					curAmpe.setY((e.getY() / cellSpacing) * cellSpacing);
 					repaint();
 				}
-				if (curVolt != null) {
+				if (curVolt != null && voltSelec && !filSelec) {
 					curVolt.setX((e.getX() / cellSpacing) * cellSpacing);
 					curVolt.setY((e.getY() / cellSpacing) * cellSpacing);
 					repaint();
@@ -302,7 +304,7 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				curRes = getResPos(e.getX(), e.getY());
-				if (curRes == null) {
+				if (filSelec) {
 					clicks++;
 					creationFilAuPointDeSelection();
 					repaint();
@@ -437,7 +439,28 @@ public class Circuit extends InterfaceCircuit {
 	private Resistance getResPos(double xPos, double yPos) {
 		for (Resistance res : lesResistors) {
 			if (res.contient(xPos, yPos)) {
+				resSelec = true;
 				return res;
+			}
+		}
+		return null;
+	}
+	
+	private Amperemetre getAmpePos(double xPos, double yPos) {
+		for(Amperemetre ampere: lesAmperemetres) {
+			if(ampere.contient(xPos, yPos)) {
+				ampeSelec = true;
+				return ampere;
+			}
+		}
+		return null;
+	}
+	
+	private Voltmetre getVoltPos(double xPos, double yPos) {
+		for(Voltmetre volt: lesVoltmetres) {
+			if(volt.contient(xPos, yPos)) {
+				voltSelec = true;
+				return volt;
 			}
 		}
 		return null;
