@@ -4,6 +4,12 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Rectangle2D;
 
+/**
+ * Classe qui représente la barre magnétique
+ * 
+ * @author Michel Vuu
+ *
+ */
 public class BarreMagnetique {
 	private int x;
 	private int y;
@@ -22,6 +28,7 @@ public class BarreMagnetique {
 	private void creerLaGeometrie() {
 		rect = new Rectangle2D.Double(x, y, largeur, hauteur);
 	}
+
 	/**
 	 * 
 	 * 
