@@ -21,6 +21,12 @@ import java.awt.event.MouseAdapter;
 import javax.swing.border.TitledBorder;
 import javax.swing.border.EtchedBorder;
 
+/**
+ * Classe représentant les badges.
+ * 
+ * @author Liangchen Liu
+ * 
+ */
 public class Badges extends JPanel {
 
 	private JButton btnReturn;
@@ -36,7 +42,9 @@ public class Badges extends JPanel {
 	private JLabel lblBadge2;
 
 	/** Les instructions lié à la touche "p" du clavier */
-	private final String INSTRUCTIONS = "Instructions: \n";
+	private final String INSTRUCTIONS = "Survolez le badge \"Premiers pas\" pour voir l'effet et le message quand un badge est déja débloqué \n"
+			+ "Survolez le badge \"Expert du survol \" pour voir l'effet quand un badge n'est pas débloqué \n"
+			+ "Survolez le titre et ensuite resulvoler le badge \"Expert du survol \" pour voir l'effet\n";
 
 	/**
 	 * Create the panel.
