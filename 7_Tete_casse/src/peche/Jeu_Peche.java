@@ -6,13 +6,19 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+/**
+ * Classe qui contient le jeu de pêche
+ * 
+ * @author Michel Vuu
+ *
+ */
 public class Jeu_Peche extends JFrame {
 
 	private JPanel contentPane;
 	private Peche peche;
 
 	/**
-	 * Launch the application.
+	 * Lance l'application.
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -25,10 +31,10 @@ public class Jeu_Peche extends JFrame {
 				}
 			}
 		});
-	}
+	}//fin méthode
 
 	/**
-	 * Create the frame.
+	 * Création du cadre.
 	 */
 	public Jeu_Peche() {
 		peche = new Peche();
@@ -40,5 +46,5 @@ public class Jeu_Peche extends JFrame {
 		setContentPane(peche);
 		contentPane.setLayout(null);
 
-	}
-}
+	}// fin constructeur
+}// fin classe

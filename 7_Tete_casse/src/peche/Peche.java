@@ -217,7 +217,7 @@ public class Peche extends InterfaceGenerale {
 		add(lblVitesseRotation);
 
 		lblValeurVitRotation = new JLabel("0 rad/s");
-		lblValeurVitRotation.setBounds(1235, 473, 34, 14);
+		lblValeurVitRotation.setBounds(1235, 473, 45, 14);
 		add(lblValeurVitRotation);
 
 		lblNbEssai = new JLabel("Nombre d'essaies :");
@@ -283,7 +283,6 @@ public class Peche extends InterfaceGenerale {
 			int randYPoisson = (int) (Math.random() * rangeYPoisson) + minY;
 			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 70, 50, "poisson.png"));
 			poissonRandom.get(i).dessiner(g2d);
-
 		} // fin pour
 		for (int j = 0; j <= 8; j++) {
 			int minXMine = 1;
