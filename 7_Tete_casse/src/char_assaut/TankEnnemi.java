@@ -1,31 +1,62 @@
 package char_assaut;
 
-import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import interfaces.Dessinable;
 
+/**
+ * Classe qui représente le char d'assaut ennemi
+ * 
+ * @author Michel Vuu
+ *
+ */
 public class TankEnnemi extends Tank implements Dessinable, Serializable {
 
+	/**
+	 * Constructeur
+	 * 
+	 * @param x              Position en x du char d'assaut
+	 * @param y              Position en y du char d'assaut
+	 * @param largeur        Largeur du char d'assaut
+	 * @param hauteur        Hauteur du char d'assaut
+	 * @param pointDeVie     Nombre de points de vie que le char d'assaut possède
+	 * @param carburant      Niveau de carburant que le char d'assaut possède
+	 * @param bouclier       Bouclier que le char d'assaut possède
+	 * @param nbProjectile   Nombre de projectiles que le char d'assaut possède
+	 * @param pixelsParMetre Facteur de mise à l'échelle
+	 */
 	public TankEnnemi(double x, double y, double largeur, double hauteur, int pointDeVie, int carburant, int bouclier,
 			int nbProjectile, double pixelsParMetre) {
 		super(x, y, largeur, hauteur, pointDeVie, carburant, bouclier, nbProjectile, pixelsParMetre);
 		creerLaGeometrie();
 	}
 
+	/**
+	 * 
+	 */
 	private void creerLaGeometrie() {
 		tank = new Rectangle2D.Double(x, y, largeur, hauteur);
 	}
 
+	/**
+	 * 
+	 * @return 
+	 */
 	public int getPointDeVie() {
 		return pointDeVie;
 	}
 
+	/**
+	 * 
+	 * @param pointDeVie
+	 */
 	public void setPointDeVie(int pointDeVie) {
 		this.pointDeVie = pointDeVie;
 	}
-
+	/**
+	 * 
+	 */
 	public int getCarburant() {
 		return carburant;
 	}
