@@ -35,11 +35,7 @@ public class InterfaceGenerale extends JPanel {
 	protected JButton btnInformations;
 	protected JButton btnSauvegarder;
 
-
-
 	// private String instructions = "";
-
-
 
 	/**
 	 * Constructeur de la scène
@@ -64,10 +60,10 @@ public class InterfaceGenerale extends JPanel {
 		btnReturn.setBounds(40, 25, 45, 45);
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				firePropertyChange("selecNiveau",1,-1);
-				
-			}//fin méthode
-		});//fin actionListener
+				firePropertyChange("selecNiveau", 1, -1);
+
+			}// fin méthode
+		});// fin actionListener
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0, 0, 0, 0));
@@ -94,7 +90,7 @@ public class InterfaceGenerale extends JPanel {
 		add(btnInformations);
 
 		btnAide = new JButton("");
-		
+
 		btnAide.setBounds(40, 503, 45, 45);
 		btnAide.setBorder(null);
 		iconeAide = new ImageIcon(OutilsImage.lireImageEtRedimensionner("aide.png", 46, 46));
@@ -113,7 +109,7 @@ public class InterfaceGenerale extends JPanel {
 		add(btnReinitialiser);
 
 		btnExProf = new JButton("");
-	
+
 		btnExProf.setBounds(150, 503, 45, 45);
 		iconeExProf = new ImageIcon(OutilsImage.lireImageEtRedimensionner("professeur.png", 60, 60));
 		btnExProf.setIcon(iconeExProf);
@@ -123,7 +119,7 @@ public class InterfaceGenerale extends JPanel {
 		add(btnExProf);
 
 		btnProchImg = new JButton("");
-		
+
 		btnProchImg.setBounds(205, 503, 45, 45);
 		btnProchImg.setBorder(null);
 		iconeProchImg = new ImageIcon(OutilsImage.lireImageEtRedimensionner("proch_img.png", 46, 46));
@@ -131,6 +127,6 @@ public class InterfaceGenerale extends JPanel {
 		btnProchImg.setBackground(new Color(0, 0, 0, 0));
 		btnProchImg.setOpaque(false);
 		add(btnProchImg);
-		
+
 	}// fin constructeur
 }// fin classe

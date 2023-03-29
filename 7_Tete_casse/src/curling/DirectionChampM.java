@@ -7,10 +7,10 @@ import java.awt.geom.AffineTransform;
 import outils.OutilsImage;
 
 /**
- * Classe qui représente le trésor
+ * Classe qui représente la direction de l'image du champ magnétique
  * 
  * @author Michel Vuu
- *
+ * @author Liangchen Liu
  */
 public class DirectionChampM {
 	/** Position du trésor en x */
@@ -25,14 +25,15 @@ public class DirectionChampM {
 	private Image image = null;
 
 	/**
-	 * Constructeur
+	 * Constructeur pour l'image de la direction du champ magnétique
 	 * 
 	 * @param x       Position du trésor en x
 	 * @param y       Position du trésor en y
 	 * @param largeur Largeur du trésor
 	 * @param hauteur Hauteur du trésor
-	 * @param image   Le chemin d'accès à l'image du trésor
+	 * @param image   Le chemin d'accès à l'image du champ magnétique
 	 */
+	// Michel Vuu
 	public DirectionChampM(int x, int y, int largeur, int hauteur, String image) {
 		this.x = x;
 		this.y = y;
@@ -42,10 +43,12 @@ public class DirectionChampM {
 	}// fin constructeur
 
 	/**
-	 * Permet de dessiner le trésor, sur le contexte graphique passe en parametre.
+	 * Permet de dessiner l'image du champ magnétique sur le contexte graphique qui
+	 * passe en parametre.
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
+	// Par Liangchen Liu
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
@@ -53,8 +56,6 @@ public class DirectionChampM {
 		g2dCopie.setTransform(mat);
 		g2dCopie.drawImage(image, x, y, null);
 	}// fin méthode
-
-
 
 	/**
 	 * Retourne la valeur de la position en x du trésor
@@ -131,4 +132,4 @@ public class DirectionChampM {
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
 	}// fin méthode
-}
+}// fin classe

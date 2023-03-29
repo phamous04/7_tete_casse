@@ -2,14 +2,20 @@ package peche;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.geom.Path2D;
 import java.util.ArrayList;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import menus.InterfaceGenerale;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu de pêche.
@@ -60,18 +66,53 @@ public class Peche extends InterfaceGenerale {
 	private int largeurBateau = 300;
 	private int hauteurBateau = 80;
 
-	private String instructions = "";
+	private String instructions = "Voici les éléments qui seront présents pour le jeu de pêche. Rien n'est fonctionnel pour l'instant.";
 	private int largeurDuComposantEnMetres = 100;
 	private Object hauteurDuComposantEnMetres;
 	private int pixelsParMetre;
 	private DonnesPeche donnesPeche;
 	private JLabel lblChampMagnetiqueX;
 	private JLabel lblChampMagnetiqueY;
+	private JLabel lblValeurChampMY;
+	private JLabel lblValeurChampMX;
+	private JLabel lblForceMagnetiqueMineY;
+	private JLabel lblForceMagnetiqueMineX;
+	private JLabel lblValeurForceMMineX;
+	private JLabel lblValeurForceMMineY;
+	private JLabel lblForceMagnetiqueTresorX;
+	private JLabel lblForceMagnetiqueTresorY;
+	private JLabel lblValeurForceMTresorX;
+	private JLabel lblValeurForceMTresorY;
+	private JLabel lblMasseMine;
+	private JLabel lblValeurMasseMine;
+	private JLabel lblMasseTresor;
+	private JLabel lblValeurMasseTresor;
+	private JLabel lblTensionCordeX;
+	private JLabel lblValeurTensionCordeX;
+	private JLabel lblTensionCordeY;
+	private JLabel lblValeurTensionCordeY;
+	private JLabel lblForceGravitationnelleX;
+	private JLabel lblValeurForceGravX;
+	private JLabel lblForceGravitationnelleY;
+	private JLabel lblValeurForceGravY;
+	private JLabel lblVitesseRotation;
+	private JLabel lblValeurVitRotation;
+	private JLabel lblNbEssai;
+	private JLabel lblValeurNbEssai;
+	private JLabel lblInfoEtudiant;
+	private double xMaxSeparator = 1125;
 
 	/**
 	 * Création du panneau.
 	 */
 	public Peche() {
+		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
+		chargerLesDonnees();
+
+		instProf();
+		aide();
+		exProf();
+
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
 
@@ -83,8 +124,116 @@ public class Peche extends InterfaceGenerale {
 		lblChampMagnetiqueY.setBounds(1131, 66, 138, 14);
 		add(lblChampMagnetiqueY);
 
-		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
-		chargerLesDonnees();
+		lblValeurChampMX = new JLabel("0 N");
+		lblValeurChampMX.setBounds(1256, 40, 34, 14);
+		add(lblValeurChampMX);
+
+		lblValeurChampMY = new JLabel("0 N");
+		lblValeurChampMY.setBounds(1256, 65, 34, 14);
+		add(lblValeurChampMY);
+
+		lblForceMagnetiqueMineX = new JLabel("Force magnétique des mines (x) :");
+		lblForceMagnetiqueMineX.setBounds(1131, 148, 169, 14);
+		add(lblForceMagnetiqueMineX);
+
+		lblForceMagnetiqueMineY = new JLabel("Force magnétique des mines (y) :");
+		lblForceMagnetiqueMineY.setBounds(1131, 105, 169, 14);
+		add(lblForceMagnetiqueMineY);
+
+		lblValeurForceMMineX = new JLabel("0 N");
+		lblValeurForceMMineX.setBounds(1131, 123, 34, 14);
+		add(lblValeurForceMMineX);
+
+		lblValeurForceMMineY = new JLabel("0 N");
+		lblValeurForceMMineY.setBounds(1131, 168, 34, 14);
+		add(lblValeurForceMMineY);
+
+		lblForceMagnetiqueTresorY = new JLabel("Force magnétique du trésor (y) :");
+		lblForceMagnetiqueTresorY.setBounds(1131, 237, 159, 14);
+		add(lblForceMagnetiqueTresorY);
+
+		lblForceMagnetiqueTresorX = new JLabel("Force magnétique du trésor (x) :");
+		lblForceMagnetiqueTresorX.setBounds(1131, 192, 159, 14);
+		add(lblForceMagnetiqueTresorX);
+
+		lblValeurForceMTresorX = new JLabel("0 N");
+		lblValeurForceMTresorX.setBounds(1131, 212, 34, 14);
+		add(lblValeurForceMTresorX);
+
+		lblValeurForceMTresorY = new JLabel("0 N");
+		lblValeurForceMTresorY.setBounds(1131, 254, 34, 14);
+		add(lblValeurForceMTresorY);
+
+		lblMasseMine = new JLabel("Masse des mines:");
+		lblMasseMine.setBounds(1131, 279, 97, 14);
+		add(lblMasseMine);
+
+		lblValeurMasseMine = new JLabel("20 kg");
+		lblValeurMasseMine.setBounds(1235, 279, 34, 14);
+		add(lblValeurMasseMine);
+
+		lblMasseTresor = new JLabel("Masse du trésor :");
+		lblMasseTresor.setBounds(1131, 304, 97, 14);
+		add(lblMasseTresor);
+
+		lblValeurMasseTresor = new JLabel("35 kg");
+		lblValeurMasseTresor.setBounds(1235, 304, 34, 14);
+		add(lblValeurMasseTresor);
+
+		lblTensionCordeX = new JLabel("Tension de la corde (x) :");
+		lblTensionCordeX.setBounds(1131, 342, 122, 14);
+		add(lblTensionCordeX);
+
+		lblValeurTensionCordeX = new JLabel("0 N");
+		lblValeurTensionCordeX.setBounds(1256, 342, 34, 14);
+		add(lblValeurTensionCordeX);
+
+		lblTensionCordeY = new JLabel("Tension de la corde (y) :");
+		lblTensionCordeY.setBounds(1131, 367, 122, 14);
+		add(lblTensionCordeY);
+
+		lblValeurTensionCordeY = new JLabel("0 N");
+		lblValeurTensionCordeY.setBounds(1256, 367, 34, 14);
+		add(lblValeurTensionCordeY);
+
+		lblForceGravitationnelleX = new JLabel("Force Gravitationnelle (x):");
+		lblForceGravitationnelleX.setBounds(1131, 401, 97, 14);
+		add(lblForceGravitationnelleX);
+
+		lblValeurForceGravX = new JLabel("0 N");
+		lblValeurForceGravX.setBounds(1235, 401, 34, 14);
+		add(lblValeurForceGravX);
+
+		lblForceGravitationnelleY = new JLabel("Force Gravitationnelle (y):");
+		lblForceGravitationnelleY.setBounds(1131, 427, 97, 14);
+		add(lblForceGravitationnelleY);
+
+		lblValeurForceGravY = new JLabel("98 N");
+		lblValeurForceGravY.setBounds(1235, 427, 34, 14);
+		add(lblValeurForceGravY);
+
+		lblVitesseRotation = new JLabel("Vitesse de rotation (utilisateur) :");
+		lblVitesseRotation.setBounds(1131, 473, 97, 14);
+		add(lblVitesseRotation);
+
+		lblValeurVitRotation = new JLabel("0 rad/s");
+		lblValeurVitRotation.setBounds(1235, 473, 45, 14);
+		add(lblValeurVitRotation);
+
+		lblNbEssai = new JLabel("Nombre d'essaies :");
+		lblNbEssai.setBounds(1131, 502, 97, 14);
+		add(lblNbEssai);
+
+		lblValeurNbEssai = new JLabel("10");
+		lblValeurNbEssai.setBounds(1235, 502, 34, 14);
+		add(lblValeurNbEssai);
+
+		lblInfoEtudiant = new JLabel("Allo");
+		lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
+		lblInfoEtudiant.setEnabled(true);
+		lblInfoEtudiant.setVisible(false);
+		lblInfoEtudiant.setBounds(117, 137, 38, 45);
+		add(lblInfoEtudiant);
 
 		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, "canne_a_peche.png");
 		obstacleEau = new ObstacleSousEau(xObstacleEau, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
@@ -116,7 +265,7 @@ public class Peche extends InterfaceGenerale {
 		if (premiereFois) {
 			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
-		}
+		} // fin si
 		chargerLesDonnees();
 
 		canne.dessiner(g2d);
@@ -134,7 +283,6 @@ public class Peche extends InterfaceGenerale {
 			int randYPoisson = (int) (Math.random() * rangeYPoisson) + minY;
 			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 70, 50, "poisson.png"));
 			poissonRandom.get(i).dessiner(g2d);
-
 		} // fin pour
 		for (int j = 0; j <= 8; j++) {
 			int minXMine = 1;
@@ -155,9 +303,105 @@ public class Peche extends InterfaceGenerale {
 			tresor.dessiner(g2d);
 		} // fin pour
 
+		Path2D.Double echelle = creerEchelle();
+		g2d.drawString("1 mètre = 12 pixels ", (int) (xMaxSeparator - 105), 555);
+		g2d.setColor(Color.magenta);
+		g2d.draw(echelle);
 	}// fin méthode
 
 	private void chargerLesDonnees() {
 
-	}
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void aide() {
+		btnAide.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void infoJoueur() {
+		btnInformations.addMouseListener(new java.awt.event.MouseAdapter() {
+			public void mouseEntered(java.awt.event.MouseEvent evt) {
+				lblInfoEtudiant.setVisible(true);
+			}
+
+			public void mouseExited(java.awt.event.MouseEvent evt) {
+				lblInfoEtudiant.setVisible(false);
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	private void instProf() {
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+							JOptionPane.INFORMATION_MESSAGE);
+					requestFocusInWindow();
+				} // fin if
+			}// fin méthode
+
+		});// fin listener
+	}// fin méthode
+
+	/**
+	 * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
+	 * sur le bouton
+	 */
+	// Par Liangchen Liu
+	private void exProf() {
+		btnExProf.addActionListener(new ActionListener() {
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+						JOptionPane.INFORMATION_MESSAGE);
+
+				repaint();
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode qui créer l'échelle pour estimer le nombre de mètre que possède le
+	 * composant
+	 * 
+	 * @return un Path2D qui représente le nombre de pixel par mètre
+	 */
+	// Jason Yin
+	private Path2D.Double creerEchelle() {
+		Path2D.Double echelle = new Path2D.Double();
+		echelle.moveTo(xMaxSeparator - 30, 538);
+		echelle.lineTo(xMaxSeparator - 30, 545);
+		echelle.lineTo(xMaxSeparator - 42, 545);
+		echelle.lineTo(xMaxSeparator - 42, 538);
+		echelle.lineTo(xMaxSeparator - 42, 545);
+		echelle.lineTo(xMaxSeparator - 54, 545);
+		echelle.lineTo(xMaxSeparator - 54, 538);
+		echelle.lineTo(xMaxSeparator - 54, 545);
+		echelle.lineTo(xMaxSeparator - 66, 545);
+		echelle.lineTo(xMaxSeparator - 66, 538);
+		echelle.lineTo(xMaxSeparator - 66, 545);
+		echelle.lineTo(xMaxSeparator - 78, 545);
+		echelle.lineTo(xMaxSeparator - 78, 538);
+		echelle.lineTo(xMaxSeparator - 78, 545);
+		return echelle;
+	}// fin méthode
 }// fin classe

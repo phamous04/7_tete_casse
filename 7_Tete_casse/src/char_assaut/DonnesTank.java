@@ -8,6 +8,7 @@ import java.io.Serializable;
  * @author Liangchen Liu
  */
 public class DonnesTank implements Serializable{
+	/** Version de sérialisation de la classe */
 	private static final long serialVersionUID = 104L;
 
 	private double hauteurDuComposantEnMetres;
