@@ -246,5 +246,6 @@ public class Classements extends JPanel {
 		lblMeilleursTemps.setBounds(557, 496, 90, 13);
 		add(lblMeilleursTemps);
 
+		
 	}// Fin constructeur
 }// Fin classe
