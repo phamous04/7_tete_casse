@@ -6,7 +6,7 @@ import java.awt.geom.RoundRectangle2D;
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
 /**
- * 
+ * Classe représentant un rectangle avec des coins arrondis.
  * @author Ismaïl Boukari
  *
  */
