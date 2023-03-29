@@ -65,7 +65,7 @@ public class Peche extends InterfaceGenerale {
 			poissonRandom.get(i).dessiner(g2d);
 		}
 		for (int j = 0; j <= 5; j++) {
-			
+
 		}
 
 	}// fin méthode
