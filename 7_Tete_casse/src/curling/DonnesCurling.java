@@ -10,14 +10,19 @@ import moteurPhysique.SVector3d;
  * @author Liangchen Liu
  */
 public class DonnesCurling implements Serializable {
+    /** Version de sérialisation de la classe */
     private static final long serialVersionUID = 102L;
-
+    /** Position de la particule en x */
     private double xParticule = 150;
+    /** Position de la particule en y */
     private double yParticule = 250;
-
+    /** Charge de la particule */
     private double chargeQ = 1;
+    /** Masse de la particule */
     private float masse = 100;
+    /** Champ magnétique */
     private SVector3d champM = new SVector3d(0, 0, 50);
+    /** Champ électrique */
     private SVector3d champE = new SVector3d(0, -1000, 0);
 
     public float getMasse() {
@@ -68,4 +73,4 @@ public class DonnesCurling implements Serializable {
         this.champE = champE;
     }
 
-}
+}// fin classe
