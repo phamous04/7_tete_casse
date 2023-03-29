@@ -1,6 +1,7 @@
 package char_assaut;
 
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
@@ -84,6 +85,8 @@ public class Tank implements Dessinable,Serializable {
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
 		aireTank = new Area(tank);
 		g2dCopie.rotate(theta, x, y);
 		g2dCopie.fill(tank);
