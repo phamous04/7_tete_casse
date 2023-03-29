@@ -12,6 +12,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
@@ -73,8 +74,7 @@ public class Circuit extends InterfaceCircuit {
 	private Resistance res;
 	/** La source dessinée dans le circuit */
 	private Source source;
-	/** Un rectangle fantome pour le resistor */
-	private Rectangle2D.Double resFantome;
+
 
 	private boolean resSelec = false;
 	private int posXRes = 150;
@@ -125,7 +125,7 @@ public class Circuit extends InterfaceCircuit {
 		setBackground(Color.white);
 		creerObjetsDessinables();
 
-		JButton btnRes1 = new JButton("Resistor 1");
+		JButton btnRes1 = new JButton("Résisteur 1");
 		btnRes1.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cancelWireCreation();
@@ -134,14 +134,13 @@ public class Circuit extends InterfaceCircuit {
 				curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FAIBLE, "resistor.png");
 				lesResistors.add(curRes);
 				fils.add(curRes);
-				connectionDesNoeuds();
 				repaint();
 			}
 		});
-		btnRes1.setBounds(292, 540, 89, 23);
+		btnRes1.setBounds(160, 511, 140, 140);
 		add(btnRes1);
 
-		JButton btnRes2 = new JButton("Resistor 2");
+		JButton btnRes2 = new JButton("Résisteur 2");
 		btnRes2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cancelWireCreation();
@@ -152,10 +151,10 @@ public class Circuit extends InterfaceCircuit {
 			}
 		});
 
-		btnRes2.setBounds(469, 540, 89, 23);
+		btnRes2.setBounds(310, 511, 140, 140);
 		add(btnRes2);
 
-		JButton btnRes3 = new JButton("Resistor 3");
+		JButton btnRes3 = new JButton("Résisteur 3");
 		btnRes3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cancelWireCreation();
@@ -165,7 +164,7 @@ public class Circuit extends InterfaceCircuit {
 				repaint();
 			}
 		});
-		btnRes3.setBounds(644, 540, 89, 23);
+		btnRes3.setBounds(460, 511, 140, 140);
 		add(btnRes3);
 
 		JToggleButton tglbtnFil = new JToggleButton("Fil");
@@ -181,10 +180,11 @@ public class Circuit extends InterfaceCircuit {
 				}
 			}
 		});
-		tglbtnFil.setBounds(95, 540, 89, 23);
+		tglbtnFil.setBounds(10, 511, 140, 140);
 		add(tglbtnFil);
 		
-		JButton btnTestCircuit = new JButton("test circuit");
+		JButton btnTestCircuit = new JButton("SIMULER LE CICRUIT");
+		btnTestCircuit.setBackground(new Color(236, 255, 255));
 		btnTestCircuit.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				connectionDesNoeuds();
@@ -193,6 +193,7 @@ public class Circuit extends InterfaceCircuit {
 					try {
 						calculDesValeursScientifiques();
 						circuitFerme = true;
+
 						repaint();
 					} catch(Exception e1) {
 						e1.printStackTrace();
@@ -203,8 +204,20 @@ public class Circuit extends InterfaceCircuit {
 				}
 			}
 		});
-		btnTestCircuit.setBounds(1190, 466, 89, 23);
+		btnTestCircuit.setBounds(1060, 511, 212, 140);
 		add(btnTestCircuit);
+		
+		JButton btnVoltmetre = new JButton("Voltmètre");
+		btnVoltmetre.setBounds(610, 511, 140, 140);
+		add(btnVoltmetre);
+		
+		JButton btnAmperemetre = new JButton("Ampèremètre");
+		btnAmperemetre.setBounds(760, 511, 140, 140);
+		add(btnAmperemetre);
+		
+		JButton btnOhmmetre = new JButton("Ohmmètre");
+		btnOhmmetre.setBounds(910, 511, 140, 140);
+		add(btnOhmmetre);
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
@@ -214,7 +227,6 @@ public class Circuit extends InterfaceCircuit {
 					curRes.setY((e.getY()/cellSpacing) * cellSpacing);
 					System.out.println("Origine (drag) = " + curRes.getOrigine().toString());
 					System.out.println("Destination (drag) = " + curRes.getDestination().toString());
-					
 					repaint();
 				}
 			} // fin drag
@@ -224,6 +236,14 @@ public class Circuit extends InterfaceCircuit {
 				pointSelection(e.getX(), e.getY());
 				gestionDeLAffichageDuVoltage(e);
 				gestionMouseMoved();
+				for (int i = 0; i < fils.size(); i++) {
+					if (fils.get(i).contient(e.getX(), e.getY()) && clicks==0) {
+						fils.get(i).setSelectionne(true);
+						break;
+					} else {
+						fils.get(i).setSelectionne(false);
+					}
+				}
 				repaint();
 			}
 		});
@@ -243,6 +263,7 @@ public class Circuit extends InterfaceCircuit {
 
 			@Override
 			public void mouseReleased(MouseEvent arg0) {
+				gestionDeSuppressionRes();
 				resSelec = false;
 				curRes = null;
 				repaint();
@@ -292,10 +313,7 @@ public class Circuit extends InterfaceCircuit {
 		}
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
-		
-		if (circuitFerme) {
-			drawNodesAndVoltages(g2d);
-		}
+		drawNodesAndVoltages(g2d);
 	} // Fin méthode
 
 	private void chargerLesDonnees() {
@@ -415,17 +433,17 @@ public class Circuit extends InterfaceCircuit {
 			if (Math.abs(dx) > Math.abs(dy)) {
 				if (dx > 0) {
 					getLastCreatedWire().setWidth(dx + 4);
-					getLastCreatedWire().setOrigine(new Point(selectionPrecedente));
-					getLastCreatedWire().setDestination(new Point(selection));
+					getLastCreatedWire().setOrigine(new Point((int)selectionPrecedente.getX(),(int)getLastCreatedWire().getY()+2));
+					getLastCreatedWire().setDestination(new Point((int)selection.getX(),(int)getLastCreatedWire().getY()+2));
 					
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
 				} else if (dx < 0) {
-					getLastCreatedWire().setX(fils.get(fils.size() - 1).getX() + dx);
+					getLastCreatedWire().setX(getLastCreatedWire().getX() + dx);
 					getLastCreatedWire().setWidth(Math.abs(dx) + 4);
-					getLastCreatedWire().setOrigine(new Point(selection));
-					getLastCreatedWire().setDestination(new Point(selectionPrecedente));
+					getLastCreatedWire().setOrigine(new Point((int)selection.getX(),(int)getLastCreatedWire().getY()+2));
+					getLastCreatedWire().setDestination(new Point((int)selectionPrecedente.getX(),(int)getLastCreatedWire().getY()+2));
 					
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
@@ -437,8 +455,8 @@ public class Circuit extends InterfaceCircuit {
 			} else {
 				if (dy > 0) {
 					getLastCreatedWire().setHeight(dy + 4);
-					getLastCreatedWire().setOrigine(new Point(selectionPrecedente));
-					getLastCreatedWire().setDestination(new Point(selection));
+					getLastCreatedWire().setOrigine(new Point((int)getLastCreatedWire().getX()+2,(int)selection.getY()));
+					getLastCreatedWire().setDestination(new Point((int)getLastCreatedWire().getX()+2,(int)selectionPrecedente.getY()));
 					
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
@@ -446,8 +464,8 @@ public class Circuit extends InterfaceCircuit {
 				} else if (dy < 0) {
 					getLastCreatedWire().setY(fils.get(fils.size() - 1).getY() + dy);
 					getLastCreatedWire().setHeight(Math.abs(dy) + 4);
-					getLastCreatedWire().setOrigine(new Point(selection));
-					getLastCreatedWire().setDestination(new Point(selectionPrecedente));
+					getLastCreatedWire().setOrigine(new Point((int)getLastCreatedWire().getX()+2,(int)selectionPrecedente.getY()));
+					getLastCreatedWire().setDestination(new Point((int)getLastCreatedWire().getX()+2,(int)selection.getY()));
 					
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
@@ -535,11 +553,12 @@ public class Circuit extends InterfaceCircuit {
 	}
 	
 	// Ismaïl Boukari
-	private void connectionDesNoeuds() { 
+	private void connectionDesNoeuds() {
+		resetNodesOfWires();
 		Node currentNode = filSourceSuperieur.getDestinationNode();
 		int j = 0;
 //		System.out.println("Initial node Position: " + currentNode.getPosition().toString());
-		while(currentNode.next() != null) {
+		while((currentNode.next() != null) && !currentNode.equals(filSourceSuperieur.getOrigineNode())) {
 			j++;
 			currentNode = currentNode.next();
 //			System.out.println("Node Position: " + currentNode.getPosition().toString());
@@ -550,7 +569,6 @@ public class Circuit extends InterfaceCircuit {
 		System.out.println("__________________________________________________");
 		System.out.println("Current Node: " + currentNode.getPosition().toString());
 		System.out.println("__________________________________________________");
-
 		boolean filTrouve = false;
 		do {
 			for (int i = 0; i < fils.size(); i++) {
@@ -614,7 +632,6 @@ public class Circuit extends InterfaceCircuit {
 	
 	// Ismaïl Boukari
 	private boolean isCircuitClosed() {
-		
 		Node referenceNode = filSourceInferieur.getOrigineNode();
 		Node currentNode = referenceNode;
 		while (currentNode.next() != null) {
@@ -673,9 +690,13 @@ public class Circuit extends InterfaceCircuit {
 	
 	// Ismaïl Boukari
 	private void resetNodesOfWires() {
-		for (int i = 0; i < fils.size(); i++) {
+		for (int i = 3; i < fils.size(); i++) {
 			fils.get(i).setOrigineNode(null);
 			fils.get(i).setDestinationNode(null);
+		}
+		for (int i = 3; i < lesResistors.size(); i++) {
+			lesResistors.get(i).setOrigineNode(null);
+			lesResistors.get(i).setDestinationNode(null);
 		}
 		initialisationDesFils();
 	}
@@ -684,11 +705,12 @@ public class Circuit extends InterfaceCircuit {
 	private void drawNodesAndVoltages(Graphics2D g2d) {
 		Node referenceNode = filSourceSuperieur.getDestinationNode();
 		Node currentNode = filSourceSuperieur.getDestinationNode();
-
-		do {
-			currentNode.dessiner(g2d);
-			currentNode = currentNode.next();
-		} while (currentNode != referenceNode);
+		if (circuitFerme) {
+			do {
+				currentNode.dessiner(g2d);
+				currentNode = currentNode.next();
+			} while (currentNode != referenceNode);
+		}
 	}
 	
 	// Ismaïl Boukari 
@@ -704,6 +726,19 @@ public class Circuit extends InterfaceCircuit {
 				}
 				currentNode = currentNode.next();
 			} while (currentNode != referenceNode);
+		}
+	}
+	
+	// Ismaïl Boukari 
+	public void gestionDeSuppressionRes() {
+		if (curRes != null) {
+			Rectangle2D.Double recDelete = new Rectangle2D.Double(btnSuppComp.getX(),btnSuppComp.getY(),btnSuppComp.getWidth(),btnSuppComp.getHeight());
+			Area aireIntersection = curRes.getArea();
+			aireIntersection.intersect(new Area(recDelete));
+			if (!aireIntersection.isEmpty()) {
+				fils.remove(fils.indexOf(curRes));
+				circuitFerme = false;
+			}
 		}
 	}
 }

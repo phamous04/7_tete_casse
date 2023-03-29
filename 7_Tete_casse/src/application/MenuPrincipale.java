@@ -98,7 +98,7 @@ public class MenuPrincipale extends JPanel {
 		setLayout(null);
 
 		titreMenuPrincipal = new JLabel("Tête-Cassée");
-		titreMenuPrincipal.setForeground(new Color(255, 255, 255));
+		titreMenuPrincipal.setForeground(new Color(10, 10, 10));
 		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
 		titreMenuPrincipal.setFont(new Font("Arial Black", Font.PLAIN, 65));
 		titreMenuPrincipal.setBounds(1300 / 2 - largeurTitreMenuPrincipal / 2, posYTitreMenuPrincipal,

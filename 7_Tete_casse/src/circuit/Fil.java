@@ -3,8 +3,10 @@ package circuit;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.geom.Area;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
+import java.awt.geom.Rectangle2D.Double;
 import java.io.Serializable;
 
 import interfaces.Dessinable;
@@ -37,6 +39,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	private Point destination;
 	private Node origineNode;
 	private Node destinationNode;
+	protected boolean selectionne = false;
+	private Rectangle2D.Double rectangleDeSelection;
 	/**
 	 * Crée un nouveau fil avec le courant et le potentiel donnés. Les coordonnées
 	 * des extrémités ne sont pas spécifiées.
@@ -78,6 +82,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.potentiel = fil.getPotentiel();
 		this.origine = fil.getOrigine();
 		this.destination = fil.getDestination();
+		
 		creerLaGeometrie();
 	}
 	
@@ -86,6 +91,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 */
 	private void creerLaGeometrie() {
 		fil = new Rectangle2D.Double(x, y, width, height);
+		rectangleDeSelection = new Rectangle2D.Double(x-5, y-5, width+10, height+10);
 	}//Fin méthode
 
 	/**
@@ -94,6 +100,10 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = g2d;
+		if (selectionne) {
+			g2dCopie.setColor(Color.ORANGE);
+			g2dCopie.fill(rectangleDeSelection);
+		}
 		g2dCopie.setColor(Color.BLACK);
 		g2dCopie.fill(fil);
 
@@ -223,4 +233,15 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.destinationNode = destinationNode;
 	}
 
+	public boolean isSelectionne() {
+		return selectionne;
+	}
+
+	public void setSelectionne(boolean filSelectionne) {
+		this.selectionne = filSelectionne;
+	}
+	
+	public Area getArea() {
+		return new Area(fil);
+	}
 }
