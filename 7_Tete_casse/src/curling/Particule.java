@@ -3,6 +3,7 @@ package curling;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Image;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 import interfaces.Dessinable;
@@ -10,6 +11,7 @@ import interfaces.Selectionnable;
 import moteurPhysique.Objet;
 import moteurPhysique.RK4;
 import moteurPhysique.SVector3d;
+import outils.OutilsImage;
 
 public class Particule extends Objet implements Dessinable, Selectionnable {
 
@@ -27,7 +29,10 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
 
     private boolean particuleSelectionne;
 
-    private Color couleur;
+    private Color couleur = Color.cyan;
+
+    /** L'image de la direction du champ électrique */
+    private Image image = null;
 
     /**
      * Crée une particule avec les paramètres donnés.
@@ -41,7 +46,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      *                      simulation
      */
     public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
-            double diametre, double vitesseInit, float masse, double dt, double pixelsParMetre) {
+            double diametre, double vitesseInit, float masse, double dt, double pixelsParMetre, String image) {
 
         super(position, vitesse, acceleration, sommeDesForce, masse);
         this.position = position;
@@ -51,6 +56,8 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
         this.diametre = diametre;
         this.vitesseInit = vitesseInit;
         this.pixelsParMetre = pixelsParMetre;
+
+        this.image = OutilsImage.lireImageEtRedimensionner(image, (int) diametre, (int) diametre);
 
         creerLaGeometrie();
     }// fin constructeur
@@ -71,8 +78,9 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
             g2dCopie.draw(particule);
         }
 
-        g2dCopie.setColor(Color.BLUE);
+        g2dCopie.setColor(couleur);
         g2dCopie.fill(particule);
+        g2dCopie.drawImage(image, (int) position.getX(), (int) position.getY(), null);
     }
 
     /**
@@ -101,6 +109,16 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
             return false;
 
         }
+    }
+
+    
+
+    public Image getImage() {
+        return image;
+    }
+
+    public void setImage(Image image) {
+        this.image = image;
     }
 
     public SVector3d getSommeDesForces() {
