@@ -53,11 +53,11 @@ public class DirectionChampE {
 		AffineTransform mat = new AffineTransform();
 
 		if (zoneChampNegatif == true) {
-			mat.rotate(Math.toRadians(90), x, y);
+			mat.rotate(Math.toRadians(90), x + largeur/2, y + hauteur/2);
 			g2dPrive.setTransform(mat);
 
 		} else {
-			mat.rotate(Math.toRadians(270), x, y);
+			mat.rotate(Math.toRadians(270), x + largeur/2, y + hauteur/2);
 			g2dPrive.setTransform(mat);
 		}
 		// g2dPrive.rotate(Math.toRadians(90), largeur / 2, hauteur / 2);
