@@ -14,9 +14,9 @@ import interfaces.Dessinable;
  * 
  * @author Michel Vuu
  *
- */	
-public class Tank implements Dessinable,Serializable {
-	
+ */
+public class Tank implements Dessinable, Serializable {
+
 	/** Nombre de points de vie du char d'assaut */
 	protected int pointDeVie;
 	/** Niveau de carburant que contient le char d'assaut */
@@ -39,7 +39,7 @@ public class Tank implements Dessinable,Serializable {
 	protected double pixelsParMetre;
 	/** L'angle de rotation lié au déplacement du char d'assaut */
 	protected double theta = 0;
-	
+
 	protected Area aireTank;
 
 	/**
@@ -66,7 +66,7 @@ public class Tank implements Dessinable,Serializable {
 		this.bouclier = bouclier;
 		this.nbProjectile = nbProjectile;
 		creerLaGeometrie();
-	}//fin constructeur
+	}// fin constructeur
 
 	/**
 	 * Permet de créer le char d'assaut qui sera affiché
@@ -74,7 +74,7 @@ public class Tank implements Dessinable,Serializable {
 	private void creerLaGeometrie() {
 		tank = new Rectangle2D.Double(x, y, largeur, hauteur);
 
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Permet de dessiner le char d'assaut, sur le contexte graphique passe en
@@ -91,7 +91,7 @@ public class Tank implements Dessinable,Serializable {
 		g2dCopie.rotate(theta, x, y);
 		g2dCopie.fill(tank);
 
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie l'angle de rotation que fait le char d'assaut quand il se déplace sur
@@ -101,7 +101,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public void setAngleOfRotation(double theta) {
 		this.theta = theta;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne le nombre de points de vie que le char d'assaut possède
@@ -110,7 +110,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public int getPointDeVie() {
 		return pointDeVie;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie le nombre de points de vie que le char d'assaut possède
@@ -119,7 +119,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public void setPointDeVie(int pointDeVie) {
 		this.pointDeVie = pointDeVie;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur du niveau de carburant qui est contenu dans le char
@@ -129,7 +129,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public int getCarburant() {
 		return carburant;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur du niveau de carburant qui est contenu dans le char
@@ -139,7 +139,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public void setCarburant(int carburant) {
 		this.carburant = carburant;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur du nombre de points de bouclier que le char d'assaut
@@ -149,7 +149,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public int getBouclier() {
 		return bouclier;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur du nombre de points de bouclier que le char d'assaut
@@ -159,7 +159,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public void setBouclier(int bouclier) {
 		this.bouclier = bouclier;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur du nombre de projectiles que le char d'assaut possède
@@ -168,7 +168,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public int getNbProjectile() {
 		return nbProjectile;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur du nombre de projectiles que le char d'assaut possède
@@ -177,7 +177,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public void setNbProjectile(int nbProjectile) {
 		this.nbProjectile = nbProjectile;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de la position en x du char d'assaut
@@ -186,7 +186,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public double getX() {
 		return x;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur de la position en x et recréer le char d'assaut avec la
@@ -197,7 +197,7 @@ public class Tank implements Dessinable,Serializable {
 	public void setX(double x) {
 		this.x = x;
 		creerLaGeometrie();
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de la position en y du char d'assaut
@@ -206,7 +206,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public double getY() {
 		return y;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur de la position en y et recréer le char d'assaut avec la
@@ -217,7 +217,7 @@ public class Tank implements Dessinable,Serializable {
 	public void setY(double y) {
 		this.y = y;
 		creerLaGeometrie();
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne la largeur du char d'assaut
@@ -226,7 +226,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public double getLargeur() {
 		return largeur;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur de la largeur du char d'assaut et recréer le char d'assaut
@@ -237,7 +237,7 @@ public class Tank implements Dessinable,Serializable {
 	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 		creerLaGeometrie();
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne la hauteur du char d'assaut
@@ -246,7 +246,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public double getHauteur() {
 		return hauteur;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur de la hauteur du char d'assaut et recréer le char d'assaut
@@ -257,7 +257,7 @@ public class Tank implements Dessinable,Serializable {
 	public void setHauteur(double hauteur) {
 		this.hauteur = hauteur;
 		creerLaGeometrie();
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de pixelsParMetre
@@ -266,7 +266,7 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Modifie la valeur du pixelsParMetre
@@ -275,8 +275,8 @@ public class Tank implements Dessinable,Serializable {
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}//fin méthode
-	
+	}// fin méthode
+
 	public Area getAireTank() {
 		return aireTank;
 	}
@@ -285,4 +285,4 @@ public class Tank implements Dessinable,Serializable {
 		this.aireTank = aireTank;
 	}
 
-}//fin classe
+}// fin classe

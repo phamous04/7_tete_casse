@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -16,11 +18,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
-import char_assaut.ZoneAnimationTank;
-import curling.ZoneAnimationCurling;
 import outils.OutilsImage;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 
 /**
  * Classe représentant l'interface principale du jeu.
@@ -59,8 +57,6 @@ public class MenuPrincipale extends JPanel {
 	private int espacementBoutons = 20;
 	/** Variable pour la largeur du bouton des paramètres */
 	private int largeurBoutonSettings = 80;
-	/** Variable pour l'espacement du bouton des paramètres */
-	private int espacementBoutonSettings = 10;
 	/** Les instructions lié à la touche "p" du clavier */
 	private String instructions = "- Cliquer sur le bouton \"Nouvelle partie\" pour commencer une nouvelle partie où l'utilisateur va être redirigé vers de sélecteur de niveaux. \n"
 			+ "- Cliquer sur le bonton \"Continuer une partie\" pour ouvrir l'écran de JFileChooser et choisir un fichier de sauvegarde, qui est disponible su le bureau qui se nomme \"Tête cassée\". Si le fichier est bon, l'application emmnènera directement l'utilisateur vers le sélecteur de niveaux\n"
@@ -135,8 +131,8 @@ public class MenuPrincipale extends JPanel {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				classement();
-			}
-		});
+			}// fin méthode
+		});// fin listener
 		btnClassement.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnClassement.setBounds(508, posYInitBoutons + 2 * hauteurBoutons + 2 * espacementBoutons, largeurBoutons,
 				hauteurBoutons);
@@ -147,8 +143,8 @@ public class MenuPrincipale extends JPanel {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				badges();
-			}
-		});
+			}// fin méthode
+		});// fin listener
 		btnBadges.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnBadges.setBounds(508, posYInitBoutons + 3 * hauteurBoutons + 3 * espacementBoutons, largeurBoutons,
 				hauteurBoutons);
@@ -199,7 +195,7 @@ public class MenuPrincipale extends JPanel {
 	/**
 	 * Méthode ouvrant un menu qui montre le classement des joueurs.
 	 */
-	//Par Liangchen Liu
+	// Par Liangchen Liu
 	private void classement() {
 		firePropertyChange("classements", 0, 1);
 	}// fin méthode
