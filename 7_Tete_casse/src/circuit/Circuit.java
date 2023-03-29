@@ -214,6 +214,7 @@ public class Circuit extends InterfaceCircuit {
 					curRes.setY((e.getY()/cellSpacing) * cellSpacing);
 					System.out.println("Origine (drag) = " + curRes.getOrigine().toString());
 					System.out.println("Destination (drag) = " + curRes.getDestination().toString());
+					
 					repaint();
 				}
 			} // fin drag
