@@ -354,6 +354,7 @@ public class Circuit extends InterfaceCircuit {
 	/**
 	 * Crée les objets dessinables pour le circuit.
 	 */
+	// Tin Pham
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
@@ -489,7 +490,8 @@ public class Circuit extends InterfaceCircuit {
 		}
 		return null;
 	}
-
+	
+	// Tin Pham
 	private void isAmpeSelec(double xPos, double yPos) {
 		if (ampere.contient(xPos, yPos)) {
 			ampeSelec = true;
@@ -497,7 +499,8 @@ public class Circuit extends InterfaceCircuit {
 		ampeSelec = false;
 		}
 	}
-
+	
+	// Tin Pham
 	private void isVoltSelec(double xPos, double yPos) {
 		if (volt.contient(xPos, yPos)) {
 			voltSelec = true;

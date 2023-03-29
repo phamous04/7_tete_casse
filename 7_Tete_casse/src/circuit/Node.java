@@ -11,10 +11,13 @@ import interfaces.Dessinable;
 import interfaces.Selectionnable;
 
 /**
- * 
- * @author Ismaïl Boukari
- *
- */
+*	La classe Node représente un nœud dans un circuit électrique. Un nœud est 
+*	caractérisé par sa tension, son courant, sa position, ainsi que d'autres propriétés 
+*	comme son apparence graphique et son état de sélection. Cette classe implémente les 
+*	interfaces Serializable,Dessinable et Selectionnable.
+*
+*	@author Ismaïl Boukari
+*/
 public class Node implements Serializable,Dessinable,Selectionnable{
 	
 	private double voltage;
@@ -25,6 +28,12 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	private final double rayon = 10;
 	private boolean afficherVoltage = false;
 	
+	/**
+	*	Construit un nouveau nœud avec la position, la tension et le courant spécifiés.
+	*	@param position la position du nœud
+	*	@param voltage la tension du nœud
+	*	@param courant le courant du nœud
+	*/
 	public Node (Point position, double voltage, double courant) {
 		this.voltage = voltage;
 		this.courant = courant;
@@ -33,6 +42,10 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		next = null;
 	}
 	
+	/**
+	*	Dessine le nœud avec ses propriétés graphiques actuelles.
+	*	@param g2d le contexte graphique
+	*/
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = g2d;
@@ -45,10 +58,14 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		}
 	}
 	
+	/**
+	 *	Retourne l'indicateur pour afficher ou non la tension et le courant du nœud.
+	 *	@return true si la tension et le courant doivent être affichés, false sinon.
+	 */
 	public boolean isAfficherVoltage() {
 		return afficherVoltage;
 	}
-
+	
 	public void setAfficherVoltage(boolean afficherVoltage) {
 		this.afficherVoltage = afficherVoltage;
 	}
@@ -76,15 +93,28 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	public void setPosition(Point position) {
 		this.position = position;
 	}
-
+	/**
+	 * Méthode retournant le prochain noeud.
+	 * @return Prochain noeud
+	 */
 	public Node next() {
 		return next;
 	}
-
+	
+	/**
+	 * Méthode modifiant le prochain noeud.
+	 * @param next Prochain noeud
+	 */
 	public void setNext(Node next) {
 		this.next = next;
 	}
-
+	
+	/**
+	Détermine si le point spécifié est à l'intérieur du nœud.
+	@param xPix la coordonnée x du point
+	@param yPix la coordonnée y du point
+	@return true si le point est à l'intérieur du nœud, false sinon.
+	*/
 	@Override
 	public boolean contient(double xPix, double yPix) {
 		return cercle.contains(xPix, yPix);

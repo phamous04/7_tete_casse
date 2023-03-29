@@ -45,6 +45,7 @@ import javax.swing.ButtonGroup;
  * @author Michel Vuu
  * @author Liangchen Liu
  * @author Jason Yin
+ * @author Ismaïl Boukari
  *
  */
 public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
