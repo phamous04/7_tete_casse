@@ -23,6 +23,7 @@ public class Tresor {
 	/** L'image du trésor */
 	private Image image = null;
 
+	private int theta = 35;
 	/**
 	 * Constructeur
 	 * 
@@ -47,7 +48,9 @@ public class Tresor {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
+		g2dPrive.rotate(Math.toRadians(theta),x,y);
 		g2dPrive.drawImage(image, x, y, null);
+		
 	}// fin méthode
 
 	/**
