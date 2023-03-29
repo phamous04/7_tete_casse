@@ -74,13 +74,13 @@ public class Peche extends InterfaceGenerale {
 	public Peche() {
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
-		
+
 		lblChampMagnetiqueX = new JLabel("Champ magnétique (x) :");
-		lblChampMagnetiqueX.setBounds(1143, 40, 110, 14);
+		lblChampMagnetiqueX.setBounds(1131, 40, 138, 14);
 		add(lblChampMagnetiqueX);
-		
+
 		lblChampMagnetiqueY = new JLabel("Champ magnétique (y) :");
-		lblChampMagnetiqueY.setBounds(1143, 65, 110, 14);
+		lblChampMagnetiqueY.setBounds(1131, 66, 138, 14);
 		add(lblChampMagnetiqueY);
 
 		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
@@ -124,7 +124,7 @@ public class Peche extends InterfaceGenerale {
 		barreMagnetique.dessiner(g2d);
 		pecheur.dessiner(g2d);
 		bateau.dessiner(g2d);
-		
+
 		for (int i = 0; i <= 10; i++) {
 			int rangeXPoisson = 1000;
 			int minY = 300;
@@ -134,6 +134,7 @@ public class Peche extends InterfaceGenerale {
 			int randYPoisson = (int) (Math.random() * rangeYPoisson) + minY;
 			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 70, 50, "poisson.png"));
 			poissonRandom.get(i).dessiner(g2d);
+
 		} // fin pour
 		for (int j = 0; j <= 8; j++) {
 			int minXMine = 1;
