@@ -22,6 +22,8 @@ import circuit.Circuit;
 import circuit.DonnesCircuit;
 import curling.DonnesCurling;
 import curling.ZoneAnimationCurling;
+import menus.Badges;
+import menus.Classements;
 import parametres.Parametres;
 import peche.DonnesPeche;
 import selecteur_niveau.SelecteurDeNiveau;
@@ -48,12 +50,16 @@ public class AppPrincipale7 extends JFrame {
 
 	private Circuit circuit;
 
+	private Classements classements;
+
+	private Badges badges;
+
 	private DonnesTank donnesTank;
 	private DonnesCircuit donnesCircuit;
 	private DonnesCurling donnesCurling;
 	private DonnesPeche donnesPeche;
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-	
+
 	/**
 	 * Lancer l'application.
 	 */
@@ -96,10 +102,11 @@ public class AppPrincipale7 extends JFrame {
 		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
-		
-		Rectangle dimensions = new Rectangle((int)screenSize.getWidth()/2-1300/2, (int)screenSize.getHeight()/2-700/2, 1300, 700);
+
+		Rectangle dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
+				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 700);
 		setBounds(dimensions);
-		
+
 		tank = new ZoneAnimationTank();
 		tank.setBounds(dimensions);
 		curling = new ZoneAnimationCurling();
@@ -107,18 +114,23 @@ public class AppPrincipale7 extends JFrame {
 
 		circuit = new Circuit();
 		circuit.setBounds(dimensions);
-		
+
 		menuAccueil = new MenuPrincipale();
 		menuAccueil.setBounds(dimensions);
-		
+
 		params = new Parametres();
 		params.setBounds(dimensions);
+
+		classements = new Classements();
+		classements.setBounds(dimensions);
+
+		badges = new Badges();
+		badges.setBounds(dimensions);
 
 		selecNiveau = new SelecteurDeNiveau();
 		selecNiveau.setBounds(dimensions);
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		
 
 		menuAccueil.setBorder(new EmptyBorder(5, 5, 5, 5));
 
@@ -133,6 +145,8 @@ public class AppPrincipale7 extends JFrame {
 		menuAccueilPropChange();
 		paramsPropChange();
 		selecNiveauPropChange();
+		classementsPropChange();
+		badgesPropChange();
 
 		circuitPropChange();
 		tankPropChange();
@@ -161,6 +175,22 @@ public class AppPrincipale7 extends JFrame {
 						params.setVisible(true);
 						setContentPane(params);
 						params.requestFocusInWindow();
+
+						break;
+
+					case "classements":
+						menuAccueil.setVisible(false);
+						classements.setVisible(true);
+						setContentPane(classements);
+						classements.requestFocusInWindow();
+
+						break;
+
+					case "badges":
+						menuAccueil.setVisible(false);
+						badges.setVisible(true);
+						setContentPane(badges);
+						badges.requestFocusInWindow();
 
 						break;
 				}// fin switch
@@ -239,6 +269,40 @@ public class AppPrincipale7 extends JFrame {
 		});
 	}// fin méthode
 
+	private void classementsPropChange() {
+		classements.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "menuAccueil":
+						classements.setVisible(false);
+						menuAccueil.setVisible(true);
+						setContentPane(menuAccueil);
+						menuAccueil.requestFocusInWindow();
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
+		});
+	}// fin méthode
+
+	private void badgesPropChange() {
+		badges.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "menuAccueil":
+						badges.setVisible(false);
+						menuAccueil.setVisible(true);
+						setContentPane(menuAccueil);
+						menuAccueil.requestFocusInWindow();
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
+		});
+	}// fin méthode
+
 	/**
 	 * Méthode qui permet de changer de panel dans le jeu des chars d'assault
 	 */
@@ -282,6 +346,7 @@ public class AppPrincipale7 extends JFrame {
 		});
 
 	}// fin méthode
+
 	/**
 	 * Méthode qui permet de changer de panel dans le jeu de curling
 	 */
