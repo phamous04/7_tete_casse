@@ -98,7 +98,7 @@ public class MenuPrincipale extends JPanel {
 		setLayout(null);
 
 		titreMenuPrincipal = new JLabel("Tête-Cassée");
-		titreMenuPrincipal.setForeground(new Color(255, 255, 255));
+		titreMenuPrincipal.setForeground(new Color(10, 10, 10));
 		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
 		titreMenuPrincipal.setFont(new Font("Arial Black", Font.PLAIN, 65));
 		titreMenuPrincipal.setBounds(1300 / 2 - largeurTitreMenuPrincipal / 2, posYTitreMenuPrincipal,
@@ -131,12 +131,24 @@ public class MenuPrincipale extends JPanel {
 		add(btnContinuerPartie);
 
 		btnClassement = new JButton("Classement");
+		btnClassement.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				classement();
+			}
+		});
 		btnClassement.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnClassement.setBounds(508, posYInitBoutons + 2 * hauteurBoutons + 2 * espacementBoutons, largeurBoutons,
 				hauteurBoutons);
 		add(btnClassement);
 
 		btnBadges = new JButton("Badges");
+		btnBadges.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				badges();
+			}
+		});
 		btnBadges.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		btnBadges.setBounds(508, posYInitBoutons + 3 * hauteurBoutons + 3 * espacementBoutons, largeurBoutons,
 				hauteurBoutons);
@@ -187,15 +199,17 @@ public class MenuPrincipale extends JPanel {
 	/**
 	 * Méthode ouvrant un menu qui montre le classement des joueurs.
 	 */
+	//Par Liangchen Liu
 	private void classement() {
-		// À faire
+		firePropertyChange("classements", 0, 1);
 	}// fin méthode
 
 	/**
 	 * Méthode ouvrant un menu montrant les badges amassés par le joueur.
 	 */
+	// Par Liangchen Liu
 	private void badges() {
-		// À faire
+		firePropertyChange("badges", 0, 1);
 	}// fin méthode
 
 	/**

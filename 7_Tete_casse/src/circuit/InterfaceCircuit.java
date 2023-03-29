@@ -31,7 +31,7 @@ public class InterfaceCircuit extends JPanel{
 	private ImageIcon iconeSupprimer;
 	private JSeparator separatorVerticale;
 	private JSeparator separatorHoriontale;
-	private JButton btnSuppComp;
+	protected JButton btnSuppComp;
 	private JButton btnExProf;
 	protected JButton btnReinitialiser;
 	private JButton btnAide;

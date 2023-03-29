@@ -24,7 +24,11 @@ import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
-
+/**
+ * 
+ * @author Ismaïl Boukari
+ *
+ */
 public class SelecteurDeNiveau extends JPanel {
 	
 	/**
@@ -34,7 +38,7 @@ public class SelecteurDeNiveau extends JPanel {
 	/**
 	 * Nombre d'étoiles
 	 */
-	private int nbEtoiles;
+	private int nbEtoiles = 0;
 	/**
 	 * 
 	 */
@@ -124,7 +128,7 @@ public class SelecteurDeNiveau extends JPanel {
 	 * Image d'un jeu non débloqué qui est sélectionné.
 	 */
 	private Image imageLevelLockedSelected;
-
+	
 
 	/**
 	 * Creation du panneau.
@@ -132,8 +136,8 @@ public class SelecteurDeNiveau extends JPanel {
 	public SelecteurDeNiveau() {
 		setLayout(null);
 		
-		lblNbEtoiles = new JLabel("0/12");
-		lblNbEtoiles.setForeground(new Color(255, 255, 255));
+		lblNbEtoiles = new JLabel(nbEtoiles+"/12");
+		lblNbEtoiles.setForeground(new Color(10, 10, 10));
 		lblNbEtoiles.setFont(new Font("Arial Black", Font.PLAIN, 25));
 		lblNbEtoiles.setBounds(1150, 25, 65, 46);
 		add(lblNbEtoiles);
@@ -152,7 +156,7 @@ public class SelecteurDeNiveau extends JPanel {
 			}//fin methode
 		});//fin actionListener
 		btnReturn.setBounds(40, 25, 45, 45);
-		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46,46));
+		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46,46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(new Color(0,0,0,0));
 		btnReturn.setOpaque(false);
@@ -178,16 +182,16 @@ public class SelecteurDeNiveau extends JPanel {
 		});
 		btnCurling.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, 89, 23);
 		add(btnCurling);
-//		
-//		JButton btnPeche = new JButton("Pêche");
-//		btnPeche.addMouseListener(new MouseAdapter() {
-//			@Override
-//			public void mousePressed(MouseEvent e) {
-//				pcs.firePropertyChange("peche",1,-1);
-//			}
-//		});
-//		btnPeche.setBounds(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
-//		add(btnPeche);
+		
+		JButton btnPeche = new JButton("Pêche");
+		btnPeche.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				firePropertyChange("peche",1,-1);
+			}
+		});
+		btnPeche.setBounds(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
+		add(btnPeche);
 //		
 //		JButton btnTank = new JButton("Char d'assault");
 //		btnTank.addMouseListener(new MouseAdapter() {
