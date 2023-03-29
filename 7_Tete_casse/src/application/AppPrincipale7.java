@@ -1,6 +1,10 @@
 package application;
 
+import java.awt.Dimension;
 import java.awt.EventQueue;
+import java.awt.Rectangle;
+import java.awt.Toolkit;
+import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
@@ -9,6 +13,7 @@ import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import char_assaut.DonnesTank;
@@ -47,7 +52,8 @@ public class AppPrincipale7 extends JFrame {
 	private DonnesCircuit donnesCircuit;
 	private DonnesCurling donnesCurling;
 	private DonnesPeche donnesPeche;
-
+	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+	
 	/**
 	 * Lancer l'application.
 	 */
@@ -57,7 +63,7 @@ public class AppPrincipale7 extends JFrame {
 				try {
 
 					try {
-						UIManager.setLookAndFeel(new FlatDarkLaf());
+						UIManager.setLookAndFeel(new FlatLightLaf());
 						UIManager.put("Button.arc", 15);
 						UIManager.put("Component.arc", 15);
 						UIManager.put("CheckBox.arc", 15);
@@ -90,17 +96,29 @@ public class AppPrincipale7 extends JFrame {
 		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
-
+		
+		Rectangle dimensions = new Rectangle((int)screenSize.getWidth()/2-1300/2, (int)screenSize.getHeight()/2-700/2, 1300, 700);
+		setBounds(dimensions);
+		
 		tank = new ZoneAnimationTank();
+		tank.setBounds(dimensions);
 		curling = new ZoneAnimationCurling();
-		circuit = new Circuit();
+		curling.setBounds(dimensions);
 
+		circuit = new Circuit();
+		circuit.setBounds(dimensions);
+		
 		menuAccueil = new MenuPrincipale();
+		menuAccueil.setBounds(dimensions);
+		
 		params = new Parametres();
+		params.setBounds(dimensions);
+
 		selecNiveau = new SelecteurDeNiveau();
+		selecNiveau.setBounds(dimensions);
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 1300, 700);
+		
 
 		menuAccueil.setBorder(new EmptyBorder(5, 5, 5, 5));
 

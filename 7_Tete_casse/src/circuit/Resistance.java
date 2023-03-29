@@ -1,8 +1,11 @@
 package circuit;
 
+import java.awt.BasicStroke;
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Point;
+import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 
 import interfaces.Selectionnable;
@@ -29,8 +32,9 @@ public class Resistance extends Fil implements Selectionnable {
 	/** L'image du resistor */
 	private Image resistor = null;
 	/** */
-	private Rectangle2D resFantome;
-
+	private Rectangle2D.Double resFantome;
+	private Rectangle2D.Double rectangleDeSelection;
+	
 	/**
 	 * Constructeur de la classe Resistance.
 	 *
@@ -51,17 +55,27 @@ public class Resistance extends Fil implements Selectionnable {
 		this.largeur = largeur;
 		this.hauteur = hauteur;
 		this.resFantome = new Rectangle2D.Double(this.x, this.y, largeur, hauteur);
+		this.rectangleDeSelection = new Rectangle2D.Double(this.x-5, this.y-5, largeur+10, hauteur+10);
 		this.resistor = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 		this.setOrigine(new Point(x,y-25));
 		this.setDestination(new Point(x+50,y-25));
 		setResistanceType(resistance);
 	} //Fin constructeur
-
+	
+	
+	
 	@Override
 	public void dessiner(Graphics2D g2d) {
+		
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		g2dPrive.drawImage(resistor, x, y, null);
 
+		if (selectionne) {
+			g2dPrive.setColor(Color.yellow);
+			g2dPrive.setStroke(new BasicStroke(5));
+			g2dPrive.draw(rectangleDeSelection);
+		}
+		
 	}
 
 	/**
@@ -83,6 +97,7 @@ public class Resistance extends Fil implements Selectionnable {
 	public void setX(int x) {
 		this.x = x;
 		this.resFantome.setFrame(x, y, largeur, hauteur);
+		this.rectangleDeSelection.setFrame(x-5, y-5, largeur+10, hauteur+10);
 		this.getOrigine().setLocation(x, getOrigine().getY());
 		this.getDestination().setLocation(x+50, getDestination().getY());
 	}//Fin méthode
@@ -105,6 +120,7 @@ public class Resistance extends Fil implements Selectionnable {
 	public void setY(int y) {
 		this.y = y;
 		this.resFantome.setFrame(x, y, largeur, hauteur);
+		this.rectangleDeSelection.setFrame(x-5, y-5, largeur+10, hauteur+10);
 		this.getOrigine().setLocation(getOrigine().getX(), y+25);
 		this.getDestination().setLocation(getDestination().getX(), y+25);
 	}//Fin méthode
@@ -155,5 +171,10 @@ public class Resistance extends Fil implements Selectionnable {
 	public boolean contient(double xPix, double yPix) {
 		return resFantome.contains(xPix, yPix);
 	}//Fin méthode
-
+	
+	@Override
+	public Area getArea() {
+		return new Area(resFantome);
+	}
+	
 }
