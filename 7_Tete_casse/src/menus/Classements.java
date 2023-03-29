@@ -20,6 +20,12 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JScrollPane;
 
+/**
+ * Classe représentant les classements
+ * 
+ * @author Liangchen Liu
+ *
+ */
 public class Classements extends JPanel {
 
 	private JButton btnReturn;
@@ -40,7 +46,7 @@ public class Classements extends JPanel {
 	private final String INSTRUCTIONS = "Instructions: \n";
 
 	/**
-	 * Create the panel.
+	 * Constructeur de la scène
 	 */
 	public Classements() {
 		addKeyListener(new KeyAdapter() {
@@ -237,5 +243,5 @@ public class Classements extends JPanel {
 		lblMeilleursTemps.setBounds(557, 496, 90, 13);
 		add(lblMeilleursTemps);
 
-	}
-}
+	}//Fin constructeur
+}//Fin classe

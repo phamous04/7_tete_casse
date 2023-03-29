@@ -39,9 +39,9 @@ public class Resistance extends Fil implements Selectionnable {
 	 * Constructeur de la classe Resistance.
 	 *
 	 * @param x          la coordonnée x du coin supérieur gauche de la résistance
-	 * @param y          la coordonnée y du coin supérieur gauche de la résistance
+	 * @param y          la coor du coin supérieur gauche de la résistance
 	 * @param largeur    la largeur de la résistance
-	 * @param hauteur    la hauteur de la résistance
+	 * @param hauteur    la hauteur de la résistancedonnée y
 	 * @param courant    le courant dans la résistance
 	 * @param potentiel  le potentiel de la résistance
 	 * @param resistance la résistance de la résistance
@@ -63,7 +63,9 @@ public class Resistance extends Fil implements Selectionnable {
 	} //Fin constructeur
 	
 	
-	
+	/**
+	 * Cette méthode dessine la résistance. Elle prend en paramètre un objet "Graphics2D".
+	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		

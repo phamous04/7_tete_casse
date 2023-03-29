@@ -38,18 +38,34 @@ public class InterfaceCircuit extends JPanel{
 	private JButton btnInformations;
 	protected JButton btnSauvegarder;
 	private JButton btnReturn;
+	private String instructions = "Bonjour, voici notre jeu de circuit. Vous \n"
+			+ "pouvez créer n'importe quel circuit en série en connectant \n"
+			+ "les fils bout à bout (n'essayez pas de créer un circuit"
+			+ "parallèle ou de dessiner un fil dans un fil).\n"
+			+ "Vous pouvez ajouter des résisteurs et les déplacer (assurez \n"
+			+ "vous que le bouton fil n'est pas sélectioné \n"
+			+ "afin de déplacer les résisteurs). Vous pouvez aussi supprimer \n"
+			+ "un résisteur en le déplaçant sur la poubelle. \n"
+			+ "Vous pouvez appuyer sur le bouton 'SIMULER LE CIRCUIT' quand \n"
+			+ "vous aurez fini Toutefois, il se peut que vous \n"
+			+ "auriez à appuyer sur le bouton 'SIMULER LE CIRCUIT' deux fois pour \n"
+			+ "que ça marche (bug) (après la suppression d'un résisteur).\n"
+			+ "de créer votre circuit. Gardez un oeil sur la console. Vous pouvez \n"
+			+ "faire afficher le courant et la tension d'un noeud \n"
+			+ "en bougeant la souris sur celui-ci. Amusez-vous bien! \n";
 
-
+	
 	/**
 	 * Constructeur de la scène
 	 */
 	public InterfaceCircuit() {
 		addKeyListener(new KeyAdapter() {
+
 			@Override
 			public void keyPressed(KeyEvent e) {
 				if (e.getKeyCode() == KeyEvent.VK_P) {
-					JOptionPane.showMessageDialog(null, "Vous avez appuyé sur P");
-
+					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
+							JOptionPane.INFORMATION_MESSAGE);
 				}// fin if
 			}// fin méthode
 		});// fin listener
