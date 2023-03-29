@@ -1,5 +1,6 @@
 package char_assaut;
 
+import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
@@ -108,5 +109,4 @@ public class TankEnnemi extends Tank implements Dessinable, Serializable {
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}
-
 }
