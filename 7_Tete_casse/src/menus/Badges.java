@@ -3,6 +3,8 @@ package menus;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -10,6 +12,7 @@ import javax.swing.JPanel;
 
 import outils.OutilsImage;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import java.awt.Font;
 import java.awt.event.MouseMotionAdapter;
@@ -32,10 +35,25 @@ public class Badges extends JPanel {
 	private JPanel panelBordure2;
 	private JLabel lblBadge2;
 
+	/** Les instructions lié à la touche "p" du clavier */
+	private final String INSTRUCTIONS = "Instructions: \n";
+
 	/**
 	 * Create the panel.
 	 */
 	public Badges() {
+		addKeyListener(new KeyAdapter() {
+			@Override
+			public void keyPressed(KeyEvent e) {
+				if (e.getKeyCode() == KeyEvent.VK_P) {
+					JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
+							JOptionPane.INFORMATION_MESSAGE);
+					requestFocusInWindow();
+				} // fin if
+
+			}// fin méthode
+
+		});// fin listener
 
 		btnReturn = new JButton("");
 		btnReturn.addActionListener(new ActionListener() {
@@ -112,11 +130,10 @@ public class Badges extends JPanel {
 				if (infoStatus2) {
 					panelBordure2.setBackground(Color.CYAN);
 					lblInfo2.setVisible(true);
-				}else{
+				} else {
 					panelBordure2.setBackground(Color.BLACK);
 
 				}
-
 
 			}
 
@@ -125,8 +142,8 @@ public class Badges extends JPanel {
 				if (infoStatus2) {
 					lblInfo2.setVisible(false);
 					panelBordure2.setBackground(Color.white);
-					
-				}else{
+
+				} else {
 					panelBordure2.setBackground(Color.GRAY);
 
 				}

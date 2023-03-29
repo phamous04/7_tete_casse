@@ -47,11 +47,11 @@ public class DirectionChampM {
 	 * @param g2d Le contexte graphique
 	 */
 	public void dessiner(Graphics2D g2d) {
-		Graphics2D g2dPrive = (Graphics2D) g2d.create();
+		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
 		mat.rotate(Math.toRadians(90), x, y);
-		g2dPrive.setTransform(mat);
-		g2dPrive.drawImage(image, x, y, null);
+		g2dCopie.setTransform(mat);
+		g2dCopie.drawImage(image, x, y, null);
 	}// fin méthode
 
 

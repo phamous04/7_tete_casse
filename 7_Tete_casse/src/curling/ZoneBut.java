@@ -7,6 +7,7 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
 import interfaces.Dessinable;
+import outils.OutilsImage;
 
 public class ZoneBut implements Dessinable {
 
@@ -18,12 +19,16 @@ public class ZoneBut implements Dessinable {
     private double hauteur;
     private double pixelsParMetre;
 
-    public ZoneBut(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
+    private Image image = null;
+
+    public ZoneBut(double x, double y, double largeur, double hauteur, double pixelsParMetre, String image) {
         this.x = x;
         this.y = y;
         this.largeur = largeur;
         this.hauteur = hauteur;
         this.pixelsParMetre = pixelsParMetre;
+
+        this.image = OutilsImage.lireImageEtRedimensionner(image, (int) largeur, (int) hauteur);
 
         creerLaGeometrie();
     }
@@ -38,8 +43,9 @@ public class ZoneBut implements Dessinable {
         Graphics2D g2dCopie = (Graphics2D) g2d.create();
         AffineTransform mat = new AffineTransform();
 
-        g2dCopie.setColor(Color.darkGray);
+        g2dCopie.setColor(Color.magenta);
         g2dCopie.fill(zoneBut);
+        g2dCopie.drawImage(image, (int) x, (int) y, null);
     }
 
     public double getX() {
