@@ -4,7 +4,6 @@ import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
-import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
@@ -12,7 +11,6 @@ import javax.swing.JFrame;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
-import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
@@ -48,19 +46,23 @@ public class AppPrincipale7 extends JFrame {
 	private ZoneAnimationTank tank;
 	/** Instance de la zone d'animation du curling */
 	private ZoneAnimationCurling curling;
-
+	/** Instance du panel de circuit */
 	private Circuit circuit;
-
+	/** Instance du panel de pêche */
 	private Peche peche;
-
+	/** Instance du panel des classements */
 	private Classements classements;
-
+	/** Instance du panel des badges */
 	private Badges badges;
-
+	/** Instance de la classe des donnés du jeu de tank */
 	private DonnesTank donnesTank;
+	/** Instance de la classe des donnés du jeu de circuit */
 	private DonnesCircuit donnesCircuit;
+	/** Instance de la classe des donnés du jeu de curling */
 	private DonnesCurling donnesCurling;
+	/** Instance de la classe des donnés du jeu de pêche */
 	private DonnesPeche donnesPeche;
+	/** Instance de la taille de l'écran */
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
 	/**
@@ -280,8 +282,10 @@ public class AppPrincipale7 extends JFrame {
 		});
 	}// fin méthode
 
-	
-
+	/**
+	 * Méthode qui permet de changer de panel dans jeu de pêche
+	 */
+	// Par Liangchen Liu
 	private void pechePropChange() {
 		peche.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -299,6 +303,10 @@ public class AppPrincipale7 extends JFrame {
 		});
 	}// fin méthode
 
+	/**
+	 * Méthode qui permet de changer de panel dans la fenêtre des classements
+	 */
+	// Par Liangchen Liu
 	private void classementsPropChange() {
 		classements.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -316,6 +324,10 @@ public class AppPrincipale7 extends JFrame {
 		});
 	}// fin méthode
 
+	/**
+	 * Méthode qui permet de changer de panel dans la fenêtre des badges
+	 */
+	// Par Liangchen Liu
 	private void badgesPropChange() {
 		badges.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {

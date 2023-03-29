@@ -9,16 +9,20 @@ import javax.swing.border.EmptyBorder;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 
+/**
+ * Classe qui permet de lancer seulement le jeu de curling
+ * 
+ * @author Liangchen Liu
+ */
 public class Jeu_curling extends JFrame {
-
 	private JPanel contentPane;
-
+	/** Instance de la classe ZoneAnimationCurling */
 	private ZoneAnimationCurling curling;
-
+	/** Instance de la classe DonnesCurling */
 	DonnesCurling donnesCurling = new DonnesCurling();
 
 	/**
-	 * Launch the application.
+	 * Lancer l'application.
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
@@ -29,13 +33,13 @@ public class Jeu_curling extends JFrame {
 					frame.curling.requestFocusInWindow();
 				} catch (Exception e) {
 					e.printStackTrace();
-				}
-			}
+				} // fin try catch
+			}// fin méthede
 		});
-	}
+	}// fin méthode
 
 	/**
-	 * Create the frame.
+	 * Constructeur de la scène.
 	 */
 	public Jeu_curling() {
 		donnesCurling = new DonnesCurling();
@@ -49,9 +53,9 @@ public class Jeu_curling extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		contentPane.setLayout(new BorderLayout(0, 0));
 		setContentPane(contentPane);
-		
+
 		setContentPane(curling);
 		curling.requestFocusInWindow();
-	}
+	}// fin constructeur
 
-}
+}// fin classe

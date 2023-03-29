@@ -16,6 +16,7 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
+import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 
 import javax.swing.JLabel;
@@ -41,6 +42,7 @@ import javax.swing.JTextField;
 /**
  * 
  * @author Liangchen Liu
+ * @author Jason Yin
  * @author Caroline Houle
  */
 public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
@@ -64,6 +66,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JLabel lblChargeParticule;
     private JLabel lblTemps;
     private JTextField textFieldForceE;
+    private JTextField textFieldChampM;
     private JTextField textField;
     private JTextField textFieldAccX;
     private JTextField textAccY;
@@ -97,75 +100,127 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double hauteurDuComposantEnMetres;
     /** Temps total écoulé depuis le début de la simulation */
     private double tempsTotal = 0;
-
+    /** Instance du contexte graphique */
     private Graphics2D g2d;
 
     // Instances des éléments visuels
+    /** Instance d'une particule */
     private Particule particule;
-    private PlaqueEtChamps plaqueHaut;
-    private PlaqueEtChamps plaqueBas;
+    /** Instance de la plaque haut */
+    private Plaque plaqueHaut;
+    /** Instance de la plaque bas */
+    private Plaque plaqueBas;
+    /** Instance de la zone de champ électrique */
     private ZoneChampElectrique zoneChampElectrique;
+    /** Instance de la fèche de vitesse appliquée par l'utilisateur */
     private FlecheVectorielle flecheVit;
 
     // Instances des classes à fonctions divers
+    /** Instance de la classe qui gère les données */
     private DonnesCurling donnesCurling;
 
     // Instances des variables pour la particule
+    /** Position x de la particule */
     private double xParticule;
+    /** Position y de la particule */
     private double yParticule;
-    private final double X_PARTICULE_INITIALE = 150;
-    private final double Y_PARTICULE_INITIALE = 250;
-
-    private float masse;
-    private final float MASSE_INITIALE = 100f;
+    /** Dianètre de la particule */
     private double diametreParticule = 30;
+    /** Vitesse initiale de la particule */
     private double vitesseInit;
-    private SVector3d posParticule;
-    private SVector3d vitParticule = new SVector3d(0, 0, 0);
-    private SVector3d acceleration = new SVector3d(0, 0, 0);
-    private SVector3d sommeDesForces = new SVector3d(0, 0, 0);
-
+    /** Charge de la particule */
     private double chargeQ;
+    /** Masse de la particule */
+    private float masse;
+    /** Position x initiale de la particule */
+    private final double X_PARTICULE_INITIALE = 150;
+    /** Position y initiale de la particule */
+    private final double Y_PARTICULE_INITIALE = 250;
+    /** Charge de la particule initiale */
     private final double CHARGE_Q_INITIALE = 1;
+    /** Masse initiale de la particule */
+    private final float MASSE_INITIALE = 100f;
+    /** Position de la particule en vecteur */
+    private SVector3d posParticule;
+    /** Vitesse de la particule en vecteur */
+    private SVector3d vitParticule = new SVector3d(0, 0, 0);
+    /** Accélération de la particule en vecteur */
+    private SVector3d acceleration = new SVector3d(0, 0, 0);
+    /** Force de la particule en vecteur */
+    private SVector3d sommeDesForces = new SVector3d(0, 0, 0);
+    /** Géométrie de la particule */
     private Ellipse2D.Double particuleForme;
 
     // Instances des variables pour la fleche
+    /** Instance de la fleche vectorielle pour la vitesse totale de la particule */
     private FlecheVectorielle flecheVitParticuleTotal;
+    /** Instance de la fleche vectorielle pour la vitesse en x de la particule */
     private FlecheVectorielle flecheVitParticuleX;
+    /** Instance de la fleche vectorielle pour la vitesse en y de la particule */
     private FlecheVectorielle flecheVitParticuleY;
+    /**
+     * Instance de la fleche vectorielle pour l'accélération totale de la particule
+     */
     private FlecheVectorielle flecheAccParticuleTotal;
+    /**
+     * Instance de la fleche vectorielle pour l'accélération en y de la particule
+     */
     private FlecheVectorielle flecheAccParticuleY;
+    /**
+     * Instance de la fleche vectorielle pour l'accélération en x de la particule
+     */
     private FlecheVectorielle flecheAccParticuleX;
+    /** Instance de la fleche vectorielle pour la force totale de la particule */
     private FlecheVectorielle flecheForce;
+    /** Variable pour la distance entre deux points d'une flèche */
     private double distanceFleche;
+    /** Variable pour la position x1 de la flèche */
     private double x1Fleche;
+    /** Variable pour la position x2 de la flèche */
     private double x2Fleche;
+    /** Variable pour la position y1 de la flèche */
     private double y1Fleche;
+    /** Variable pour la position y2 de la flèche */
     private double y2Fleche;
+    /** Variable pour la longueur x3 de la flèche */
     private double x3Fleche;
+    /** Variable pour la longueur y3 de la flèche */
     private double y3Fleche;
+    /** Facteur de redimentionnement pour les flèches */
     private double facteurRedim = 3;
-    private boolean flecheMax = false;
+    /** Booléen déterminant si les flèches de vitesses sont affichées ou pas */
     private boolean afficherFlecheVitesse = true;
+    /** Booléen déterminant si les flèches d'accélérations sont affichées ou pas */
     private boolean afficherFlecheAccel = false;
+    /** Booléen déterminant si les flèches de force sont affichées ou pas */
     private boolean afficherFlecheForce = false;
 
     // Instances des variables pour la plaque
+    /** Position x des plaques horizontales */
     private double xPlaqueHorizontale = 300;
+    /** Position y de la plaque du haut */
     private double yPlaqueHaut = 150;
+    /** Position y de la plaque du bas */
     private double yPlaqueBas = 350;
+    /** Largeur des plaques */
     private double largeurPlaque = 500;
+    /** Hauteur des plaques */
     private double hauteurPlaque = 20;
-
+    /** Booléen déterminant si la particule est sélectionné ou pas */
     private boolean particuleSelectionnee = false;
+    /** Booléen déterminant si la particule est lancée ou pas */
     private boolean particuleLancee = false;
 
     // Instances des variables pour la zone de champ électrique et magnétique
-
+    /** Géométrie du zone de champ électrique */
     private Rectangle2D.Double zoneChampElectriqueForme;
+    /** Géométrie de la plaque du haut */
     private Rectangle2D.Double plaqueHautForme;
+    /** Géométrie de la plaque du bas */
     private Rectangle2D.Double plaqueBasForme;
+    /** Vecteur du champ magnétique */
     private SVector3d champM;
+    /** Vecteur du champ électrique */
     private SVector3d champE;
     // private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 50);
     // private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -1000, 0);
@@ -207,11 +262,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private boolean partieTerminee = false;
 
-    /** Les instructions lié à la touche "p" du clavier */
-    private final String INSTRUCTIONS = "Instructions: \n";
+    /** La position maximale en x du séparateur. */
+    private double xMaxSeparator = 1125;
+
     private Graphiques graphiqueAcceleration;
     private Graphiques graphiqueVitesse;
-    private JTextField textFieldChampM;
+
+    /** Les instructions lié à la touche "p" du clavier */
+    private final String INSTRUCTIONS = "Instructions: \n";
 
     /**
      * Constructeur de la scène
@@ -264,22 +322,20 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         vitParticule = new SVector3d(xTemp * 0.2, yTemp * 0.2, 0);
                         particule.setVitesse(vitParticule);
 
-                        flecheMax = true;
                     } else {
                         vitParticule = new SVector3d(x3Fleche * 0.2, y3Fleche * 0.2, 0);
                         particule.setVitesse(vitParticule);
 
-                        flecheMax = false;
-                    }
+                    } // fin if else
 
                     particuleLancee = true;
                     repaint();
 
-                }
+                } // fin if
 
-            }
+            }// fin méthode
 
-        });
+        });// fin MotionListener
 
         addMouseListener(new MouseAdapter() {
             @Override
@@ -292,7 +348,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
                     repaint();
 
-                }
+                } // fin if
 
             } // fin pressed
 
@@ -307,12 +363,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
                     demarrer();
                     repaint();
-                }
+                } // fin if
 
             } // fin released
         });
 
         instProf();
+        toucheArreter();
         infoJoueur();
         sauv();
         btnReini();
@@ -335,8 +392,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 vitesseInit,
                 masse, deltaT, pixelsParMetre, lienImageParticulePositif);
 
-        plaqueHaut = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueHaut, largeurPlaque, hauteurPlaque, pixelsParMetre);
-        plaqueBas = new PlaqueEtChamps(xPlaqueHorizontale, yPlaqueBas, largeurPlaque, hauteurPlaque, pixelsParMetre);
+        plaqueHaut = new Plaque(xPlaqueHorizontale, yPlaqueHaut, largeurPlaque, hauteurPlaque, pixelsParMetre);
+        plaqueBas = new Plaque(xPlaqueHorizontale, yPlaqueBas, largeurPlaque, hauteurPlaque, pixelsParMetre);
 
         zoneChampElectrique = new ZoneChampElectrique(xPlaqueHorizontale, yPlaqueHaut + hauteurPlaque,
                 largeurPlaque, yPlaqueBas - (yPlaqueHaut + hauteurPlaque), pixelsParMetre);
@@ -360,12 +417,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         particule.setChampM(new SVector3d(0, 0, 0));
         particule.setChampE(new SVector3d(0, 0, 0));
 
-    }
+    }// fin constructeur
 
     /**
-     * On redéfinit la methode de dessin
+     * Permet de dessiner les éléments sur le contexte graphique qui passe en
+     * parametre.
      * 
-     * @param g Le contexte graphique
+     * @param g2d Le contexte graphique
      */
     // Liangchen Liu
     @Override
@@ -401,7 +459,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         } else {
             spinnerChampE.setEnabled(true);
             spinnerChampM.setEnabled(true);
-        }
+        } // fin if else
 
         particuleForme = particule.getParticule();
         zoneChampElectriqueForme = zoneChampElectrique.getZoneChampElectrique();
@@ -420,17 +478,26 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             dessinerFlechVecIni();
             dessinerFlechVecLance();
 
-        }
+        } // fin if
 
         imageDirectionChampE.dessiner(g2d);
         imageDirectionChampM.dessiner(g2d);
         imageSingesPlaqueBas.dessiner(g2d);
         imageSingesPlaqueHaut.dessiner(g2d);
 
+        Path2D.Double echelle = creerEchelle();
+        g2d.drawString("1 mètre = 1 pixels ", (int) (xMaxSeparator - 105), 555);
+        g2d.setColor(Color.magenta);
+        g2d.draw(echelle);
+
         repaint();
 
     }// fin methode
 
+    /**
+     * Méthode qui permet de dessiner l'image de la direction du champ électrique
+     */
+    // Par Liangchen Liu
     private void imageDirectionChampE() {
         imageDirectionChampE = new DirectionChampE(
                 (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
@@ -439,8 +506,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 dimensionImage, dimensionImage, lienImageChampE);
 
         // imageDirectionChampE.dessiner(g2d);
-    }
+    }// fin méthode
 
+    /**
+     * Méthode qui permet de dessiner l'image de la direction du champ magnétique
+     */
+    // Par Liangchen Liu
     private void imageDirectionChampM() {
         imageDirectionChampM = new DirectionChampM(
                 (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
@@ -449,8 +520,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         // imageDirectionChampM.dessiner(g2d);
 
-    }
+    }// fin méthode
 
+    /**
+     * Méthode qui permet de dessiner l'image des singes sur les plaques
+     */
+    // Par Liangchen Liu
     private void imagesSignesPlaques() {
         imageSingesPlaqueHaut = new SingesPlaques(
                 (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
@@ -461,8 +536,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 (int) yPlaqueBas - dimensionImage / 2,
                 dimensionImage, dimensionImage, lienImageParticulePositif);
 
-    }
+    }// fin méthode
 
+    /**
+     * Méthode permettant de calculer la collision avec un but
+     * 
+     */
+    // Par Liangchen Liu
     private void calculColliBut() {
         Area aireParticule = new Area(particuleForme);
         Area aireZoneButExt = new Area(zoneButFormeExt);
@@ -483,10 +563,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         if (!zoneButExt.isEmpty() || !zoneButMilieu.isEmpty()) {
             reini();
 
-        }
+        } // fin if
 
-    }
+    }// fin méthode
 
+    /**
+     * Méthode permettant de calculer la collision avec une zone de champ
+     */
+    // Par Liangchen Liu
     private void calculColliZoneChamps() {
         Area aireParticule = new Area(particuleForme);
         Area aireZoneChampElectriqueMagnetique = new Area(zoneChampElectriqueForme);
@@ -506,7 +590,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             particule.setCouleur(Color.green);
             particule.dessiner(g2d);
 
-        }
+        } // fin if
+
         if (total.isEmpty()) {
             g2d.setColor(Color.green);
             particule.setParticule(particuleForme);
@@ -517,12 +602,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             particule.setCouleur(Color.green);
             particule.dessiner(g2d);
 
-        }
+        } // fin if
 
         particule.setCouleur(Color.cyan);
 
-    }
+    }// fin méthode
 
+    /**
+     * Méthode permettant de calculer la collision avec une plaque
+     */
+    // Par Liangchen Liu
     private void calculColliPlaques() {
         Area aireParticule = new Area(particuleForme);
         Area airePlaqueBasForme = new Area(plaqueBasForme);
@@ -535,7 +624,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         if (!zonePlaqueBas.isEmpty()) {
             reini();
 
-        }
+        } // fin if
 
         Area airePlaqueHautForme = new Area(plaqueHautForme);
         total.subtract(airePlaqueHautForme);
@@ -546,10 +635,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         if (!zonePlaqueHaut.isEmpty()) {
 
             reini();
-        }
+        } // fin if
 
-    }
+    }// fin méthode
 
+    /**
+     * Méthode qui effectue l'animation du projectile
+     */
+    // Par Liangchen Liu
     @Override
     public void run() {
         while (enCoursDAnimation) {
@@ -641,6 +734,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }// fin méthode
 
     /**
+     * Méthode pour faire arrêter l'animation
+     */
+    // Par Liangchen Liu
+    private void toucheArreter() {
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_S) {
+                    arreter();
+                } // fin if
+
+            }// fin méthode
+
+        });// fin listener
+    }// fin méthode
+
+    /**
      * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton
      */
     // Par Liangchen Liu
@@ -670,7 +780,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                             JOptionPane.INFORMATION_MESSAGE);
 
                     requestFocusInWindow();
-                }
+                } // fin if else
 
             }// fin méthode
         });// fin listener
@@ -691,6 +801,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode pour faire réinitialiser les données du niveau
+     */
+    // Par Liangchen Liu
     private void reini() {
         partieTerminee = true;
         determinerPositionHauteurBut();
@@ -733,7 +847,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         repaint();
         requestFocusInWindow();
 
-    }
+    }// fin méthode
 
     /**
      * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
@@ -760,7 +874,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnInformations.addMouseListener(new MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 lblInfoEtudiant.setVisible(true);
-            }
+            }// fin méthode
 
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 lblInfoEtudiant.setVisible(false);
@@ -803,7 +917,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }// fin méthode
 
     /**
-     * Composants JSwing
+     * Les composants JSwing
      */
     // Par Liangchen Liu
     private void composantsJSwing() {
@@ -841,10 +955,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 } else {
                     // System.out.println("Charge nulle");
 
-                }
+                } // fin if else
 
-            }
-        });
+            }// fin méthode
+        });// fin listener
         spinnerChampM.setModel(new SpinnerNumberModel(champM.getZ(), -500.0, 500.0, 1.0));
         add(spinnerChampM);
 
@@ -895,7 +1009,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 } else {
                     // System.out.println("Charge nulle");
 
-                }
+                } // fin if else
 
             }
         });
@@ -911,8 +1025,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 afficherFlecheAccel = rdbtnVecteurAccel.isSelected();
                 afficherFlecheForce = rdbtnVecteurForce.isSelected();
                 requestFocusInWindow();
-            }
-        });
+            }// fin méthode
+        });// fin listener
         rdbtnVecteurVitesse.setSelected(true);
         add(rdbtnVecteurVitesse);
 
@@ -925,8 +1039,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 afficherFlecheAccel = rdbtnVecteurAccel.isSelected();
                 afficherFlecheForce = rdbtnVecteurForce.isSelected();
                 requestFocusInWindow();
-            }
-        });
+            }// fin méthode
+        });// fin listener
         add(rdbtnVecteurAccel);
 
         rdbtnVecteurForce = new JRadioButton("Vecteur Forces");
@@ -938,8 +1052,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 afficherFlecheAccel = rdbtnVecteurAccel.isSelected();
                 afficherFlecheForce = rdbtnVecteurForce.isSelected();
                 requestFocusInWindow();
-            }
-        });
+            }// fin méthode
+        });// fin listener
 
         add(rdbtnVecteurForce);
 
@@ -966,8 +1080,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             public void stateChanged(ChangeEvent e) {
                 donnesCurling.setChampM(new SVector3d(0, 0, sliderChampM.getValue()));
                 spinnerChampM.setValue((double) sliderChampM.getValue());
-            }
-        });
+            }// fin méthode
+        });// fin listener
 
         sliderChampE = new JSlider();
         sliderChampE.setPaintTicks(true);
@@ -982,8 +1096,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             public void stateChanged(ChangeEvent e) {
                 donnesCurling.setChampE(new SVector3d(0, sliderChampE.getValue(), 0));
                 spinnerChampE.setValue((double) sliderChampE.getValue());
-            }
-        });
+            }// fin méthode
+        });// fin listener
 
         btnInverserChampM = new JButton("Inverser le champ magnétique");
         btnInverserChampM.addActionListener(new ActionListener() {
@@ -992,8 +1106,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 donnesCurling.setChampM(champM);
                 spinnerChampM.setValue((double) donnesCurling.getChampM().getZ());
                 sliderChampM.setValue((int) donnesCurling.getChampM().getZ());
-            }
-        });
+            }// fin méthode
+        });// fin listener
         btnInverserChampM.setToolTipText("");
         btnInverserChampM.setBounds(230, 570, 177, 90);
         add(btnInverserChampM);
@@ -1007,8 +1121,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 spinnerChampE.setValue((double) donnesCurling.getChampE().getY());
                 sliderChampE.setValue((int) donnesCurling.getChampE().getY());
 
-            }
-        });
+            }// fin méthode
+        });// fin listener
         btnInverserPlaques.setToolTipText("");
         btnInverserPlaques.setBounds(630, 570, 177, 90);
         add(btnInverserPlaques);
@@ -1033,10 +1147,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 } else {
                     // System.out.println("Charge nulle");
 
-                }
+                } // fin if else
 
-            }
-        });
+            }// fin méthode
+        });// fin listener
 
         lblChargeParticule = new JLabel("Charge Particule");
         lblChargeParticule.setHorizontalAlignment(SwingConstants.CENTER);
@@ -1170,10 +1284,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             public void stateChanged(ChangeEvent e) {
                 donnesCurling.setMasse((float) spinnerMasseParticule.getValue());
 
-            }
-        });
+            }// fin méthode
+        });// fin listener
 
-    }
+    }// fin méthode
 
     /**
      * Méthode pour dessiner la flèche de la vitesse initialle
@@ -1189,12 +1303,95 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         flecheVit.dessiner(g2d);
 
-    }
+    }// fin méthode
+
+    /**
+     * Méthode qui détermine la position de la plaque et de sa hauteur
+     */
+    // Par Liangchen Liu
+    private void determinerPositionHauteurBut() {
+        int rExtremiteSection = (int) (Math.random() * 2);
+        int rExtremiteSection1 = (int) (Math.random() * hauteurExtBut1);
+        int rExtremiteSection2 = rExtremiteSection1 + hauteurExtBut2;
+
+        int rLongueurSectionMilieu = (int) (Math.random() * hauteurExtButMilieu + hauteurExtBut1);
+
+        if (rLongueurSectionMilieu + hauteurButMin > hauteurExtBut2) {
+            zoneButMilieu = new ZoneBut(xBut,
+                    rLongueurSectionMilieu - (rLongueurSectionMilieu + hauteurButMin - hauteurExtBut2), largeurBut,
+                    hauteurButMin, pixelsParMetre, lienImageCible);
+
+        } else {
+            zoneButMilieu = new ZoneBut(xBut, rLongueurSectionMilieu, largeurBut, hauteurButMin, pixelsParMetre,
+                    lienImageCible);
+
+        } // fin if else
+
+        int rLongueur = (int) (Math.random() * 2);
+        if (rExtremiteSection == 1) {
+            if (rLongueur == 1) {
+                if (rExtremiteSection1 + hauteurButMoyen > hauteurExtBut1) {
+                    zoneButExt = new ZoneBut(xBut,
+                            rExtremiteSection1 - (rExtremiteSection1 + hauteurButMoyen - hauteurExtBut1),
+                            largeurBut, hauteurButMoyen, pixelsParMetre, lienImageCible);
+
+                } else {
+                    zoneButExt = new ZoneBut(xBut, rExtremiteSection1, largeurBut, hauteurButMoyen, pixelsParMetre,
+                            lienImageCible);
+
+                } // fin if else
+
+            } else {
+
+                if (yBut + hauteurButMoyen > rExtremiteSection1) {
+                    zoneButExt = new ZoneBut(xBut,
+                            rExtremiteSection1 - (rExtremiteSection1 + hauteurButMax - hauteurExtBut1),
+                            largeurBut, hauteurButMax, pixelsParMetre, lienImageCible);
+
+                } else {
+                    zoneButExt = new ZoneBut(xBut, rExtremiteSection1, largeurBut, hauteurButMax, pixelsParMetre,
+                            lienImageCible);
+
+                } // fin if else
+
+            } // fin if else
+
+        } else {
+            if (rLongueur == 2) {
+                if (rExtremiteSection2 + hauteurButMoyen > hauteurZoneAnimation) {
+                    zoneButExt = new ZoneBut(xBut,
+                            rExtremiteSection2 - (rExtremiteSection2 + hauteurButMoyen - hauteurZoneAnimation),
+                            largeurBut, hauteurButMoyen, pixelsParMetre, lienImageCible);
+
+                } else {
+                    zoneButExt = new ZoneBut(xBut, rExtremiteSection2, largeurBut, hauteurButMoyen, pixelsParMetre,
+                            lienImageCible);
+
+                } // fin if else
+
+            } else {
+                if (rExtremiteSection2 + hauteurButMax > hauteurZoneAnimation) {
+                    zoneButExt = new ZoneBut(xBut, yBut - (yBut + hauteurButMax - hauteurZoneAnimation), largeurBut,
+                            hauteurButMax, pixelsParMetre, lienImageCible);
+
+                } else {
+                    zoneButExt = new ZoneBut(xBut, rExtremiteSection2, largeurBut, hauteurButMax, pixelsParMetre,
+                            lienImageCible);
+
+                } // fin if else
+
+            } // fin if else
+
+        } // fin if else
+        zoneButFormeMilieu = zoneButMilieu.getZoneBut();
+        zoneButFormeExt = zoneButExt.getZoneBut();
+
+    }// fin méthode
 
     /**
      * Méthode pour dessiner la flèche de la vitesse initialle
      */
-    // Par Liangchen Liu
+    // Par Jason Yin
     private void dessinerFlechVecLance() {
         flecheVitParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2, particule.getVitesse());
@@ -1253,7 +1450,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheAccParticuleY.setLongueurTraitDeTete(5);
         flecheAccParticuleY.setPixelsParMetre(pixelsParMetre);
 
-        FlecheVectorielle flecheForce = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
+        flecheForce = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2, particule.getSommeDesForces());
         flecheForce.setCouleurFleche(Color.RED);
         flecheForce.redimensionneCorps(facteurRedim);
@@ -1265,94 +1462,42 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             flecheVitParticuleX.dessiner(g2d);
             flecheVitParticuleY.dessiner(g2d);
             flecheVitParticuleTotal.dessiner(g2d);
-        }
+        } // fin if
         if (afficherFlecheAccel) {
             flecheAccParticuleX.dessiner(g2d);
             flecheAccParticuleY.dessiner(g2d);
             flecheAccParticuleTotal.dessiner(g2d);
-        }
+        } // fin if
         if (afficherFlecheForce) {
             flecheForce.dessiner(g2d);
-        }
+        } // fin if
 
-    }
+    }// fin méthode
 
-    private void determinerPositionHauteurBut() {
-        int rExtremiteSection = (int) (Math.random() * 2);
-        int rExtremiteSection1 = (int) (Math.random() * hauteurExtBut1);
-        int rExtremiteSection2 = rExtremiteSection1 + hauteurExtBut2;
+    /**
+     * Méthode qui créer l'échelle pour estimer le nombre de mètre que possède le
+     * composant
+     * 
+     * @return un Path2D qui représente le nombre de pixel par mètre
+     */
+    // Jason Yin
+    private Path2D.Double creerEchelle() {
+        Path2D.Double echelle = new Path2D.Double();
+        echelle.moveTo(xMaxSeparator - 30, 538);
+        echelle.lineTo(xMaxSeparator - 30, 545);
+        echelle.lineTo(xMaxSeparator - 42, 545);
+        echelle.lineTo(xMaxSeparator - 42, 538);
+        echelle.lineTo(xMaxSeparator - 42, 545);
+        echelle.lineTo(xMaxSeparator - 54, 545);
+        echelle.lineTo(xMaxSeparator - 54, 538);
+        echelle.lineTo(xMaxSeparator - 54, 545);
+        echelle.lineTo(xMaxSeparator - 66, 545);
+        echelle.lineTo(xMaxSeparator - 66, 538);
+        echelle.lineTo(xMaxSeparator - 66, 545);
+        echelle.lineTo(xMaxSeparator - 78, 545);
+        echelle.lineTo(xMaxSeparator - 78, 538);
+        echelle.lineTo(xMaxSeparator - 78, 545);
+        return echelle;
+    }// fin méthode
 
-        int rLongueurSectionMilieu = (int) (Math.random() * hauteurExtButMilieu + hauteurExtBut1);
-
-        if (rLongueurSectionMilieu + hauteurButMin > hauteurExtBut2) {
-            zoneButMilieu = new ZoneBut(xBut,
-                    rLongueurSectionMilieu - (rLongueurSectionMilieu + hauteurButMin - hauteurExtBut2), largeurBut,
-                    hauteurButMin, pixelsParMetre, lienImageCible);
-
-        } else {
-            zoneButMilieu = new ZoneBut(xBut, rLongueurSectionMilieu, largeurBut, hauteurButMin, pixelsParMetre,
-                    lienImageCible);
-
-        }
-
-        int rLongueur = (int) (Math.random() * 2);
-        if (rExtremiteSection == 1) {
-            if (rLongueur == 1) {
-                if (rExtremiteSection1 + hauteurButMoyen > hauteurExtBut1) {
-                    zoneButExt = new ZoneBut(xBut,
-                            rExtremiteSection1 - (rExtremiteSection1 + hauteurButMoyen - hauteurExtBut1),
-                            largeurBut, hauteurButMoyen, pixelsParMetre, lienImageCible);
-
-                } else {
-                    zoneButExt = new ZoneBut(xBut, rExtremiteSection1, largeurBut, hauteurButMoyen, pixelsParMetre,
-                            lienImageCible);
-
-                }
-
-            } else {
-
-                if (yBut + hauteurButMoyen > rExtremiteSection1) {
-                    zoneButExt = new ZoneBut(xBut,
-                            rExtremiteSection1 - (rExtremiteSection1 + hauteurButMax - hauteurExtBut1),
-                            largeurBut, hauteurButMax, pixelsParMetre, lienImageCible);
-
-                } else {
-                    zoneButExt = new ZoneBut(xBut, rExtremiteSection1, largeurBut, hauteurButMax, pixelsParMetre,
-                            lienImageCible);
-
-                }
-
-            }
-
-        } else {
-            if (rLongueur == 2) {
-                if (rExtremiteSection2 + hauteurButMoyen > hauteurZoneAnimation) {
-                    zoneButExt = new ZoneBut(xBut,
-                            rExtremiteSection2 - (rExtremiteSection2 + hauteurButMoyen - hauteurZoneAnimation),
-                            largeurBut, hauteurButMoyen, pixelsParMetre, lienImageCible);
-
-                } else {
-                    zoneButExt = new ZoneBut(xBut, rExtremiteSection2, largeurBut, hauteurButMoyen, pixelsParMetre,
-                            lienImageCible);
-
-                }
-
-            } else {
-                if (rExtremiteSection2 + hauteurButMax > hauteurZoneAnimation) {
-                    zoneButExt = new ZoneBut(xBut, yBut - (yBut + hauteurButMax - hauteurZoneAnimation), largeurBut,
-                            hauteurButMax, pixelsParMetre, lienImageCible);
-
-                } else {
-                    zoneButExt = new ZoneBut(xBut, rExtremiteSection2, largeurBut, hauteurButMax, pixelsParMetre,
-                            lienImageCible);
-
-                }
-
-            }
-
-        }
-        zoneButFormeMilieu = zoneButMilieu.getZoneBut();
-        zoneButFormeExt = zoneButExt.getZoneBut();
-
-    }
-}
+}// fin classe

@@ -7,11 +7,13 @@ import moteurPhysique.SVector3d;
 
 /**
  * 
+ * Classe représentant l'implémentation de l'algorithme Runge-Kutta d’ordre 4
+ * (RK4) pour le jeu curling.
  * 
  * @author Ismaïl Boukari
  */
 public class RK4Curling extends RK4 {
-	
+
 	/**
 	 * Pente (accélération) évaluée au début de l'interval.
 	 */
@@ -28,8 +30,7 @@ public class RK4Curling extends RK4 {
 	 * Pente (accélération) évaluée à la fin de l'interval (utilise k3).
 	 */
 	private static SVector3d k4;
-	
-	
+
 	/**
 	 * 
 	 * Calcule l'accélération de l'objet en fonction de la somme des forces
@@ -39,7 +40,8 @@ public class RK4Curling extends RK4 {
 	 * @param masse          La masse de l'objet.
 	 * @return La nouvelle accélération de l'objet.
 	 */
-	private static SVector3d calculAccel(SVector3d sommeDesForces, double masse, SVector3d vitesse, SVector3d champElectrique, SVector3d champMagnetique, double chargeParticule) {
+	private static SVector3d calculAccel(SVector3d sommeDesForces, double masse, SVector3d vitesse,
+			SVector3d champElectrique, SVector3d champMagnetique, double chargeParticule) {
 		SVector3d nouvelleAccel = null;
 		try {
 			SVector3d forceMagnetique = champMagnetique.cross(vitesse).multiply(chargeParticule);
@@ -50,10 +52,10 @@ public class RK4Curling extends RK4 {
 		} catch (Exception e) {
 			e.printStackTrace();
 			System.out.println("Erreur dans le calcul de l'acceleration");
-		}// fin try catch
+		} // fin try catch
 		return nouvelleAccel;
 	}// fin methode
-	
+
 	/**
 	 * Fonction représentant la dérivée de la vitesse (accélération). Cette dernière
 	 * calcul l'accélération de l'objet avec la somme des forces appliquée sur
@@ -68,8 +70,10 @@ public class RK4Curling extends RK4 {
 	 * @param acceleration L'accélération actuelle de l'objet.
 	 * @return La nouvelle accélération calculée a partir de la somme des forces.
 	 */
-	private static SVector3d f(Objet objet, double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d champElectrique, SVector3d champMagnetique, double chargeParticule) {
-		SVector3d nouvelAccel = calculAccel(objet.getSommeDesForce(), objet.getMasse(),vitesse, champElectrique, champMagnetique, chargeParticule);
+	private static SVector3d f(Objet objet, double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration,
+			SVector3d champElectrique, SVector3d champMagnetique, double chargeParticule) {
+		SVector3d nouvelAccel = calculAccel(objet.getSommeDesForce(), objet.getMasse(), vitesse, champElectrique,
+				champMagnetique, chargeParticule);
 		objet.setAcceleration(nouvelAccel);
 		return nouvelAccel;
 	}// fin methode
@@ -78,18 +82,23 @@ public class RK4Curling extends RK4 {
 	 * Méthode faisant une itération de l'algorithme RK4. Elle évalue les pentes
 	 * k1,k2,k3,k4 et calcule la vitesse et la position à partir de ces dernières.
 	 */
-	public static void step(Objet objet, double dt, SVector3d champElectrique, SVector3d champMagnetique, double chargeParticule) {
+	public static void step(Objet objet, double dt, SVector3d champElectrique, SVector3d champMagnetique,
+			double chargeParticule) {
 		SVector3d vitesse_temp, pos_temp;
-		k1 = f(objet, 0, objet.getPosition(), objet.getVitesse(), objet.getAcceleration(), champElectrique, champMagnetique, chargeParticule);
+		k1 = f(objet, 0, objet.getPosition(), objet.getVitesse(), objet.getAcceleration(), champElectrique,
+				champMagnetique, chargeParticule);
 		vitesse_temp = objet.getVitesse().add(k1.multiply(dt / 2));
 		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt / 2));
-		k2 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique, chargeParticule);
+		k2 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique,
+				chargeParticule);
 		vitesse_temp = objet.getVitesse().add(k2.multiply(dt / 2));
 		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt / 2));
-		k3 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique, chargeParticule);
+		k3 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique,
+				chargeParticule);
 		vitesse_temp = objet.getVitesse().add(k3.multiply(dt));
 		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt));
-		k4 = f(objet, dt, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique, chargeParticule);
+		k4 = f(objet, dt, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique,
+				chargeParticule);
 
 		objet.setVitesse(objet.getVitesse()
 				.add(k1.add(k2.multiply(2)).add(k3.multiply(2)).add(k4).multiply(1.0 / 6).multiply(dt)));
@@ -97,6 +106,4 @@ public class RK4Curling extends RK4 {
 
 	}// fin methode
 
-
-	
-}
+}// fin classe
