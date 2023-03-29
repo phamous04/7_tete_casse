@@ -112,11 +112,11 @@ public class Terrain implements Serializable {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
-		g2dCopie.setColor(Color.GRAY);
-		g2dCopie.fill(ligneBrisee);
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		mat.translate(-xMin, y);
+		g2dCopie.setColor(Color.GRAY);
+		g2dCopie.fill(ligneBrisee);
 	}// fin méthode
 
 	/**
