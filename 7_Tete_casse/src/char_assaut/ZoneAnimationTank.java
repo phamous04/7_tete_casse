@@ -40,7 +40,7 @@ import javax.swing.JRadioButton;
 import javax.swing.ButtonGroup;
 
 /**
- * Classe qui représente le panneau de jeu pour le jeu Char_assaut.
+ * Classe qui représente le panneau de jeu pour le jeu char d'assaut.
  * 
  * @author Michel Vuu
  * @author Liangchen Liu
@@ -513,13 +513,13 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		adjustTankOnCurve();
 
-		// dessinTrajectoireProjectile();
+		dessinTrajectoireProjectile();
 
 		if (etatTire) {
 			if (tourJoueur) {
 				tirDuJoueur();
 				dessinerFlechVec();
-				// trajectoireProjectile.dessiner(g2d);
+				trajectoireProjectile.dessiner(g2d);
 			}
 			if (!tourJoueur) {
 				bouletCanonEnnemi.dessiner(g2d);
@@ -1422,6 +1422,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		return tourFini;
 	}
 
+	/**
+	 * Méthode qui gère le changement du type de tir que le char d'assaut du joueur
+	 * tira
+	 */
+	//Par Michel Vuu
 	private void typeDeTirSelectionne() {
 		switch (cboTypeTirs.getSelectedIndex()) {
 		case (0):
