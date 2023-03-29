@@ -9,7 +9,7 @@ import interfaces.Dessinable;
 
 /**
  * Classe qui dessine la barre de vie et de bouclier
- * @author Jason
+ * @author Jason Yin
  *
  */
 
@@ -31,6 +31,16 @@ public class BarreDeVieEtBouclier implements Dessinable {
 	private Rectangle2D.Double barreDeViePerdue;
 	private Rectangle2D.Double barreBouclierPerdu;
 
+	/**
+	 * Créer une barre de vie et une barre de bouclier
+	 * @param nbPointDeVie Nombre de point de vie
+	 * @param nbBouclier Nombre de point de bouclier
+	 * @param xPointDeVie Position de la barre de vie en x
+	 * @param yPointDeVie Position de la barre de vie en y
+	 * @param xBouclier Position de la barre de bouclier en x
+	 * @param yBouclier Position de la barre de bouclier en y
+	 * @param largeur  Largeur des barres
+	 */
 	public BarreDeVieEtBouclier ( int nbPointDeVie,int nbBouclier,double xPointDeVie,
 			double yPointDeVie, double xBouclier, double yBouclier,double largeur ) {
 		this.nbPointDeVie=nbPointDeVie;
@@ -44,11 +54,18 @@ public class BarreDeVieEtBouclier implements Dessinable {
 		creerLaGeometrie();
 	}
 
+	/**
+	 * Créer la géométrie des deux barres
+	 */
 	private void creerLaGeometrie() {
 		barreDeVie = new Rectangle2D.Double (xPointDeVie,yPointDeVie,largeurBarreDeVie,hauteurBarreVie);
 		barreBouclier = new Rectangle2D.Double(xBouclier, yBouclier, largeurBarreBouclier,hauteurBarreBouclier);
 	}
 
+	/**
+	 * Permet de dessiner la balle, sur le contexte graphique passe en parametre.
+	 * @param g2d contexte graphique
+	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = g2d;
@@ -64,7 +81,9 @@ public class BarreDeVieEtBouclier implements Dessinable {
 		g2dCopie.fill(barreBouclierPerdu);
 		
 	}
-	
+	/**
+	 * Méthode qui gère les pertes de vie et de bouclier et change les barres avec d'autre rectangle pour signifier une perte
+	 */
 	private void gererPerteDeVieEtBouclier() {
 		double largeurBarreDeViePerdue = ((-(nbPointDeVie-NB_POINT_DE_VIE_INIT)*largeurBarreDeVie)/NB_POINT_DE_VIE_INIT);
 		double xBarreDeViePerdue = xPointDeVie+largeurBarreDeVie-largeurBarreDeViePerdue;
