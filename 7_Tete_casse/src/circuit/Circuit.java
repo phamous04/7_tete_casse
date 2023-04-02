@@ -498,8 +498,7 @@ public class Circuit extends InterfaceCircuit {
 			}//Fin sinon
 		}//Fin pour
 		return null;
-	}
-	
+	}//Fin méthode
 
 	/**
 	 * Méthode qui retourne vrai ou faux si l'ampèremètre est sélectionné
@@ -509,8 +508,9 @@ public class Circuit extends InterfaceCircuit {
 	 * @return vrai ou faux
 	 */
 	private boolean isAmpeSelec(double xPos, double yPos) {
-		if (ampere.contient(xPos, yPos) && ampere != null) {
-			return true;
+		if (ampere != null ) {
+			if (ampere.contient(xPos, yPos))return true;
+			else return false;
 		}//Fin si
 		else {
 		return false;
