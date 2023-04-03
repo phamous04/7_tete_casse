@@ -4,7 +4,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * Classe testant les implémentations de la classe Graph.
+ * @author Ismaïl Boukari
+ */
 public class GraphTest {
+	/**
+	 * Méthode principale.
+	 * @param args Arguments de la ligne de commande.
+	 */
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		List<Edge> listOfEdges = Arrays.asList(
@@ -20,6 +28,8 @@ public class GraphTest {
 				new Edge(7, 4)
 				);
 		Graph graph = new Graph(listOfEdges);
+		graph.findAllPossibleCycles();
+		graph.printCycles();
 		graph.printListOfEdges();		
 		// DDD
 	}
