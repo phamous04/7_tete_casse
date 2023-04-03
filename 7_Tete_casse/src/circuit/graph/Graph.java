@@ -1,8 +1,10 @@
 package circuit.graph;
 
 import java.util.ArrayList;
-
+import java.util.List;
 import circuit.Node;
+
+
 
 /**
  * Classe représentant l'implémentation de la théorie des graphes.
@@ -10,7 +12,11 @@ import circuit.Node;
  *
  */
 public class Graph {
-
+	/**
+	 *  Tous les cycles du graphe
+	 */
+	public ArrayList<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
+	public List<Edge> edges = new ArrayList<Edge>();
 	/**
 	 * Nombre de sommets (noeuds)
 	 */
@@ -18,7 +24,7 @@ public class Graph {
 	/**
 	 * Liste d'ajacence
 	 */
-	private ArrayList<ArrayList<Integer>> adjacencyList;
+	private List<ArrayList<Integer>> adjacencyList;
 	/**
 	 * Matrice d'ajacence
 	 */
@@ -30,16 +36,49 @@ public class Graph {
 	 * 
 	 * @param V Nombre de sommets (noeuds)
 	 */
-	public Graph(int V) {
+	public Graph(int[][] adjacencyMatrix) {
+		this.V = adjacencyMatrix.length;
+		this.adjacencyMatrix = adjacencyMatrix;
+		adjacencyList = new ArrayList<ArrayList<Integer>>();
+		for (int i = 0; i < this.V; i++) {
+			adjacencyList.add(new ArrayList<Integer>());
+		}
+		for (int i = 0; i < this.V; i++) {
+			for (int j = 0; j < this.V; j++) {
+				if (adjacencyMatrix[i][j] == 1) {
+					adjacencyList.get(i).add(j);
+				}
+			}
+		}
+		for (int i =0; i<adjacencyList.size(); i++) {
+			for (int j = 0; j<adjacencyList.get(i).size(); j++) {
+				Edge edge = new Edge(i, adjacencyList.get(i).get(j));
+				Edge edge2 = new Edge(adjacencyList.get(i).get(j), i);
+				if (!edges.contains(edge) && !edges.contains(edge2)) {
+					edges.add(edge);
+				}
+			}
+		}
+	}
 
-		this.V = V;
+	/**
+	 * Contructeur créant une nouveau graphe à partir d'une liste d'arrêts.
+	 * 
+	 * @param edges Liste d'arrêts
+	 */
+	public Graph(List<Edge> edges) {
+		this.edges = edges;
+		this.V = edges.size()+1;
+		adjacencyMatrix = new int[this.V][this.V];
 
 		for (int i = 0; i < this.V; i++) {
 			adjacencyList.add(new ArrayList<Integer>());
 		}
 
-		adjacencyMatrix = new int[this.V][this.V];
-
+		for (Edge edge : edges) {
+			adjacencyList.get(edge.origine).add(edge.destination);
+			adjacencyMatrix[edge.origine][edge.destination] = 1;
+		}
 	}
 	
 	/**
@@ -53,7 +92,7 @@ public class Graph {
 	}
 	
 	/**
-	 * Méthode générant une liste d'arrêts
+	 * Méthode générant une liste d'arrêts.
 	 * @return La liste d'arrêts
 	 */
 	public ArrayList<int[]> generateListOfEdges(){
@@ -69,20 +108,14 @@ public class Graph {
 		}
 		return listOfEdges;
 	}
-		
-	/**
-	 *  Tous les cycles du graphe
-	 */
-	public static ArrayList<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
 	
 	/**
-	 * Méthode trouvant tous les cycles possibles à paritir d'une liste d'arrêts
+	 * Méthode trouvant tous les cycles possibles à paritir d'une liste d'arrêts.
 	 * @param listOfEdges liste d'arrêts
 	 * @return Tous les cycles possibles
 	 */
-	public static ArrayList<ArrayList<Integer>> findAllPossibleCycles(ArrayList<int[]> listOfEdges) {
+	public void findAllPossibleCycles(ArrayList<int[]> listOfEdges) {
 		int start_node, node1,node2;
-		int[] currentEdge;
 		for (int i = 0; i< listOfEdges.size();i++) {
 			ArrayList<Integer> path = new ArrayList<Integer>();
 			start_node = listOfEdges.get(i)[0];
@@ -93,12 +126,18 @@ public class Graph {
 			
 			explore(start_node, node1, node2, path, listOfEdges);
 		}
-		return null;
 	}
 	
-	public static void explore(int start_node, int node1, int node2, ArrayList<Integer> path, ArrayList<int[]> listOfEdges) {
-		ArrayList<Integer> pathCopy = new ArrayList<Integer>(path);
-		ArrayList<int[]> paths = findAllPathsToMoveFromNode(node1, node2, pathCopy, listOfEdges);
+	/**
+	 * Méthode trouvant tous les chemins possibles à partir d'un noeud.
+	 * @param start_node Noeud de départ
+	 * @param node1 Noeud d'origine
+	 * @param node2 Noeud connecté au noeud d'origine
+	 * @param path Chemin actuel
+	 * @param listOfEdges Liste d'arrêts
+	 */
+	public void explore(int start_node, int node1, int node2, ArrayList<Integer> path, ArrayList<int[]> listOfEdges) {
+		ArrayList<int[]> paths = findAllPathsToMoveFromNode(node1, node2, path, listOfEdges);
 		int numberOfPaths = paths.size();
 		if (numberOfPaths == 0) {
 			return;
@@ -106,33 +145,36 @@ public class Graph {
 			node1 = node2;
 			node2 = paths.get(0)[1];
 			if (node2 == start_node) {
-				cycles.add(pathCopy);
-			} else if ((!pathCopy.contains(node2))) {
-				pathCopy.add(node2);
-				explore(start_node, node1, node2, pathCopy, listOfEdges);
+				path.sort(null);
+				if (!cycles.contains(path))	cycles.add(path);
+
+			} else if ((!path.contains(node2))) {
+				path.add(node2);
+				explore(start_node, node1, node2, path, listOfEdges);
 			}
 		} else if (numberOfPaths > 1){
 			for (int[] currentEdge : paths) {
 				node1 = currentEdge[0];
 				node2 = currentEdge[1];
-				ArrayList<Integer> pathCopyCopy = new ArrayList<Integer>(pathCopy);
+				ArrayList<Integer> pathCopy = new ArrayList<Integer>(path);
 				if (node2 == start_node) {
-					cycles.add(pathCopyCopy);
+					pathCopy.sort(null);
+					if (!cycles.contains(pathCopy))	cycles.add(pathCopy);
 				}
-				else if (!pathCopyCopy.contains(node2)) {
-					pathCopyCopy.add(node2);
-					explore(start_node, node1, node2, pathCopyCopy, listOfEdges);
+				else if (!pathCopy.contains(node2)) {
+					pathCopy.add(node2);
+					explore(start_node, node1, node2, pathCopy, listOfEdges);
 				}
 			}
 		}
 	}
 	
-	private static ArrayList<int[]> findAllPathsToMoveFromNode(int node1, int node2,  ArrayList<Integer> path, ArrayList<int[]> listOfEdges) {
+	private ArrayList<int[]> findAllPathsToMoveFromNode(int node1, int node2,  ArrayList<Integer> path, ArrayList<int[]> listOfEdges) {
 		int[] currentEdge;
 		ArrayList<int[]> paths_to_move = new ArrayList<int[]>();
 		for (int i = 0; i<listOfEdges.size(); i++) {
 			currentEdge = listOfEdges.get(i);
-			if (!(node1 == path.get(path.size()-1))) {
+			if (!(node1 == path.get(path.size()-1))) { // pas sur si cette condition change qqch.
 				if ((currentEdge[0] == node2)) {
 					paths_to_move.add(currentEdge);
 				}
@@ -140,13 +182,12 @@ public class Graph {
 		}
 		return paths_to_move;
 	}
-	
-	static void addEdgeToListOfEdge(ArrayList<int[]> listOfEdges, int i, int j) {
-		int [] a = {i,j};
-		listOfEdges.add(a);
-	}
-	
-	static void printArrayListOfNormalArray(ArrayList<int[]> arrayList) {
+
+	/**
+	 * Méthode affichant la une liste de tableaux d'entiers.
+	 * @param arrayList La liste de tableaux d'entiers
+	 */
+	private void printArrayListOfNormalArray(ArrayList<int[]> arrayList) {
 		for (int i = 0; i<arrayList.size(); i++) {
 			System.out.print("[");
 			int[] currArray = arrayList.get(i);
@@ -156,8 +197,46 @@ public class Graph {
 					System.out.print(", ");
 				}
 			}
-			System.out.print("], ");
+			if (i != arrayList.size()-1) {
+				System.out.print("], ");
+			}
 		}
 		System.out.println();
 	}
+	
+	/**
+	 * Méthode affichant la une liste de listes d'entiers.
+	 * @param arrayList
+	 */
+	private void printArrayListOfArrayList(ArrayList<ArrayList<Integer>> arrayList) {
+		System.out.print("[");
+		for (int i = 0; i<arrayList.size(); i++) {
+			System.out.print("[");
+			ArrayList<Integer> currArray = arrayList.get(i);
+			for (int j = 0; j<currArray.size(); j++) {
+				System.out.print(currArray.get(j));
+				if (j != currArray.size()-1) {
+					System.out.print(", ");
+				}
+			}
+			if (i != arrayList.size()-1) {
+				System.out.print("], ");
+			} else {
+				System.out.print("]");
+			}
+		}
+		System.out.print("]");
+		System.out.println();
+	}
+
+	public void printCycles() {
+		System.out.print("Cycles : ");
+		printArrayListOfArrayList(cycles);
+	}
+
+	public void printListOfEdges() {
+		System.out.print("Liste d'arrêts : ");
+		printArrayListOfNormalArray(edges);
+	}
+
 }
