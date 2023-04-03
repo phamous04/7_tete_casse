@@ -2,6 +2,7 @@ package curling;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -38,6 +39,10 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.JSlider;
 import javax.swing.SwingConstants;
 import javax.swing.JTextField;
+import javax.swing.JTextPane;
+import javax.swing.JPanel;
+import javax.swing.border.TitledBorder;
+import javax.swing.border.EtchedBorder;
 
 /**
  * 
@@ -57,8 +62,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JLabel lblTirsRestantsTxt;
     private JLabel lblPointsTxt;
     private JLabel lblTirsRestantsNb;
-    private JLabel lblChampM;
-    private JLabel lblChampE;
     private JLabel lblForceE;
     private JLabel lblInfoEtudiant;
     private JLabel lblChampMTexte;
@@ -66,13 +69,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JLabel lblChargeParticule;
     private JLabel lblTemps;
     private JTextField textFieldForceE;
-    private JTextField textFieldChampM;
     private JTextField textField;
     private JTextField textFieldAccX;
     private JTextField textAccY;
     private JTextField textFieldVitY;
     private JTextField textFieldVitX;
-    private JTextField textFieldChampE;
     private JButton btnInverserPlaques;
     private JButton btnInverserChampM;
     private JSpinner spinnerChampM;
@@ -85,6 +86,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private final ButtonGroup buttonGroup = new ButtonGroup();
     private JSlider sliderChampM;
     private JSlider sliderChampE;
+    private JTextPane textPaneChampM;
+    private JPanel panelBordureChampM;
 
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 1;
@@ -268,6 +271,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private Graphiques graphiqueAcceleration;
     private Graphiques graphiqueVitesse;
 
+    private String htmlTexteChampM;
+    private String htmlTexteChampE;
+
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = " CHOSES IMPLÉMENTÉES: \n"
             + "-Cliquez sur la particule (cercle bleu cyan) et le tirer avec la souris avec le bouton gauche d'enfocé pour tirer ce dernier avec une vitesse initialle  \n"
@@ -287,19 +293,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             + "- Les donnés scientifiques, le temps, le nombre de tirs restants et le nombre de points \n"
             + " -Les graphiques pour les vitesses et les accélérations ne sont pas encore implémentés, mais présentes sous les étiquettes de vitesses et d'accélérations\n"
             + "- Le pixel par mètre n'est pas implémentée, mais l'échelle est présente \n";
+    private JTextPane textPaneChampE;
+    private JPanel panelBordureChampE;
 
     /**
      * Constructeur de la scène
      */
     // Par Liangchen Liu
     public ZoneAnimationCurling() {
-        btnProchImg.setBounds(205, 503, 45, 45);
-        btnExProf.setBounds(150, 503, 45, 45);
-        btnReinitialiser.setBounds(95, 503, 45, 45);
-        btnAide.setBounds(40, 503, 45, 45);
-        btnInformations.setBounds(40, 137, 45, 45);
-        btnSauvegarder.setBounds(40, 81, 45, 45);
-
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
 
@@ -394,8 +395,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         exProf();
         prochImg();
 
-        composantsJSwing();
-
         donnesCurling.setChampM(champM);
         donnesCurling.setChampE(champE);
         donnesCurling.setChargeQ(chargeQ);
@@ -433,6 +432,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         particule.setChampM(new SVector3d(0, 0, 0));
         particule.setChampE(new SVector3d(0, 0, 0));
+
+        htmlTexteChampM = new String("<html><font color='red'><center>" + donnesCurling.getChampM().toString()
+                + "</center></font></html>");
+
+        htmlTexteChampE = new String("<html><font color='red'><center>" + donnesCurling.getChampE().toString()
+                + "</center></font></html>");
+
+        composantsJSwing();
 
     }// fin constructeur
 
@@ -939,6 +946,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void composantsJSwing() {
+        btnProchImg.setBounds(205, 503, 45, 45);
+        btnExProf.setBounds(150, 503, 45, 45);
+        btnReinitialiser.setBounds(95, 503, 45, 45);
+        btnAide.setBounds(40, 503, 45, 45);
+        btnInformations.setBounds(40, 137, 45, 45);
+        btnSauvegarder.setBounds(40, 81, 45, 45);
+
         setBackground(Color.white);
         setPreferredSize(new Dimension(1300, 700));
 
@@ -1098,6 +1112,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             public void stateChanged(ChangeEvent e) {
                 donnesCurling.setChampM(new SVector3d(0, 0, sliderChampM.getValue()));
                 spinnerChampM.setValue((double) sliderChampM.getValue());
+
+                htmlTexteChampM = new String("<html><font color='red'><center>" + donnesCurling.getChampM().toString()
+                        + "</center></font></html>");
+
+                textPaneChampM.setText(htmlTexteChampM);
             }// fin méthode
         });// fin listener
 
@@ -1114,6 +1133,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             public void stateChanged(ChangeEvent e) {
                 donnesCurling.setChampE(new SVector3d(0, sliderChampE.getValue(), 0));
                 spinnerChampE.setValue((double) sliderChampE.getValue());
+
+                htmlTexteChampE = new String("<html><font color='red'><center>" + donnesCurling.getChampE().toString()
+                        + "</center></font></html>");
+
+                textPaneChampE.setText(htmlTexteChampE);
             }// fin méthode
         });// fin listener
 
@@ -1187,88 +1211,80 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblMasseParticule);
 
         spinnerMasseParticule = new JSpinner();
+        spinnerMasseParticule.addChangeListener(new ChangeListener() {
+            public void stateChanged(ChangeEvent e) {
+                donnesCurling.setMasse((float) spinnerMasseParticule.getValue());
+
+            }// fin méthode
+        });// fin listener
         spinnerMasseParticule.setModel(new SpinnerNumberModel(masse, new Float(1), null, new Float(1)));
         spinnerMasseParticule.setBounds(817, 635, 117, 25);
         add(spinnerMasseParticule);
 
-        lblChampM = new JLabel("Champ magnétique (z)");
-        lblChampM.setHorizontalAlignment(SwingConstants.CENTER);
-        lblChampM.setBounds(1152, 11, 123, 14);
-        add(lblChampM);
-
-        textFieldChampM = new JTextField();
-        textFieldChampM.setBounds(1152, 34, 123, 45);
-        add(textFieldChampM);
-        textFieldChampM.setColumns(10);
-
-        lblChampE = new JLabel("Champ électrique (y)");
-        lblChampE.setHorizontalAlignment(SwingConstants.CENTER);
-        lblChampE.setBounds(1152, 90, 123, 14);
-        add(lblChampE);
-
-        textFieldChampE = new JTextField();
-        textFieldChampE.setColumns(10);
-        textFieldChampE.setBounds(1152, 115, 123, 45);
-        add(textFieldChampE);
-
         lblForceE = new JLabel("Force électrique (y)");
         lblForceE.setHorizontalAlignment(SwingConstants.CENTER);
-        lblForceE.setBounds(1152, 171, 123, 14);
+        lblForceE.setBounds(1145, 170, 125, 15);
         add(lblForceE);
 
         textFieldForceE = new JTextField();
+        textFieldForceE.setEditable(false);
         textFieldForceE.setColumns(10);
-        textFieldForceE.setBounds(1152, 196, 123, 45);
+        textFieldForceE.setBounds(1145, 195, 125, 45);
         add(textFieldForceE);
 
         lblForceM = new JLabel("Force magnétique (y)");
         lblForceM.setHorizontalAlignment(SwingConstants.CENTER);
-        lblForceM.setBounds(1152, 252, 123, 14);
+        lblForceM.setBounds(1145, 250, 125, 15);
         add(lblForceM);
 
         textField = new JTextField();
+        textField.setEditable(false);
         textField.setColumns(10);
-        textField.setBounds(1152, 277, 123, 45);
+        textField.setBounds(1145, 275, 125, 45);
         add(textField);
 
         lblAccX = new JLabel("Accélération (x)");
         lblAccX.setHorizontalAlignment(SwingConstants.CENTER);
-        lblAccX.setBounds(1152, 333, 123, 14);
+        lblAccX.setBounds(1145, 330, 125, 15);
         add(lblAccX);
 
         lblAccY = new JLabel("Accélération (y)");
         lblAccY.setHorizontalAlignment(SwingConstants.CENTER);
-        lblAccY.setBounds(1152, 367, 123, 14);
+        lblAccY.setBounds(1145, 365, 125, 15);
         add(lblAccY);
 
         textFieldAccX = new JTextField();
-        textFieldAccX.setBounds(1152, 346, 123, 20);
+        textFieldAccX.setEditable(false);
+        textFieldAccX.setBounds(1145, 345, 125, 20);
         add(textFieldAccX);
         textFieldAccX.setColumns(10);
 
         textAccY = new JTextField();
+        textAccY.setEditable(false);
         textAccY.setColumns(10);
-        textAccY.setBounds(1152, 383, 123, 20);
+        textAccY.setBounds(1145, 380, 125, 20);
         add(textAccY);
 
         textFieldVitY = new JTextField();
+        textFieldVitY.setEditable(false);
         textFieldVitY.setColumns(10);
-        textFieldVitY.setBounds(1152, 553, 123, 20);
+        textFieldVitY.setBounds(1145, 545, 125, 20);
         add(textFieldVitY);
 
         lblVitX = new JLabel("Vitesse (x)");
         lblVitX.setHorizontalAlignment(SwingConstants.CENTER);
-        lblVitX.setBounds(1152, 503, 123, 14);
+        lblVitX.setBounds(1145, 495, 123, 14);
         add(lblVitX);
 
         textFieldVitX = new JTextField();
+        textFieldVitX.setEditable(false);
         textFieldVitX.setColumns(10);
-        textFieldVitX.setBounds(1152, 516, 123, 20);
+        textFieldVitX.setBounds(1145, 510, 125, 20);
         add(textFieldVitX);
 
         lblVitessey = new JLabel("Vitesse (y)");
         lblVitessey.setHorizontalAlignment(SwingConstants.CENTER);
-        lblVitessey.setBounds(1152, 537, 123, 14);
+        lblVitessey.setBounds(1145, 530, 125, 15);
         add(lblVitessey);
 
         lblPointsTxt = new JLabel("points");
@@ -1292,18 +1308,44 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblTirsRestantsNb);
 
         graphiqueAcceleration = new Graphiques();
-        graphiqueAcceleration.setBounds(1152, 413, 123, 80);
+        graphiqueAcceleration.setBounds(1145, 410, 125, 80);
         add(graphiqueAcceleration);
 
         graphiqueVitesse = new Graphiques();
-        graphiqueVitesse.setBounds(1152, 580, 123, 80);
+        graphiqueVitesse.setBounds(1145, 575, 125, 80);
         add(graphiqueVitesse);
-        spinnerMasseParticule.addChangeListener(new ChangeListener() {
-            public void stateChanged(ChangeEvent e) {
-                donnesCurling.setMasse((float) spinnerMasseParticule.getValue());
 
-            }// fin méthode
-        });// fin listener
+        panelBordureChampM = new JPanel();
+        panelBordureChampM.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+                "Champ magn\u00E9tique (z)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelBordureChampM.setBounds(1139, 19, 137, 67);
+        add(panelBordureChampM);
+        panelBordureChampM.setLayout(null);
+
+        textPaneChampM = new JTextPane();
+        textPaneChampM.setContentType("text/html");
+        textPaneChampM.setAlignmentX(Component.CENTER_ALIGNMENT);
+        textPaneChampM.setBounds(6, 16, 125, 45);
+        textPaneChampM.setText(htmlTexteChampM);
+        panelBordureChampM.add(textPaneChampM);
+
+        panelBordureChampE = new JPanel();
+        panelBordureChampE.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+                "Champ \u00E9lectrique (y)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelBordureChampE.setBounds(1139, 99, 137, 67);
+        add(panelBordureChampE);
+        panelBordureChampE.setLayout(null);
+
+        textPaneChampE = new JTextPane();
+        textPaneChampE.setContentType("text/html");
+        textPaneChampE.setAlignmentX(Component.CENTER_ALIGNMENT);
+        textPaneChampE.setBounds(6, 16, 125, 45);
+        textPaneChampE.setText(htmlTexteChampE);
+        panelBordureChampE.add(textPaneChampE);
+
+
 
     }// fin méthode
 
@@ -1517,5 +1559,4 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         echelle.lineTo(xMaxSeparator - 78, 545);
         return echelle;
     }// fin méthode
-
 }// fin classe

@@ -109,7 +109,7 @@ public class AppPrincipale7 extends JFrame {
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 
 		Rectangle dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
-				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 700);
+				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 710);
 		setBounds(dimensions);
 
 		tank = new ZoneAnimationTank();
