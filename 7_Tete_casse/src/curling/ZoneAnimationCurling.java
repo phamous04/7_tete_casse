@@ -78,8 +78,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 2;
-    /** Indique si l'animation est en cours d'exécution. */
-    private boolean enCoursDAnimation = false;
+    // /** Indique si l'animation est en cours d'exécution. */
+    // private boolean enCoursDAnimation;
     /** L'intervalle de temps */
     private double deltaT = 0.05;
     /** Largeur du composant en mètres */
@@ -502,6 +502,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void paintComponent(Graphics g) {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
+        
+        spinnerChampE.setValue(champE.getY());
+        spinnerChampM.setValue(champM.getZ());
+        spinnerChargeParticule.setValue(chargeQ);
+        spinnerMasseParticule.setValue(masse);
 
         super.paintComponent(g);
         g2d = (Graphics2D) g;
@@ -906,9 +911,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Par Liangchen Liu
     private void reini() {
         determinerPositionHauteurBut();
-
-        // champM = new SVector3d(0, 0, (Double) spinnerChampM.getValue());
-        // champE = new SVector3d(0, (Double) spinnerChampE.getValue(), 0);
 
         enCoursDAnimation = false;
         particuleLancee = false;
