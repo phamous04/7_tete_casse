@@ -255,6 +255,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Vecteur du champ électrique */
     private SVector3d champE;
 
+    private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 50);
+    private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -1000, 0);
+
     private SVector3d forceM;
 
     private SVector3d forceE;
@@ -469,16 +472,20 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 "<html><font color='red'><center>" + new SVector3d(0, 0, 0).toString() + "</center></font></html>");
 
         htmlTexteAccelerationX = new String(
-                "<html><font color='red'><center>" + particule.getAcceleration().getX() + "</center></font></html>");
+                "<html><font color='red'><center>" + String.format("%.3f", particule.getAcceleration().getX())
+                        + "</center></font></html>");
 
         htmlTexteAccelerationY = new String(
-                "<html><font color='red'><center>" + particule.getAcceleration().getY() + "</center></font></html>");
+                "<html><font color='red'><center>" + String.format("%.3f", particule.getAcceleration().getY())
+                        + "</center></font></html>");
 
         htmlTexteVitesseX = new String(
-                "<html><font color='red'><center>" + particule.getVitesse().getX() + "</center></font></html>");
+                "<html><font color='red'><center>" + String.format("%.3f", particule.getVitesse().getX())
+                        + "</center></font></html>");
 
         htmlTexteVitesseY = new String(
-                "<html><font color='red'><center>" + particule.getVitesse().getY() + "</center></font></html>");
+                "<html><font color='red'><center>" + String.format("%.3f", particule.getVitesse().getY())
+                        + "</center></font></html>");
 
         composantsJSwing();
 
@@ -906,13 +913,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         enCoursDAnimation = false;
         particuleLancee = false;
         particuleSelectionnee = false;
+
         xParticule = X_PARTICULE_INITIALE;
         yParticule = Y_PARTICULE_INITIALE;
-
-        champE = new SVector3d(0, 0, 0);
-        champM = new SVector3d(0, 0, 0);
-        // chargeQ = CHARGE_Q_INITIALE;
-        // masse = MASSE_INITIALE;
+        champE = CHAMP_E_INITIALE;
+        champM = CHAMP_M_INITIALE;
+        chargeQ = CHARGE_Q_INITIALE;
+        masse = MASSE_INITIALE;
+        points = 0;
+        temps = 0;
+        tirsRestants = 5;
 
         afficherFlecheVitesse = true;
         afficherFlecheAccel = false;
@@ -921,24 +931,38 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         rdbtnVecteurAccel.setSelected(false);
         rdbtnVecteurForce.setSelected(false);
 
+        particule.setVitesse(new SVector3d(0, 0, 0));
+        particule.setChampM(champM);
+        particule.setChampE(champE);
+        particule.setChargeQ(CHARGE_Q_INITIALE);
+        particule.setMasse(MASSE_INITIALE);
+
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
                 vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticulePositif);
 
-        particule.setVitesse(new SVector3d(0, 0, 0));
-
-        particule.setChampM(new SVector3d(0, 0, 0));
-        particule.setChampE(new SVector3d(0, 0, 0));
-        // particule.setChargeQ(CHARGE_Q_INITIALE);
-        // particule.setMasse(MASSE_INITIALE);
-
         donnesCurling.setXParticule(xParticule);
         donnesCurling.setYParticule(yParticule);
-        // donnesCurling.setChampE(champE);
-        // donnesCurling.setChampM(champM);
-        // donnesCurling.setChargeQ(chargeQ);
-        // donnesCurling.setMasse(masse);
+        donnesCurling.setChampE(champE);
+        donnesCurling.setChampM(champM);
+        donnesCurling.setChargeQ(chargeQ);
+        donnesCurling.setMasse(masse);
 
         GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+        spinnerChampE.setValue(champE.getY());
+        spinnerChampM.setValue(champM.getZ());
+        spinnerChargeParticule.setValue(chargeQ);
+        spinnerMasseParticule.setValue(masse);
+
+        htmlTexteVitesseX = new String("<html><font color='red'><center>" +
+                String.format("%.3f", 0.0) + "</center></font></html>");
+
+        textPaneVitX.setText(htmlTexteVitesseX);
+
+        htmlTexteVitesseY = new String("<html><font color='red'><center>" +
+                String.format("%.3f", 0.0) + "</center></font></html>");
+
+        textPaneVitY.setText(htmlTexteVitesseY);
 
         repaint();
         requestFocusInWindow();
@@ -1029,26 +1053,38 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }
 
     private void afficherLesValeursScientifiquesVitAcc() {
-        htmlTexteVitesseX = new String("<html><font color='red'><center>" +
-                particule.getVitesse().getX() + "</center></font></html>");
+        if (champE.getY() == 0 && champM.getZ() == 0) {
+            htmlTexteVitesseX = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", vitParticule.getX()) + "</center></font></html>");
 
-        textPaneVitX.setText(htmlTexteVitesseX);
+            textPaneVitX.setText(htmlTexteVitesseX);
 
-        htmlTexteVitesseY = new String("<html><font color='red'><center>" +
-                particule.getVitesse().getY() + "</center></font></html>");
+            htmlTexteVitesseY = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", vitParticule.getY()) + "</center></font></html>");
 
-        textPaneVitY.setText(htmlTexteVitesseY);
+            textPaneVitY.setText(htmlTexteVitesseY);
 
-        htmlTexteAccelerationX = new String("<html><font color='red'><center>" +
-                particule.getAcceleration().getX() + "</center></font></html>");
+        } else {
+            htmlTexteVitesseX = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", particule.getVitesse().getY()) + "</center></font></html>");
 
-        textPaneAccX.setText(htmlTexteAccelerationX);
+            textPaneVitX.setText(htmlTexteVitesseX);
 
-        htmlTexteAccelerationY = new String("<html><font color='red'><center>" +
-                particule.getAcceleration().getY() + "</center></font></html>");
+            htmlTexteVitesseY = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", particule.getVitesse().getY()) + "</center></font></html>");
 
-        textPaneAccY.setText(htmlTexteAccelerationY);
+            textPaneVitY.setText(htmlTexteVitesseY);
 
+            htmlTexteAccelerationX = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", particule.getAcceleration().getX()) + "</center></font></html>");
+
+            textPaneAccX.setText(htmlTexteAccelerationX);
+
+            htmlTexteAccelerationY = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", particule.getAcceleration().getY()) + "</center></font></html>");
+
+            textPaneAccY.setText(htmlTexteAccelerationY);
+        }
     }
 
     /**
