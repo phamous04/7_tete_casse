@@ -8,16 +8,16 @@ public class Edge {
     /**
      * Sommet d'origine
      */
-    int origine; 
+    private int origine; 
     /**
      * Sommet de destination
      */
-    int destination;
+    private int destination;
 
     /**
      * Constructeur créant une nouvelle arrête.
-     * @param origine
-     * @param destination
+     * @param origine origine
+     * @param destination destination
      */
     public Edge(int origine, int destination) {
         this.origine = origine;
@@ -26,7 +26,7 @@ public class Edge {
 
     /**
      * Retourne le sommet d'origine.
-     * @return
+     * @return origine
      */
 	public int getOrigine() {
 		return origine;
@@ -34,7 +34,7 @@ public class Edge {
 
     /**
      * Retourne le sommet de destination.
-     * @return
+     * @return destination
      */
 	public int getDestination() {
 		return destination;
@@ -42,7 +42,7 @@ public class Edge {
 
     /**
      * Modifie le sommet d'origine.
-     * @param origine
+     * @param origine origine
      */
 	public void setOrigine(int origine) {
 		this.origine = origine;
@@ -50,7 +50,7 @@ public class Edge {
 
     /**
      * Modifie le sommet de destination.
-     * @param destination
+     * @param destination destination
      */
 	public void setDestination(int destination) {
 		this.destination = destination;

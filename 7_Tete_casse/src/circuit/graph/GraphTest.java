@@ -14,23 +14,23 @@ public class GraphTest {
 	 * @param args Arguments de la ligne de commande.
 	 */
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
 		List<Edge> listOfEdges = Arrays.asList(
-				new Edge(1, 2),
-				new Edge(2, 4),
-				new Edge(4, 1),
-				new Edge(4, 6),
-				new Edge(2, 5),
-				new Edge(5, 1),
-				new Edge(4, 3),
-				new Edge(3, 8),
-				new Edge(8, 7),
-				new Edge(7, 4)
+				new Edge(1-1, 2-1),
+				new Edge(2-1, 4-1),
+				new Edge(4-1, 1-1),
+				new Edge(4-1, 6-1),
+				new Edge(2-1, 5-1),
+				new Edge(5-1, 1-1),
+				new Edge(4-1, 3-1),
+				new Edge(3-1, 8-1),
+				new Edge(8-1, 7-1),
+				new Edge(7-1, 4-1)
 				);
-		Graph graph = new Graph(listOfEdges);
+		Graph graph = new Graph(listOfEdges, 8);
 		graph.findAllPossibleCycles();
 		graph.printCycles();
-		graph.printListOfEdges();		
-		// DDD
+		graph.printListOfEdges();
+		graph.generateAdjacencyMatrixOfCycles();
+		graph.printAdjacencyMatrixOfCycles();
 	}
 }

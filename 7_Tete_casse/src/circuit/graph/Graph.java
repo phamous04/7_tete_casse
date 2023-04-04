@@ -2,7 +2,6 @@ package circuit.graph;
 
 import java.util.ArrayList;
 import java.util.List;
-import circuit.Node;
 
 /**
  * Classe représentant l'implémentation de la théorie des graphes.
@@ -15,6 +14,11 @@ public class Graph {
 	 * Tous les cycles du graphe
 	 */
 	public ArrayList<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
+	
+	ArrayList<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
+	/**
+	 * Liste des arrêtes
+	 */
 	public List<Edge> edges = new ArrayList<Edge>();
 	/**
 	 * Nombre de sommets (noeuds)
@@ -28,6 +32,11 @@ public class Graph {
 	 * Matrice d'ajacence
 	 */
 	private int[][] adjacencyMatrix;
+
+	/**
+	 * Liste des cycles sous forme de matrice d'adjacence
+	 */
+	private List<int[][]> adjacencyMatrixOfCycles;
 
 	/**
 	 * Contructeur créant une nouveau graphe.
@@ -64,9 +73,9 @@ public class Graph {
 	 * 
 	 * @param edges Liste d'arrêts
 	 */
-	public Graph(List<Edge> edges) {
+	public Graph(List<Edge> edges, int numberOfNodes) {
 		this.edges = edges;
-		this.V = edges.size() + 1;
+		this.V = numberOfNodes;
 
 		adjacencyMatrix = new int[this.V][this.V];
 		adjacencyList = new ArrayList<ArrayList<Integer>>();
@@ -76,8 +85,8 @@ public class Graph {
 		}
 
 		for (Edge edge : edges) {
-			adjacencyList.get(edge.origine).add(edge.destination);
-			adjacencyMatrix[edge.origine][edge.destination] = 1;
+			adjacencyList.get(edge.getOrigine()).add(edge.getDestination());
+			adjacencyMatrix[edge.getOrigine()][edge.getDestination()] = 1;
 		}
 	}
 
@@ -147,11 +156,13 @@ public class Graph {
 			return;
 		} else if (numberOfPaths == 1) {
 			node1 = node2;
-			node2 = paths.get(0).destination;
+			node2 = paths.get(0).getDestination();
 			if (node2 == start_node) {
-				path.sort(null);
-				if (!cycles.contains(path))
+				ArrayList<Integer> sortedPath = new ArrayList<Integer>(path);
+				sortedPath.sort(null);
+				if (!seenCycles.contains(sortedPath))
 					cycles.add(path);
+					seenCycles.add(sortedPath);
 
 			} else if ((!path.contains(node2))) {
 				path.add(node2);
@@ -160,12 +171,14 @@ public class Graph {
 		} else if (numberOfPaths > 1) {
 			for (Edge currentEdge : paths) {
 				node1 = currentEdge.getOrigine();
-				node2 = currentEdge.destination;
+				node2 = currentEdge.getDestination();
 				ArrayList<Integer> pathCopy = new ArrayList<Integer>(path);
 				if (node2 == start_node) {
-					pathCopy.sort(null);
-					if (!cycles.contains(pathCopy))
+					ArrayList<Integer> sortedPath = new ArrayList<Integer>(pathCopy);
+					sortedPath.sort(null);
+					if (!seenCycles.contains(sortedPath))
 						cycles.add(pathCopy);
+						seenCycles.add(sortedPath);
 				} else if (!pathCopy.contains(node2)) {
 					pathCopy.add(node2);
 					explore(start_node, node1, node2, pathCopy);
@@ -187,9 +200,12 @@ public class Graph {
 		ArrayList<Edge> paths_to_move = new ArrayList<Edge>();
 		for (int i = 0; i < edges.size(); i++) {
 			currentEdge = edges.get(i);
-			if (!(node1 == path.get(path.size() - 1))) { // pas sur si cette condition change qqch.
+			if (currentEdge.getOrigine() != node1 && currentEdge.getDestination() != node1) {
 				if ((currentEdge.getOrigine() == node2)) {
 					paths_to_move.add(currentEdge);
+				}
+				if ((currentEdge.getDestination() == node2)) { // Graphe non orienté
+					paths_to_move.add(new Edge(currentEdge.getDestination(), currentEdge.getOrigine()));
 				}
 			}
 		}
@@ -258,8 +274,65 @@ public class Graph {
 	public void printListOfEdges() {
 		System.out.print("Liste d'arrêts : ");
 		for (Edge edge : edges) {
-			System.out.print("[" + edge.origine + ", " + edge.destination + "],");
+			System.out.print("[" + edge.getOrigine() + ", " + edge.getDestination() + "],");
+		}
+		System.out.println();
+	}
+
+	/**
+	 * Méthode générant les matrices d'adjacence des cycles.
+	 */
+	public void generateAdjacencyMatrixOfCycles() {
+		adjacencyMatrixOfCycles = new ArrayList<int[][]>();
+		for (ArrayList<Integer> cycle : cycles) {
+			int[][] adjacencyMatrix = new int[this.V][this.V];
+			for (int i = 0; i < cycle.size(); i++) {
+				int node1 = cycle.get(i);
+				int node2 = cycle.get((i + 1) % cycle.size());
+				adjacencyMatrix[node1][node2] = 1;
+				adjacencyMatrix[node2][node1] = 1;
+			}
+			adjacencyMatrixOfCycles.add(adjacencyMatrix);
 		}
 	}
 
+	/**
+	 * Méthode affichant les matrices d'adjacence des cycles.
+	 */
+	public void printAdjacencyMatrixOfCycles() {
+		System.out.println("Matrices d'adjacence des cycles : ");
+		for (int i = 0; i < adjacencyMatrixOfCycles.size(); i++) {
+			System.out.println("Cycle " + (i + 1) + " : ");
+			int[][] adjacencyMatrix = adjacencyMatrixOfCycles.get(i);
+			for (int j = 0; j < adjacencyMatrix.length; j++) {
+				for (int k = 0; k < adjacencyMatrix.length; k++) {
+					System.out.print(adjacencyMatrix[j][k] + " ");
+				}
+				System.out.println();
+			}
+		}
+	}
+
+	/**
+	 * Méthode effectuant la multiplication matricielle de deux matrices.
+	 * @param matrix_a La première matrice
+	 * @param matrix_b La deuxième matrice
+	 * @return La matrice résultante de la multiplication
+	 */
+	public static  int[][] matrixMultiplication(int[][] matrix_a, int[][] matrix_b) {
+		try{
+			int[][] matrix_c = new int[matrix_a.length][matrix_a.length];
+			for (int i = 0; i < matrix_a.length; i++) {
+				for (int j = 0; j < matrix_a.length; j++) {
+					for (int k = 0; k < matrix_a.length; k++) {
+						matrix_c[i][j] += matrix_a[i][k] * matrix_b[k][j];
+					}
+				}
+			}
+			return matrix_c;
+		} catch (Exception e) {
+			System.out.println("Erreur dans la multiplication matricielle!");
+			return null;
+		}
+	}
 }
