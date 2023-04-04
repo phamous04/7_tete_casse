@@ -462,23 +462,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         htmlTexteChampE = new String("<html><font color='red'><center>" + donnesCurling.getChampE().toString()
                 + "</center></font></html>");
 
-        htmlTexteForceE = new String("<html><font color='red'><center>" +
-                new SVector3d(0, 0, 0).toString() + "</center></font></html>");
+        htmlTexteForceE = new String(
+                "<html><font color='red'><center>" + new SVector3d(0, 0, 0).toString() + "</center></font></html>");
 
-        htmlTexteForceM = new String("<html><font color='red'><center>" +
-                new SVector3d(0, 0, 0).toString() + "</center></font></html>");
+        htmlTexteForceM = new String(
+                "<html><font color='red'><center>" + new SVector3d(0, 0, 0).toString() + "</center></font></html>");
 
-        htmlTexteAccelerationX = new String("<html><font color='red'><center>" +
-                0 + "</center></font></html>");
+        htmlTexteAccelerationX = new String(
+                "<html><font color='red'><center>" + particule.getAcceleration().getX() + "</center></font></html>");
 
-        htmlTexteAccelerationY = new String("<html><font color='red'><center>" +
-                0 + "</center></font></html>");
+        htmlTexteAccelerationY = new String(
+                "<html><font color='red'><center>" + particule.getAcceleration().getY() + "</center></font></html>");
 
-        htmlTexteVitesseX = new String("<html><font color='red'><center>" +
-                0 + "</center></font></html>");
+        htmlTexteVitesseX = new String(
+                "<html><font color='red'><center>" + particule.getVitesse().getX() + "</center></font></html>");
 
-        htmlTexteVitesseY = new String("<html><font color='red'><center>" +
-                0 + "</center></font></html>");
+        htmlTexteVitesseY = new String(
+                "<html><font color='red'><center>" + particule.getVitesse().getY() + "</center></font></html>");
 
         composantsJSwing();
 
@@ -1032,22 +1032,22 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         htmlTexteVitesseX = new String("<html><font color='red'><center>" +
                 particule.getVitesse().getX() + "</center></font></html>");
 
-        textPaneVitX.setText(particule.getVitesse().getX() + "");
+        textPaneVitX.setText(htmlTexteVitesseX);
 
         htmlTexteVitesseY = new String("<html><font color='red'><center>" +
                 particule.getVitesse().getY() + "</center></font></html>");
 
-        textPaneVitY.setText(particule.getVitesse().getY() + "");
+        textPaneVitY.setText(htmlTexteVitesseY);
 
         htmlTexteAccelerationX = new String("<html><font color='red'><center>" +
                 particule.getAcceleration().getX() + "</center></font></html>");
 
-        textPaneAccX.setText(particule.getAcceleration().getX() + "");
+        textPaneAccX.setText(htmlTexteAccelerationX);
 
         htmlTexteAccelerationY = new String("<html><font color='red'><center>" +
                 particule.getAcceleration().getY() + "</center></font></html>");
 
-        textPaneAccY.setText(particule.getAcceleration().getY() + "");
+        textPaneAccY.setText(htmlTexteAccelerationY);
 
     }
 
@@ -1474,6 +1474,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         textPaneVitX.setContentType("text/html");
         textPaneVitX.setAlignmentX(0.5f);
         textPaneVitX.setBounds(6, 16, 125, 45);
+        textPaneVitX.setAlignmentX(Component.CENTER_ALIGNMENT);
+        textPaneVitX.setText(htmlTexteVitesseX);
         panelVitX.add(textPaneVitX);
 
         panelVitY = new JPanel();
@@ -1490,6 +1492,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         textPaneVitY.setContentType("text/html");
         textPaneVitY.setAlignmentX(0.5f);
         textPaneVitY.setBounds(6, 16, 125, 45);
+        textPaneVitY.setAlignmentX(Component.CENTER_ALIGNMENT);
+        textPaneVitY.setText(htmlTexteVitesseY);
         panelVitY.add(textPaneVitY);
 
     }// fin méthode
