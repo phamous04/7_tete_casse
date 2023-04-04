@@ -29,7 +29,7 @@ public class DonnesCurling implements Serializable {
 
     private double temps = 0;
 
-    private double tirsRestants = 0;
+    private double tirsRestants = 5;
 
     public double getxParticule() {
         return xParticule;
