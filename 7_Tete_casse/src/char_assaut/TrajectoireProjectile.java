@@ -100,7 +100,7 @@ public class TrajectoireProjectile {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		//estDehors = true;
 		
-		for(int i =0;i<500;i++){
+		for(int i =0;i<10;i++){
 			//if(estDehors) {
 				Ellipse2D.Double cerclePredict = new Ellipse2D.Double(x,y,5,5);
 				g2dCopie.setColor(Color.black);

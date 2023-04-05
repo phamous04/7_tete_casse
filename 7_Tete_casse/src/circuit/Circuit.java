@@ -355,7 +355,8 @@ public class Circuit extends InterfaceCircuit {
 	/**
 	 * Crée les objets dessinables pour le circuit.
 	 */
-	//Tin Pham
+	// Tin Pham
+
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
@@ -499,6 +500,7 @@ public class Circuit extends InterfaceCircuit {
 		}//Fin pour
 		return null;
 	}//Fin méthode
+
 
 	/**
 	 * Méthode qui retourne vrai ou faux si l'ampèremètre est sélectionné
