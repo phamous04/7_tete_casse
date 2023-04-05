@@ -2,6 +2,7 @@ package char_assaut;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.geom.Area;
 import java.awt.geom.RoundRectangle2D;
 
 import outils.OutilsImage;
@@ -15,6 +16,7 @@ public class AmelioTank {
 	private RoundRectangle2D.Double rectangle;
 	private final int arc = 15;
 	private Image image = null;
+	private Area aireAmelio;
 
 	public AmelioTank(int x, int y, int largeur, int hauteur, TypeAmelioration typeAmelioration, String image) {
 		this.x = x;
@@ -32,8 +34,18 @@ public class AmelioTank {
 
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
-		g2d.draw(rectangle);
+		aireAmelio = new Area(rectangle);	
+		g2dCopie.draw(rectangle);
 		g2dCopie.drawImage(image, x, y, null);
+	}
+
+	public boolean estTouche(Area aireBoulet) {
+		boolean estTouche=false;
+		aireBoulet.intersect(aireAmelio);
+		if (!aireBoulet.isEmpty()) {
+			estTouche=true;
+		}
+		return estTouche;
 	}
 
 	public int getX() {

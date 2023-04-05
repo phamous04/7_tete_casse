@@ -355,11 +355,9 @@ public class Circuit extends InterfaceCircuit {
 	/**
 	 * Crée les objets dessinables pour le circuit.
 	 */
-<<<<<<< HEAD
+
 	// Tin Pham
-=======
-	//Tin Pham
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
+
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
@@ -502,28 +500,7 @@ public class Circuit extends InterfaceCircuit {
 			}//Fin sinon
 		}//Fin pour
 		return null;
-<<<<<<< HEAD
 	}
-	
-	// Tin Pham
-	private void isAmpeSelec(double xPos, double yPos) {
-		if (ampere.contient(xPos, yPos)) {
-			ampeSelec = true;
-		}else {
-		ampeSelec = false;
-		}
-	}
-	
-	// Tin Pham
-	private void isVoltSelec(double xPos, double yPos) {
-		if (volt.contient(xPos, yPos)) {
-			voltSelec = true;
-		} else {
-		voltSelec = false;	
-		}
-	}
-=======
-	}//Fin méthode
 
 	/**
 	 * Méthode qui retourne vrai ou faux si l'ampèremètre est sélectionné
@@ -556,7 +533,7 @@ public class Circuit extends InterfaceCircuit {
 		return false;	
 		}//Fin sinon
 	}//Fin méthode
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
+
 
 	/**
 	 * Creation du Path2D formant la grille
