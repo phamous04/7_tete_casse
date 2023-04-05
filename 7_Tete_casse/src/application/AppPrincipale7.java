@@ -19,6 +19,7 @@ import char_assaut.ZoneAnimationTank;
 import circuit.Circuit;
 import circuit.DonnesCircuit;
 import curling.DonnesCurling;
+import curling.FenetreGraphiques;
 import curling.ZoneAnimationCurling;
 import menus.Badges;
 import menus.Classements;
@@ -65,6 +66,8 @@ public class AppPrincipale7 extends JFrame {
 	/** Instance de la taille de l'écran */
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
+	private FenetreGraphiques fenetreGraphiques;
+
 	/**
 	 * Lancer l'application.
 	 */
@@ -109,7 +112,7 @@ public class AppPrincipale7 extends JFrame {
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 
 		Rectangle dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
-				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 710);
+				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 750);
 		setBounds(dimensions);
 
 		tank = new ZoneAnimationTank();
@@ -137,6 +140,10 @@ public class AppPrincipale7 extends JFrame {
 
 		selecNiveau = new SelecteurDeNiveau();
 		selecNiveau.setBounds(dimensions);
+
+		fenetreGraphiques = new FenetreGraphiques();
+		fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2 + 1300,
+		(int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -380,6 +387,12 @@ public class AppPrincipale7 extends JFrame {
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
+
+						break;
+					
+					case "graphiques":
+						fenetreGraphiques.setVisible(true);
+						fenetreGraphiques.requestFocusInWindow();
 
 						break;
 

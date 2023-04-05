@@ -6,6 +6,12 @@ import java.awt.geom.RoundRectangle2D;
 
 import outils.OutilsImage;
 
+/**
+ * Classe qui s'occupe des améliorations
+ * 
+ * @author Michel Vuu
+ *
+ */
 public class AmelioTank {
 	private int x;
 	private int y;
@@ -16,6 +22,16 @@ public class AmelioTank {
 	private final int arc = 15;
 	private Image image = null;
 
+	/**
+	 * Constructeur
+	 * 
+	 * @param x                Position en x de l'amélioration
+	 * @param y                Position en y de l'amélioration
+	 * @param largeur          Largeur de l'amélioration
+	 * @param hauteur          Hauteur de l'amélioration
+	 * @param typeAmelioration Le type de l'amélioration
+	 * @param image            Le chemin à l'accès de l'image de l'amélioration
+	 */
 	public AmelioTank(int x, int y, int largeur, int hauteur, TypeAmelioration typeAmelioration, String image) {
 		this.x = x;
 		this.y = y;
@@ -24,64 +40,146 @@ public class AmelioTank {
 		this.setTypeAmelioration(typeAmelioration);
 		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
 		creerLaGeometrie();
-	}
+	}// fin constructeur
 
+	/**
+	 * Créer la géométrie de l'amélioration
+	 */
 	private void creerLaGeometrie() {
 		rectangle = new RoundRectangle2D.Double(this.x, this.y, this.largeur, this.hauteur, this.arc, this.arc);
-	}
+	}// fin méthode
 
+	/**
+	 * Permet de dessiner l'amélioration, sur le contexte graphique passe en
+	 * parametre.
+	 * 
+	 * @param g2d Le contexte graphique
+	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		g2d.draw(rectangle);
 		g2dCopie.drawImage(image, x, y, null);
-	}
+	}// fin méthode
 
-	public int getX() {
+	/**
+	 * Retourne la valeur de la position en x de l'amélioration
+	 * 
+	 * @return La position en x de l'amélioration
+	 */
+	public double getX() {
 		return x;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en x et recréer l'amélioration avec la
+	 * nouvelle position en x
+	 * 
+	 * @param x La position en x de l'amélioration
+	 */
 	public void setX(int x) {
 		this.x = x;
-	}
+		creerLaGeometrie();
+	}// fin méthode
 
+	/**
+	 * Retourne la valeur de la position en y de l'amélioration
+	 * 
+	 * @return La position en y de l'amélioration
+	 */
 	public int getY() {
 		return y;
 	}
 
+	/**
+	 * Modifie la valeur de la position en y et recréer l'amélioration avec la
+	 * nouvelle position en y
+	 * 
+	 * @param y La position en y de l'amélioration
+	 */
 	public void setY(int y) {
 		this.y = y;
+		creerLaGeometrie();
 	}
 
+	/**
+	 * Retourne la largeur de l'amélioration
+	 * 
+	 * @return La largeur de l'amélioration
+	 */
 	public int getLargeur() {
 		return largeur;
 	}
 
+	/**
+	 * Modifie la valeur de la largeur de l'amélioration et recréer l'amélioration
+	 * avec la nouvelle largeur
+	 * 
+	 * @param hauteur La largeur de l'amélioration
+	 */
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
+		creerLaGeometrie();
 	}
 
+	/**
+	 * Retourne la hauteur de l'amélioration
+	 * 
+	 * @return La hauteur de l'amélioration
+	 */
 	public int getHauteur() {
 		return hauteur;
 	}
 
+	/**
+	 * Modifie la valeur de la hauteur de l'amélioration et recréer l'amélioration
+	 * avec la nouvelle hauteur
+	 * 
+	 * @param hauteur La hauteur de l'amélioration
+	 */
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
+		creerLaGeometrie();
 	}
 
+	/**
+	 * Retourne le chemin d'accès à l'image de l'amélioration
+	 * 
+	 * @return Le chemin d'accès à l'image de l'amélioration
+	 */
 	public Image getImage() {
 		return image;
 	}
 
+	/**
+	 * Modifie le chemin d'accès à l'image de l'amélioration au type correspondant
+	 * et recréer l'amélioration avec la nouvelle image
+	 * 
+	 * @param image Le chemin d'accès à l'image de l'amélioration
+	 */
 	public void setImage(Image image) {
 		this.image = image;
+		creerLaGeometrie();
 	}
 
+	/**
+	 * Retourne le type d'amélioration
+	 * 
+	 * @return Le type d'amélioration
+	 */
 	public TypeAmelioration getTypeAmelioration() {
 		return typeAmelioration;
 	}
 
+	/**
+	 * Modifie le type de l'amélioration et recréer l'amélioration avec le nouveau
+	 * type
+	 *
+	 * 
+	 * @param typeAmelioration Le type d'amélioration
+	 */
 	public void setTypeAmelioration(TypeAmelioration typeAmelioration) {
 		this.typeAmelioration = typeAmelioration;
+		creerLaGeometrie();
 	}
-	
+
 }
