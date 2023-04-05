@@ -51,13 +51,7 @@ import javax.swing.border.EtchedBorder;
  * @author Caroline Houle
  */
 public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
-    // Composants JSwing
-    private JLabel lblForceM;
-    private JLabel lblVitX;
-    private JLabel lblAccX;
-    private JLabel lblAccY;
     private JLabel lblMasseParticule;
-    private JLabel lblVitessey;
     private JLabel lblPointsNb;
     private JLabel lblTirsRestantsTxt;
     private JLabel lblPointsTxt;
@@ -67,11 +61,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JLabel lblChampETexte;
     private JLabel lblChargeParticule;
     private JLabel lblTemps;
-    private JTextField textField;
-    private JTextField textFieldAccX;
-    private JTextField textAccY;
-    private JTextField textFieldVitY;
-    private JTextField textFieldVitX;
     private JButton btnInverserPlaques;
     private JButton btnInverserChampM;
     private JSpinner spinnerChampM;
@@ -88,11 +77,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JPanel panelBordureChampM;
 
     /** Temps de repos de l'animation */
-    private int tempsDuSleep = 1;
-    /** Indique si l'animation est en cours d'exécution. */
-    private boolean enCoursDAnimation = false;
+    private int tempsDuSleep = 2;
+    // /** Indique si l'animation est en cours d'exécution. */
+    // private boolean enCoursDAnimation;
     /** L'intervalle de temps */
-    private double deltaT = 0.08;
+    private double deltaT = 0.05;
     /** Largeur du composant en mètres */
     private double largeurDuComposantEnMetres = 200;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
@@ -266,6 +255,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Vecteur du champ électrique */
     private SVector3d champE;
 
+    private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 50);
+    private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -1000, 0);
+
     private SVector3d forceM;
 
     private SVector3d forceE;
@@ -319,6 +311,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JPanel panelBordureChampE;
     private JTextPane textPaneForceE;
     private JPanel panelForceE;
+    private JTextPane textPaneForceM;
+    private JPanel panelForceM;
+    private JPanel panelAccY;
+    private JTextPane textPaneAccY;
+    private JPanel panelVitX;
+    private JTextPane textPaneVitX;
+    private JPanel panelVitY;
+    private JTextPane textPaneVitY;
+    private JTextPane textPaneAccX;
+    private JPanel panelAccX;
 
     /**
      * Constructeur de la scène
@@ -463,8 +465,27 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         htmlTexteChampE = new String("<html><font color='red'><center>" + donnesCurling.getChampE().toString()
                 + "</center></font></html>");
 
-        htmlTexteForceE = new String("<html><font color='red'><center>" + donnesCurling.getForceE().toString()
-                + "</center></font></html>");
+        htmlTexteForceE = new String(
+                "<html><font color='red'><center>" + new SVector3d(0, 0, 0).toString() + "</center></font></html>");
+
+        htmlTexteForceM = new String(
+                "<html><font color='red'><center>" + new SVector3d(0, 0, 0).toString() + "</center></font></html>");
+
+        htmlTexteAccelerationX = new String(
+                "<html><font color='red'><center>" + String.format("%.3f", particule.getAcceleration().getX())
+                        + "</center></font></html>");
+
+        htmlTexteAccelerationY = new String(
+                "<html><font color='red'><center>" + String.format("%.3f", particule.getAcceleration().getY())
+                        + "</center></font></html>");
+
+        htmlTexteVitesseX = new String(
+                "<html><font color='red'><center>" + String.format("%.3f", particule.getVitesse().getX())
+                        + "</center></font></html>");
+
+        htmlTexteVitesseY = new String(
+                "<html><font color='red'><center>" + String.format("%.3f", particule.getVitesse().getY())
+                        + "</center></font></html>");
 
         composantsJSwing();
 
@@ -481,6 +502,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void paintComponent(Graphics g) {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
+        
+        spinnerChampE.setValue(champE.getY());
+        spinnerChampM.setValue(champM.getZ());
+        spinnerChargeParticule.setValue(chargeQ);
+        spinnerMasseParticule.setValue(masse);
 
         super.paintComponent(g);
         g2d = (Graphics2D) g;
@@ -521,9 +547,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         calculColliZoneChamps();
         calculColliPlaques();
         calculColliBut();
-
-        particule.setChampM(new SVector3d(0, 0, 0));
-        particule.setChampE(new SVector3d(0, 0, 0));
 
         if (particuleSelectionnee || particuleLancee) {
             dessinerFlechVecIni();
@@ -635,25 +658,46 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             g2d.setColor(Color.green);
             particule.setParticule(particuleForme);
 
+            afficherLesValeursScientifiquesForces();
+
             particule.setChampM(champM);
             particule.setChampE(champE);
 
             particule.setCouleur(Color.green);
             particule.dessiner(g2d);
 
-        } // fin if
-
-        if (total.isEmpty()) {
+        } else if (total.isEmpty()) {
             g2d.setColor(Color.green);
             particule.setParticule(particuleForme);
 
+            afficherLesValeursScientifiquesForces();
+
             particule.setChampM(champM);
             particule.setChampE(champE);
 
             particule.setCouleur(Color.green);
             particule.dessiner(g2d);
 
-        } // fin if
+        } else {
+            particule.setChampM(new SVector3d(0, 0, 0));
+            particule.setChampE(new SVector3d(0, 0, 0));
+
+            forceM = new SVector3d(0, 0, 0);
+            forceE = new SVector3d(0, 0, 0);
+
+            htmlTexteForceM = new String("<html><font color='red'><center>" +
+                    forceM.toString()
+                    + "</center></font></html>");
+
+            textPaneForceM.setText(htmlTexteForceM);
+
+            htmlTexteForceE = new String("<html><font color='red'><center>" +
+                    forceE.toString()
+                    + "</center></font></html>");
+
+            textPaneForceE.setText(htmlTexteForceE);
+
+        }
 
         particule.setCouleur(Color.cyan);
 
@@ -734,14 +778,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         tempsTotal += deltaT;
         particule.avancerUnPas(deltaT);
 
+        afficherLesValeursScientifiquesVitAcc();
+
         donnesCurling.setXParticule(particule.getX());
         donnesCurling.setYParticule(particule.getY());
-
-        // donnesCurling.setForceE(RK4Curling.getForceElectrique());
-        // htmlTexteForceE = new String("<html><font color='red'><center>" + donnesCurling.getForceE().toString()
-        //         + "</center></font></html>");
-
-        // textPaneForceE.setText(htmlTexteForceE);
 
     }// fin méthode
 
@@ -762,15 +802,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         yParticule = donnesCurling.getYParticule();
         champE = donnesCurling.getChampE();
         champM = donnesCurling.getChampM();
-
-        forceM = donnesCurling.getForceM();
-        forceE = donnesCurling.getForceE();
-
-        vitesseX = donnesCurling.getVitesseX();
-        vitesseY = donnesCurling.getVitesseY();
-
-        accelerationX = donnesCurling.getAccelerationX();
-        accelerationY = donnesCurling.getAccelerationY();
 
         points = donnesCurling.getPoints();
         temps = donnesCurling.getTemps();
@@ -884,13 +915,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         enCoursDAnimation = false;
         particuleLancee = false;
         particuleSelectionnee = false;
+
         xParticule = X_PARTICULE_INITIALE;
         yParticule = Y_PARTICULE_INITIALE;
-
-        // champE = new SVector3d(0, 0, 0);
-        // champM = new SVector3d(0, 0, 0);
-        // chargeQ = CHARGE_Q_INITIALE;
-        // masse = MASSE_INITIALE;
+        champE = CHAMP_E_INITIALE;
+        champM = CHAMP_M_INITIALE;
+        chargeQ = CHARGE_Q_INITIALE;
+        masse = MASSE_INITIALE;
+        points = 0;
+        temps = 0;
+        tirsRestants = 5;
 
         afficherFlecheVitesse = true;
         afficherFlecheAccel = false;
@@ -899,24 +933,38 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         rdbtnVecteurAccel.setSelected(false);
         rdbtnVecteurForce.setSelected(false);
 
+        particule.setVitesse(new SVector3d(0, 0, 0));
+        particule.setChampM(champM);
+        particule.setChampE(champE);
+        particule.setChargeQ(CHARGE_Q_INITIALE);
+        particule.setMasse(MASSE_INITIALE);
+
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
                 vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticulePositif);
 
-        particule.setVitesse(new SVector3d(0, 0, 0));
-
-        // particule.setChampM(new SVector3d(0, 0, 0));
-        // particule.setChampE(new SVector3d(0, 0, 0));
-        // particule.setChargeQ(CHARGE_Q_INITIALE);
-        // particule.setMasse(MASSE_INITIALE);
-
         donnesCurling.setXParticule(xParticule);
         donnesCurling.setYParticule(yParticule);
-        // donnesCurling.setChampE(champE);
-        // donnesCurling.setChampM(champM);
-        // donnesCurling.setChargeQ(chargeQ);
-        // donnesCurling.setMasse(masse);
+        donnesCurling.setChampE(champE);
+        donnesCurling.setChampM(champM);
+        donnesCurling.setChargeQ(chargeQ);
+        donnesCurling.setMasse(masse);
 
         GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+        spinnerChampE.setValue(champE.getY());
+        spinnerChampM.setValue(champM.getZ());
+        spinnerChargeParticule.setValue(chargeQ);
+        spinnerMasseParticule.setValue(masse);
+
+        htmlTexteVitesseX = new String("<html><font color='red'><center>" +
+                String.format("%.3f", 0.0) + "</center></font></html>");
+
+        textPaneVitX.setText(htmlTexteVitesseX);
+
+        htmlTexteVitesseY = new String("<html><font color='red'><center>" +
+                String.format("%.3f", 0.0) + "</center></font></html>");
+
+        textPaneVitY.setText(htmlTexteVitesseY);
 
         repaint();
         requestFocusInWindow();
@@ -990,6 +1038,57 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    private void afficherLesValeursScientifiquesForces() {
+        forceM = particule.getChampM().cross(particule.getVitesse()).multiply(donnesCurling.getChargeQ());
+        forceE = champE.multiply(chargeQ);
+
+        htmlTexteForceM = new String("<html><font color='red'><center>" +
+                forceM.toString() + "</center></font></html>");
+
+        textPaneForceM.setText(htmlTexteForceM);
+
+        htmlTexteForceE = new String("<html><font color='red'><center>" +
+                forceE.toString() + "</center></font></html>");
+
+        textPaneForceE.setText(htmlTexteForceE);
+
+    }
+
+    private void afficherLesValeursScientifiquesVitAcc() {
+        if (champE.getY() == 0 && champM.getZ() == 0) {
+            htmlTexteVitesseX = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", vitParticule.getX()) + "</center></font></html>");
+
+            textPaneVitX.setText(htmlTexteVitesseX);
+
+            htmlTexteVitesseY = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", vitParticule.getY()) + "</center></font></html>");
+
+            textPaneVitY.setText(htmlTexteVitesseY);
+
+        } else {
+            htmlTexteVitesseX = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", particule.getVitesse().getY()) + "</center></font></html>");
+
+            textPaneVitX.setText(htmlTexteVitesseX);
+
+            htmlTexteVitesseY = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", particule.getVitesse().getY()) + "</center></font></html>");
+
+            textPaneVitY.setText(htmlTexteVitesseY);
+
+            htmlTexteAccelerationX = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", particule.getAcceleration().getX()) + "</center></font></html>");
+
+            textPaneAccX.setText(htmlTexteAccelerationX);
+
+            htmlTexteAccelerationY = new String("<html><font color='red'><center>" +
+                    String.format("%.3f", particule.getAcceleration().getY()) + "</center></font></html>");
+
+            textPaneAccY.setText(htmlTexteAccelerationY);
+        }
+    }
+
     /**
      * Les composants JSwing
      */
@@ -1048,7 +1147,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         spinnerChampE.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 champE = new SVector3d(0, (Double) spinnerChampE.getValue(), 0);
-                donnesCurling.setChampE(new SVector3d(0, (Double) spinnerChampE.getValue(), 0));
+                donnesCurling.setChampE(champE);
                 sliderChampE.setValue((int) champE.getY());
 
                 if (donnesCurling.getChampE().getY() > 0) {
@@ -1270,61 +1369,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         spinnerMasseParticule.setBounds(817, 635, 117, 25);
         add(spinnerMasseParticule);
 
-        lblForceM = new JLabel("Force magnétique (y)");
-        lblForceM.setHorizontalAlignment(SwingConstants.CENTER);
-        lblForceM.setBounds(1145, 250, 125, 15);
-        add(lblForceM);
-
-        textField = new JTextField();
-        textField.setEditable(false);
-        textField.setColumns(10);
-        textField.setBounds(1145, 275, 125, 45);
-        add(textField);
-
-        lblAccX = new JLabel("Accélération (x)");
-        lblAccX.setHorizontalAlignment(SwingConstants.CENTER);
-        lblAccX.setBounds(1145, 330, 125, 15);
-        add(lblAccX);
-
-        lblAccY = new JLabel("Accélération (y)");
-        lblAccY.setHorizontalAlignment(SwingConstants.CENTER);
-        lblAccY.setBounds(1145, 365, 125, 15);
-        add(lblAccY);
-
-        textFieldAccX = new JTextField();
-        textFieldAccX.setEditable(false);
-        textFieldAccX.setBounds(1145, 345, 125, 20);
-        add(textFieldAccX);
-        textFieldAccX.setColumns(10);
-
-        textAccY = new JTextField();
-        textAccY.setEditable(false);
-        textAccY.setColumns(10);
-        textAccY.setBounds(1145, 380, 125, 20);
-        add(textAccY);
-
-        textFieldVitY = new JTextField();
-        textFieldVitY.setEditable(false);
-        textFieldVitY.setColumns(10);
-        textFieldVitY.setBounds(1145, 545, 125, 20);
-        add(textFieldVitY);
-
-        lblVitX = new JLabel("Vitesse (x)");
-        lblVitX.setHorizontalAlignment(SwingConstants.CENTER);
-        lblVitX.setBounds(1145, 495, 123, 14);
-        add(lblVitX);
-
-        textFieldVitX = new JTextField();
-        textFieldVitX.setEditable(false);
-        textFieldVitX.setColumns(10);
-        textFieldVitX.setBounds(1145, 510, 125, 20);
-        add(textFieldVitX);
-
-        lblVitessey = new JLabel("Vitesse (y)");
-        lblVitessey.setHorizontalAlignment(SwingConstants.CENTER);
-        lblVitessey.setBounds(1145, 530, 125, 15);
-        add(lblVitessey);
-
         lblPointsTxt = new JLabel("points");
         lblPointsTxt.setHorizontalAlignment(SwingConstants.RIGHT);
         lblPointsTxt.setBounds(1028, 40, 73, 21);
@@ -1346,22 +1390,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblTirsRestantsNb);
 
         graphiqueAcceleration = new Graphiques();
-        graphiqueAcceleration.setBounds(1145, 410, 125, 80);
+        graphiqueAcceleration.setBounds(976, 365, 125, 80);
         add(graphiqueAcceleration);
 
         graphiqueVitesse = new Graphiques();
-        graphiqueVitesse.setBounds(1145, 575, 125, 80);
+        graphiqueVitesse.setBounds(976, 466, 125, 80);
         add(graphiqueVitesse);
 
         panelBordureChampM = new JPanel();
         panelBordureChampM.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Champ magn\u00E9tique (z)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "Champ magn\u00E9tique", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelBordureChampM.setBounds(1139, 19, 137, 67);
         add(panelBordureChampM);
         panelBordureChampM.setLayout(null);
 
         textPaneChampM = new JTextPane();
+        textPaneChampM.setEditable(false);
         textPaneChampM.setContentType("text/html");
         textPaneChampM.setAlignmentX(Component.CENTER_ALIGNMENT);
         textPaneChampM.setBounds(6, 16, 125, 45);
@@ -1371,12 +1416,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelBordureChampE = new JPanel();
         panelBordureChampE.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Champ \u00E9lectrique (y)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "Champ \u00E9lectrique", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelBordureChampE.setBounds(1139, 99, 137, 67);
         add(panelBordureChampE);
         panelBordureChampE.setLayout(null);
 
         textPaneChampE = new JTextPane();
+        textPaneChampE.setEditable(false);
         textPaneChampE.setContentType("text/html");
         textPaneChampE.setAlignmentX(Component.CENTER_ALIGNMENT);
         textPaneChampE.setBounds(6, 16, 125, 45);
@@ -1386,17 +1432,107 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelForceE = new JPanel();
         panelForceE.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Force \u00E9lectrique (y)", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "Force \u00E9lectrique", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelForceE.setBounds(1139, 180, 137, 66);
         add(panelForceE);
         panelForceE.setLayout(null);
 
         textPaneForceE = new JTextPane();
+        textPaneForceE.setEditable(false);
         textPaneForceE.setBounds(6, 15, 125, 45);
         textPaneForceE.setContentType("text/html");
         textPaneForceE.setAlignmentX(0.5f);
         textPaneForceE.setText(htmlTexteForceE);
         panelForceE.add(textPaneForceE);
+
+        panelForceM = new JPanel();
+        panelForceM.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+                "Force magn\u00E9tique", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelForceM.setBounds(1139, 259, 137, 67);
+        add(panelForceM);
+        panelForceM.setLayout(null);
+
+        textPaneForceM = new JTextPane();
+        textPaneForceM.setBounds(6, 16, 125, 45);
+        textPaneForceM.setEditable(false);
+        textPaneForceM.setText((String) null);
+        textPaneForceM.setContentType("text/html");
+        textPaneForceM.setAlignmentX(0.5f);
+        textPaneForceM.setText(htmlTexteForceM);
+        panelForceM.add(textPaneForceM);
+
+        panelAccX = new JPanel();
+        panelAccX.setLayout(null);
+        panelAccX.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+                "Acc\u00E9l\u00E9ration (x)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelAccX.setBounds(1139, 337, 137, 67);
+        add(panelAccX);
+
+        textPaneAccX = new JTextPane();
+        textPaneAccX.setText((String) null);
+        textPaneAccX.setEditable(false);
+        textPaneAccX.setContentType("text/html");
+        textPaneAccX.setAlignmentX(0.5f);
+        textPaneAccX.setBounds(6, 16, 125, 45);
+        textPaneAccX.setAlignmentX(Component.CENTER_ALIGNMENT);
+        textPaneAccX.setText(htmlTexteAccelerationX);
+        panelAccX.add(textPaneAccX);
+
+        panelAccY = new JPanel();
+        panelAccY.setLayout(null);
+        panelAccY.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+                "Acc\u00E9l\u00E9ration (y)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelAccY.setBounds(1139, 415, 137, 67);
+        add(panelAccY);
+
+        textPaneAccY = new JTextPane();
+        textPaneAccY.setText((String) null);
+        textPaneAccY.setEditable(false);
+        textPaneAccY.setContentType("text/html");
+        textPaneAccY.setAlignmentX(0.5f);
+        textPaneAccY.setBounds(6, 16, 125, 45);
+        textPaneAccY.setAlignmentX(Component.CENTER_ALIGNMENT);
+        textPaneAccY.setText(htmlTexteAccelerationY);
+        panelAccY.add(textPaneAccY);
+
+        panelVitX = new JPanel();
+        panelVitX.setLayout(null);
+        panelVitX.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+                "Vitesse (x)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelVitX.setBounds(1139, 493, 137, 67);
+        add(panelVitX);
+
+        textPaneVitX = new JTextPane();
+        textPaneVitX.setText((String) null);
+        textPaneVitX.setEditable(false);
+        textPaneVitX.setContentType("text/html");
+        textPaneVitX.setAlignmentX(0.5f);
+        textPaneVitX.setBounds(6, 16, 125, 45);
+        textPaneVitX.setAlignmentX(Component.CENTER_ALIGNMENT);
+        textPaneVitX.setText(htmlTexteVitesseX);
+        panelVitX.add(textPaneVitX);
+
+        panelVitY = new JPanel();
+        panelVitY.setLayout(null);
+        panelVitY.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+                "Vitesse (y)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelVitY.setBounds(1139, 571, 137, 67);
+        add(panelVitY);
+
+        textPaneVitY = new JTextPane();
+        textPaneVitY.setText((String) null);
+        textPaneVitY.setEditable(false);
+        textPaneVitY.setContentType("text/html");
+        textPaneVitY.setAlignmentX(0.5f);
+        textPaneVitY.setBounds(6, 16, 125, 45);
+        textPaneVitY.setAlignmentX(Component.CENTER_ALIGNMENT);
+        textPaneVitY.setText(htmlTexteVitesseY);
+        panelVitY.add(textPaneVitY);
 
     }// fin méthode
 

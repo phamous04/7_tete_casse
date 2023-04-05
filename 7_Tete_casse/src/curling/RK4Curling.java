@@ -51,9 +51,7 @@ public class RK4Curling extends RK4 {
 			forceMagnetique = champMagnetique.cross(vitesse).multiply(chargeParticule);
 			forceElectrique = champElectrique.multiply(chargeParticule);
 
-			
 			sommeDesForces = forceMagnetique.add(forceElectrique);
-			System.out.println(sommeDesForces);
 			nouvelleAccel = MoteurPhysiqueMecanique.calculAcceleration(sommeDesForces, masse);
 		} catch (Exception e) {
 			e.printStackTrace();

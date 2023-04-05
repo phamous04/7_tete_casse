@@ -94,6 +94,8 @@ public class GestionnaireDesDonnes extends JPanel {
                 donnesCurling = sauvegarde.getDonnesCurling();
                 donnesPeche = sauvegarde.getDonnesPeche();
 
+                System.out.println(donnesCurling.getChampE());
+
             } // fin try
 
             catch (ClassNotFoundException e) {
@@ -153,6 +155,9 @@ public class GestionnaireDesDonnes extends JPanel {
             sauvegarde.setDonnesCircuit(donnesCircuit);
             sauvegarde.setDonnesCurling(donnesCurling);
             sauvegarde.setDonnesPeche(donnesPeche);
+
+            System.out.println(sauvegarde.getDonnesCurling().getChampE());
+            
 
             oos.writeObject(sauvegarde);
 

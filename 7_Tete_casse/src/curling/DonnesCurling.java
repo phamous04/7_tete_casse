@@ -25,23 +25,11 @@ public class DonnesCurling implements Serializable {
     /** Champ électrique */
     private SVector3d champE = new SVector3d(0, -1000, 0);
 
-    private SVector3d forceM = new SVector3d(0, 0, 0);
-
-    private SVector3d forceE = new SVector3d(0, 0, 0);
-
-    private SVector3d vitesseX = new SVector3d(0, 0, 0);
-
-    private SVector3d vitesseY = new SVector3d(0, 0, 0);
-
-    private SVector3d accelerationX = new SVector3d(0, 0, 0);
-
-    private SVector3d accelerationY = new SVector3d(0, 0, 0);
-
     private double points = 0;
 
     private double temps = 0;
 
-    private double tirsRestants = 0;
+    private double tirsRestants = 5;
 
     public double getxParticule() {
         return xParticule;
@@ -57,54 +45,6 @@ public class DonnesCurling implements Serializable {
 
     public void setyParticule(double yParticule) {
         this.yParticule = yParticule;
-    }
-
-    public SVector3d getForceM() {
-        return forceM;
-    }
-
-    public void setForceM(SVector3d forceM) {
-        this.forceM = forceM;
-    }
-
-    public SVector3d getForceE() {
-        return forceE;
-    }
-
-    public void setForceE(SVector3d forceE) {
-        this.forceE = forceE;
-    }
-
-    public SVector3d getVitesseX() {
-        return vitesseX;
-    }
-
-    public void setVitesseX(SVector3d vitesseX) {
-        this.vitesseX = vitesseX;
-    }
-
-    public SVector3d getVitesseY() {
-        return vitesseY;
-    }
-
-    public void setVitesseY(SVector3d vitesseY) {
-        this.vitesseY = vitesseY;
-    }
-
-    public SVector3d getAccelerationX() {
-        return accelerationX;
-    }
-
-    public void setAccelerationX(SVector3d accelerationX) {
-        this.accelerationX = accelerationX;
-    }
-
-    public SVector3d getAccelerationY() {
-        return accelerationY;
-    }
-
-    public void setAccelerationY(SVector3d accelerationY) {
-        this.accelerationY = accelerationY;
     }
 
     public double getPoints() {
