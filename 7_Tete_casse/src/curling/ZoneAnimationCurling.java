@@ -503,10 +503,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
         hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 
-        // plaqueHaut.setPixelsParMetre(pixelsParMetre);
+        plaqueHaut.setPixelsParMetre(pixelsParMetre);
 
         particule.setChargeQ(chargeQ);
         particule.setMasse(masse);
+        
 
         plaqueHaut.dessiner(g2d);
         plaqueBas.dessiner(g2d);
@@ -989,7 +990,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Méthode pour faire réinitialiser les données du niveau
      */
     // Par Liangchen Liu
-    private void reini() {
+    public void reini() {
         determinerPositionHauteurBut();
 
         enCoursDAnimation = false;
@@ -1823,4 +1824,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         echelle.lineTo(xMaxSeparator - 78, 545);
         return echelle;
     }// fin méthode
+
+
 }// fin classe

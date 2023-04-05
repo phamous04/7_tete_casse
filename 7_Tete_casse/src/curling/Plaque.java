@@ -52,7 +52,7 @@ public class Plaque implements Dessinable {
         plaques = new Rectangle2D.Double(x, y, largeur, hauteur);
 
     }// fin creerLaGeometrie
-
+    
     /**
      * Permet de dessiner les éléments sur le contexte graphique qui passe en
      * parametre.

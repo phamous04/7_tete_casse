@@ -266,6 +266,8 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(curling);
 						curling.requestFocusInWindow();
 
+
+
 						break;
 
 					case "peche":
@@ -366,6 +368,7 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
 
+						tank.reini();
 						break;
 
 				}// fin switch
@@ -388,6 +391,7 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
 
+						curling.reini();
 						break;
 					
 					case "graphiques":
@@ -416,6 +420,7 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
 
+						circuit.reini();
 						break;
 
 				}// fin switch

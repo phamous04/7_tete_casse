@@ -75,13 +75,13 @@ public class Circuit extends InterfaceCircuit {
 	private Resistance res;
 	/** La source dessinée dans le circuit */
 	private Source source;
-	/** Valeur bouléenne associé à la sélection d'un résisteur*/
+	/** Valeur bouléenne associé à la sélection d'un résisteur */
 	private boolean resSelec = false;
-	/** Position X d'un nouveau résisteur*/
+	/** Position X d'un nouveau résisteur */
 	private int posXRes = 150;
 	/** Position y d'un nouveau résisteur */
 	private int posYRes = 50;
-	/** Les*/
+	/** Les */
 	private ArrayList<Resistance> lesResistors;
 	/** Résisteur actuellement sélectionné */
 	private Resistance curRes;
@@ -93,46 +93,46 @@ public class Circuit extends InterfaceCircuit {
 	private boolean ampeSelec = false;
 	/** Voltmètre */
 	private Voltmetre volt;
-	/** Position X d'un nouveau voltmètre*/
+	/** Position X d'un nouveau voltmètre */
 	private int posXvolt = 550;
-	/** Position Y d'un nouveau voltmètre*/
+	/** Position Y d'un nouveau voltmètre */
 	private int posYvolt = 50;
 	/** Voltmètre actuellement sélectionné */
 	private Voltmetre curVolt;
 	private boolean voltSelec = false;
-	/** Position X d'un nouvel ampèremetre*/
+	/** Position X d'un nouvel ampèremetre */
 	private int posXAmp = 1025;
 	/** Position Y d'un nouvel ampèremetre */
 	private int posYAmp = 200;
-	
+
 	/** Position X de la source */
 	private int posXSource = 200;
 	/** Position Y de la source */
 	private int posYSource = 200;
-	
+
 	/** Position x du séparateur vertical */
 	private int xMaxSeperator = 1300;
 	/** Position y du séparateur horizontal */
 	private int yMaxSeperator = 500;
-	/** Espacement d'un cellule*/
+	/** Espacement d'un cellule */
 	private int cellSpacing;
-	/** Cercle associé au point de sélection*/
+	/** Cercle associé au point de sélection */
 	private Ellipse2D.Double pointDeSelection;
 	/** Point de sélection */
 	private Point selection = new Point(0, 0);
 	/** Point de sélection précédent */
 	private Point selectionPrecedente = new Point(0, 0);
-	/** Liste des fils  */
+	/** Liste des fils */
 	private ArrayList<Fil> fils = new ArrayList<Fil>();
 	/** Valeur bouléenne associé au premier mouvement de la souris */
 	private boolean premiereFoisMouseMoved = true;
-	/** Fil en création (actuellement)*/
+	/** Fil en création (actuellement) */
 	private Fil filCourant;
 	/** Fil en dessous de la source */
 	private Fil filSourceInferieur;
 	/** Fil au dessus de la source */
 	private Fil filSourceSuperieur;
-	/** Fil associé à l'ampoule  */
+	/** Fil associé à l'ampoule */
 	private Fil filAmpoule;
 	/** Données du ciruit à sauvegarder */
 	DonnesCircuit donnesCircuit;
@@ -146,7 +146,7 @@ public class Circuit extends InterfaceCircuit {
 	private double courant;
 	/** Valeur bouléenne associé à la sélection d'un fil */
 	private boolean filSelec = false;
-	/**Valeur bouléenne associé à si le circuit est fermé ou non */
+	/** Valeur bouléenne associé à si le circuit est fermé ou non */
 	private boolean circuitFerme = false;
 	/** */
 	private JLabel lblTimer;
@@ -324,9 +324,9 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				curRes = getResPos(e.getX(), e.getY());
-				//ampeSelec = isAmpeSelec(e.getX(), e.getY());
-				//voltSelec = isVoltSelec(e.getX(), e.getY());
-				
+				// ampeSelec = isAmpeSelec(e.getX(), e.getY());
+				// voltSelec = isVoltSelec(e.getX(), e.getY());
+
 				if (filSelec) {
 					clicks++;
 					creationFilAuPointDeSelection();
@@ -349,7 +349,7 @@ public class Circuit extends InterfaceCircuit {
 		});
 
 		sauv();
-		reini();
+		btnReini();
 	} // Fin constructeur
 
 	/**
@@ -391,20 +391,20 @@ public class Circuit extends InterfaceCircuit {
 		// fil.dessiner(g2d);
 		for (int i = 0; i < fils.size(); i++) {
 			fils.get(i).dessiner(g2d);
-		}//Fin pour
+		} // Fin pour
 		amp.dessiner(g2d);
 		source.dessiner(g2d);
 		drawNodesVoltagesCurrent(g2d);
-		
-		if(volt!= null) {
+
+		if (volt != null) {
 			volt.dessiner(g2d);
-		}//Fin si
-		if(ampere != null) {
+		} // Fin si
+		if (ampere != null) {
 			ampere.dessiner(g2d);
-		}//Fin si
+		} // Fin si
 	} // Fin méthode
-	
-	/** 
+
+	/**
 	 * Méthode qui fait la mise en forme du temps
 	 */
 	// Tin Pham
@@ -414,9 +414,9 @@ public class Circuit extends InterfaceCircuit {
 		int seconds = (int) ((timeInMillis - hours * 3600000 - minutes * 60000) / 1000);
 		int millis = (int) (timeInMillis - hours * 3600000 - minutes * 60000 - seconds * 1000);
 		return String.format("%02d:%02d:%02d.%03d", hours, minutes, seconds, millis);
-	}//Fin méthode
+	}// Fin méthode
 
-	/** 
+	/**
 	 * Méthode qui change le temps du chronomètre à chaque milliseconde.
 	 */
 	// Tin Pham
@@ -426,9 +426,9 @@ public class Circuit extends InterfaceCircuit {
 		lblTimer.setText(formatTime(elapsedTime));
 		repaint();
 
-	}//Fin méthode
-	
-	/** 
+	}// Fin méthode
+
+	/**
 	 * Méthode chargeant les données du circuit à partir de la sauvegarde.
 	 */
 	// Par Liangchen Liu
@@ -457,30 +457,39 @@ public class Circuit extends InterfaceCircuit {
 	}// fin méthode
 
 	/**
-	 * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton
+	 * Méthode pour faire réinitialiser les données du niveau
 	 */
 	// Par Liangchen Liu
-	private void reini() {
+	public void reini() {
+		fils = new ArrayList<Fil>();
+		lesResistors = new ArrayList<Resistance>();
+
+		donnesCircuit.setFils(fils);
+
+		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
+		initialisationDesFils();
+		circuitFerme = false;
+		repaint();
+		requestFocusInWindow();
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton.
+	 */
+	// Par Liangchen Liu
+	private void btnReini() {
 		btnReinitialiser.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				fils = new ArrayList<Fil>();
-				lesResistors = new ArrayList<Resistance>();
-
-				donnesCircuit.setFils(fils);
-
-				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
-				initialisationDesFils();
-				circuitFerme = false;
-				repaint();
-				requestFocusInWindow();
+				reini();
 			}// fin méthode
 		});// fin listener
 
-	}// fin méthode
-	
-	/** 
-	 * Méthode retournant le résisteur à la position (xPos, yPos). Cette méthode retournera "null" s'il 
+	}
+
+	/**
+	 * Méthode retournant le résisteur à la position (xPos, yPos). Cette méthode
+	 * retournera "null" s'il
 	 * n'y a aucun résisteur à cette position.
 	 * 
 	 * @param xPos position x
@@ -493,14 +502,13 @@ public class Circuit extends InterfaceCircuit {
 			if (res.contient(xPos, yPos)) {
 				resSelec = true;
 				return res;
-			}//Fin si
+			} // Fin si
 			else {
 				resSelec = false;
-			}//Fin sinon
-		}//Fin pour
+			} // Fin sinon
+		} // Fin pour
 		return null;
-	}//Fin méthode
-
+	}// Fin méthode
 
 	/**
 	 * Méthode qui retourne vrai ou faux si l'ampèremètre est sélectionné
@@ -510,14 +518,16 @@ public class Circuit extends InterfaceCircuit {
 	 * @return vrai ou faux
 	 */
 	private boolean isAmpeSelec(double xPos, double yPos) {
-		if (ampere != null ) {
-			if (ampere.contient(xPos, yPos))return true;
-			else return false;
-		}//Fin si
+		if (ampere != null) {
+			if (ampere.contient(xPos, yPos))
+				return true;
+			else
+				return false;
+		} // Fin si
 		else {
-		return false;
-		}//Fin sinon
-	}//Fin méthode
+			return false;
+		} // Fin sinon
+	}// Fin méthode
 
 	/**
 	 * Méthode qui retourne vrai ou faux si le voltmètre est sélectionné
@@ -529,11 +539,11 @@ public class Circuit extends InterfaceCircuit {
 	private boolean isVoltSelec(double xPos, double yPos) {
 		if (volt.contient(xPos, yPos) && volt != null) {
 			return true;
-		}//Fin si 
+		} // Fin si
 		else {
-		return false;	
-		}//Fin sinon
-	}//Fin méthode
+			return false;
+		} // Fin sinon
+	}// Fin méthode
 
 	/**
 	 * Creation du Path2D formant la grille
@@ -553,9 +563,10 @@ public class Circuit extends InterfaceCircuit {
 			gridY.lineTo(xMaxSeperator, k * cellSpacing);
 		} // fin pour
 	} // Fin méthode
-	
+
 	/**
 	 * Méthode ajustant le point de sélection à la position (x,y).
+	 * 
 	 * @param x postion x
 	 * @param y position y
 	 */
@@ -586,8 +597,8 @@ public class Circuit extends InterfaceCircuit {
 		selection.move(nX * cellSpacing, nY * cellSpacing);
 
 	}
-	
-	/** 
+
+	/**
 	 * Méthode créant un fil au point de sélection.
 	 * 
 	 */
@@ -662,8 +673,8 @@ public class Circuit extends InterfaceCircuit {
 		premiereFoisMouseMoved = true;
 
 	}
-	
-	/** 
+
+	/**
 	 * Méthode qui gère les événements "mouseMouved" pour le dessin des fils.
 	 */
 	// Ismaïl Boukari
@@ -693,7 +704,7 @@ public class Circuit extends InterfaceCircuit {
 			}
 		}
 	}
-	
+
 	/**
 	 * Méthode retournant le dernier fil créée.
 	 */
@@ -701,7 +712,7 @@ public class Circuit extends InterfaceCircuit {
 	private Fil getLastCreatedWire() {
 		return fils.get(fils.size() - 1);
 	}
-	
+
 	/**
 	 * Méthode supprimant le dernier fil créée.
 	 */
@@ -709,8 +720,8 @@ public class Circuit extends InterfaceCircuit {
 	private void deleteLastCreatedWire() {
 		fils.remove(fils.size() - 1);
 	}
-	
-	/** 
+
+	/**
 	 * Méthode initialisant les fils par défauts.
 	 */
 	// Ismaïl Boukari
@@ -731,9 +742,9 @@ public class Circuit extends InterfaceCircuit {
 
 		filSourceInferieur.getDestinationNode().setNext(filSourceSuperieur.getOrigineNode());
 
-//		filSourceInferieur.getOrigineNode().setNext(filSourceInferieur.getDestinationNode());
-//		filSourceInferieur.getDestinationNode().setNext(filSourceSuperieur.getOrigineNode());
-//		filSourceSuperieur.getOrigineNode().setNext(filSourceSuperieur.getDestinationNode());
+		// filSourceInferieur.getOrigineNode().setNext(filSourceInferieur.getDestinationNode());
+		// filSourceInferieur.getDestinationNode().setNext(filSourceSuperieur.getOrigineNode());
+		// filSourceSuperieur.getOrigineNode().setNext(filSourceSuperieur.getDestinationNode());
 
 		filAmpoule = new Fil(1050 - 2, 75 - 2, 4, 304, 0, 0);
 		filAmpoule.setOrigine(new Point(1050, 75));
@@ -744,21 +755,23 @@ public class Circuit extends InterfaceCircuit {
 		fils.add(filSourceSuperieur);
 		fils.add(filAmpoule);
 	}
-	
-	/** 
-	 * Méthodes connectant les fils. Plus précisément, cette méthode connecte les extrémités des fils qui sont représentées par des noeuds.
+
+	/**
+	 * Méthodes connectant les fils. Plus précisément, cette méthode connecte les
+	 * extrémités des fils qui sont représentées par des noeuds.
 	 */
 	// Ismaïl Boukari
 	private void connectionDesNoeuds() {
 		resetNodesOfWires();
 		Node currentNode = filSourceSuperieur.getDestinationNode();
 		int j = 0;
-//		System.out.println("Initial node Position: " + currentNode.getPosition().toString());
+		// System.out.println("Initial node Position: " +
+		// currentNode.getPosition().toString());
 		while ((currentNode.next() != null) && !currentNode.equals(filSourceSuperieur.getOrigineNode())) {
 			j++;
 			currentNode = currentNode.next();
-//			System.out.println("Node Position: " + currentNode.getPosition().toString());
-//			System.out.println("Next " + j);
+			// System.out.println("Node Position: " + currentNode.getPosition().toString());
+			// System.out.println("Next " + j);
 		}
 
 		Point currentNodePosition = currentNode.getPosition();
@@ -825,9 +838,10 @@ public class Circuit extends InterfaceCircuit {
 			}
 		} while (filTrouve);
 	}
-	
-	/** 
+
+	/**
 	 * Méthode déterminant si le circuit est fermé ou non.
+	 * 
 	 * @return true si le circuit est fermé, false sinon.
 	 */
 	// Ismaïl Boukari
@@ -842,9 +856,10 @@ public class Circuit extends InterfaceCircuit {
 		}
 		return false;
 	}
-	
-	/** 
-	 * Méthode calculant les valeurs scientifiques du circuit (différences de potentiel et courant).
+
+	/**
+	 * Méthode calculant les valeurs scientifiques du circuit (différences de
+	 * potentiel et courant).
 	 */
 	// Ismaïl Boukari
 	private void calculDesValeursScientifiques() {
@@ -882,8 +897,8 @@ public class Circuit extends InterfaceCircuit {
 			currentNode = currentNode.next();
 		} while (currentNode != referenceNode);
 	}
-	
-	/** 
+
+	/**
 	 * Méthode annulant la création d'un nouveau fil.
 	 */
 	// Ismaïl Boukari
@@ -893,8 +908,8 @@ public class Circuit extends InterfaceCircuit {
 			deleteLastCreatedWire();
 		}
 	}
-	
-	/** 
+
+	/**
 	 * Méthode rénitialisant les noeuds de tous les fils du circuit.
 	 */
 	// Ismaïl Boukari
@@ -909,9 +924,10 @@ public class Circuit extends InterfaceCircuit {
 		}
 		initialisationDesFils();
 	}
-	
-	/** 
-	 * Méthode dessinant les différents noeuds avec leur valeur de voltage et courant respective.
+
+	/**
+	 * Méthode dessinant les différents noeuds avec leur valeur de voltage et
+	 * courant respective.
 	 */
 	// Ismaïl Boukari
 	private void drawNodesVoltagesCurrent(Graphics2D g2d) {
@@ -925,7 +941,7 @@ public class Circuit extends InterfaceCircuit {
 		}
 	}
 
-	/** 
+	/**
 	 * Méthode qui gère l'affichage du voltage et du courant (pour chaque noeud).
 	 */
 	// Ismaïl Boukari
@@ -943,8 +959,8 @@ public class Circuit extends InterfaceCircuit {
 			} while (currentNode != referenceNode);
 		}
 	}
-	
-	/** 
+
+	/**
 	 * Méthode qui gère la suppression des résisteurs.
 	 */
 	// Ismaïl Boukari
