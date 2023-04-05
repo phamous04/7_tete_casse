@@ -22,29 +22,25 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 
+import javax.swing.ButtonGroup;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JRadioButton;
+import javax.swing.JSlider;
+import javax.swing.JSpinner;
+import javax.swing.JTextPane;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingConstants;
+import javax.swing.border.EtchedBorder;
+import javax.swing.border.TitledBorder;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import menus.InterfaceGenerale;
-import moteurPhysique.MoteurPhysiqueElecMag;
-import moteurPhysique.Objet;
 import moteurPhysique.SVector3d;
-
-import javax.swing.ButtonGroup;
-import javax.swing.JButton;
-import javax.swing.JSpinner;
-import javax.swing.SpinnerNumberModel;
-import javax.swing.event.ChangeListener;
-import javax.swing.event.ChangeEvent;
-import javax.swing.JSlider;
-import javax.swing.SwingConstants;
-import javax.swing.JTextField;
-import javax.swing.JTextPane;
-import javax.swing.JPanel;
-import javax.swing.border.TitledBorder;
-import javax.swing.border.EtchedBorder;
 
 /**
  * 
@@ -263,19 +259,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private SVector3d forceE;
 
-    private SVector3d vitesseX;
-
-    private SVector3d vitesseY;
-
-    private SVector3d accelerationX;
-
-    private SVector3d accelerationY;
-
     private double points;
 
     private double temps;
 
     private double tirsRestants;
+
+    private long start;
 
     private String htmlTexteChampM;
     private String htmlTexteChampE;
@@ -556,7 +546,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         if (particule.getPosition().getX() > 1125 - diametreParticule || particule.getPosition().getX() < 0
                 || particule.getPosition().getY() > 560 - diametreParticule || particule.getPosition().getY() < 0) {
 
-            reini();
+            reiniPartielle();
+
         } // fin if
 
         imageDirectionChampE.dessiner(g2d);
@@ -572,6 +563,28 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         repaint();
 
     }// fin methode
+
+    private void calculerTempsEcoule() {
+
+        long end = System.nanoTime();
+
+        long tempsEcoule = end - start;
+
+        System.out.println(tempsEcoule);
+    }
+
+    private void determinerImageParticule() {
+        if ((double) spinnerChargeParticule.getValue() > 0) {
+            particule.setImage(lienImageParticulePositif);
+
+        } else if ((double) spinnerChargeParticule.getValue() < 0) {
+            particule.setImage(lienImageParticuleNegatif);
+        } else {
+            // System.out.println("Charge nulle");
+
+        } // fin if else
+
+    }
 
     /**
      * Méthode qui permet de dessiner l'image de la direction du champ électrique
@@ -639,10 +652,29 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         Area zoneButMilieu = new Area(aireParticule);
         zoneButMilieu.intersect(aireZoneButMilieu);
 
-        if (!zoneButExt.isEmpty() || !zoneButMilieu.isEmpty()) {
-            reini();
+        if (!zoneButExt.isEmpty()) {
+            points += 1;
 
-        } // fin if
+            enCoursDAnimation = false;
+            particuleLancee = false;
+            particuleSelectionnee = false;
+
+            reiniPartielle();
+
+            lblPointsNb.setText("" + points);
+
+        } else if (!zoneButMilieu.isEmpty()) {
+            points += 2;
+
+            enCoursDAnimation = false;
+            particuleLancee = false;
+            particuleSelectionnee = false;
+
+            reiniPartielle();
+
+            lblPointsNb.setText("" + points);
+
+        } // fin if else
 
     }// fin méthode
 
@@ -722,7 +754,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zonePlaqueBas.intersect(airePlaqueBasForme);
 
         if (!zonePlaqueBas.isEmpty()) {
-            reini();
+            reiniPartielle();
 
         } // fin if
 
@@ -734,7 +766,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         if (!zonePlaqueHaut.isEmpty()) {
 
-            reini();
+            reiniPartielle();
         } // fin if
 
     }// fin méthode
@@ -877,6 +909,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     donnesCurling.setChargeQ(chargeQ);
                     donnesCurling.setMasse(masse);
 
+                    donnesCurling.setPoints(points);
+                    donnesCurling.setTirsRestants(tirsRestants);
+
                     GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
                     GestionnaireDesDonnes.getInstance().sauvegarder();
@@ -909,6 +944,29 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });// fin listener
 
     }// fin méthode
+
+    private void reiniPartielle() {
+        enCoursDAnimation = false;
+        particuleLancee = false;
+        particuleSelectionnee = false;
+
+        xParticule = X_PARTICULE_INITIALE;
+        yParticule = Y_PARTICULE_INITIALE;
+        particule.setVitesse(new SVector3d(0, 0, 0));
+        donnesCurling.setXParticule(xParticule);
+        donnesCurling.setYParticule(yParticule);
+        donnesCurling.setPoints(points);
+
+        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
+                vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticulePositif);
+
+        determinerImageParticule();
+
+        GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+        requestFocusInWindow();
+        repaint();
+    }
 
     /**
      * Méthode pour faire réinitialiser les données du niveau
@@ -953,6 +1011,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling.setChampM(champM);
         donnesCurling.setChargeQ(chargeQ);
         donnesCurling.setMasse(masse);
+
+        donnesCurling.setPoints(points);
 
         GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
@@ -1323,29 +1383,17 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(btnInverserPlaques);
 
         spinnerChargeParticule = new JSpinner();
-        spinnerChargeParticule.setModel(new SpinnerNumberModel(chargeQ, null, null, new Double(1)));
-        spinnerChargeParticule.setBounds(817, 604, 117, 25);
-        add(spinnerChargeParticule);
         spinnerChargeParticule.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 donnesCurling.setChargeQ((double) spinnerChargeParticule.getValue());
 
-                if ((double) spinnerChargeParticule.getValue() > 0) {
-                    particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces,
-                            diametreParticule,
-                            vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticulePositif);
-
-                } else if ((double) spinnerChargeParticule.getValue() < 0) {
-                    particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces,
-                            diametreParticule,
-                            vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticuleNegatif);
-                } else {
-                    // System.out.println("Charge nulle");
-
-                } // fin if else
+                determinerImageParticule();
 
             }// fin méthode
         });// fin listener
+        spinnerChargeParticule.setModel(new SpinnerNumberModel(chargeQ, null, null, new Double(1)));
+        spinnerChargeParticule.setBounds(817, 604, 117, 25);
+        add(spinnerChargeParticule);
 
         lblChargeParticule = new JLabel("Charge Particule");
         lblChargeParticule.setHorizontalAlignment(SwingConstants.CENTER);

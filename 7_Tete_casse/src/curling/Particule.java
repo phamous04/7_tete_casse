@@ -144,8 +144,8 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
         return image;
     }
 
-    public void setImage(Image image) {
-        this.image = image;
+    public void setImage(String image) {
+        this.image = OutilsImage.lireImageEtRedimensionner(image, (int) diametre, (int) diametre);
     }
 
     public SVector3d getSommeDesForces() {

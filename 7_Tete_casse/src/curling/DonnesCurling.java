@@ -31,6 +31,8 @@ public class DonnesCurling implements Serializable {
 
     private double tirsRestants = 5;
 
+    
+
     public double getxParticule() {
         return xParticule;
     }
