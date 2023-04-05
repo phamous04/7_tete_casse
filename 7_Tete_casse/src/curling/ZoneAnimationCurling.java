@@ -73,6 +73,21 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JSlider sliderChampE;
     private JTextPane textPaneChampM;
     private JPanel panelBordureChampM;
+    private JTextPane textPaneChampE;
+    private JPanel panelBordureChampE;
+    private JTextPane textPaneForceE;
+    private JPanel panelForceE;
+    private JTextPane textPaneForceM;
+    private JPanel panelForceM;
+    private JPanel panelAccY;
+    private JTextPane textPaneAccY;
+    private JPanel panelVitX;
+    private JTextPane textPaneVitX;
+    private JPanel panelVitY;
+    private JTextPane textPaneVitY;
+    private JTextPane textPaneAccX;
+    private JPanel panelAccX;
+    private JButton btnGraphiques;
 
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 2;
@@ -256,16 +271,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -1000, 0);
 
     private SVector3d forceM;
-
     private SVector3d forceE;
-
     private double points;
-
     private double temps;
-
     private double tirsRestants;
-
     private long start;
+
+    private boolean butExtTouche = false;
+    private boolean butMilieuTouche = false;
 
     private String htmlTexteChampM;
     private String htmlTexteChampE;
@@ -295,21 +308,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             + "- Les donnés scientifiques, le temps, le nombre de tirs restants et le nombre de points \n"
             + " -Les graphiques pour les vitesses et les accélérations ne sont pas encore implémentés, mais présentes sous les étiquettes de vitesses et d'accélérations\n"
             + "- Le pixel par mètre n'est pas implémentée, mais l'échelle est présente \n";
-    private JTextPane textPaneChampE;
-    private JPanel panelBordureChampE;
-    private JTextPane textPaneForceE;
-    private JPanel panelForceE;
-    private JTextPane textPaneForceM;
-    private JPanel panelForceM;
-    private JPanel panelAccY;
-    private JTextPane textPaneAccY;
-    private JPanel panelVitX;
-    private JTextPane textPaneVitX;
-    private JPanel panelVitY;
-    private JTextPane textPaneVitY;
-    private JTextPane textPaneAccX;
-    private JPanel panelAccX;
-    private JButton btnGraphiques;
 
     /**
      * Constructeur de la scène
@@ -362,7 +360,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     } // fin if else
 
                     particuleLancee = true;
-                    repaint();
 
                 } // fin if
 
@@ -376,10 +373,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 if (particule.contient(e.getX(), e.getY()) && !enCoursDAnimation
                         && xParticule == X_PARTICULE_INITIALE) {
 
+                    particule.setVitesse(new SVector3d(0, 0, 0));
                     particuleSelectionnee = true;
                     particule.setParticuleSelectionne(particuleSelectionnee);
-
-                    repaint();
 
                 } // fin if
 
@@ -395,7 +391,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     flecheVit = new FlecheVectorielle(0, 0, 0, 0);
 
                     demarrer();
-                    repaint();
+                } else if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
+                    particuleSelectionnee = false;
+                    particule.setParticuleSelectionne(particuleSelectionnee);
+
                 } // fin if
 
             } // fin released
@@ -513,8 +512,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         plaqueBas.dessiner(g2d);
         zoneChampElectrique.dessiner(g2d);
 
-        zoneButExt.dessiner(g2d);
-        zoneButMilieu.dessiner(g2d);
+        dessinerButs();
 
         particule.dessiner(g2d);
 
@@ -663,6 +661,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             lblPointsNb.setText("" + points);
 
+            butExtTouche = true;
+
         } else if (!zoneButMilieu.isEmpty()) {
             points += 2;
 
@@ -673,6 +673,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             reiniPartielle();
 
             lblPointsNb.setText("" + points);
+
+            butMilieuTouche = true;
 
         } // fin if else
 
@@ -692,7 +694,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zoneParticule.intersect(aireZoneChampElectriqueMagnetique);
 
         if (!zoneParticule.isEmpty()) {
-            g2d.setColor(Color.green);
             particule.setParticule(particuleForme);
 
             afficherLesValeursScientifiquesForces();
@@ -700,11 +701,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             particule.setChampM(champM);
             particule.setChampE(champE);
 
-            particule.setCouleur(Color.green);
+            particule.setCouleur(new Color(146, 24, 228));
             particule.dessiner(g2d);
 
         } else if (total.isEmpty()) {
-            g2d.setColor(Color.green);
             particule.setParticule(particuleForme);
 
             afficherLesValeursScientifiquesForces();
@@ -712,7 +712,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             particule.setChampM(champM);
             particule.setChampE(champE);
 
-            particule.setCouleur(Color.green);
+            particule.setCouleur(new Color(146, 24, 228));
             particule.dessiner(g2d);
 
         } else {
@@ -736,7 +736,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         }
 
-        particule.setCouleur(Color.cyan);
+        particule.setCouleur(new Color(30, 144, 245));
 
     }// fin méthode
 
@@ -770,6 +770,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         } // fin if
 
     }// fin méthode
+
+    private void dessinerButs() {
+        if (butExtTouche == false && butMilieuTouche == false) {
+            zoneButExt.dessiner(g2d);
+            zoneButMilieu.dessiner(g2d);
+
+        } else if (!butExtTouche) {
+            zoneButExt.dessiner(g2d);
+        } else if (!butMilieuTouche) {
+            zoneButMilieu.dessiner(g2d);
+        } else { // fin if else
+            determinerPositionHauteurBut();
+            butExtTouche = false;
+            butMilieuTouche = false;
+        }
+
+    }
 
     /**
      * Méthode qui effectue l'animation du projectile
