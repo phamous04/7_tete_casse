@@ -3,6 +3,8 @@ package circuit.graph;
 import java.util.ArrayList;
 import java.util.List;
 
+import circuit.kirchhof.SMatrix;
+
 /**
  * Classe représentant l'implémentation de la théorie des graphes.
  * 
@@ -160,6 +162,7 @@ public class Graph {
 	 * @param path        Chemin actuel
 	 * @param listOfEdges Liste d'arrêts
 	 */
+	// Cette méthode aurait pu être implémentée sans utiliser la récursivité (mais avec des piles). Cependant, elle est plus simple à comprendre (et à coder) avec la récursivité.
 	public void explore(int start_node, int node1, int node2, ArrayList<Integer> path) {
 		ArrayList<Edge> paths = findAllPathsToMoveFromNode(node1, node2, path);
 		int numberOfPaths = paths.size();
@@ -177,9 +180,9 @@ public class Graph {
 
 			} else if ((!path.contains(node2))) {
 				path.add(node2);
-				explore(start_node, node1, node2, path);
+				explore(start_node, node1, node2, path); // On adore la récursivité :)!
 			}
-		} else if (numberOfPaths > 1) {
+		} else if (numberOfPaths > 1) { // Si le noeud d'origine a plusieurs chemins possibles, on explore chacun d'eux.
 			for (Edge currentEdge : paths) {
 				node1 = currentEdge.getOrigine();
 				node2 = currentEdge.getDestination();
@@ -192,7 +195,7 @@ public class Graph {
 						seenCycles.add(sortedPath);
 				} else if (!pathCopy.contains(node2)) {
 					pathCopy.add(node2);
-					explore(start_node, node1, node2, pathCopy);
+					explore(start_node, node1, node2, pathCopy); // On adore la récursivité :)!
 				}
 			}
 		}
@@ -365,5 +368,64 @@ public class Graph {
 	public void addVoltage(int node1, int node2, int voltage) {
 		voltageMatrix[node1][node2] = voltage;
 	}
-		
+
+	/**
+	 * Méthode affectant la matrice de résistance.
+	 * @param resistanceMatrix La nouvelle matrice de résistance
+	 */
+	public void setResistanceMatrix(int[][] resistanceMatrix) {
+		this.resistanceMatrix = resistanceMatrix;
+	}
+
+	/**
+	 * Méthode affectant la matrice de tension.
+	 * @param voltageMatrix La nouvelle matrice de tension
+	 */
+	public void setVoltageMatrix(int[][] voltageMatrix) {
+		this.voltageMatrix = voltageMatrix;
+	}
+
+	/**
+	 * Méthode générant les équations de Kirchhoff.
+	 * @return La matrice des équations de Kirchhoff
+	 */
+	public SMatrix generateKirchhofEquations() {
+		int nbCycles = cycles.size();
+		int[][] equations = new int[nbCycles][nbCycles+1];
+
+		for (int i = 0; i < nbCycles; i++) { // Pour chaque cycle
+			ArrayList<Integer> currentCycle = cycles.get(i);
+			int currentCycleSize = currentCycle.size();
+			ArrayList<int[][]>commonBranchesMatrices = new ArrayList<int[][]>();
+			for (int x = 0; x < nbCycles; x++) { // Calcul des matrices de branches communes
+				if (x != i) {
+					int [][] currentPrimaryMatrix = adjacencyMatrixOfCycles.get(i);
+					int [][] currentSecondaryMatrix = adjacencyMatrixOfCycles.get(x);
+					int[][] commonBranchesMatrix = matrixMultiplication(currentPrimaryMatrix, currentSecondaryMatrix);
+					commonBranchesMatrices.add(commonBranchesMatrix);
+				}
+			}
+			for (int j = 0; j<currentCycleSize; j++) { // Pour chaque noeud du cycle
+				int node1 = currentCycle.get(j);
+				int node2 = currentCycle.get((j+1)%currentCycleSize);
+				int resistance = resistanceMatrix[node1][node2];
+				int voltage = voltageMatrix[node1][node2];
+				if (resistance != 0) { // Si il y a une résistance entre les deux noeuds, il faut l'ajouter à l'équation.
+					equations[i][i] += resistance;
+					for (int k = 0; k < nbCycles; k++) { // On parcourt les autres cycles pour voir s'il y a des branches communes. Si c'est le cas, il faut soustraire la résistance de la branche commune.
+						if (k != i) {
+							equations[i][k] -= resistance * commonBranchesMatrices.get(k)[node1][node2];
+						}
+					}
+				}
+				if (voltage != 0) {
+					equations[i][nbCycles] += voltage;
+				}
+
+			}
+		}
+		SMatrix kirchhofEquations = new SMatrix(equations);
+		return null;
+	}
+
 }
