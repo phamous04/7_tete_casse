@@ -346,13 +346,24 @@ public class Graph {
 			return null;
 		}
 	}
-
+	/**
+	 * Méthode ajoutant une résistance entre deux noeuds.
+	 * @param node1 Le premier noeud
+	 * @param node2 Le deuxième noeud
+	 * @param resistance
+	 */
 	public void addResistance(int node1, int node2, int resistance) {
 		resistanceMatrix[node1][node2] = resistance;
 	}
 
-	public void addVoltage(int node1, int node2, int resistance) {
-		voltageMatrix[node1][node2] = resistance;
+	/** 
+	 * Méthode ajoutant une tension entre deux noeuds.
+	 * @param node1 Le premier noeud
+	 * @param node2 Le deuxième noeud
+	 * @param voltage La tension
+	 */
+	public void addVoltage(int node1, int node2, int voltage) {
+		voltageMatrix[node1][node2] = voltage;
 	}
 		
 }
