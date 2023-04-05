@@ -658,7 +658,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             particuleSelectionnee = false;
 
             reiniPartielle();
-
+            donnesCurling.setPoints(points);
             lblPointsNb.setText("" + points);
 
             butExtTouche = true;
@@ -671,6 +671,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             particuleSelectionnee = false;
 
             reiniPartielle();
+            donnesCurling.setPoints(points);
 
             lblPointsNb.setText("" + points);
 
@@ -976,7 +977,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         
         donnesCurling.setXParticule(xParticule);
         donnesCurling.setYParticule(yParticule);
-        donnesCurling.setPoints(points);
 
 
         // determinerImageParticule();
