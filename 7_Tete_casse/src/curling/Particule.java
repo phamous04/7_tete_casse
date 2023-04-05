@@ -36,6 +36,11 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
     private SVector3d champM;
     /** La charge de la particule */
     private double chargeQ;
+
+    // private SVector3d forceM;
+
+    // private SVector3d forceE;
+
     /** Variable indiquant si la particule est sélectionnée ou pas */
     private boolean particuleSelectionne;
     /** La couleur de la particule */
@@ -139,8 +144,8 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
         return image;
     }
 
-    public void setImage(Image image) {
-        this.image = image;
+    public void setImage(String image) {
+        this.image = OutilsImage.lireImageEtRedimensionner(image, (int) diametre, (int) diametre);
     }
 
     public SVector3d getSommeDesForces() {

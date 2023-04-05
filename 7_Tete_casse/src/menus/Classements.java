@@ -43,7 +43,10 @@ public class Classements extends JPanel {
 	private JLabel lblMeilleursTemps;
 
 	/** Les instructions lié à la touche "p" du clavier */
-	private final String INSTRUCTIONS = "Instructions: \n";
+
+	//private final String INSTRUCTIONS = "Instructions: \n Voici les classements pour chaque jeu. Le nombre d'essaies ainsi que le temps complêté sont mis dans un tableau. Les meilleurs temps de chaque jeu sont mis dans le dernier tableau.";
+
+	private final String INSTRUCTIONS = "Les éléments ne fonctionnent pas, cela est juste pour montrer ce qui aura l'air dans le futur \n";
 
 	/**
 	 * Constructeur de la scène
@@ -243,5 +246,6 @@ public class Classements extends JPanel {
 		lblMeilleursTemps.setBounds(557, 496, 90, 13);
 		add(lblMeilleursTemps);
 
-	}//Fin constructeur
-}//Fin classe
+		
+	}// Fin constructeur
+}// Fin classe

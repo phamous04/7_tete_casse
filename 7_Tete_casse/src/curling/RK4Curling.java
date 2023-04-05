@@ -31,6 +31,10 @@ public class RK4Curling extends RK4 {
 	 */
 	private static SVector3d k4;
 
+	private static SVector3d forceMagnetique;
+
+	private static SVector3d forceElectrique;
+
 	/**
 	 * 
 	 * Calcule l'accélération de l'objet en fonction de la somme des forces
@@ -44,8 +48,8 @@ public class RK4Curling extends RK4 {
 			SVector3d champElectrique, SVector3d champMagnetique, double chargeParticule) {
 		SVector3d nouvelleAccel = null;
 		try {
-			SVector3d forceMagnetique = champMagnetique.cross(vitesse).multiply(chargeParticule);
-			SVector3d forceElectrique = champElectrique.multiply(chargeParticule);
+			forceMagnetique = champMagnetique.cross(vitesse).multiply(chargeParticule);
+			forceElectrique = champElectrique.multiply(chargeParticule);
 
 			sommeDesForces = forceMagnetique.add(forceElectrique);
 			nouvelleAccel = MoteurPhysiqueMecanique.calculAcceleration(sommeDesForces, masse);
@@ -105,5 +109,21 @@ public class RK4Curling extends RK4 {
 		objet.setPosition(objet.getPosition().add(objet.getVitesse().multiply(dt)));
 
 	}// fin methode
+
+	public static SVector3d getForceMagnetique() {
+		return forceMagnetique;
+	}
+
+	public static void setForceMagnetique(SVector3d forceMagnetique) {
+		RK4Curling.forceMagnetique = forceMagnetique;
+	}
+
+	public static SVector3d getForceElectrique() {
+		return forceElectrique;
+	}
+
+	public static void setForceElectrique(SVector3d forceElectrique) {
+		RK4Curling.forceElectrique = forceElectrique;
+	}
 
 }// fin classe

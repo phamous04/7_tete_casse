@@ -324,8 +324,8 @@ public class Circuit extends InterfaceCircuit {
 			@Override
 			public void mousePressed(MouseEvent e) {
 				curRes = getResPos(e.getX(), e.getY());
-				ampeSelec = isAmpeSelec(e.getX(), e.getY());
-				voltSelec = isVoltSelec(e.getX(), e.getY());
+				//ampeSelec = isAmpeSelec(e.getX(), e.getY());
+				//voltSelec = isVoltSelec(e.getX(), e.getY());
 				
 				if (filSelec) {
 					clicks++;
@@ -355,7 +355,6 @@ public class Circuit extends InterfaceCircuit {
 	/**
 	 * Crée les objets dessinables pour le circuit.
 	 */
-
 	// Tin Pham
 
 	private void creerObjetsDessinables() {
@@ -500,7 +499,8 @@ public class Circuit extends InterfaceCircuit {
 			}//Fin sinon
 		}//Fin pour
 		return null;
-	}
+	}//Fin méthode
+
 
 	/**
 	 * Méthode qui retourne vrai ou faux si l'ampèremètre est sélectionné
@@ -510,8 +510,9 @@ public class Circuit extends InterfaceCircuit {
 	 * @return vrai ou faux
 	 */
 	private boolean isAmpeSelec(double xPos, double yPos) {
-		if (ampere.contient(xPos, yPos) && ampere != null) {
-			return true;
+		if (ampere != null ) {
+			if (ampere.contient(xPos, yPos))return true;
+			else return false;
 		}//Fin si
 		else {
 		return false;
@@ -533,7 +534,6 @@ public class Circuit extends InterfaceCircuit {
 		return false;	
 		}//Fin sinon
 	}//Fin méthode
-
 
 	/**
 	 * Creation du Path2D formant la grille

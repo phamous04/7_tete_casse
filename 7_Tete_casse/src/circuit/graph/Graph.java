@@ -1,0 +1,431 @@
+package circuit.graph;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import circuit.kirchhof.SMatrix;
+
+/**
+ * Classe représentant l'implémentation de la théorie des graphes.
+ * 
+ * @author Ismaïl Boukari
+ *
+ */
+public class Graph {
+	/**
+	 * Tous les cycles du graphe
+	 */
+	public ArrayList<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
+	/**
+	 * Liste des cycles déjà vus
+	 */
+	ArrayList<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
+	/**
+	 * Liste des arrêtes
+	 */
+	public List<Edge> edges = new ArrayList<Edge>();
+	/**
+	 * Nombre de sommets (noeuds)
+	 */
+	private int V;
+	/**
+	 * Liste d'ajacence
+	 */
+	private List<ArrayList<Integer>> adjacencyList;
+	/**
+	 * Matrice d'ajacence
+	 */
+	private int[][] adjacencyMatrix;
+	/**
+	 * Liste des cycles sous forme de matrice d'adjacence
+	 */
+	private List<int[][]> adjacencyMatrixOfCycles;
+	/**
+	 * Matrice de résistance
+	 */
+	private int[][] resistanceMatrix;
+	/**
+	 * Matrice de tension
+	 */
+	private int[][] voltageMatrix;
+
+	/**
+	 * Contructeur créant une nouveau graphe.
+	 * 
+	 * @param V Nombre de sommets (noeuds)
+	 */
+	public Graph(int[][] adjacencyMatrix) {
+		this.V = adjacencyMatrix.length;
+		this.adjacencyMatrix = adjacencyMatrix;
+		adjacencyList = new ArrayList<ArrayList<Integer>>();
+		for (int i = 0; i < this.V; i++) {
+			adjacencyList.add(new ArrayList<Integer>());
+		}
+		for (int i = 0; i < this.V; i++) {
+			for (int j = 0; j < this.V; j++) {
+				if (adjacencyMatrix[i][j] == 1) {
+					adjacencyList.get(i).add(j);
+				}
+			}
+		}
+		for (int i = 0; i < adjacencyList.size(); i++) {
+			for (int j = 0; j < adjacencyList.get(i).size(); j++) {
+				Edge edge = new Edge(i, adjacencyList.get(i).get(j));
+				Edge edge2 = new Edge(adjacencyList.get(i).get(j), i);
+				if (!edges.contains(edge) && !edges.contains(edge2)) {
+					edges.add(edge);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Contructeur créant une nouveau graphe à partir d'une liste d'arrêts.
+	 * 
+	 * @param edges Liste d'arrêts
+	 */
+	public Graph(List<Edge> edges, int numberOfNodes) {
+		this.edges = edges;
+		this.V = numberOfNodes;
+
+		adjacencyMatrix = new int[this.V][this.V];
+		adjacencyList = new ArrayList<ArrayList<Integer>>();
+		resistanceMatrix = new int[this.V][this.V];
+		voltageMatrix = new int[this.V][this.V];
+
+		for (int i = 0; i < this.V; i++) {
+			adjacencyList.add(new ArrayList<Integer>());
+		}
+
+		for (Edge edge : edges) {
+			adjacencyList.get(edge.getOrigine()).add(edge.getDestination());
+			adjacencyMatrix[edge.getOrigine()][edge.getDestination()] = 1;
+		}
+	}
+
+	/**
+	 * Méthode ajoutant une connection entre deux sommets (noeuds).
+	 * 
+	 * @param node1 Noeud d'origine
+	 * @param node2 Noeud connecté au noeud d'origine
+	 */
+	public void addConnection(int node1, int node2) {
+		adjacencyList.get(node1).add(node2);
+		adjacencyMatrix[node1][node2] = 1;
+	}
+
+	/**
+	 * Méthode générant une liste d'arrêts.
+	 * 
+	 * @return La liste d'arrêts
+	 */
+	public ArrayList<int[]> generateListOfEdges() {
+		ArrayList<int[]> listOfEdges = new ArrayList<int[]>();
+		for (int origine = 0; origine < this.V; origine++) {
+			ArrayList<Integer> connectionsOfNode = adjacencyList.get(origine);
+			for (int destination = 0; destination < connectionsOfNode.size(); destination++) {
+				if (origine < destination) {
+					int[] a = { origine, destination };
+					listOfEdges.add(a);
+				}
+			}
+		}
+		return listOfEdges;
+	}
+
+	/**
+	 * Méthode trouvant tous les cycles possibles à paritir d'une liste d'arrêts.
+	 * 
+	 * @param listOfEdges liste d'arrêts
+	 * @return Tous les cycles possibles
+	 */
+	public void findAllPossibleCycles() {
+		int start_node, node1, node2;
+		for (int i = 0; i < edges.size(); i++) {
+			ArrayList<Integer> path = new ArrayList<Integer>();
+			start_node = edges.get(i).getOrigine();
+			node1 = start_node;
+			node2 = edges.get(i).getDestination();
+			path.add(node1);
+			path.add(node2);
+
+			explore(start_node, node1, node2, path);
+		}
+	}
+
+	/**
+	 * Méthode trouvant tous les chemins possibles à partir d'un noeud.
+	 * 
+	 * @param start_node  Noeud de départ
+	 * @param node1       Noeud d'origine
+	 * @param node2       Noeud connecté au noeud d'origine
+	 * @param path        Chemin actuel
+	 * @param listOfEdges Liste d'arrêts
+	 */
+	// Cette méthode aurait pu être implémentée sans utiliser la récursivité (mais avec des piles). Cependant, elle est plus simple à comprendre (et à coder) avec la récursivité.
+	public void explore(int start_node, int node1, int node2, ArrayList<Integer> path) {
+		ArrayList<Edge> paths = findAllPathsToMoveFromNode(node1, node2, path);
+		int numberOfPaths = paths.size();
+		if (numberOfPaths == 0) {
+			return;
+		} else if (numberOfPaths == 1) {
+			node1 = node2;
+			node2 = paths.get(0).getDestination();
+			if (node2 == start_node) {
+				ArrayList<Integer> sortedPath = new ArrayList<Integer>(path);
+				sortedPath.sort(null);
+				if (!seenCycles.contains(sortedPath))
+					cycles.add(path);
+					seenCycles.add(sortedPath);
+
+			} else if ((!path.contains(node2))) {
+				path.add(node2);
+				explore(start_node, node1, node2, path); // On adore la récursivité :)!
+			}
+		} else if (numberOfPaths > 1) { // Si le noeud d'origine a plusieurs chemins possibles, on explore chacun d'eux.
+			for (Edge currentEdge : paths) {
+				node1 = currentEdge.getOrigine();
+				node2 = currentEdge.getDestination();
+				ArrayList<Integer> pathCopy = new ArrayList<Integer>(path);
+				if (node2 == start_node) {
+					ArrayList<Integer> sortedPath = new ArrayList<Integer>(pathCopy);
+					sortedPath.sort(null);
+					if (!seenCycles.contains(sortedPath))
+						cycles.add(pathCopy);
+						seenCycles.add(sortedPath);
+				} else if (!pathCopy.contains(node2)) {
+					pathCopy.add(node2);
+					explore(start_node, node1, node2, pathCopy); // On adore la récursivité :)!
+				}
+			}
+		}
+	}
+
+	/**
+	 * Méthode trouvant tous les chemins possibles à partir d'un noeud.
+	 * 
+	 * @param node1 Noeud d'origine
+	 * @param node2 Noeud connecté au noeud d'origine
+	 * @param path  Chemin actuel
+	 * @return
+	 */
+	private ArrayList<Edge> findAllPathsToMoveFromNode(int node1, int node2, ArrayList<Integer> path) {
+		Edge currentEdge;
+		ArrayList<Edge> paths_to_move = new ArrayList<Edge>();
+		for (int i = 0; i < edges.size(); i++) {
+			currentEdge = edges.get(i);
+			if (currentEdge.getOrigine() != node1 && currentEdge.getDestination() != node1) {
+				if ((currentEdge.getOrigine() == node2)) {
+					paths_to_move.add(currentEdge);
+				}
+				if ((currentEdge.getDestination() == node2)) { // Graphe non orienté
+					paths_to_move.add(new Edge(currentEdge.getDestination(), currentEdge.getOrigine()));
+				}
+			}
+		}
+		return paths_to_move;
+	}
+
+	/**
+	 * Méthode affichant la une liste de tableaux d'entiers.
+	 * 
+	 * @param arrayList La liste de tableaux d'entiers
+	 */
+	private void printArrayListOfNormalArray(ArrayList<int[]> arrayList) {
+		for (int i = 0; i < arrayList.size(); i++) {
+			System.out.print("[");
+			int[] currArray = arrayList.get(i);
+			for (int j = 0; j < currArray.length; j++) {
+				System.out.print(currArray[j]);
+				if (j != currArray.length - 1) {
+					System.out.print(", ");
+				}
+			}
+			if (i != arrayList.size() - 1) {
+				System.out.print("], ");
+			}
+		}
+		System.out.println();
+	}
+
+	/**
+	 * Méthode affichant la une liste de listes d'entiers.
+	 * 
+	 * @param arrayList La liste de listes d'entiers
+	 */
+	private void printArrayListOfArrayList(ArrayList<ArrayList<Integer>> arrayList) {
+		System.out.print("[");
+		for (int i = 0; i < arrayList.size(); i++) {
+			System.out.print("[");
+			ArrayList<Integer> currArray = arrayList.get(i);
+			for (int j = 0; j < currArray.size(); j++) {
+				System.out.print(currArray.get(j));
+				if (j != currArray.size() - 1) {
+					System.out.print(", ");
+				}
+			}
+			if (i != arrayList.size() - 1) {
+				System.out.print("], ");
+			} else {
+				System.out.print("]");
+			}
+		}
+		System.out.print("]");
+		System.out.println();
+	}
+
+	/**
+	 * Méthode affichant les cycles du graphe trouvés.
+	 */
+	public void printCycles() {
+		System.out.print("Cycles : ");
+		printArrayListOfArrayList(cycles);
+	}
+
+	/**
+	 * Méthode affichant la liste d'arrêts du graphe.
+	 */
+	public void printListOfEdges() {
+		System.out.print("Liste d'arrêts : ");
+		for (Edge edge : edges) {
+			System.out.print("[" + edge.getOrigine() + ", " + edge.getDestination() + "],");
+		}
+		System.out.println();
+	}
+
+	/**
+	 * Méthode générant les matrices d'adjacence des cycles.
+	 */
+	public void generateAdjacencyMatrixOfCycles() {
+		adjacencyMatrixOfCycles = new ArrayList<int[][]>();
+		for (ArrayList<Integer> cycle : cycles) {
+			int[][] adjacencyMatrix = new int[this.V][this.V];
+			for (int i = 0; i < cycle.size(); i++) {
+				int node1 = cycle.get(i);
+				int node2 = cycle.get((i + 1) % cycle.size());
+				adjacencyMatrix[node1][node2] = 1;
+				adjacencyMatrix[node2][node1] = 1;
+			}
+			adjacencyMatrixOfCycles.add(adjacencyMatrix);
+		}
+	}
+
+	/**
+	 * Méthode affichant les matrices d'adjacence des cycles.
+	 */
+	public void printAdjacencyMatrixOfCycles() {
+		System.out.println("Matrices d'adjacence des cycles : ");
+		for (int i = 0; i < adjacencyMatrixOfCycles.size(); i++) {
+			System.out.println("Cycle " + (i + 1) + " : ");
+			int[][] adjacencyMatrix = adjacencyMatrixOfCycles.get(i);
+			for (int j = 0; j < adjacencyMatrix.length; j++) {
+				for (int k = 0; k < adjacencyMatrix.length; k++) {
+					System.out.print(adjacencyMatrix[j][k] + " ");
+				}
+				System.out.println();
+			}
+		}
+	}
+
+	/**
+	 * Méthode effectuant la multiplication matricielle de deux matrices.
+	 * @param matrix_a La première matrice
+	 * @param matrix_b La deuxième matrice
+	 * @return La matrice résultante de la multiplication
+	 */
+	public static  int[][] matrixMultiplication(int[][] matrix_a, int[][] matrix_b) {
+		try{
+			int[][] matrix_c = new int[matrix_a.length][matrix_a.length];
+			for (int i = 0; i < matrix_a.length; i++) {
+				for (int j = 0; j < matrix_a.length; j++) {
+					for (int k = 0; k < matrix_a.length; k++) {
+						matrix_c[i][j] += matrix_a[i][k] * matrix_b[k][j];
+					}
+				}
+			}
+			return matrix_c;
+		} catch (Exception e) {
+			System.out.println("Erreur dans la multiplication matricielle!");
+			return null;
+		}
+	}
+	/**
+	 * Méthode ajoutant une résistance entre deux noeuds.
+	 * @param node1 Le premier noeud
+	 * @param node2 Le deuxième noeud
+	 * @param resistance
+	 */
+	public void addResistance(int node1, int node2, int resistance) {
+		resistanceMatrix[node1][node2] = resistance;
+	}
+
+	/** 
+	 * Méthode ajoutant une tension entre deux noeuds.
+	 * @param node1 Le premier noeud
+	 * @param node2 Le deuxième noeud
+	 * @param voltage La tension
+	 */
+	public void addVoltage(int node1, int node2, int voltage) {
+		voltageMatrix[node1][node2] = voltage;
+	}
+
+	/**
+	 * Méthode affectant la matrice de résistance.
+	 * @param resistanceMatrix La nouvelle matrice de résistance
+	 */
+	public void setResistanceMatrix(int[][] resistanceMatrix) {
+		this.resistanceMatrix = resistanceMatrix;
+	}
+
+	/**
+	 * Méthode affectant la matrice de tension.
+	 * @param voltageMatrix La nouvelle matrice de tension
+	 */
+	public void setVoltageMatrix(int[][] voltageMatrix) {
+		this.voltageMatrix = voltageMatrix;
+	}
+
+	/**
+	 * Méthode générant les équations de Kirchhoff.
+	 * @return La matrice des équations de Kirchhoff
+	 */
+	public SMatrix generateKirchhofEquations() {
+		int nbCycles = cycles.size();
+		int[][] equations = new int[nbCycles][nbCycles+1];
+
+		for (int i = 0; i < nbCycles; i++) { // Pour chaque cycle
+			ArrayList<Integer> currentCycle = cycles.get(i);
+			int currentCycleSize = currentCycle.size();
+			ArrayList<int[][]>commonBranchesMatrices = new ArrayList<int[][]>();
+			for (int x = 0; x < nbCycles; x++) { // Calcul des matrices de branches communes
+				if (x != i) {
+					int [][] currentPrimaryMatrix = adjacencyMatrixOfCycles.get(i);
+					int [][] currentSecondaryMatrix = adjacencyMatrixOfCycles.get(x);
+					int[][] commonBranchesMatrix = matrixMultiplication(currentPrimaryMatrix, currentSecondaryMatrix);
+					commonBranchesMatrices.add(commonBranchesMatrix);
+				}
+			}
+			for (int j = 0; j<currentCycleSize; j++) { // Pour chaque noeud du cycle
+				int node1 = currentCycle.get(j);
+				int node2 = currentCycle.get((j+1)%currentCycleSize);
+				int resistance = resistanceMatrix[node1][node2];
+				int voltage = voltageMatrix[node1][node2];
+				if (resistance != 0) { // Si il y a une résistance entre les deux noeuds, il faut l'ajouter à l'équation.
+					equations[i][i] += resistance;
+					for (int k = 0; k < nbCycles; k++) { // On parcourt les autres cycles pour voir s'il y a des branches communes. Si c'est le cas, il faut soustraire la résistance de la branche commune.
+						if (k != i) {
+							equations[i][k] -= resistance * commonBranchesMatrices.get(k)[node1][node2];
+						}
+					}
+				}
+				if (voltage != 0) {
+					equations[i][nbCycles] += voltage;
+				}
+
+			}
+		}
+		SMatrix kirchhofEquations = new SMatrix(equations);
+		return null;
+	}
+
+}

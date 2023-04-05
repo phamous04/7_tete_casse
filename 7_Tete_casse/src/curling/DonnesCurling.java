@@ -25,6 +25,54 @@ public class DonnesCurling implements Serializable {
     /** Champ électrique */
     private SVector3d champE = new SVector3d(0, -1000, 0);
 
+    private double points = 0;
+
+    private double temps = 0;
+
+    private double tirsRestants = 5;
+
+    
+
+    public double getxParticule() {
+        return xParticule;
+    }
+
+    public void setxParticule(double xParticule) {
+        this.xParticule = xParticule;
+    }
+
+    public double getyParticule() {
+        return yParticule;
+    }
+
+    public void setyParticule(double yParticule) {
+        this.yParticule = yParticule;
+    }
+
+    public double getPoints() {
+        return points;
+    }
+
+    public void setPoints(double points) {
+        this.points = points;
+    }
+
+    public double getTemps() {
+        return temps;
+    }
+
+    public void setTemps(double temps) {
+        this.temps = temps;
+    }
+
+    public double getTirsRestants() {
+        return tirsRestants;
+    }
+
+    public void setTirsRestants(double tireRestants) {
+        this.tirsRestants = tireRestants;
+    }
+
     public float getMasse() {
         return masse;
     }
