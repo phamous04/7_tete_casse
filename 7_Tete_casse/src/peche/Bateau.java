@@ -5,6 +5,12 @@ import java.awt.Image;
 
 import outils.OutilsImage;
 
+
+/**
+ * Classe qui s'occupe du bateau 
+ * @author Michel Vuu
+ *
+ */
 public class Bateau {
 	private int x;
 	private int y;
@@ -15,11 +21,11 @@ public class Bateau {
 	/**
 	 * Constructeur
 	 * 
-	 * @param x Position en x du bateau
-	 * @param y Position en y du bateau
+	 * @param x       Position en x du bateau
+	 * @param y       Position en y du bateau
 	 * @param largeur Largeur du bateau
 	 * @param hauteur Hauteur du bateau
-	 * @param image Le chemin d'accès à l'image du bateau
+	 * @param image   Le chemin d'accès à l'image du bateau
 	 */
 	public Bateau(int x, int y, int largeur, int hauteur, String image) {
 		this.x = x;
