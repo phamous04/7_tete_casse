@@ -962,24 +962,24 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
-    private void reiniPartielle() {
+    private void reiniPartielle() {        
         enCoursDAnimation = false;
         particuleLancee = false;
         particuleSelectionnee = false;
-
+        
         xParticule = X_PARTICULE_INITIALE;
         yParticule = Y_PARTICULE_INITIALE;
+        
+        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
+                vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticulePositif);
         particule.setVitesse(new SVector3d(0, 0, 0));
+        
         donnesCurling.setXParticule(xParticule);
         donnesCurling.setYParticule(yParticule);
         donnesCurling.setPoints(points);
 
-        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
-                vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticulePositif);
 
-        determinerImageParticule();
-
-        GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+        // determinerImageParticule();
 
         requestFocusInWindow();
         repaint();
