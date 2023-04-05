@@ -7,7 +7,9 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -176,8 +178,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double x3Fleche;
     /** Variable pour la longueur y3 de la flèche */
     private double y3Fleche;
-    /** Facteur de redimentionnement pour les flèches */
-    private double facteurRedim = 3;
+
     /** Booléen déterminant si les flèches de vitesses sont affichées ou pas */
     private boolean afficherFlecheVitesse = true;
     /** Booléen déterminant si les flèches d'accélérations sont affichées ou pas */
@@ -276,9 +277,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private double tirsRestants;
 
-    private Graphiques graphiqueAcceleration;
-    private Graphiques graphiqueVitesse;
-
     private String htmlTexteChampM;
     private String htmlTexteChampE;
     private String htmlTexteForceM;
@@ -321,6 +319,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JTextPane textPaneVitY;
     private JTextPane textPaneAccX;
     private JPanel panelAccX;
+    private JButton btnGraphiques;
 
     /**
      * Constructeur de la scène
@@ -502,7 +501,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void paintComponent(Graphics g) {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
-        
+
         spinnerChampE.setValue(champE.getY());
         spinnerChampM.setValue(champM.getZ());
         spinnerChargeParticule.setValue(chargeQ);
@@ -552,6 +551,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             dessinerFlechVecIni();
             dessinerFlechVecLance();
 
+        } // fin if
+
+        if (particule.getPosition().getX() > 1125 - diametreParticule || particule.getPosition().getX() < 0
+                || particule.getPosition().getY() > 560 - diametreParticule || particule.getPosition().getY() < 0) {
+
+            reini();
         } // fin if
 
         imageDirectionChampE.dessiner(g2d);
@@ -1113,7 +1118,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblInfoEtudiant);
 
         spinnerChampM = new JSpinner();
-        spinnerChampM.setBounds(30, 590, 190, 35);
+        spinnerChampM.setBounds(30, 610, 190, 35);
         spinnerChampM.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 champM = new SVector3d(0, 0, (Double) spinnerChampM.getValue());
@@ -1143,7 +1148,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(spinnerChampM);
 
         spinnerChampE = new JSpinner();
-        spinnerChampE.setBounds(430, 590, 190, 35);
+        spinnerChampE.setBounds(430, 610, 190, 35);
         spinnerChampE.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
                 champE = new SVector3d(0, (Double) spinnerChampE.getValue(), 0);
@@ -1198,7 +1203,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         rdbtnVecteurVitesse = new JRadioButton("Vecteur Vitesse");
         buttonGroup.add(rdbtnVecteurVitesse);
-        rdbtnVecteurVitesse.setBounds(974, 566, 127, 21);
+        rdbtnVecteurVitesse.setBounds(975, 586, 127, 21);
         rdbtnVecteurVitesse.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
@@ -1212,7 +1217,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         rdbtnVecteurAccel = new JRadioButton("Vecteur Accélération");
         buttonGroup.add(rdbtnVecteurAccel);
-        rdbtnVecteurAccel.setBounds(974, 597, 127, 21);
+        rdbtnVecteurAccel.setBounds(975, 622, 127, 21);
         rdbtnVecteurAccel.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
@@ -1225,7 +1230,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         rdbtnVecteurForce = new JRadioButton("Vecteur Forces");
         buttonGroup.add(rdbtnVecteurForce);
-        rdbtnVecteurForce.setBounds(974, 630, 127, 21);
+        rdbtnVecteurForce.setBounds(975, 659, 127, 21);
         rdbtnVecteurForce.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
@@ -1239,12 +1244,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         lblChampMTexte = new JLabel("Champ Magnétique");
         lblChampMTexte.setHorizontalAlignment(SwingConstants.CENTER);
-        lblChampMTexte.setBounds(54, 570, 141, 13);
+        lblChampMTexte.setBounds(54, 590, 141, 13);
         add(lblChampMTexte);
 
         lblChampETexte = new JLabel("Champ Électrique");
         lblChampETexte.setHorizontalAlignment(SwingConstants.CENTER);
-        lblChampETexte.setBounds(471, 570, 109, 13);
+        lblChampETexte.setBounds(471, 590, 109, 13);
         add(lblChampETexte);
 
         sliderChampM = new JSlider();
@@ -1253,7 +1258,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         sliderChampM.setMajorTickSpacing(100);
         sliderChampM.setMinimum(-500);
         sliderChampM.setMaximum(500);
-        sliderChampM.setBounds(30, 630, 190, 30);
+        sliderChampM.setBounds(30, 650, 190, 30);
         sliderChampM.setValue((int) donnesCurling.getChampM().getZ());
         add(sliderChampM);
         sliderChampM.addChangeListener(new ChangeListener() {
@@ -1274,7 +1279,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         sliderChampE.setMajorTickSpacing(100);
         sliderChampE.setMinimum(-1000);
         sliderChampE.setMaximum(1000);
-        sliderChampE.setBounds(430, 630, 190, 30);
+        sliderChampE.setBounds(430, 650, 190, 30);
         sliderChampE.setValue((int) donnesCurling.getChampE().getY());
         add(sliderChampE);
         sliderChampE.addChangeListener(new ChangeListener() {
@@ -1299,7 +1304,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             }// fin méthode
         });// fin listener
         btnInverserChampM.setToolTipText("");
-        btnInverserChampM.setBounds(230, 570, 177, 90);
+        btnInverserChampM.setBounds(230, 590, 177, 90);
         add(btnInverserChampM);
 
         btnInverserPlaques = new JButton("Inverser les plaques");
@@ -1314,12 +1319,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             }// fin méthode
         });// fin listener
         btnInverserPlaques.setToolTipText("");
-        btnInverserPlaques.setBounds(630, 570, 177, 90);
+        btnInverserPlaques.setBounds(630, 587, 177, 90);
         add(btnInverserPlaques);
 
         spinnerChargeParticule = new JSpinner();
         spinnerChargeParticule.setModel(new SpinnerNumberModel(chargeQ, null, null, new Double(1)));
-        spinnerChargeParticule.setBounds(817, 586, 117, 25);
+        spinnerChargeParticule.setBounds(817, 604, 117, 25);
         add(spinnerChargeParticule);
         spinnerChargeParticule.addChangeListener(new ChangeListener() {
             public void stateChanged(ChangeEvent e) {
@@ -1344,7 +1349,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         lblChargeParticule = new JLabel("Charge Particule");
         lblChargeParticule.setHorizontalAlignment(SwingConstants.CENTER);
-        lblChargeParticule.setBounds(817, 566, 117, 13);
+        lblChargeParticule.setBounds(817, 584, 117, 13);
         add(lblChargeParticule);
 
         lblTemps = new JLabel("00:00");
@@ -1355,7 +1360,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         lblMasseParticule = new JLabel("Masse Particule");
         lblMasseParticule.setHorizontalAlignment(SwingConstants.CENTER);
-        lblMasseParticule.setBounds(817, 620, 117, 13);
+        lblMasseParticule.setBounds(817, 640, 117, 13);
         add(lblMasseParticule);
 
         spinnerMasseParticule = new JSpinner();
@@ -1366,7 +1371,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             }// fin méthode
         });// fin listener
         spinnerMasseParticule.setModel(new SpinnerNumberModel(masse, new Float(1), null, new Float(1)));
-        spinnerMasseParticule.setBounds(817, 635, 117, 25);
+        spinnerMasseParticule.setBounds(817, 655, 117, 25);
         add(spinnerMasseParticule);
 
         lblPointsTxt = new JLabel("points");
@@ -1388,14 +1393,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblTirsRestantsNb.setHorizontalAlignment(SwingConstants.RIGHT);
         lblTirsRestantsNb.setBounds(983, 72, 52, 14);
         add(lblTirsRestantsNb);
-
-        graphiqueAcceleration = new Graphiques();
-        graphiqueAcceleration.setBounds(976, 365, 125, 80);
-        add(graphiqueAcceleration);
-
-        graphiqueVitesse = new Graphiques();
-        graphiqueVitesse.setBounds(976, 466, 125, 80);
-        add(graphiqueVitesse);
 
         panelBordureChampM = new JPanel();
         panelBordureChampM.setBorder(new TitledBorder(
@@ -1534,6 +1531,21 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         textPaneVitY.setText(htmlTexteVitesseY);
         panelVitY.add(textPaneVitY);
 
+        btnGraphiques = new JButton("Graphiques");
+        btnGraphiques.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // firePropertyChange("graphiques", 0, 1);
+
+                Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+                FenetreGraphiques fenetreGraphiques = new FenetreGraphiques();
+                fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
+                        (int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
+                fenetreGraphiques.setVisible(true);
+            }
+        });
+        btnGraphiques.setBounds(1140, 650, 135, 40);
+        add(btnGraphiques);
+
     }// fin méthode
 
     /**
@@ -1644,7 +1656,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 particule.getPosition().getY() + diametreParticule / 2, particule.getVitesse());
         g2d.setStroke(new BasicStroke(2));
         flecheVitParticuleTotal.setCouleurFleche(Color.RED);
-        flecheVitParticuleTotal.redimensionneCorps(facteurRedim);
+        flecheVitParticuleTotal.redimensionneCorps(3);
         flecheVitParticuleTotal.setAngleTete(90);
         flecheVitParticuleTotal.setLongueurTraitDeTete(5);
         flecheVitParticuleTotal.setPixelsParMetre(pixelsParMetre);
@@ -1654,7 +1666,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 new SVector3d(particule.getVitesse().getX(), 0, 0));
 
         flecheVitParticuleX.setCouleurFleche(Color.BLUE);
-        flecheVitParticuleX.redimensionneCorps(facteurRedim);
+        flecheVitParticuleX.redimensionneCorps(3);
         flecheVitParticuleX.setAngleTete(90);
         flecheVitParticuleX.setLongueurTraitDeTete(5);
         flecheVitParticuleX.setPixelsParMetre(pixelsParMetre);
@@ -1663,7 +1675,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 particule.getPosition().getY() + diametreParticule / 2,
                 new SVector3d(0, particule.getVitesse().getY(), 0));
         flecheVitParticuleY.setCouleurFleche(Color.GREEN);
-        flecheVitParticuleY.redimensionneCorps(facteurRedim);
+        flecheVitParticuleY.redimensionneCorps(3);
         flecheVitParticuleY.setAngleTete(90);
         flecheVitParticuleY.setLongueurTraitDeTete(5);
         flecheVitParticuleY.setPixelsParMetre(pixelsParMetre);
@@ -1672,7 +1684,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 particule.getPosition().getY() + diametreParticule / 2, particule.getAcceleration());
 
         flecheAccParticuleTotal.setCouleurFleche(Color.YELLOW);
-        flecheAccParticuleTotal.redimensionneCorps(facteurRedim);
+        flecheAccParticuleTotal.redimensionneCorps(10);
         flecheAccParticuleTotal.setAngleTete(90);
         flecheAccParticuleTotal.setLongueurTraitDeTete(5);
         flecheAccParticuleTotal.setPixelsParMetre(pixelsParMetre);
@@ -1682,7 +1694,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 new SVector3d(particule.getAcceleration().getX(), 0, 0));
 
         flecheAccParticuleX.setCouleurFleche(Color.CYAN);
-        flecheAccParticuleX.redimensionneCorps(facteurRedim);
+        flecheAccParticuleX.redimensionneCorps(10);
         flecheAccParticuleX.setAngleTete(90);
         flecheAccParticuleX.setLongueurTraitDeTete(5);
         flecheAccParticuleX.setPixelsParMetre(pixelsParMetre);
@@ -1692,7 +1704,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 new SVector3d(0, particule.getAcceleration().getY(), 0));
 
         flecheAccParticuleY.setCouleurFleche(Color.ORANGE);
-        flecheAccParticuleY.redimensionneCorps(facteurRedim);
+        flecheAccParticuleY.redimensionneCorps(10);
         flecheAccParticuleY.setAngleTete(90);
         flecheAccParticuleY.setLongueurTraitDeTete(5);
         flecheAccParticuleY.setPixelsParMetre(pixelsParMetre);
@@ -1700,7 +1712,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheForce = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2, particule.getSommeDesForces());
         flecheForce.setCouleurFleche(Color.RED);
-        flecheForce.redimensionneCorps(facteurRedim);
+        flecheForce.redimensionneCorps(100);
         flecheForce.setAngleTete(90);
         flecheForce.setLongueurTraitDeTete(5);
         flecheForce.setPixelsParMetre(pixelsParMetre);
