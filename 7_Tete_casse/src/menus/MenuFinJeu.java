@@ -11,6 +11,12 @@ import java.awt.Color;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 
+/**
+ * Classe représentant l'interface de fin des jeux.
+ * 
+ * @author Tin Pham
+ *
+ */
 public class MenuFinJeu extends JPanel {
 	
 	private ImageIcon iconeReturn;
@@ -23,9 +29,12 @@ public class MenuFinJeu extends JPanel {
 	private JLabel lblEtoile1;
 	private JLabel lblEtoile2;
 	private JLabel lblEtoile3;
+	private JLabel lblTemps1;
+	private JLabel lblTemps1_1;
+	private JLabel lblTemps1_2;
 
 	/**
-	 * Create the panel.
+	 * Constructeur de la scène.
 	 */
 	public MenuFinJeu() {
 		setLayout(null);
@@ -81,8 +90,20 @@ public class MenuFinJeu extends JPanel {
 		lblEtoile3.setIcon(iconeEtoile);
 		add(lblEtoile3);
 		
+		lblTemps1 = new JLabel("< 3:00");
+		lblTemps1.setBounds(280, 184, 46, 14);
+		add(lblTemps1);
+		
+		lblTemps1_1 = new JLabel("< 2:00");
+		lblTemps1_1.setBounds(404, 184, 46, 14);
+		add(lblTemps1_1);
+		
+		lblTemps1_2 = new JLabel("< 1:00");
+		lblTemps1_2.setBounds(529, 184, 46, 14);
+		add(lblTemps1_2);
+		
 		
 		
 
-	}
-}
+	}//Fin constructeur
+}//Fin classe

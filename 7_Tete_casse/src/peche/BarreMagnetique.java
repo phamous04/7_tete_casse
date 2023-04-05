@@ -17,6 +17,14 @@ public class BarreMagnetique {
 	private int hauteur;
 	private Rectangle2D.Double rect;
 
+	/**
+	 * Constructeur
+	 * 
+	 * @param x       Position en x de la barre magnétique
+	 * @param y       Position en y de la barre magnétique
+	 * @param largeur Largeur de la barre magnétique
+	 * @param hauteur Hauteur de la barre magnétique
+	 */
 	public BarreMagnetique(int x, int y, int largeur, int hauteur) {
 		this.x = x;
 		this.y = y;
@@ -25,12 +33,16 @@ public class BarreMagnetique {
 		creerLaGeometrie();
 	}
 
+	/**
+	 * Permet de créer la barre magnétique qui sera affiché
+	 */
 	private void creerLaGeometrie() {
 		rect = new Rectangle2D.Double(x, y, largeur, hauteur);
 	}
 
 	/**
-	 * 
+	 * Permet de dessiner la barre magnétique, sur le contexte graphique passe en
+	 * parametre.
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
@@ -48,36 +60,80 @@ public class BarreMagnetique {
 
 	}
 
+	/**
+	 * Retourne la valeur de la position en x de la barre magnétique
+	 * 
+	 * @return La position en x de la barre magnétique
+	 */
 	public int getX() {
 		return x;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en x et recréer la barre magnétique avec la
+	 * nouvelle position en x
+	 * 
+	 * @param x La position en x de la barre magnétique
+	 */
 	public void setX(int x) {
 		this.x = x;
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la valeur de la position en y de la barre magnétique
+	 * 
+	 * @return La position en y de la barre magnétique
+	 */
 	public int getY() {
 		return y;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la position en y et recréer la barre magnétique avec la
+	 * nouvelle position en y
+	 * 
+	 * @param y La position en y de la barre magnétique
+	 */
 	public void setY(int y) {
 		this.y = y;
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la largeur de la barre magnétique
+	 * 
+	 * @return La largeur de la barre magnétique
+	 */
 	public int getLargeur() {
 		return largeur;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la largeur de la barre magnétique et recréer la barre
+	 * magnétique avec la nouvelle largeur
+	 * 
+	 * @param largeur La largeur de la barre magnétique
+	 */
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la hauteur de la barre magnétique
+	 * 
+	 * @return La hauteur de la barre magnétique
+	 */
 	public int getHauteur() {
 		return hauteur;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la valeur de la hauteur de la barre magnétique et recréer la barre
+	 * magnétique avec la nouvelle hauteur
+	 * 
+	 * @param hauteur La hauteur de la barre magnétique
+	 */
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
-	}
+	}// fin méthode
 
-}
+}// fin classe

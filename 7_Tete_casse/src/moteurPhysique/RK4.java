@@ -27,26 +27,6 @@ public abstract class RK4 {
 	 */
 	private static SVector3d k4;
 
-//	/**
-//	 * 
-//	 * Constructeur de la classe RK4.
-//	 * 
-//	 * @param position       La position de l'objet.
-//	 * @param vitesse        La vitesse de l'objet.
-//	 * @param acceleration   L'accélération de l'objet.
-//	 * @param sommeDesForces La somme des forces appliquées à l'objet.
-//	 * @param masse          La masse de l'objet.
-//	 * @param dt             Le pas de temps utilisé pour l'intégration.
-//	 */
-//	public RK4(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces, float masse,
-//			double dt) {
-//		this.position = position;
-//		this.vitesse = vitesse;
-//		this.acceleration = acceleration;
-//		this.sommeDesForces = sommeDesForces;
-//		this.masse = masse;
-//		this.dt = dt;
-//	}// fin constructeur
 
 	/**
 	 * 

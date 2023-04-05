@@ -73,6 +73,10 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		creerLaGeometrie();
 	} //Fin constructeur
 	
+	/**
+	 * Crée un nouveau fil à partir d'un fil déjà créé (copie)
+	 * @param fil
+	 */
 	public Fil(Fil fil) {
 		this.x = fil.getX();
 		this.y = fil.getY();
@@ -84,7 +88,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.destination = fil.getDestination();
 		
 		creerLaGeometrie();
-	}
+	}//Fin méthode
 	
 	/**
 	 * Cette méthode crée la géométrie du fil.

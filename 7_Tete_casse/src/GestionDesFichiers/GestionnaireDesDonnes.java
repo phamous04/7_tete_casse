@@ -40,8 +40,7 @@ public class GestionnaireDesDonnes extends JPanel {
      * 1 ou 0
      */
     private int reponse;
-    /** Variable indiquant à quel niveau la sauvegarde a été faite */
-    private int niveauSauvegarde = 0;
+
     /** Instance de Sauvegarde */
     private Sauvegarde sauvegarde = new Sauvegarde();
 
@@ -94,7 +93,6 @@ public class GestionnaireDesDonnes extends JPanel {
                 donnesCircuit = sauvegarde.getDonnesCircuit();
                 donnesCurling = sauvegarde.getDonnesCurling();
                 donnesPeche = sauvegarde.getDonnesPeche();
-
 
             } // fin try
 
@@ -177,8 +175,6 @@ public class GestionnaireDesDonnes extends JPanel {
 
     }// fin de la méthode
 
-    
-
     public DonnesPeche getDonnesPeche() {
         return donnesPeche;
     }
@@ -222,26 +218,6 @@ public class GestionnaireDesDonnes extends JPanel {
     public void setDonnesTank(DonnesTank donnesTank) {
         this.donnesTank = donnesTank;
     }
-
-    /**
-     * Méthode pour obtenir le niveau de sauvegarde
-     * 
-     * @return le niveau de sauvegarde en int
-     */
-    // Par Liangchen Liu
-    public int getNiveauSauvegarde() {
-        return niveauSauvegarde;
-    }// fin méthode
-
-    /**
-     * Méthode pour définir le niveau de sauvegarde
-     * 
-     * @param niveau le niveau de sauvegarde en int
-     */
-    // Par Liangchen Liu
-    public void setNiveauSauvegarde(int niveau) {
-        this.niveauSauvegarde = niveau;
-    }// fin méthode
 
     /**
      * Méthode pour obtenir la réponse du JFileChooser en 1 ou 0

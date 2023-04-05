@@ -14,6 +14,7 @@ import java.awt.geom.Area;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.Random;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -45,6 +46,7 @@ import javax.swing.ButtonGroup;
  * @author Michel Vuu
  * @author Liangchen Liu
  * @author Jason Yin
+ * @author Ismaïl Boukari
  *
  */
 public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
@@ -194,6 +196,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			+ "- Cliquer sur le bouton prochaine image (fleche avec la barre) pour jouer une prochaine image quand le boulet est dans les airs et qu'elle ne bouge pas \n "
 			+ "- Bug notable:fleche vectorielle qui ne disparaisse pas,fleche du clavier ne fonctionne pas des fois, les boutons Arreter et Avancer un pas ne fonctionne pas pour le tir du tank ennemi et les apparitions des animations ne fonctionne pas comme attendu \n ";
 
+
 	private AmelioTank pointsDeVie;
 	private JComboBox cboTypeTerrain;
 	private double gravite = TypePlaneteTerrain.TERRE.getGravite();
@@ -206,6 +209,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private AmelioTank carburant;
 	private AmelioTank tirs;
 	private AmelioTank degat;
+	private int randAmelio = new Random().nextInt((5));
+	private int randX = new Random().nextInt((int)xMaxSeparator+1);
+	private int maxY = 360;
+	private int randY = new Random().nextInt(maxY+1);
 	private JComboBox cboTypeTirs;
 	private TankEnnemi char_ennemi;
 
@@ -252,6 +259,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private double yCanonEnnemi = yTankEnnemi;
 	private double angleTirEnnemi = 145;
 	private JLabel lblAjusterVitesse;
+	private boolean amelioDessine=false;
 
 	private double petitAjustementCanonEnnemi = 10;
 	private BouletCanonNormal bouletCanonEnnemi;
@@ -427,25 +435,25 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		JLabel lblTypeDeTir = new JLabel("Type de tir :");
 		lblTypeDeTir.setBounds(205, 567, 176, 22);
 		add(lblTypeDeTir);
-		
+
 		lblBouclierJoueur = new JLabel("Point de bouclier Joueur:50");
 		lblBouclierJoueur.setBounds(414, 618, 139, 13);
 		add(lblBouclierJoueur);
-		
+
 		lblPointDeVieEnnemi = new JLabel("Point de Vie ennemi:100 ");
 		lblPointDeVieEnnemi.setHorizontalAlignment(SwingConstants.LEFT);
 		lblPointDeVieEnnemi.setBounds(551, 587, 127, 14);
 		add(lblPointDeVieEnnemi);
-		
+
 		lblBouclierEnnemi = new JLabel("Point de bouclier ennemi:50");
 		lblBouclierEnnemi.setBounds(551, 601, 151, 13);
 		add(lblBouclierEnnemi);
-		
+
 		lblTemps = new JLabel("00:00");
-        lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
-        lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
-        lblTemps.setBounds(1028, 20, 73, 21);
-        add(lblTemps);
+		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblTemps.setBounds(1028, 20, 73, 21);
+		add(lblTemps);
 
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				gravite, pixelsParMetre);
@@ -545,7 +553,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		barreDeVieEtBouclierEnnemi.dessiner(g2d);
 
 		adjustTankOnCurve();
-
 		dessinTrajectoireProjectile();
 
 		g2d.setColor(Color.black);
@@ -555,19 +562,17 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		g2d.drawString("1 mètre = 12 pixels ",(int) (xMaxSeparator-105),  555);
 		g2d.setColor(Color.magenta);
 		g2d.draw(echelle);
-		
+
+		amelioApparition();
+
 		if (etatTire) {
 			if (tourJoueur) {
-
 				tirDuJoueur();
 			}
 			if (!tourJoueur) {
 				tirEnnemi();
 			} // fin si
 		} // fin si
-		if(tourFini) {
-			amelioApparition();
-		}//fin si
 
 	}// fin méthode
 
@@ -594,7 +599,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		echelle.lineTo(xMaxSeparator-78, 545);
 		return echelle;
 	}//fin méthode
-	
+
 	/**
 	 * Méthode pour gérer les déplacements du char en réponse aux touches de clavier
 	 * appuyées
@@ -666,6 +671,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				spnVitesse.setEnabled(false);
 				demarrer();
 			} // fin si
+
 		}// fin switch
 	}// fin méthode
 
@@ -855,7 +861,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			flecheForce.dessiner(g2d);
 		}
 	}
-	
+
 	/**
 	 * Méthode qui dessine la vitesse du projectile de l'ennemi sous forme de flèche vectorielle
 	 */
@@ -1426,6 +1432,27 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	}// fin méthode
 
 	/**
+	 * Retourne la valeur de l'angle de rotation lié au déplacement du char d'assaut
+	 * 
+	 * @return L'angle de rotation lié au déplacement du char d'assaut
+	 */
+	// Par Liangchen Liu
+	public boolean getAmelioDessine() {
+		return amelioDessine;
+	}// fin méthode
+
+	/**
+	 * Modifie la valeur de l'angle de rotation lié au déplacement du char d'assaut
+	 * 
+	 * @param theta L'angle de rotation lié au déplacement du char d'assaut
+	 */
+	// Par Liangchen Liu
+	public void setAmelioDes(boolean amelioDessine) {
+		this.amelioDessine= amelioDessine;	
+	}// fin méthode
+
+
+	/**
 	 * Méthode qui permet de changer le type de terrain à celui d'une autre planète,
 	 * qui a une gravité associé
 	 */
@@ -1440,6 +1467,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		repaint();
 		break;
+
+
 
 		case (1):
 			terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
@@ -1459,8 +1488,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		gravite = TypePlaneteTerrain.LUNE.getGravite();
 		repaint();
 		break;
-		}
-
+		}// fin switch
 	}
 
 	/**
@@ -1475,42 +1503,42 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		spawn.add(carburant);
 		spawn.add(tirs);
 
-		int maxAmelio = 4;
-		int minAmelio = 0;
-		int rangeAmelio = spawn.size();
-		int randAmelio = (int) (Math.random() * rangeAmelio);
+		if(!amelioDessine) {
+		randAmelio = new Random().nextInt((5));
+		randX = new Random().nextInt((int)xMaxSeparator+1);
+		randY = new Random().nextInt(maxY+1);
+		}
 
-		int maxX = 1100;
-		int minX = 0;
-		int maxY = 0;
-		int minY = 360;
-		int rangeSpawnX = maxX - minX + 1;
-		int rangeSpawnY = maxY - minY + 1;
-		int randX = (int) (Math.random() * rangeSpawnX) + minX;
-		int randY = (int) (Math.random() * rangeSpawnY) + minY;
-
-		if (tourJoueur) {
 			if (randAmelio == spawn.indexOf(bouclier)) {
 				bouclier = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.BOUCLIER, "bouclier.png");
 				bouclier.dessiner(g2d);
+				
+				amelioDessine=true;
 			}
 			if (randAmelio == spawn.indexOf(degat)) {
 				degat = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_DEGAT, "degat.png");
 				degat.dessiner(g2d);
+				amelioDessine=true;
+				
 			}
 			if (randAmelio == spawn.indexOf(pointsDeVie)) {
 				pointsDeVie = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_VIE,
 						"Amelioration points de vie.png");
 				pointsDeVie.dessiner(g2d);
+				amelioDessine=true;
+				
 			}
 			if (randAmelio == spawn.indexOf(carburant)) {
 				carburant = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.PLUS_CABURANT, "carburant.png");
 				carburant.dessiner(g2d);
+				amelioDessine=true;
+				
 			}
 			if (randAmelio == spawn.indexOf(tirs)) {
 				tirs = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.DEUXIEME_TIR, "tir.png");
 				tirs.dessiner(g2d);
-			}
+				amelioDessine=true;
+			
 		}
 	}
 
@@ -1525,6 +1553,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			Area aireEnnemi = char_ennemi.getAireTank();
 
 			Area aireMouvement = new Area(aireBoulet);
+			Area aireTestAmelio = new Area(aireBoulet);
 			Area aireTerrainInter = new Area(aireTerrain);
 			Area aireTankEnnemi = new Area(aireEnnemi);
 			Area aireBouletVersLeTank = new Area(aireBoulet);
@@ -1563,7 +1592,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				gereurDegatEnnemi();
 				System.out.println("Ennemi touche");
 			}
-
+			if (tirs.estTouche(aireBoulet)||bouclier.estTouche(aireTestAmelio)||pointsDeVie.estTouche(aireTestAmelio)||carburant.estTouche(aireTestAmelio)||degat.estTouche(aireTestAmelio)){
+				System.out.println("amelio touche");	
+			}
 			gereurTour();
 		}
 	}
@@ -1739,6 +1770,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		case (1):
 
 			break;
-		}
-	}
+
+		}// fin switch
+	}// fin méthode
 }// fin classe
