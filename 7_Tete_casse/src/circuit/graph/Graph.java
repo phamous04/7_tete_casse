@@ -14,7 +14,9 @@ public class Graph {
 	 * Tous les cycles du graphe
 	 */
 	public ArrayList<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
-	
+	/**
+	 * Liste des cycles déjà vus
+	 */
 	ArrayList<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des arrêtes
@@ -32,11 +34,18 @@ public class Graph {
 	 * Matrice d'ajacence
 	 */
 	private int[][] adjacencyMatrix;
-
 	/**
 	 * Liste des cycles sous forme de matrice d'adjacence
 	 */
 	private List<int[][]> adjacencyMatrixOfCycles;
+	/**
+	 * Matrice de résistance
+	 */
+	private int[][] resistanceMatrix;
+	/**
+	 * Matrice de tension
+	 */
+	private int[][] voltageMatrix;
 
 	/**
 	 * Contructeur créant une nouveau graphe.
@@ -79,6 +88,8 @@ public class Graph {
 
 		adjacencyMatrix = new int[this.V][this.V];
 		adjacencyList = new ArrayList<ArrayList<Integer>>();
+		resistanceMatrix = new int[this.V][this.V];
+		voltageMatrix = new int[this.V][this.V];
 
 		for (int i = 0; i < this.V; i++) {
 			adjacencyList.add(new ArrayList<Integer>());
@@ -335,4 +346,13 @@ public class Graph {
 			return null;
 		}
 	}
+
+	public void addResistance(int node1, int node2, int resistance) {
+		resistanceMatrix[node1][node2] = resistance;
+	}
+
+	public void addVoltage(int node1, int node2, int resistance) {
+		voltageMatrix[node1][node2] = resistance;
+	}
+		
 }
