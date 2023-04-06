@@ -20,6 +20,7 @@ import circuit.Circuit;
 import circuit.DonnesCircuit;
 import curling.DonnesCurling;
 import curling.FenetreGraphiques;
+import curling.Temps;
 import curling.ZoneAnimationCurling;
 import menus.Badges;
 import menus.Classements;
@@ -70,6 +71,8 @@ public class AppPrincipale7 extends JFrame {
 	private FenetreGraphiques fenetreGraphiques;
 
 	private MenuFinJeu victoire;
+
+	private Temps temps;
 
 	/**
 	 * Lancer l'application.
@@ -145,6 +148,8 @@ public class AppPrincipale7 extends JFrame {
 		selecNiveau.setBounds(dimensions);
 
 		victoire = new MenuFinJeu();
+
+		temps = new Temps();
 
 		fenetreGraphiques = new FenetreGraphiques();
 		fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2 + 1300,
@@ -271,8 +276,7 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(curling);
 						curling.requestFocusInWindow();
 
-						curling.calculerTempsEcoule();
-						curling.setPanelOuvert(true);
+						curling.calculerTempsEcoule(true);
 
 						break;
 
@@ -398,7 +402,7 @@ public class AppPrincipale7 extends JFrame {
 						selecNiveau.requestFocusInWindow();
 						curling.reini();
 
-						curling.setPanelOuvert(false);
+						curling.calculerTempsEcoule(false);
 
 						if (curling.getFenetreGraphiques() != null) {
 							curling.getFenetreGraphiques().setVisible(false);
@@ -428,7 +432,7 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(victoire);
 						victoire.requestFocusInWindow();
 
-						curling.setPanelOuvert(false);
+						curling.calculerTempsEcoule(false);
 
 						if (curling.getFenetreGraphiques() != null) {
 							curling.getFenetreGraphiques().setVisible(false);
@@ -465,5 +469,6 @@ public class AppPrincipale7 extends JFrame {
 		});
 
 	}// fin méthode
+
 
 }// fin classe

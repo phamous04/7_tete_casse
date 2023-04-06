@@ -295,13 +295,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private String htmlTexteAccelerationX;
     private String htmlTexteAccelerationY;
 
-    private boolean panelOuvert = false;
-
     FenetreGraphiques fenetreGraphiques;
 
     private Area aireParticule;
     private Area aireZoneButExt;
     private Area aireZoneButMilieu;
+
+    private Temps classeTemps;
+    // private boolean panelOuvert = false;
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = " CHOSES IMPLÉMENTÉES: \n"
@@ -330,6 +331,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public ZoneAnimationCurling() {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
+
+        classeTemps = new Temps();
 
         largeurBut = 20;
         xBut = largeurZoneAnimation - largeurBut;
@@ -582,36 +585,65 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin methode
 
-    public void calculerTempsEcoule() {
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                while (panelOuvert) {
-                    tempsFin = System.nanoTime();
+    public double getTemps() {
+        return temps;
+    }
 
-                    tempsEcoule = tempsFin - (tempsDebut + 2000000000);
+    public void setTemps(double temps) {
+        this.temps = temps;
+    }
 
-                    temps = tempsEcoule / 1000000000;
+    public void calculerTempsEcoule(boolean panelOuvert) {
 
-                    lblTemps.setText("Temps écoulé : " + temps + " s");
+        if (panelOuvert) {
+            classeTemps.demarrer();
 
-                    repaint();
+            classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
+                public void propertyChange(PropertyChangeEvent evt) {
+                    switch (evt.getPropertyName()) {
+                        case "temps":
+                            lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
 
-                    try {
-                        Thread.sleep(1000);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
+                            System.out.println(donnesCurling.getTemps());
+                            break;
 
-                    // if (panelOuvert == false) {
-                    // System.out.println("Panel fermé");
-                    // tempsDebut += 1500000000;
-                    // // Thread.currentThread().interrupt();
-                    // }
+                    }// fin switch
+                }// fin propertyChange
+            });
 
-                }
-            }
-        }).start();
+        } else {
+            classeTemps.arreter();
+
+        }
+
+        // System.out.println("Temps écoulé : " + temps + " s");
+
+        // lblTemps.setText("Temps écoulé : " + temps + " s");
+
+        // new Thread(new Runnable() {
+        // @Override
+        // public void run() {
+        // while (panelOuvert) {
+        // System.out.println(panelOuvert);
+        // tempsFin = System.nanoTime();
+
+        // tempsEcoule = tempsFin - (tempsDebut + 2000000000);
+
+        // temps = tempsEcoule / 1000000000;
+
+        // lblTemps.setText("Temps écoulé : " + temps + " s");
+
+        // System.out.println("Temps écoulé : " + temps + " s");
+
+        // try {
+        // Thread.sleep(1000);
+        // } catch (InterruptedException e) {
+        // e.printStackTrace();
+        // }
+
+        // }
+        // }
+        // }).start();
 
     }
 
@@ -1903,14 +1935,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         echelle.lineTo(xMaxSeparator - 78, 545);
         return echelle;
     }// fin méthode
-
-    public boolean isPanelOuvert() {
-        return panelOuvert;
-    }
-
-    public void setPanelOuvert(boolean panelOuvert) {
-        this.panelOuvert = panelOuvert;
-    }
 
     public FenetreGraphiques getFenetreGraphiques() {
         return fenetreGraphiques;
