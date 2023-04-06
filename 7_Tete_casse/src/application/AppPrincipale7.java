@@ -68,6 +68,8 @@ public class AppPrincipale7 extends JFrame {
 
 	private FenetreGraphiques fenetreGraphiques;
 
+	private long start = System.nanoTime();
+
 	/**
 	 * Lancer l'application.
 	 */
@@ -143,7 +145,7 @@ public class AppPrincipale7 extends JFrame {
 
 		fenetreGraphiques = new FenetreGraphiques();
 		fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2 + 1300,
-		(int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
+				(int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -266,7 +268,8 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(curling);
 						curling.requestFocusInWindow();
 
-
+						curling.calculerTempsEcoule();
+						curling.setPanelOuvert(true);
 
 						break;
 
@@ -390,15 +393,14 @@ public class AppPrincipale7 extends JFrame {
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
-
 						curling.reini();
-						break;
-					
-					case "graphiques":
-						fenetreGraphiques.setVisible(true);
-						fenetreGraphiques.requestFocusInWindow();
 
-						break;
+						curling.setPanelOuvert(false);
+
+						if (curling.getFenetreGraphiques() != null) {
+							curling.getFenetreGraphiques().setVisible(false);
+
+						}
 
 				}// fin switch
 			}// fin propertyChange
