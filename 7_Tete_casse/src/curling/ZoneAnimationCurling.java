@@ -21,6 +21,10 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
@@ -39,8 +43,10 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import application.AppPrincipale7;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
+import selecteur_niveau.SelecteurDeNiveau;
 
 /**
  * 
@@ -91,8 +97,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 2;
-    // /** Indique si l'animation est en cours d'exécution. */
-    // private boolean enCoursDAnimation;
+    /** Indique si l'animation est en cours d'exécution. */
+    private boolean enCoursDAnimation;
     /** L'intervalle de temps */
     private double deltaT = 0.05;
     /** Largeur du composant en mètres */
@@ -221,9 +227,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Géométrie de la plaque du bas */
     private Rectangle2D.Double plaqueBasForme;
 
-    // private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 50);
-    // private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -1000, 0);
-
     // Instances de variables pour le but
     private Rectangle2D.Double zoneButFormeExt;
     private Rectangle2D.Double zoneButFormeMilieu;
@@ -275,7 +278,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double points;
     private double temps;
     private double tirsRestants;
-    private long start;
+    private long start = System.nanoTime();
 
     private boolean butExtTouche = false;
     private boolean butMilieuTouche = false;
@@ -288,6 +291,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private String htmlTexteVitesseY;
     private String htmlTexteAccelerationX;
     private String htmlTexteAccelerationY;
+
+    private boolean tempsRun;
+
+    private boolean panelOuvert = false;
+
+    FenetreGraphiques fenetreGraphiques;
 
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = " CHOSES IMPLÉMENTÉES: \n"
@@ -507,7 +516,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         particule.setChargeQ(chargeQ);
         particule.setMasse(masse);
-        
 
         plaqueHaut.dessiner(g2d);
         plaqueBas.dessiner(g2d);
@@ -563,13 +571,34 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin methode
 
-    private void calculerTempsEcoule() {
+    public void calculerTempsEcoule() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (true) {
+                    long end = System.nanoTime();
 
-        long end = System.nanoTime();
+                    long tempsEcoule = end - (start + 2000000000);
 
-        long tempsEcoule = end - start;
+                    lblTemps.setText("Temps écoulé : " + tempsEcoule / 1000000000 + " s");
 
-        System.out.println(tempsEcoule);
+                    repaint();
+
+                    try {
+                        Thread.sleep(1000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+
+                    if (panelOuvert == false) {
+                        start += 1500000000;
+                        Thread.currentThread().stop();
+                    }
+
+                }
+            }
+        }).start();
+
     }
 
     private void determinerImageParticule() {
@@ -796,9 +825,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Par Liangchen Liu
     @Override
     public void run() {
+
         while (enCoursDAnimation) {
             calculerUneIterationPhysique(deltaT);
-
             try {
                 Thread.sleep(tempsDuSleep);
 
@@ -816,12 +845,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Caroline Houle
     public void demarrer() {
+
         if (!enCoursDAnimation) {
             Thread proc = new Thread(this);
             proc.start();
             enCoursDAnimation = true;
 
         } // fin if
+
     }// fin methode
 
     /**
@@ -964,21 +995,20 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
-    private void reiniPartielle() {        
+    private void reiniPartielle() {
         enCoursDAnimation = false;
         particuleLancee = false;
         particuleSelectionnee = false;
-        
+
         xParticule = X_PARTICULE_INITIALE;
         yParticule = Y_PARTICULE_INITIALE;
-        
+
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
                 vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticulePositif);
         particule.setVitesse(new SVector3d(0, 0, 0));
-        
+
         donnesCurling.setXParticule(xParticule);
         donnesCurling.setYParticule(yParticule);
-
 
         // determinerImageParticule();
 
@@ -992,6 +1022,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Par Liangchen Liu
     public void reini() {
         determinerPositionHauteurBut();
+
+        butExtTouche = false;
+        butMilieuTouche = false;
 
         enCoursDAnimation = false;
         particuleLancee = false;
@@ -1029,7 +1062,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling.setChampM(champM);
         donnesCurling.setChargeQ(chargeQ);
         donnesCurling.setMasse(masse);
-
         donnesCurling.setPoints(points);
 
         GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
@@ -1048,6 +1080,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 String.format("%.3f", 0.0) + "</center></font></html>");
 
         textPaneVitY.setText(htmlTexteVitesseY);
+
+        lblPointsNb.setText(String.valueOf(points));
 
         repaint();
         requestFocusInWindow();
@@ -1421,7 +1455,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblTemps = new JLabel("00:00");
         lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
-        lblTemps.setBounds(1028, 8, 73, 21);
+        lblTemps.setBounds(852, 8, 249, 21);
         add(lblTemps);
 
         lblMasseParticule = new JLabel("Masse Particule");
@@ -1600,13 +1634,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnGraphiques = new JButton("Graphiques");
         btnGraphiques.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                // firePropertyChange("graphiques", 0, 1);
-
                 Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-                FenetreGraphiques fenetreGraphiques = new FenetreGraphiques();
+                fenetreGraphiques = new FenetreGraphiques();
                 fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
                         (int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
                 fenetreGraphiques.setVisible(true);
+
             }
         });
         btnGraphiques.setBounds(1140, 650, 135, 40);
@@ -1825,5 +1858,20 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         return echelle;
     }// fin méthode
 
+    public FenetreGraphiques getFenetreGraphiques() {
+        return fenetreGraphiques;
+    }
+
+    public boolean isPanelOuvert() {
+        return panelOuvert;
+    }
+
+    public void setPanelOuvert(boolean panelOuvert) {
+        this.panelOuvert = panelOuvert;
+    }
+
+    public void setFenetreGraphiques(FenetreGraphiques fenetreGraphiques) {
+        this.fenetreGraphiques = fenetreGraphiques;
+    }
 
 }// fin classe
