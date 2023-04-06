@@ -23,6 +23,7 @@ import curling.FenetreGraphiques;
 import curling.ZoneAnimationCurling;
 import menus.Badges;
 import menus.Classements;
+import menus.MenuFinJeu;
 import parametres.Parametres;
 import peche.DonnesPeche;
 import peche.Peche;
@@ -68,7 +69,7 @@ public class AppPrincipale7 extends JFrame {
 
 	private FenetreGraphiques fenetreGraphiques;
 
-	private long start = System.nanoTime();
+	private MenuFinJeu victoire;
 
 	/**
 	 * Lancer l'application.
@@ -142,6 +143,8 @@ public class AppPrincipale7 extends JFrame {
 
 		selecNiveau = new SelecteurDeNiveau();
 		selecNiveau.setBounds(dimensions);
+
+		victoire = new MenuFinJeu();
 
 		fenetreGraphiques = new FenetreGraphiques();
 		fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2 + 1300,
@@ -401,6 +404,38 @@ public class AppPrincipale7 extends JFrame {
 							curling.getFenetreGraphiques().setVisible(false);
 
 						}
+
+						break;
+
+					case "defaite":
+						// curling.setVisible(false);
+						// defaite.setVisible(true);
+						// setContentPane(defaite);
+						// defaite.requestFocusInWindow();
+
+						// curling.setPanelOuvert(false);
+
+						// if (curling.getFenetreGraphiques() != null) {
+						// curling.getFenetreGraphiques().setVisible(false);
+
+						// }
+
+						break;
+
+					case "victoire":
+						curling.setVisible(false);
+						victoire.setVisible(true);
+						setContentPane(victoire);
+						victoire.requestFocusInWindow();
+
+						curling.setPanelOuvert(false);
+
+						if (curling.getFenetreGraphiques() != null) {
+							curling.getFenetreGraphiques().setVisible(false);
+
+						}
+
+						break;
 
 				}// fin switch
 			}// fin propertyChange
