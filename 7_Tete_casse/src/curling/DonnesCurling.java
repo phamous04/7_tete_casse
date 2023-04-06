@@ -31,7 +31,7 @@ public class DonnesCurling implements Serializable {
 
     private double tirsRestants = 5;
 
-    
+    private SVector3d vitesse = new SVector3d(0, 0, 0);
 
     public double getxParticule() {
         return xParticule;

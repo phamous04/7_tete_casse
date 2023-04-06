@@ -424,7 +424,7 @@ public class Graph {
 
 			}
 		}
-		SMatrix kirchhofEquations = new SMatrix(equations);
+		// SMatrix kirchhofEquations = new SMatrix(equations);
 		return null;
 	}
 

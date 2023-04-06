@@ -299,6 +299,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     FenetreGraphiques fenetreGraphiques;
 
+    private Area aireParticule;
+    private Area aireZoneButExt;
+    private Area aireZoneButMilieu;
+
     /** Les instructions lié à la touche "p" du clavier */
     private final String INSTRUCTIONS = " CHOSES IMPLÉMENTÉES: \n"
             + "-Cliquez sur la particule (cercle bleu cyan) et le tirer avec la souris avec le bouton gauche d'enfocé pour tirer ce dernier avec une vitesse initialle  \n"
@@ -387,6 +391,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     particule.setVitesse(new SVector3d(0, 0, 0));
                     particuleSelectionnee = true;
                     particule.setParticuleSelectionne(particuleSelectionnee);
+
+                    System.out.println("Particule sélectionnée");
 
                 } // fin if
 
@@ -598,9 +604,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     }
 
                     // if (panelOuvert == false) {
-                    //     System.out.println("Panel fermé");
-                    //     tempsDebut += 1500000000;
-                    //     // Thread.currentThread().interrupt();
+                    // System.out.println("Panel fermé");
+                    // tempsDebut += 1500000000;
+                    // // Thread.currentThread().interrupt();
                     // }
 
                 }
@@ -672,9 +678,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void calculColliBut() {
-        Area aireParticule = new Area(particuleForme);
-        Area aireZoneButExt = new Area(zoneButFormeExt);
-        Area aireZoneButMilieu = new Area(zoneButFormeMilieu);
+        aireParticule = new Area(particuleForme);
+        aireZoneButExt = new Area(zoneButFormeExt);
+        aireZoneButMilieu = new Area(zoneButFormeMilieu);
 
         Area totalExt = new Area(aireParticule);
         totalExt.subtract(aireZoneButExt);
@@ -688,12 +694,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         Area zoneButMilieu = new Area(aireParticule);
         zoneButMilieu.intersect(aireZoneButMilieu);
 
-        if (!zoneButExt.isEmpty()) {
+        if (!zoneButExt.isEmpty() && !butExtTouche) {
             points += 1;
-
-            enCoursDAnimation = false;
-            particuleLancee = false;
-            particuleSelectionnee = false;
 
             reiniPartielle();
             donnesCurling.setPoints(points);
@@ -701,12 +703,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             butExtTouche = true;
 
-        } else if (!zoneButMilieu.isEmpty()) {
+        } else if (!zoneButMilieu.isEmpty() && !butMilieuTouche) {
             points += 2;
-
-            enCoursDAnimation = false;
-            particuleLancee = false;
-            particuleSelectionnee = false;
 
             reiniPartielle();
             donnesCurling.setPoints(points);
@@ -815,10 +813,18 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             zoneButExt.dessiner(g2d);
             zoneButMilieu.dessiner(g2d);
 
+            calculColliBut();
+
         } else if (!butExtTouche) {
             zoneButExt.dessiner(g2d);
+
+            calculColliBut();
+
         } else if (!butMilieuTouche) {
             zoneButMilieu.dessiner(g2d);
+
+            calculColliBut();
+
         } else { // fin if else
             determinerPositionHauteurBut();
             butExtTouche = false;
@@ -1015,7 +1021,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
                 vitesseInit, masse, deltaT, pixelsParMetre, lienImageParticulePositif);
-        particule.setVitesse(new SVector3d(0, 0, 0));
+
+        vitParticule = new SVector3d(0, 0, 0);
+        particule.setVitesse(vitParticule);
 
         donnesCurling.setXParticule(xParticule);
         donnesCurling.setYParticule(yParticule);
@@ -1903,11 +1911,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void setPanelOuvert(boolean panelOuvert) {
         this.panelOuvert = panelOuvert;
     }
-    
+
     public FenetreGraphiques getFenetreGraphiques() {
         return fenetreGraphiques;
     }
-
 
     public void setFenetreGraphiques(FenetreGraphiques fenetreGraphiques) {
         this.fenetreGraphiques = fenetreGraphiques;
