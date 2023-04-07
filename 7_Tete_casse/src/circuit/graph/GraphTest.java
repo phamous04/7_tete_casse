@@ -17,27 +17,23 @@ public class GraphTest {
 	 */
 	public static void main(String[] args) {
 		List<Edge> listOfEdges = Arrays.asList(
-				new Edge(0, 1),
-				new Edge(0, 2),
-				new Edge(1, 4),
-				new Edge(0, 3),
-				new Edge(2, 5),
-				new Edge(5, 7),
-				new Edge(7, 10),
-				new Edge(3, 8),
-				new Edge(4,6),
-				new Edge(6, 9),
-				new Edge(8, 11),
-				new Edge(9, 11),
-				new Edge(10, 11)
+				new Edge(4, 5),
+				new Edge(5, 0),
+				new Edge(6, 5),
+				new Edge(3, 6),
+				new Edge(3, 2),
+				new Edge(1, 0),
+				new Edge(1, 2),
+				new Edge(4, 3)
 				);
-		Graph graph = new Graph(listOfEdges, 12);
-		graph.addResistance(4, 6, 6);
-		graph.addResistance(3, 8, 10);
-		graph.addVoltage(5, 7, -10);
+		Graph graph = new Graph(listOfEdges, 7);
+		graph.addResistance(5, 6, 10);
+		graph.addResistance(0, 1, 20);
+		graph.addVoltage(5,0, 6);
 		graph.findAllPossibleCycles();
 		graph.printCycles();
 		graph.printListOfEdges();
+		graph.findCyclesForAnalysis();
 		graph.generateAdjacencyMatrixOfCycles();
 		graph.printAdjacencyMatrixOfCycles();
 		SMatrix equations = graph.generateKirchhofEquations();
@@ -47,7 +43,7 @@ public class GraphTest {
 
 	public static void printArrayCurrents(double[] array) {
 		for (int i = 0; i < array.length; i++) {
-			System.out.println("I" + i + " = " + array[i]);
+			System.out.println("I" + (i+1) + " = " + array[i]);
 		}
 	}
 }
