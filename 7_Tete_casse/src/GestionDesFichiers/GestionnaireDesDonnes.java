@@ -14,10 +14,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import char_assaut.DonnesTank;
-import char_assaut.ZoneAnimationTank;
 import circuit.DonnesCircuit;
 import curling.DonnesCurling;
-import curling.ZoneAnimationCurling;
 import peche.DonnesPeche;
 
 /**

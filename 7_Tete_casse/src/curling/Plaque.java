@@ -67,8 +67,8 @@ public class Plaque implements Dessinable {
 
         g2dCopie.setColor(Color.darkGray);
         // g2dCopie.scale(pixelsParMetre, pixelsParMetre);
-        // g2dCopie.fill(mat.createTransformedShape(plaques));
-        g2dCopie.fill(plaques);
+        g2dCopie.fill(mat.createTransformedShape(plaques));
+        // g2dCopie.fill(plaques);
     }// fin méthode
 
     public double getPixelsParMetre() {

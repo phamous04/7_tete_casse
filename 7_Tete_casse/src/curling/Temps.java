@@ -19,15 +19,11 @@ public class Temps implements Runnable {
 
     private Thread proc;
 
-    private boolean panelOuvert;
-
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     public Temps() {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
-
-        System.out.println(tempsEcouleSauv);
 
         pcs.firePropertyChange("temps", -1, temps);
 

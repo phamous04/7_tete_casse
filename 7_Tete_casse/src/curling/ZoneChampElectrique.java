@@ -67,9 +67,18 @@ public class ZoneChampElectrique implements Dessinable {
         mat.scale(pixelsParMetre, pixelsParMetre);
 
         g2dCopie.setColor(Color.LIGHT_GRAY);
-        g2dCopie.fill(zoneChampElectrique);
+        g2dCopie.fill(mat.createTransformedShape(zoneChampElectrique));
 
     }// fin méthode
+
+
+    public double getPixelsParMetre() {
+        return pixelsParMetre;
+    }
+
+    public void setPixelsParMetre(double pixelsParMetre) {
+        this.pixelsParMetre = pixelsParMetre;
+    }
 
     public Rectangle2D.Double getZoneChampElectrique() {
         return zoneChampElectrique;

@@ -3,10 +3,8 @@ package GestionDesFichiers;
 import java.io.Serializable;
 
 import char_assaut.DonnesTank;
-import char_assaut.ZoneAnimationTank;
 import circuit.DonnesCircuit;
 import curling.DonnesCurling;
-import curling.ZoneAnimationCurling;
 import peche.DonnesPeche;
 
 /**

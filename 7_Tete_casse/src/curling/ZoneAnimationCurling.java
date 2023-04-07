@@ -23,8 +23,6 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
@@ -43,10 +41,8 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
-import application.AppPrincipale7;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
-import selecteur_niveau.SelecteurDeNiveau;
 
 /**
  * 
@@ -55,6 +51,26 @@ import selecteur_niveau.SelecteurDeNiveau;
  * @author Caroline Houle
  */
 public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
+    /** Les instructions lié à la touche "p" du clavier */
+    private final String INSTRUCTIONS = " CHOSES IMPLÉMENTÉES: \n"
+            + "-Cliquez sur la particule (cercle bleu cyan) et le tirer avec la souris avec le bouton gauche d'enfocé pour tirer ce dernier avec une vitesse initialle  \n"
+            + "- Tirez sur les cibles (les rectangles magentas avec une image) avec la particule \n"
+            + "- Modifiez le champ électrique et magnétique avec les deux trouniquets et glissières pour observer une trajectoir différente de la particule \n"
+            + "- Cliquez sur les boutons \"Inverser ...\" pour inverser la charge du champ magnétique ou électrique \n"
+            + "- Modifiez la charge de la particule avec le trouniquet pour observer une trajectoire différente \n"
+            + "- Modifiez la masse de la particule avec le trouniquet pour observer une trajectoire différente \n"
+            + "- Cliquez sur les boutons radons pour changer les vecteurs affichés lorsque la particule est lancée \n"
+            + "- Les images montrant les directions du champ électrique,du champ magnétique et du signes des plaques vont être changées dépendament de la charge des champs et des plaques\n"
+            + "- Lciquez la touche \"s\" pour arrêter l'animation de la particule pour utiliser le bouton tour par tour \n"
+            + "- Cliquez sur les boutons \"Aide\" et \"Professeur\" pour obtenir plus d'informations \n"
+            + "- Survolez le bouton \"Informations\" pour voir les instructions \n"
+            + "CHOSES NON IMPLÉMENTÉES: \n"
+            + "- Les éléments à réinitialiser ne sont pas tous présents \n"
+            + "- Les éléments à sauvegarder ne sont pas tous présents \n"
+            + "- Les donnés scientifiques, le temps, le nombre de tirs restants et le nombre de points \n"
+            + " -Les graphiques pour les vitesses et les accélérations ne sont pas encore implémentés, mais présentes sous les étiquettes de vitesses et d'accélérations\n"
+            + "- Le pixel par mètre n'est pas implémentée, mais l'échelle est présente \n";
+
     private JLabel lblMasseParticule;
     private JLabel lblPointsNb;
     private JLabel lblTirsRestantsTxt;
@@ -94,6 +110,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JTextPane textPaneAccX;
     private JPanel panelAccX;
     private JButton btnGraphiques;
+    private JTextPane textPaneAvertissement;
 
     /** Temps de repos de l'animation */
     private int tempsDuSleep = 2;
@@ -101,13 +118,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private boolean enCoursDAnimation;
     /** L'intervalle de temps */
     private double deltaT = 0.05;
-    /** Largeur du composant en mètres */
-    private double largeurDuComposantEnMetres = 200;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
     private double pixelsParMetre;
     /** Hauteur du composant en mètres */
+    @SuppressWarnings("unused")
     private double hauteurDuComposantEnMetres;
     /** Temps total écoulé depuis le début de la simulation */
+    @SuppressWarnings("unused")
     private double tempsTotal = 0;
     /** Instance du contexte graphique */
     private Graphics2D g2d;
@@ -133,18 +150,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double xParticule;
     /** Position y de la particule */
     private double yParticule;
-    /** Dianètre de la particule */
-    private double diametreParticule = 30;
     /** Vitesse initiale de la particule */
     private double vitesseInit;
     /** Charge de la particule */
     private double chargeQ;
     /** Masse de la particule */
     private float masse;
-    /** Position x initiale de la particule */
-    private final double X_PARTICULE_INITIALE = 150;
-    /** Position y initiale de la particule */
-    private final double Y_PARTICULE_INITIALE = 250;
     /** Charge de la particule initiale */
     private final double CHARGE_Q_INITIALE = 1;
     /** Masse initiale de la particule */
@@ -204,16 +215,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private boolean afficherFlecheForce = false;
 
     // Instances des variables pour la plaque
-    /** Position x des plaques horizontales */
-    private double xPlaqueHorizontale = 300;
-    /** Position y de la plaque du haut */
-    private double yPlaqueHaut = 150;
-    /** Position y de la plaque du bas */
-    private double yPlaqueBas = 350;
-    /** Largeur des plaques */
-    private double largeurPlaque = 500;
-    /** Hauteur des plaques */
-    private double hauteurPlaque = 20;
+
     /** Booléen déterminant si la particule est sélectionné ou pas */
     private boolean particuleSelectionnee = false;
     /** Booléen déterminant si la particule est lancée ou pas */
@@ -230,24 +232,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Instances de variables pour le but
     private Rectangle2D.Double zoneButFormeExt;
     private Rectangle2D.Double zoneButFormeMilieu;
-    private double xBut;
-    private double yBut;
-    private double largeurBut;
-    private double hauteurBut;
+
     private ZoneBut zoneButExt;
     private ZoneBut zoneButMilieu;
-
-    private double hauteurZoneAnimation = 560;
-    private double largeurZoneAnimation = 1125;
-
-    private int hauteurExtBut1 = 188;
-    private int hauteurExtBut2 = 372;
-
-    private int hauteurExtButMilieu = 184;
-
-    private double hauteurButMin = 30;
-    private double hauteurButMoyen = 60;
-    private double hauteurButMax = 90;
 
     private DirectionChampE imageDirectionChampE;
     private DirectionChampM imageDirectionChampM;
@@ -259,11 +246,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private String lienImageCible = "cibles_curling.png";
     private String lienImageParticulePositif = "particule_positif.png";
     private String lienImageParticuleNegatif = "particule_negatif.png";
-
-    private int dimensionImage = 50;
-
-    /** La position maximale en x du séparateur. */
-    private double xMaxSeparator = 1125;
 
     /** Vecteur du champ magnétique */
     private SVector3d champM;
@@ -279,8 +261,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double temps;
     private double tirsRestants;
 
-    private long tempsDebut = System.nanoTime();
-    private long tempsFin;
     private long tempsEcoule;
 
     private boolean butExtTouche = false;
@@ -303,28 +283,51 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private Area aireZoneButMilieu;
 
     private Temps classeTemps;
-    // private boolean panelOuvert = false;
 
-    /** Les instructions lié à la touche "p" du clavier */
-    private final String INSTRUCTIONS = " CHOSES IMPLÉMENTÉES: \n"
-            + "-Cliquez sur la particule (cercle bleu cyan) et le tirer avec la souris avec le bouton gauche d'enfocé pour tirer ce dernier avec une vitesse initialle  \n"
-            + "- Tirez sur les cibles (les rectangles magentas avec une image) avec la particule \n"
-            + "- Modifiez le champ électrique et magnétique avec les deux trouniquets et glissières pour observer une trajectoir différente de la particule \n"
-            + "- Cliquez sur les boutons \"Inverser ...\" pour inverser la charge du champ magnétique ou électrique \n"
-            + "- Modifiez la charge de la particule avec le trouniquet pour observer une trajectoire différente \n"
-            + "- Modifiez la masse de la particule avec le trouniquet pour observer une trajectoire différente \n"
-            + "- Cliquez sur les boutons radons pour changer les vecteurs affichés lorsque la particule est lancée \n"
-            + "- Les images montrant les directions du champ électrique,du champ magnétique et du signes des plaques vont être changées dépendament de la charge des champs et des plaques\n"
-            + "- Lciquez la touche \"s\" pour arrêter l'animation de la particule pour utiliser le bouton tour par tour \n"
-            + "- Cliquez sur les boutons \"Aide\" et \"Professeur\" pour obtenir plus d'informations \n"
-            + "- Survolez le bouton \"Informations\" pour voir les instructions \n"
-            + "CHOSES NON IMPLÉMENTÉES: \n"
-            + "- Les éléments à réinitialiser ne sont pas tous présents \n"
-            + "- Les éléments à sauvegarder ne sont pas tous présents \n"
-            + "- Les donnés scientifiques, le temps, le nombre de tirs restants et le nombre de points \n"
-            + " -Les graphiques pour les vitesses et les accélérations ne sont pas encore implémentés, mais présentes sous les étiquettes de vitesses et d'accélérations\n"
-            + "- Le pixel par mètre n'est pas implémentée, mais l'échelle est présente \n";
-    private JTextPane textPaneAvertissement;
+    /** Largeur du composant en mètres */
+    private double largeurDuComposantEnMetres = 13;
+    /** Position x initiale de la particule */
+    private final double X_PARTICULE_INITIALE = 1.5;
+    /** Position y initiale de la particule */
+    private final double Y_PARTICULE_INITIALE = 2.5;
+    /** Dianètre de la particule */
+    private double diametreParticule = 0.3;
+    /** Position x des plaques horizontales */
+    private double xPlaqueHorizontale = 3;
+    /** Position y de la plaque du haut */
+    private double yPlaqueHaut = 1.5;
+    /** Position y de la plaque du bas */
+    private double yPlaqueBas = 3.5;
+    /** Largeur des plaques */
+    private double largeurPlaque = 5;
+    /** Hauteur des plaques */
+    private double hauteurPlaque = 0.2;
+
+    private double hauteurZoneAnimation = 5.6;
+    private double largeurZoneAnimation = 11.25;
+
+    private double hauteurExtBut1 = 1.88;
+    private double hauteurExtBut2 = 3.72;
+
+    private double hauteurExtButMilieu = 1.84;
+
+    private double hauteurButMin = 0.3;
+    private double hauteurButMoyen = 0.6;
+    private double hauteurButMax = 0.9;
+
+    private double xBut;
+    private double yBut;
+    private double largeurBut;
+    private double hauteurBut;
+
+    private int dimensionImage = 50;
+
+    /** La position maximale en x du séparateur en pixels. */
+    private double xMaxSeparator = 1125;
+    /** La position maximale en x du séparateur en mètres */
+    private double xMaxSeparatorMetres = 11.25;
+
+    private double yMaxSeperatorMetres = 5.6;
 
     /**
      * Constructeur de la scène
@@ -336,36 +339,41 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         classeTemps = new Temps();
 
-        largeurBut = 20;
+        largeurBut = 0.2;
         xBut = largeurZoneAnimation - largeurBut;
-        yBut = 30;
-        hauteurBut = 30;
+        yBut = 0.3;
+        hauteurBut = 0.3;
 
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent e) {
                 if (particuleSelectionnee && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE
                         && tirsRestants > 0) {
+                    pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
+                    hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
+                    flecheVit.setPixelsParMetre(pixelsParMetre);
+                    flecheVit.setLongueurTraitDeTete(5 / pixelsParMetre);
+
                     x2Fleche = xParticule + diametreParticule / 2;
                     y2Fleche = yParticule + diametreParticule / 2;
-                    x1Fleche = e.getX();
-                    y1Fleche = e.getY();
+                    x1Fleche = e.getX() / pixelsParMetre;
+                    y1Fleche = e.getY() / pixelsParMetre;
 
                     flecheVit.setX2(x2Fleche);
                     flecheVit.setY2(y2Fleche);
                     flecheVit.setX1(x1Fleche);
                     flecheVit.setY1(y1Fleche);
 
-                    x3Fleche = x2Fleche - e.getX();
-                    y3Fleche = y2Fleche - e.getY();
+                    x3Fleche = x2Fleche - e.getX() / pixelsParMetre;
+                    y3Fleche = y2Fleche - e.getY() / pixelsParMetre;
 
                     distanceFleche = Math.sqrt(Math.pow(x3Fleche, 2) + Math.pow(y3Fleche, 2));
 
-                    if (distanceFleche >= 100) {
+                    if (distanceFleche >= 1) {
                         double angle = Math.atan2(y3Fleche, x3Fleche);
 
-                        double xTemp = Math.cos(angle) * 100;
-                        double yTemp = Math.sin(angle) * 100;
+                        double xTemp = Math.cos(angle);
+                        double yTemp = Math.sin(angle);
 
                         flecheVit.setX1(x2Fleche - xTemp);
                         flecheVit.setY1(y2Fleche - yTemp);
@@ -390,7 +398,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                if (particule.contient(e.getX(), e.getY()) && !enCoursDAnimation
+                if (particule.contient(e.getX() / pixelsParMetre, e.getY() / pixelsParMetre) && !enCoursDAnimation
                         && xParticule == X_PARTICULE_INITIALE && tirsRestants > 0
                         && (double) spinnerChargeParticule.getValue() != 0
                         && (double) spinnerChampE.getValue() != 0
@@ -528,16 +536,21 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
         hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 
+        particule.setPixelsParMetre(pixelsParMetre);
         plaqueHaut.setPixelsParMetre(pixelsParMetre);
-
-        particule.setChargeQ(chargeQ);
-        particule.setMasse(masse);
+        plaqueBas.setPixelsParMetre(pixelsParMetre);
+        zoneChampElectrique.setPixelsParMetre(pixelsParMetre);
+        zoneButExt.setPixelsParMetre(pixelsParMetre);
+        zoneButMilieu.setPixelsParMetre(pixelsParMetre);
 
         plaqueHaut.dessiner(g2d);
         plaqueBas.dessiner(g2d);
         zoneChampElectrique.dessiner(g2d);
 
         dessinerButs();
+
+        particule.setChargeQ(chargeQ);
+        particule.setMasse(masse);
 
         particule.dessiner(g2d);
 
@@ -566,17 +579,17 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         } // fin if
 
-        if (particule.getPosition().getX() > 1125 - diametreParticule || particule.getPosition().getX() < 0
-                || particule.getPosition().getY() > 560 - diametreParticule || particule.getPosition().getY() < 0) {
+        if (particule.getPosition().getX() > 11.25 - diametreParticule || particule.getPosition().getX() < 0
+                || particule.getPosition().getY() > 5.6 - diametreParticule || particule.getPosition().getY() < 0) {
 
             reiniPartielle();
 
         } // fin if
 
-        imageDirectionChampE.dessiner(g2d);
-        imageDirectionChampM.dessiner(g2d);
-        imageSingesPlaqueBas.dessiner(g2d);
-        imageSingesPlaqueHaut.dessiner(g2d);
+        // imageDirectionChampE.dessiner(g2d);
+        // imageDirectionChampM.dessiner(g2d);
+        // imageSingesPlaqueBas.dessiner(g2d);
+        // imageSingesPlaqueHaut.dessiner(g2d);
 
         Path2D.Double echelle = creerEchelle();
         g2d.drawString("1 mètre = 1 pixels ", (int) (xMaxSeparator - 105), 555);
@@ -617,15 +630,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }
 
     private void determinerImageParticule() {
-        if ((double) spinnerChargeParticule.getValue() > 0) {
-            particule.setImage(lienImageParticulePositif);
+        // if ((double) spinnerChargeParticule.getValue() > 0) {
+        // particule.setImage(lienImageParticulePositif);
 
-        } else if ((double) spinnerChargeParticule.getValue() < 0) {
-            particule.setImage(lienImageParticuleNegatif);
-        } else {
-            // System.out.println("Charge nulle");
-
-        } // fin if else
+        // } else if ((double) spinnerChargeParticule.getValue() < 0) {
+        // particule.setImage(lienImageParticuleNegatif);
+        // }
 
     }
 
@@ -634,13 +644,13 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void imageDirectionChampE() {
-        imageDirectionChampE = new DirectionChampE(
-                (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-                (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut + hauteurPlaque))
-                        - (dimensionImage / 2)),
-                dimensionImage, dimensionImage, lienImageChampE);
+        // imageDirectionChampE = new DirectionChampE(
+        // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+        // (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
+        // hauteurPlaque))
+        // - (dimensionImage / 2)),
+        // dimensionImage, dimensionImage, lienImageChampE);
 
-        // imageDirectionChampE.dessiner(g2d);
     }// fin méthode
 
     /**
@@ -648,12 +658,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void imageDirectionChampM() {
-        imageDirectionChampM = new DirectionChampM(
-                (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-                (int) ((yPlaqueHaut / 2) - (dimensionImage / 2)),
-                dimensionImage, dimensionImage, lienImageChampMpositif);
-
-        // imageDirectionChampM.dessiner(g2d);
+        // imageDirectionChampM = new DirectionChampM(
+        // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+        // (int) ((yPlaqueHaut / 2) - (dimensionImage / 2)),
+        // dimensionImage, dimensionImage, lienImageChampMpositif);
 
     }// fin méthode
 
@@ -662,14 +670,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void imagesSignesPlaques() {
-        imageSingesPlaqueHaut = new SingesPlaques(
-                (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                (int) yPlaqueHaut - dimensionImage / 2,
-                dimensionImage, dimensionImage, lienImageParticuleNegatif);
-        imageSingesPlaqueBas = new SingesPlaques(
-                (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                (int) yPlaqueBas - dimensionImage / 2,
-                dimensionImage, dimensionImage, lienImageParticulePositif);
+        // imageSingesPlaqueHaut = new SingesPlaques(
+        // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+        // (int) yPlaqueHaut - dimensionImage / 2,
+        // dimensionImage, dimensionImage, lienImageParticuleNegatif);
+        // imageSingesPlaqueBas = new SingesPlaques(
+        // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+        // (int) yPlaqueBas - dimensionImage / 2,
+        // dimensionImage, dimensionImage, lienImageParticulePositif);
 
     }// fin méthode
 
@@ -1281,22 +1289,19 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 donnesCurling.setChampM(champM);
                 sliderChampM.setValue((int) champM.getZ());
 
-                if (donnesCurling.getChampM().getZ() > 0) {
-                    imageDirectionChampM = new DirectionChampM(
-                            (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-                            (int) ((yPlaqueHaut / 2) - (dimensionImage / 2)),
-                            dimensionImage, dimensionImage, lienImageChampMpositif);
+                // if (donnesCurling.getChampM().getZ() > 0) {
+                // imageDirectionChampM = new DirectionChampM(
+                // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+                // (int) ((yPlaqueHaut / 2) - (dimensionImage / 2)),
+                // dimensionImage, dimensionImage, lienImageChampMpositif);
 
-                } else if (donnesCurling.getChampM().getZ() < 0) {
-                    imageDirectionChampM = new DirectionChampM(
-                            (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-                            (int) ((yPlaqueHaut / 2) - (dimensionImage / 2)),
-                            dimensionImage, dimensionImage, lienImageChampMnegatif);
+                // } else if (donnesCurling.getChampM().getZ() < 0) {
+                // imageDirectionChampM = new DirectionChampM(
+                // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+                // (int) ((yPlaqueHaut / 2) - (dimensionImage / 2)),
+                // dimensionImage, dimensionImage, lienImageChampMnegatif);
 
-                } else {
-                    // System.out.println("Charge nulle");
-
-                } // fin if else
+                // }
 
             }// fin méthode
         });// fin listener
@@ -1311,46 +1316,45 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 donnesCurling.setChampE(champE);
                 sliderChampE.setValue((int) champE.getY());
 
-                if (donnesCurling.getChampE().getY() > 0) {
-                    imageDirectionChampE = new DirectionChampE(
-                            (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-                            (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut + hauteurPlaque))
-                                    - (dimensionImage / 2)),
-                            dimensionImage, dimensionImage, lienImageChampE);
-                    imageDirectionChampE.setZoneChampNegatif(false);
+                // if (donnesCurling.getChampE().getY() > 0) {
+                // imageDirectionChampE = new DirectionChampE(
+                // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+                // (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
+                // hauteurPlaque))
+                // - (dimensionImage / 2)),
+                // dimensionImage, dimensionImage, lienImageChampE);
+                // imageDirectionChampE.setZoneChampNegatif(false);
 
-                    imageSingesPlaqueHaut = new SingesPlaques(
-                            (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                            (int) yPlaqueHaut - dimensionImage / 2,
-                            dimensionImage, dimensionImage, lienImageParticuleNegatif);
+                // imageSingesPlaqueHaut = new SingesPlaques(
+                // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+                // (int) yPlaqueHaut - dimensionImage / 2,
+                // dimensionImage, dimensionImage, lienImageParticuleNegatif);
 
-                    imageSingesPlaqueBas = new SingesPlaques(
-                            (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                            (int) yPlaqueBas - dimensionImage / 2,
-                            dimensionImage, dimensionImage, lienImageParticulePositif);
+                // imageSingesPlaqueBas = new SingesPlaques(
+                // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+                // (int) yPlaqueBas - dimensionImage / 2,
+                // dimensionImage, dimensionImage, lienImageParticulePositif);
 
-                } else if (donnesCurling.getChampE().getY() < 0) {
-                    imageDirectionChampE = new DirectionChampE(
-                            (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-                            (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut + hauteurPlaque))
-                                    - (dimensionImage / 2)),
-                            dimensionImage, dimensionImage, lienImageChampE);
-                    imageDirectionChampE.setZoneChampNegatif(true);
+                // } else if (donnesCurling.getChampE().getY() < 0) {
+                // imageDirectionChampE = new DirectionChampE(
+                // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+                // (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
+                // hauteurPlaque))
+                // - (dimensionImage / 2)),
+                // dimensionImage, dimensionImage, lienImageChampE);
+                // imageDirectionChampE.setZoneChampNegatif(true);
 
-                    imageSingesPlaqueHaut = new SingesPlaques(
-                            (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                            (int) yPlaqueHaut - dimensionImage / 2,
-                            dimensionImage, dimensionImage, lienImageParticulePositif);
+                // imageSingesPlaqueHaut = new SingesPlaques(
+                // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+                // (int) yPlaqueHaut - dimensionImage / 2,
+                // dimensionImage, dimensionImage, lienImageParticulePositif);
 
-                    imageSingesPlaqueBas = new SingesPlaques(
-                            (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                            (int) yPlaqueBas - dimensionImage / 2,
-                            dimensionImage, dimensionImage, lienImageParticuleNegatif);
+                // imageSingesPlaqueBas = new SingesPlaques(
+                // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+                // (int) yPlaqueBas - dimensionImage / 2,
+                // dimensionImage, dimensionImage, lienImageParticuleNegatif);
 
-                } else {
-                    // System.out.println("Charge nulle");
-
-                } // fin if else
+                // }
 
             }
         });
@@ -1526,7 +1530,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             }// fin méthode
         });// fin listener
-        spinnerChargeParticule.setModel(new SpinnerNumberModel(chargeQ, null, null, new Double(1)));
+        spinnerChargeParticule.setModel(new SpinnerNumberModel(chargeQ, null, null, 1.0));
         spinnerChargeParticule.setBounds(817, 604, 117, 25);
         add(spinnerChargeParticule);
 
@@ -1554,7 +1558,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             }// fin méthode
         });// fin listener
-        spinnerMasseParticule.setModel(new SpinnerNumberModel(masse, new Float(1), null, new Float(1)));
+        spinnerMasseParticule.setModel(new SpinnerNumberModel(masse, 1f, null, 1f));
         spinnerMasseParticule.setBounds(817, 655, 117, 25);
         add(spinnerMasseParticule);
 
@@ -1751,7 +1755,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheVit.setCouleurFleche(Color.red);
         flecheVit.redimensionneCorps(1);
         flecheVit.setAngleTete(90);
-        flecheVit.setLongueurTraitDeTete(5);
+        flecheVit.setLongueurTraitDeTete(5 / pixelsParMetre);
         flecheVit.setPixelsParMetre(pixelsParMetre);
 
         flecheVit.dessiner(g2d);
@@ -1763,11 +1767,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void determinerPositionHauteurBut() {
-        int rExtremiteSection = (int) (Math.random() * 2);
-        int rExtremiteSection1 = (int) (Math.random() * hauteurExtBut1);
-        int rExtremiteSection2 = rExtremiteSection1 + hauteurExtBut2;
+        double rExtremiteSection = (double) (Math.ceil(Math.random() * 2));
+        double rExtremiteSection1 = (double) (Math.random() * hauteurExtBut1);
+        double rExtremiteSection2 = rExtremiteSection1 + hauteurExtBut2;
 
-        int rLongueurSectionMilieu = (int) (Math.random() * hauteurExtButMilieu + hauteurExtBut1);
+        double rLongueurSectionMilieu = (double) (Math.random() * hauteurExtButMilieu + hauteurExtBut1);
 
         if (rLongueurSectionMilieu + hauteurButMin > hauteurExtBut2) {
             zoneButMilieu = new ZoneBut(xBut,
@@ -1780,7 +1784,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         } // fin if else
 
-        int rLongueur = (int) (Math.random() * 2);
+        double rLongueur = (double) (Math.ceil(Math.random() * 2));
         if (rExtremiteSection == 1) {
             if (rLongueur == 1) {
                 if (rExtremiteSection1 + hauteurButMoyen > hauteurExtBut1) {
@@ -1796,7 +1800,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             } else {
 
-                if (yBut + hauteurButMoyen > rExtremiteSection1) {
+                if (yBut + hauteurButMax > rExtremiteSection1) {
                     zoneButExt = new ZoneBut(xBut,
                             rExtremiteSection1 - (rExtremiteSection1 + hauteurButMax - hauteurExtBut1),
                             largeurBut, hauteurButMax, pixelsParMetre, lienImageCible);
@@ -1848,68 +1852,70 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private void dessinerFlechVecLance() {
         flecheVitParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2, particule.getVitesse());
-        g2d.setStroke(new BasicStroke(2));
+
+        flecheVitParticuleTotal.setPixelsParMetre(pixelsParMetre);
         flecheVitParticuleTotal.setCouleurFleche(Color.RED);
         flecheVitParticuleTotal.redimensionneCorps(3);
         flecheVitParticuleTotal.setAngleTete(90);
-        flecheVitParticuleTotal.setLongueurTraitDeTete(5);
-        flecheVitParticuleTotal.setPixelsParMetre(pixelsParMetre);
+        flecheVitParticuleTotal.setLongueurTraitDeTete(5 / pixelsParMetre);
 
         flecheVitParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2,
                 new SVector3d(particule.getVitesse().getX(), 0, 0));
 
+        flecheVitParticuleX.setPixelsParMetre(pixelsParMetre);
         flecheVitParticuleX.setCouleurFleche(Color.BLUE);
         flecheVitParticuleX.redimensionneCorps(3);
         flecheVitParticuleX.setAngleTete(90);
-        flecheVitParticuleX.setLongueurTraitDeTete(5);
-        flecheVitParticuleX.setPixelsParMetre(pixelsParMetre);
+        flecheVitParticuleX.setLongueurTraitDeTete(5 / pixelsParMetre);
 
         flecheVitParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2,
                 new SVector3d(0, particule.getVitesse().getY(), 0));
+
+        flecheVitParticuleY.setPixelsParMetre(pixelsParMetre);
         flecheVitParticuleY.setCouleurFleche(Color.GREEN);
         flecheVitParticuleY.redimensionneCorps(3);
         flecheVitParticuleY.setAngleTete(90);
-        flecheVitParticuleY.setLongueurTraitDeTete(5);
-        flecheVitParticuleY.setPixelsParMetre(pixelsParMetre);
+        flecheVitParticuleY.setLongueurTraitDeTete(5 / pixelsParMetre);
 
         flecheAccParticuleTotal = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2, particule.getAcceleration());
 
+        flecheAccParticuleTotal.setPixelsParMetre(pixelsParMetre);
         flecheAccParticuleTotal.setCouleurFleche(Color.YELLOW);
         flecheAccParticuleTotal.redimensionneCorps(10);
         flecheAccParticuleTotal.setAngleTete(90);
-        flecheAccParticuleTotal.setLongueurTraitDeTete(5);
-        flecheAccParticuleTotal.setPixelsParMetre(pixelsParMetre);
+        flecheAccParticuleTotal.setLongueurTraitDeTete(5 / pixelsParMetre);
 
         flecheAccParticuleX = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2,
                 new SVector3d(particule.getAcceleration().getX(), 0, 0));
 
+        flecheAccParticuleX.setPixelsParMetre(pixelsParMetre);
         flecheAccParticuleX.setCouleurFleche(Color.CYAN);
         flecheAccParticuleX.redimensionneCorps(10);
         flecheAccParticuleX.setAngleTete(90);
-        flecheAccParticuleX.setLongueurTraitDeTete(5);
-        flecheAccParticuleX.setPixelsParMetre(pixelsParMetre);
+        flecheAccParticuleX.setLongueurTraitDeTete(5 / pixelsParMetre);
 
         flecheAccParticuleY = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2,
                 new SVector3d(0, particule.getAcceleration().getY(), 0));
 
+        flecheAccParticuleY.setPixelsParMetre(pixelsParMetre);
         flecheAccParticuleY.setCouleurFleche(Color.ORANGE);
         flecheAccParticuleY.redimensionneCorps(10);
         flecheAccParticuleY.setAngleTete(90);
-        flecheAccParticuleY.setLongueurTraitDeTete(5);
-        flecheAccParticuleY.setPixelsParMetre(pixelsParMetre);
+        flecheAccParticuleY.setLongueurTraitDeTete(5 / pixelsParMetre);
 
         flecheForce = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
                 particule.getPosition().getY() + diametreParticule / 2, particule.getSommeDesForces());
+
+        flecheForce.setPixelsParMetre(pixelsParMetre);
         flecheForce.setCouleurFleche(Color.RED);
         flecheForce.redimensionneCorps(100);
         flecheForce.setAngleTete(90);
-        flecheForce.setLongueurTraitDeTete(5);
-        flecheForce.setPixelsParMetre(pixelsParMetre);
+        flecheForce.setLongueurTraitDeTete(5 / pixelsParMetre);
 
         if (afficherFlecheVitesse) {
             flecheVitParticuleX.dessiner(g2d);
