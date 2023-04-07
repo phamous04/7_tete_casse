@@ -294,6 +294,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private String htmlTexteVitesseY;
     private String htmlTexteAccelerationX;
     private String htmlTexteAccelerationY;
+    private String htmlTexteAvertissement;
 
     FenetreGraphiques fenetreGraphiques;
 
@@ -323,6 +324,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             + "- Les donnés scientifiques, le temps, le nombre de tirs restants et le nombre de points \n"
             + " -Les graphiques pour les vitesses et les accélérations ne sont pas encore implémentés, mais présentes sous les étiquettes de vitesses et d'accélérations\n"
             + "- Le pixel par mètre n'est pas implémentée, mais l'échelle est présente \n";
+    private JTextPane textPaneAvertissement;
 
     /**
      * Constructeur de la scène
@@ -389,13 +391,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             @Override
             public void mousePressed(MouseEvent e) {
                 if (particule.contient(e.getX(), e.getY()) && !enCoursDAnimation
-                        && xParticule == X_PARTICULE_INITIALE && tirsRestants > 0) {
+                        && xParticule == X_PARTICULE_INITIALE && tirsRestants > 0
+                        && (double) spinnerChargeParticule.getValue() != 0
+                        && (double) spinnerChampE.getValue() != 0
+                        && (double) spinnerChampM.getValue() != 0) {
 
                     particule.setVitesse(new SVector3d(0, 0, 0));
                     particuleSelectionnee = true;
                     particule.setParticuleSelectionne(particuleSelectionnee);
-
-                    System.out.println("Particule sélectionnée");
 
                 } // fin if
 
@@ -515,9 +518,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         spinnerChampM.setValue(champM.getZ());
         spinnerChargeParticule.setValue(chargeQ);
         spinnerMasseParticule.setValue(masse);
-        lblPointsNb.setText(String.valueOf(points));
-        lblTirsRestantsNb.setText(String.valueOf(tirsRestants));
-        // lblTemps.setText(String.valueOf(tempsEcoule));
+        lblPointsNb.setText(String.valueOf(String.format("%.0f", points)));
+        lblTirsRestantsNb.setText(String.valueOf(String.format("%.0f", tirsRestants)));
 
         super.paintComponent(g);
         g2d = (Graphics2D) g;
@@ -585,17 +587,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin methode
 
-    public double getTemps() {
-        return temps;
-    }
-
-    public void setTemps(double temps) {
-        this.temps = temps;
-    }
-
     public void calculerTempsEcoule(boolean panelOuvert) {
-        // classeTemps.setPanelOuvert(panelOuvert);
-
         if (panelOuvert) {
             classeTemps.demarrer();
 
@@ -604,8 +596,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     switch (evt.getPropertyName()) {
                         case "temps":
                             lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
-
-                            // donnesCurling.setTemps((double) evt.getNewValue());
 
                             break;
 
@@ -623,35 +613,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             classeTemps.arreter();
 
         }
-
-        // System.out.println("Temps écoulé : " + temps + " s");
-
-        // lblTemps.setText("Temps écoulé : " + temps + " s");
-
-        // new Thread(new Runnable() {
-        // @Override
-        // public void run() {
-        // while (panelOuvert) {
-        // System.out.println(panelOuvert);
-        // tempsFin = System.nanoTime();
-
-        // tempsEcoule = tempsFin - (tempsDebut + 2000000000);
-
-        // temps = tempsEcoule / 1000000000;
-
-        // lblTemps.setText("Temps écoulé : " + temps + " s");
-
-        // System.out.println("Temps écoulé : " + temps + " s");
-
-        // try {
-        // Thread.sleep(1000);
-        // } catch (InterruptedException e) {
-        // e.printStackTrace();
-        // }
-
-        // }
-        // }
-        // }).start();
 
     }
 
@@ -1465,6 +1426,19 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         + "</center></font></html>");
 
                 textPaneChampM.setText(htmlTexteChampM);
+
+                if ((double) sliderChampM.getValue() == 0) {
+                    textPaneAvertissement.setVisible(true);
+                    htmlTexteAvertissement = new String(
+                            "<html><font color='red'><b><center><h1 style='font-size:15px'>"
+                                    + "Le champ magnétique ne peut pas être nulle"
+                                    + "</h1></center></b></font></html>");
+
+                    textPaneAvertissement.setText(htmlTexteAvertissement);
+                } else {
+
+                    textPaneAvertissement.setVisible(false);
+                }
             }// fin méthode
         });// fin listener
 
@@ -1486,6 +1460,19 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         + "</center></font></html>");
 
                 textPaneChampE.setText(htmlTexteChampE);
+
+                if ((double) sliderChampE.getValue() == 0) {
+                    textPaneAvertissement.setVisible(true);
+                    htmlTexteAvertissement = new String(
+                            "<html><font color='red'><b><center><h1 style='font-size:15px'>"
+                                    + "Le champ électrique de la particule ne peut pas être nulle"
+                                    + "</h1></center></b></font></html>");
+
+                    textPaneAvertissement.setText(htmlTexteAvertissement);
+                } else {
+
+                    textPaneAvertissement.setVisible(false);
+                }
             }// fin méthode
         });// fin listener
 
@@ -1523,6 +1510,19 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 donnesCurling.setChargeQ((double) spinnerChargeParticule.getValue());
 
                 determinerImageParticule();
+
+                if ((double) spinnerChargeParticule.getValue() == 0) {
+                    textPaneAvertissement.setVisible(true);
+                    htmlTexteAvertissement = new String(
+                            "<html><font color='red'><b><center><h1 style='font-size:15px'>"
+                                    + "La charge de la particule ne peut pas être nulle"
+                                    + "</h1></center></b></font></html>");
+
+                    textPaneAvertissement.setText(htmlTexteAvertissement);
+                } else {
+
+                    textPaneAvertissement.setVisible(false);
+                }
 
             }// fin méthode
         });// fin listener
@@ -1730,6 +1730,15 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         });
         btnGraphiques.setBounds(1140, 650, 135, 40);
         add(btnGraphiques);
+
+        textPaneAvertissement = new JTextPane();
+        textPaneAvertissement.setBackground(Color.WHITE);
+        textPaneAvertissement.setContentType("text/html");
+        textPaneAvertissement.setEditable(false);
+        textPaneAvertissement.setEnabled(true);
+        textPaneAvertissement.setVisible(false);
+        textPaneAvertissement.setBounds(287, 503, 595, 45);
+        add(textPaneAvertissement);
 
     }// fin méthode
 
@@ -1951,5 +1960,4 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void setFenetreGraphiques(FenetreGraphiques fenetreGraphiques) {
         this.fenetreGraphiques = fenetreGraphiques;
     }
-
 }// fin classe

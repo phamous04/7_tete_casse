@@ -33,7 +33,7 @@ public class Temps implements Runnable {
 
     }
 
-    @Override
+    @Override 
     public void run() {
         while (enCoursDeCalcul) {
             donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
