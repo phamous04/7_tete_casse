@@ -154,8 +154,6 @@ public class GestionnaireDesDonnes extends JPanel {
             sauvegarde.setDonnesCurling(donnesCurling);
             sauvegarde.setDonnesPeche(donnesPeche);
 
-            System.out.println(sauvegarde.getDonnesCurling().getChampE());
-
             oos.writeObject(sauvegarde);
 
             System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
