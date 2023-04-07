@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import circuit.kirchhof.SMatrix;
+
 /**
  * Classe testant les implémentations de la classe Graph.
  * @author Ismaïl Boukari
@@ -32,5 +34,6 @@ public class GraphTest {
 		graph.printListOfEdges();
 		graph.generateAdjacencyMatrixOfCycles();
 		graph.printAdjacencyMatrixOfCycles();
+		SMatrix equations = graph.generateKirchhofEquations();
 	}
 }

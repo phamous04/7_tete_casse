@@ -3,6 +3,8 @@
  */
 package circuit.kirchhof;
 
+import java.util.List;
+
 import circuit.kirchhof.exception.*;
 
 /**
@@ -29,6 +31,18 @@ public class SMatrix {
   // CONSTRUCTEUR PUBLIQUE //
   //-------------------------
   
+  /**
+   * Constructeur d'une matrice à partir d'une liste de données.
+   * @param data Les données de la matrice.
+   * @throws SInvalidMatrixSizeException Si les données ne permettent pas de construire une matrice valide.
+   */
+  
+  public SMatrix(List<double[]> data) throws SInvalidMatrixSizeException
+  {
+    this.matrix = new SBufferedMatrix(data);
+    this.is_augmented = false;
+  }
+
   /**
    * Constructeur d'une matrice � partir d'un tableau de valeur.
    * Les donn�e pass�s en param�tre seront copi� et ind�pendante sous 

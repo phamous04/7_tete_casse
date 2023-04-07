@@ -469,9 +469,9 @@ public class Circuit extends InterfaceCircuit {
 				donnesCircuit.setFils(fils);
 
 				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
-				initialisationDesFils();
 				circuitFerme = false;
 				repaint();
+				initialisationDesFils();
 				requestFocusInWindow();
 			}// fin méthode
 		});// fin listener
