@@ -35,8 +35,6 @@ public class InterfaceGenerale extends JPanel {
 	protected JButton btnInformations;
 	protected JButton btnSauvegarder;
 
-	protected boolean enCoursDAnimation = false;
-
 	// private String instructions = "";
 
 	/**
@@ -63,7 +61,6 @@ public class InterfaceGenerale extends JPanel {
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				firePropertyChange("selecNiveau", 1, -1);
-				enCoursDAnimation = false;
 
 			}// fin méthode
 		});// fin actionListener
