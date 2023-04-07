@@ -1,12 +1,14 @@
 package circuit.graph;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import circuit.kirchhof.SMatrix;
 
 /**
- * Classe représentant l'implémentation de la théorie des graphes.
+ * Classe représentant l'implémentation de la théorie des graphes (pour les circuit électriques).
  * 
  * @author Ismaïl Boukari
  *
@@ -15,11 +17,15 @@ public class Graph {
 	/**
 	 * Tous les cycles du graphe
 	 */
-	public ArrayList<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
+	public List<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des cycles déjà vus
 	 */
-	ArrayList<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
+	List<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
+	/**
+	 * Liste des cycles à analyser
+	 */
+	List<ArrayList<Integer>> cyclesForAnalysis = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des arrêtes
 	 */
@@ -154,6 +160,24 @@ public class Graph {
 	}
 
 	/**
+	* Méthode trouve les cycles à analyser (pour les équations de Kirchhoff).
+	*/
+	public void findCyclesForAnalysis() {
+		int nbCyclesToAnalyze = this.edges.size()-this.V+1;
+		System.out.println("Nombre de cycles à analyser : " + nbCyclesToAnalyze);
+		List<ArrayList<Integer>> sortedCycle = new ArrayList<ArrayList<Integer>>(cycles);
+		Collections.sort(sortedCycle, new Comparator<ArrayList<Integer>>(){
+			public int compare(ArrayList<Integer> a1, ArrayList<Integer> a2) {
+				return a1.size() - a2.size(); // assumes you want biggest to smallest
+			}
+		});
+		for (int i = 0; i < nbCyclesToAnalyze; i++) {
+			cyclesForAnalysis.add(sortedCycle.get(i));
+		}
+		printCyclesForAnalysis();
+	}
+
+	/**
 	 * Méthode trouvant tous les chemins possibles à partir d'un noeud.
 	 * 
 	 * @param start_node  Noeud de départ
@@ -162,7 +186,7 @@ public class Graph {
 	 * @param path        Chemin actuel
 	 * @param listOfEdges Liste d'arrêts
 	 */
-	// Cette méthode aurait pu être implémentée sans utiliser la récursivité (mais avec des piles). Cependant, elle est plus simple à comprendre (et à coder) avec la récursivité.
+	// Cette méthode aurait pu être implémentée sans utiliser la récursivité (avec des piles par exemple). Cependant, elle est plus simple à comprendre (et à coder) avec la récursivité.
 	public void explore(int start_node, int node1, int node2, ArrayList<Integer> path) {
 		ArrayList<Edge> paths = findAllPathsToMoveFromNode(node1, node2, path);
 		int numberOfPaths = paths.size();
@@ -227,33 +251,11 @@ public class Graph {
 	}
 
 	/**
-	 * Méthode affichant la une liste de tableaux d'entiers.
-	 * 
-	 * @param arrayList La liste de tableaux d'entiers
-	 */
-	private void printArrayListOfNormalArray(ArrayList<int[]> arrayList) {
-		for (int i = 0; i < arrayList.size(); i++) {
-			System.out.print("[");
-			int[] currArray = arrayList.get(i);
-			for (int j = 0; j < currArray.length; j++) {
-				System.out.print(currArray[j]);
-				if (j != currArray.length - 1) {
-					System.out.print(", ");
-				}
-			}
-			if (i != arrayList.size() - 1) {
-				System.out.print("], ");
-			}
-		}
-		System.out.println();
-	}
-
-	/**
 	 * Méthode affichant la une liste de listes d'entiers.
 	 * 
 	 * @param arrayList La liste de listes d'entiers
 	 */
-	private void printArrayListOfArrayList(ArrayList<ArrayList<Integer>> arrayList) {
+	private void printArrayListOfArrayList(List<ArrayList<Integer>> arrayList) {
 		System.out.print("[");
 		for (int i = 0; i < arrayList.size(); i++) {
 			System.out.print("[");
@@ -282,6 +284,19 @@ public class Graph {
 		printArrayListOfArrayList(cycles);
 	}
 
+	public void printCyclesForAnalysis() {
+		System.out.println("Cycles à analyser: ");
+		for (ArrayList<Integer> cycle : cyclesForAnalysis) {
+			System.out.print("[");
+			for (int i = 0; i < cycle.size(); i++) {
+				System.out.print(cycle.get(i));
+				if (i != cycle.size() - 1) {
+					System.out.print(", ");
+				}
+			}
+			System.out.println("]");
+		}
+	}
 	/**
 	 * Méthode affichant la liste d'arrêts du graphe.
 	 */
@@ -298,7 +313,7 @@ public class Graph {
 	 */
 	public void generateAdjacencyMatrixOfCycles() {
 		adjacencyMatrixOfCycles = new ArrayList<int[][]>();
-		for (ArrayList<Integer> cycle : cycles) {
+		for (ArrayList<Integer> cycle : cyclesForAnalysis) {
 			int[][] adjacencyMatrix = new int[this.V][this.V];
 			for (int i = 0; i < cycle.size(); i++) {
 				int node1 = cycle.get(i);
@@ -314,7 +329,7 @@ public class Graph {
 	 * Méthode affichant les matrices d'adjacence des cycles.
 	 */
 	public void printAdjacencyMatrixOfCycles() {
-		System.out.println("Matrices d'adjacence des cycles : ");
+		System.out.println("Matrices d'adjacence des cycles à analyser : ");
 		for (int i = 0; i < adjacencyMatrixOfCycles.size(); i++) {
 			System.out.println("Cycle " + (i + 1) + " : ");
 			int[][] adjacencyMatrix = adjacencyMatrixOfCycles.get(i);
@@ -335,10 +350,10 @@ public class Graph {
 	 */
 	public static  int[][] matrixMultiplication(int[][] matrix_a, int[][] matrix_b) {
 		try{
-			int[][] matrix_c = new int[matrix_a.length][matrix_a.length];
+			int[][] matrix_c = new int[matrix_a.length][matrix_b[0].length];
 			for (int i = 0; i < matrix_a.length; i++) {
-				for (int j = 0; j < matrix_a.length; j++) {
-					for (int k = 0; k < matrix_a.length; k++) {
+				for (int j = 0; j < matrix_b[0].length; j++) {
+					for (int k = 0; k < matrix_a[0].length; k++) {
 						matrix_c[i][j] += matrix_a[i][k] * matrix_b[k][j];
 					}
 				}
@@ -357,6 +372,8 @@ public class Graph {
 	 */
 	public void addResistance(int node1, int node2, int resistance) {
 		resistanceMatrix[node1][node2] = resistance;
+		resistanceMatrix[node2][node1] = resistance; // La matrice de résistance est symétrique!
+
 	}
 
 	/** 
@@ -367,6 +384,8 @@ public class Graph {
 	 */
 	public void addVoltage(int node1, int node2, int voltage) {
 		voltageMatrix[node1][node2] = voltage;
+		voltageMatrix[node2][node1] = -voltage; // La matrice de voltage est anti-symétrique!
+
 	}
 
 	/**
@@ -390,26 +409,27 @@ public class Graph {
 	 * @return La matrice des équations de Kirchhoff
 	 */
 	public SMatrix generateKirchhofEquations() {
-		int nbCycles = cycles.size();
+		int nbCycles = cyclesForAnalysis.size();
 		List<double[]> equations = new ArrayList<double[]>(); // Liste des équations
 
 		for (int i = 0; i<nbCycles; i++) {
-			equations.add(new double[nbCycles]);
+			equations.add(new double[nbCycles+1]);
 		}
 		for (int i = 0; i < nbCycles; i++) { // Pour chaque cycle
-			ArrayList<Integer> currentCycle = cycles.get(i);
+			ArrayList<Integer> currentCycle = cyclesForAnalysis.get(i);
 			int currentCycleSize = currentCycle.size();
 			ArrayList<int[][]>commonBranchesMatrices = new ArrayList<int[][]>();
 			for (int x = 0; x < nbCycles; x++) { // Calcul des matrices de branches communes
 				if (x != i) {
 					int [][] currentPrimaryMatrix = adjacencyMatrixOfCycles.get(i);
 					int [][] currentSecondaryMatrix = adjacencyMatrixOfCycles.get(x);
-					int[][] commonBranchesMatrix = matrixMultiplication(currentPrimaryMatrix, currentSecondaryMatrix);
+					int[][] commonBranchesMatrix = elementWiseMultiplication(currentPrimaryMatrix, currentSecondaryMatrix);
 					commonBranchesMatrices.add(commonBranchesMatrix);
 				} else {
 					commonBranchesMatrices.add(null);
 				}
 			}
+			printCommonBranchesMatrices(commonBranchesMatrices, i);
 			for (int j = 0; j<currentCycleSize; j++) { // Pour chaque noeud du cycle
 				int node1 = currentCycle.get(j);
 				int node2 = currentCycle.get((j+1)%currentCycleSize);
@@ -418,20 +438,136 @@ public class Graph {
 				if (resistance != 0) { // Si il y a une résistance entre les deux noeuds, il faut l'ajouter à l'équation.
 					equations.get(i)[i] += resistance;
 					for (int k = 0; k < nbCycles; k++) { // On parcourt les autres cycles pour voir s'il y a des branches communes. Si c'est le cas, il faut soustraire la résistance de la branche commune.
-						if (k != i) {
+						if ((k != i) && (commonBranchesMatrices.get(k)[node1][node2]==1)) {
 							equations.get(i)[k] -= resistance * commonBranchesMatrices.get(k)[node1][node2];
 						}
 					}
 				}
 				if (voltage != 0) {
-					equations.get(i)[nbCycles-1] += voltage;
+					equations.get(i)[nbCycles] -= voltage;
 				}
 
 			}
 		}
 		
 		SMatrix kirchhofEquations = new SMatrix(equations);
+		printEquationsSystem(equations);
 		return kirchhofEquations;
 	}
 
+	/**
+   * M�thode qui effectue l'affichage du syst�me d'�quation du circuit.
+   * 
+   * @param equations Le syst�me d'�quation.
+   */
+  private static void printEquationsSystem(List<double[]> equations)
+  {
+    // Faire l'it�ration des �quations.
+    for(double[] eq : equations)
+    {
+      // Faire l'it�ration des coefficients.
+      for(int i = 0; i < eq.length; i++)
+      {    
+        // Affichage du 1ier param�tre.
+        if(i == 0)
+          if(eq[i] >= 0)
+            System.out.print(eq[i] +" I" + (i+1) + "  ");
+          else
+            System.out.print("- " + Math.abs(eq[i]) +" I" + (i+1) + "  ");
+        // Affichage du 2i�me au (N-1)i�me param�tre.
+        else
+          if(i != eq.length-1)
+            if(eq[i] >= 0)
+              System.out.print(" + " + eq[i] + " I" + (i+1) + "  ");
+            else
+              System.out.print(" - " + Math.abs(eq[i]) + " I" + (i+1) + "  ");
+          // Affichage du Ni�me param�tre.
+          else
+            if(eq[i] >= 0)
+              System.out.print(" + " + eq[i] + " = 0");
+            else
+              System.out.print(" - " + Math.abs(eq[i]) + " = 0");
+      }
+      System.out.println();
+      System.out.println();
+    }
+  }
+
+  /**
+   * Méthode qui effectue l'affichage de la liste des équations.
+   * @param equations
+   */
+  private void printListOfEquations(List<double[]> equations)
+  {
+	for(double[] eq : equations)
+	{
+	  for(int i = 0; i < eq.length; i++)
+	  {
+		System.out.print(eq[i] + " ");
+	  }
+	  System.out.println();
+	}
+  }
+
+  /**
+   * Méthode qui effectue l'affichage de la matrice de branches communes.
+   * @param commonBranchesMatrices La liste des matrices de branches communes.
+   * @param cycle Le cycle dont on affiche la matrice de branches communes.
+   */
+  private void printCommonBranchesMatrices(List<int[][]> commonBranchesMatrices, int cycle) {
+	for (int i = 0; i < commonBranchesMatrices.size(); i++) {
+		if (commonBranchesMatrices.get(i) == null) {
+			System.out.println("Matrice de branches communes " + "(cycle " + (cycle+1) + ")" +" avec le cycle " + (i+1) + " : null");
+		}
+		else {
+			System.out.println("Matrice de branches communes " + "(cycle " + (cycle+1) + ")" +" avec le cycle " + (i+1) + " :");
+			int[][] currentMatrix = commonBranchesMatrices.get(i);
+			for (int j = 0; j < currentMatrix.length; j++) {
+				for (int k = 0; k < currentMatrix.length; k++) {
+					System.out.print(currentMatrix[j][k] + " ");
+				}
+				System.out.println();
+			}
+			System.out.println();
+		}
+	}
+  }
+
+  /**
+   * Méthode qui effectue la multiplication élément par élément de deux matrices.
+   * @param matrix1 La première matrice.
+   * @param matrix2 La deuxième matrice.
+   * @return La matrice résultante de la multiplication élément par élément.
+   */
+  private int[][] elementWiseMultiplication(int[][] matrix1, int[][] matrix2) {
+	int[][] result = new int[matrix1.length][matrix1.length];
+	for (int i = 0; i < matrix1.length; i++) {
+		for (int j = 0; j<matrix2.length; j++) {
+			result[i][j] = matrix1[i][j] * matrix2[i][j];
+		}
+	}
+	return result;
+  }
+
+//   public void removeDependentCycles() {
+// 	List<Integer> otherCycles = new ArrayList<Integer>();
+// 	List<ArrayList<Integer>> dependentCycles = new ArrayList<ArrayList<Integer>>();
+// 	for (int i = 0; i < cycles.size(); i++) {
+// 		ArrayList<Integer> currentCycle = cycles.get(i);
+// 		for (int j = 0; j < cycles.size(); j++) {
+// 			if (i != j)	 {
+// 				List<Integer> otherCycle = cycles.get(j);
+// 				if (!dependentCycles.contains(otherCycle)) otherCycles.addAll(cycles.get(j));
+// 			}
+// 		}
+// 		if (otherCycles.containsAll(currentCycle)) {
+// 			dependentCycles.add(currentCycle);
+// 		}
+// 		otherCycles.clear();
+// 	}
+// 	cycles.removeAll(dependentCycles);
+//   }
+
 }
+
+
