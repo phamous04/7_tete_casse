@@ -1,30 +1,22 @@
 package circuit;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.awt.Shape;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
-import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
-import java.io.File;
 import java.util.ArrayList;
 
-import javax.swing.ImageIcon;
-import javax.swing.JPanel;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
-import interfaces.Dessinable;
-import outils.OutilsImage;
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JToggleButton;
@@ -481,6 +473,16 @@ public class Circuit extends InterfaceCircuit {
 		btnReinitialiser.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				fils = new ArrayList<Fil>();
+				lesResistors = new ArrayList<Resistance>();
+
+		donnesCircuit.setFils(fils);
+
+				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
+				circuitFerme = false;
+				repaint();
+				initialisationDesFils();
+				requestFocusInWindow();
 				reini();
 			}// fin méthode
 		});// fin listener
@@ -764,11 +766,9 @@ public class Circuit extends InterfaceCircuit {
 	private void connectionDesNoeuds() {
 		resetNodesOfWires();
 		Node currentNode = filSourceSuperieur.getDestinationNode();
-		int j = 0;
 		// System.out.println("Initial node Position: " +
 		// currentNode.getPosition().toString());
 		while ((currentNode.next() != null) && !currentNode.equals(filSourceSuperieur.getOrigineNode())) {
-			j++;
 			currentNode = currentNode.next();
 			// System.out.println("Node Position: " + currentNode.getPosition().toString());
 			// System.out.println("Next " + j);

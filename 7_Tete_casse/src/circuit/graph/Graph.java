@@ -391,8 +391,11 @@ public class Graph {
 	 */
 	public SMatrix generateKirchhofEquations() {
 		int nbCycles = cycles.size();
-		int[][] equations = new int[nbCycles][nbCycles+1];
+		List<double[]> equations = new ArrayList<double[]>(); // Liste des équations
 
+		for (int i = 0; i<nbCycles; i++) {
+			equations.add(new double[nbCycles]);
+		}
 		for (int i = 0; i < nbCycles; i++) { // Pour chaque cycle
 			ArrayList<Integer> currentCycle = cycles.get(i);
 			int currentCycleSize = currentCycle.size();
@@ -403,6 +406,8 @@ public class Graph {
 					int [][] currentSecondaryMatrix = adjacencyMatrixOfCycles.get(x);
 					int[][] commonBranchesMatrix = matrixMultiplication(currentPrimaryMatrix, currentSecondaryMatrix);
 					commonBranchesMatrices.add(commonBranchesMatrix);
+				} else {
+					commonBranchesMatrices.add(null);
 				}
 			}
 			for (int j = 0; j<currentCycleSize; j++) { // Pour chaque noeud du cycle
@@ -411,21 +416,22 @@ public class Graph {
 				int resistance = resistanceMatrix[node1][node2];
 				int voltage = voltageMatrix[node1][node2];
 				if (resistance != 0) { // Si il y a une résistance entre les deux noeuds, il faut l'ajouter à l'équation.
-					equations[i][i] += resistance;
+					equations.get(i)[i] += resistance;
 					for (int k = 0; k < nbCycles; k++) { // On parcourt les autres cycles pour voir s'il y a des branches communes. Si c'est le cas, il faut soustraire la résistance de la branche commune.
 						if (k != i) {
-							equations[i][k] -= resistance * commonBranchesMatrices.get(k)[node1][node2];
+							equations.get(i)[k] -= resistance * commonBranchesMatrices.get(k)[node1][node2];
 						}
 					}
 				}
 				if (voltage != 0) {
-					equations[i][nbCycles] += voltage;
+					equations.get(i)[nbCycles-1] += voltage;
 				}
 
 			}
 		}
-		// SMatrix kirchhofEquations = new SMatrix(equations);
-		return null;
+		
+		SMatrix kirchhofEquations = new SMatrix(equations);
+		return kirchhofEquations;
 	}
 
 }
