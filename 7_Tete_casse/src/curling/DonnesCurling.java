@@ -29,9 +29,17 @@ public class DonnesCurling implements Serializable {
 
     private double temps = 0;
 
+    private long tempsEcoule = 0;
+
     private double tirsRestants = 5;
 
-    private SVector3d vitesse = new SVector3d(0, 0, 0);
+    public long getTempsEcoule() {
+        return tempsEcoule;
+    }
+
+    public void setTempsEcoule(long tempsEcoule) {
+        this.tempsEcoule = tempsEcoule;
+    }
 
     public double getxParticule() {
         return xParticule;

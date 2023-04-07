@@ -594,6 +594,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }
 
     public void calculerTempsEcoule(boolean panelOuvert) {
+        // classeTemps.setPanelOuvert(panelOuvert);
 
         if (panelOuvert) {
             classeTemps.demarrer();
@@ -604,7 +605,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         case "temps":
                             lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
 
-                            System.out.println(donnesCurling.getTemps());
+                            // donnesCurling.setTemps((double) evt.getNewValue());
+
+                            break;
+
+                        case "tempsEcoule":
+
+                            tempsEcoule = (long) evt.getNewValue();
+
                             break;
 
                     }// fin switch
@@ -1008,7 +1016,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     donnesCurling.setPoints(points);
                     donnesCurling.setTirsRestants(tirsRestants);
 
-                    donnesCurling.setTemps(temps);
+                    donnesCurling.setTempsEcoule(tempsEcoule);
 
                     GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
