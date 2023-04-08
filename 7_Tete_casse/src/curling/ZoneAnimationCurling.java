@@ -557,20 +557,17 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         plaqueBas.dessiner(g2d);
         zoneChampElectrique.dessiner(g2d);
 
-        
         particule.setChargeQ(chargeQ);
         particule.setMasse(masse);
         particule.dessiner(g2d);
-        
+
         imageDirectionChampE.dessiner(g2d);
         imageDirectionChampM.dessiner(g2d);
         imageSingesPlaqueBas.dessiner(g2d);
         imageSingesPlaqueHaut.dessiner(g2d);
-        imageSignesParticule.setX(particule.getPosition().getX());
-        imageSignesParticule.setY(particule.getPosition().getY());
-        imageSignesParticule.dessiner(g2d);
+
         dessinerButs();
-        
+
         if (enCoursDAnimation || particuleSelectionnee) {
             spinnerChampE.setEnabled(false);
             spinnerChampM.setEnabled(false);
@@ -590,6 +587,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         calculColliPlaques();
         calculColliBut();
 
+        imageSignesParticule.setX(particule.getPosition().getX());
+        imageSignesParticule.setY(particule.getPosition().getY());
+        imageSignesParticule.dessiner(g2d);
+
         if (particuleSelectionnee || particuleLancee) {
             dessinerFlechVecIni();
             dessinerFlechVecLance();
@@ -604,7 +605,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         } // fin if
 
         Path2D.Double echelle = creerEchelle();
-        g2d.drawString("1 mètre = 1 pixels ", (int) (xMaxSeparator - 105), 555);
+        g2d.drawString("1 mètre = 100 pixels ", (int) (xMaxSeparator - 105), 555);
         g2d.setColor(Color.magenta);
         g2d.draw(echelle);
 
@@ -643,11 +644,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private void imageSignesParticule() {
         if ((double) spinnerChargeParticule.getValue() > 0) {
-            imageSignesParticule = new ImageSignes(donnesCurling.getXParticule(), donnesCurling.getYParticule(),
+            imageSignesParticule = new ImageSignes(particule.getPosition().getX(), particule.getPosition().getY(),
                     diametreParticule, diametreParticule, lienImageParticulePositif);
 
         } else if ((double) spinnerChargeParticule.getValue() < 0) {
-            imageSignesParticule = new ImageSignes(donnesCurling.getXParticule(), donnesCurling.getYParticule(),
+            imageSignesParticule = new ImageSignes(particule.getPosition().getX(), particule.getPosition().getY(),
                     diametreParticule, diametreParticule, lienImageParticuleNegatif);
         }
 
@@ -781,7 +782,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             particule.setCouleur(new Color(146, 24, 228));
             particule.dessiner(g2d);
-
         } else {
             particule.setChampM(new SVector3d(0, 0, 0));
             particule.setChampE(new SVector3d(0, 0, 0));
@@ -832,7 +832,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zonePlaqueHaut.intersect(airePlaqueHautForme);
 
         if (!zonePlaqueHaut.isEmpty()) {
-
             reiniPartielle();
         } // fin if
 
