@@ -1,9 +1,6 @@
 package char_assaut;
 
 import java.awt.geom.Rectangle2D;
-import java.io.Serializable;
-
-import interfaces.Dessinable;
 
 /**
  * Classe qui représente le char d'assaut ennemi
@@ -11,7 +8,7 @@ import interfaces.Dessinable;
  * @author Michel Vuu
  *
  */
-public class TankEnnemi extends Tank implements Dessinable, Serializable {
+public class TankEnnemi extends Tank{
 
 	/**
 	 * Constructeur

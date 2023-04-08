@@ -1,26 +1,20 @@
-package curling;
+package curling.gestion_des_images;
 
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
-import java.awt.Shape;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Rectangle2D;
-import java.io.IOException;
 import java.net.URL;
 
 import javax.imageio.ImageIO;
 
-import outils.OutilsImage;
-
 /**
- * Classe qui représente la direction de l'image du champ électrique
+ * Classe qui représente le signe des plaques
  * 
  * @author Michel Vuu
  * @author Liangchen Liu
  *
  */
-public class DirectionChampE {
+public class ImageSignes {
 	/** Position de l'image en x */
 	private double x;
 	/** Position de l'image en y */
@@ -31,30 +25,27 @@ public class DirectionChampE {
 	private double hauteur;
 	/** L'image de la direction du champ électrique */
 	private Image image = null;
-	/** La zone du champ électrique est négatif ou pas */
-	private boolean zoneChampNegatif = true;
 
-	private URL lienImageChampE;
+	private URL lienImage;
 
-	private double pixelParMetre = 1;
+	private double pixelsParMetre;
 
 	/**
-	 * Constructeur pour l'image de la direction du champ électrique
+	 * Constructeur
 	 * 
 	 * @param x       Position du l'image en x
 	 * @param y       Position du l'image en y
 	 * @param largeur Largeur du l'image
 	 * @param hauteur Hauteur du l'image
-	 * @param image   Le chemin d'accès à l'image de la direction du champ
-	 *                électrique
+	 * @param image   Le chemin d'accès à l'image
 	 */
 	// Michel Vuu
-	public DirectionChampE(Double x, Double y, Double largeur, Double hauteur, URL image) {
+	public ImageSignes(double x, double y, double largeur, double hauteur, URL image) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		this.lienImageChampE = image;
+		this.lienImage = image;
 
 		creerLaGeometrie();
 	}// fin constructeur
@@ -62,16 +53,16 @@ public class DirectionChampE {
 	private void creerLaGeometrie() {
 		image = null;
 		try {
-			image = ImageIO.read(lienImageChampE);
-		} catch (IOException e) {
+			image = ImageIO.read(lienImage);
+		} catch (Exception e) {
 			System.out.println("Erreur pendant la lecture du fichier d'image");
-		}
 
-	}
+		}
+	}// fin méthode
 
 	/**
-	 * Permet de dessiner l'image du champ électrique sur le contexte graphique qui
-	 * passe en parametre.
+	 * Permet de dessiner les éléments sur le contexte graphique qui passe en
+	 * parametre.
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
@@ -79,40 +70,26 @@ public class DirectionChampE {
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
-		mat.scale(pixelParMetre, pixelParMetre);
+		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		
-		if (zoneChampNegatif == true) {
-			mat.rotate(Math.toRadians(90), x + (largeur / 2), y + (hauteur / 2));
-			
-		} else {
-			mat.rotate(Math.toRadians(270), x + largeur / 2, y + hauteur / 2);
-		} // fin if
-		
 		mat.translate(x, y);
-
 		mat.scale(largeur / image.getWidth(null),
 				hauteur / image.getHeight(null));
-		
+
 		g2dCopie.drawImage(image, mat, null);
 
 	}// fin méthode
 
-	public boolean getZoneChampNegatif() {
-		return zoneChampNegatif;
-	}// fin méthode
+	
 
-	public void setZoneChampNegatif(boolean particuleNegatif) {
-		this.zoneChampNegatif = particuleNegatif;
-	}// fin méthode
-
-	public double getPixelParMetre() {
-		return pixelParMetre;
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
 	}
 
-	public void setPixelParMetre(double pixelParMetre) {
-		this.pixelParMetre = pixelParMetre;
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
 	}
+
 
 	/**
 	 * Retourne la valeur de la position en x du trésor
@@ -189,4 +166,5 @@ public class DirectionChampE {
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
 	}// fin méthode
+
 }// fin classe
