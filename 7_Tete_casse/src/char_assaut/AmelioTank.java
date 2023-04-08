@@ -73,6 +73,7 @@ public class AmelioTank {
 		return estTouche;
 	}
 
+	
 	/**
 	 * Retourne la valeur de la position en x de l'amélioration
 	 * 
