@@ -7,6 +7,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Toolkit;
@@ -17,14 +18,20 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.io.File;
+import java.io.IOException;
+import java.net.URL;
 
+import javax.imageio.ImageIO;
 import javax.swing.ButtonGroup;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -123,9 +130,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Hauteur du composant en mètres */
     @SuppressWarnings("unused")
     private double hauteurDuComposantEnMetres;
-    /** Temps total écoulé depuis le début de la simulation */
-    @SuppressWarnings("unused")
-    private double tempsTotal = 0;
     /** Instance du contexte graphique */
     private Graphics2D g2d;
 
@@ -240,7 +244,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private DirectionChampM imageDirectionChampM;
     private SingesPlaques imageSingesPlaqueHaut;
     private SingesPlaques imageSingesPlaqueBas;
-    private String lienImageChampE = "fleche_champE.png";
+    private URL lienImageChampE = getClass().getClassLoader().getResource("fleche_champE.png");
     private String lienImageChampMnegatif = "fleche_champM_negatif.png";
     private String lienImageChampMpositif = "fleche_champM_positif.png";
     private String lienImageCible = "cibles_curling.png";
@@ -285,7 +289,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private Temps classeTemps;
 
     /** Largeur du composant en mètres */
-    private double largeurDuComposantEnMetres = 13;
+    private double largeurDuComposantEnMetres = 12.84;
     /** Position x initiale de la particule */
     private final double X_PARTICULE_INITIALE = 1.5;
     /** Position y initiale de la particule */
@@ -320,7 +324,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double largeurBut;
     private double hauteurBut;
 
-    private int dimensionImage = 50;
+    private double dimensionImage = 0.5;
 
     /** La position maximale en x du séparateur en pixels. */
     private double xMaxSeparator = 1125;
@@ -471,9 +475,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         determinerPositionHauteurBut();
 
         imageDirectionChampE();
-        imageDirectionChampM();
-
-        imagesSignesPlaques();
+        // imageDirectionChampM();
+        // imagesSignesPlaques();
 
         particule.setChampM(new SVector3d(0, 0, 0));
         particule.setChampE(new SVector3d(0, 0, 0));
@@ -542,6 +545,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zoneChampElectrique.setPixelsParMetre(pixelsParMetre);
         zoneButExt.setPixelsParMetre(pixelsParMetre);
         zoneButMilieu.setPixelsParMetre(pixelsParMetre);
+        imageDirectionChampE.setPixelParMetre(pixelsParMetre);
 
         plaqueHaut.dessiner(g2d);
         plaqueBas.dessiner(g2d);
@@ -586,7 +590,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         } // fin if
 
-        // imageDirectionChampE.dessiner(g2d);
+        imageDirectionChampE.dessiner(g2d);
         // imageDirectionChampM.dessiner(g2d);
         // imageSingesPlaqueBas.dessiner(g2d);
         // imageSingesPlaqueHaut.dessiner(g2d);
@@ -644,12 +648,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void imageDirectionChampE() {
-        // imageDirectionChampE = new DirectionChampE(
-        // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-        // (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
-        // hauteurPlaque))
-        // - (dimensionImage / 2)),
-        // dimensionImage, dimensionImage, lienImageChampE);
+        imageDirectionChampE = new DirectionChampE(
+            ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+            (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
+                    hauteurPlaque)) - (dimensionImage / 2)),
+            dimensionImage, dimensionImage, lienImageChampE);
 
     }// fin méthode
 
@@ -659,8 +662,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Par Liangchen Liu
     private void imageDirectionChampM() {
         // imageDirectionChampM = new DirectionChampM(
-        // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-        // (int) ((yPlaqueHaut / 2) - (dimensionImage / 2)),
+        // ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+        // ((yPlaqueHaut / 2) - (dimensionImage / 2)),
         // dimensionImage, dimensionImage, lienImageChampMpositif);
 
     }// fin méthode
@@ -885,7 +888,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Liangchen Liu
     private void calculerUneIterationPhysique(double deltaT) {
-        tempsTotal += deltaT;
         particule.avancerUnPas(deltaT);
 
         afficherLesValeursScientifiquesVitAcc();
@@ -1316,45 +1318,44 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 donnesCurling.setChampE(champE);
                 sliderChampE.setValue((int) champE.getY());
 
-                // if (donnesCurling.getChampE().getY() > 0) {
-                // imageDirectionChampE = new DirectionChampE(
-                // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-                // (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
-                // hauteurPlaque))
-                // - (dimensionImage / 2)),
-                // dimensionImage, dimensionImage, lienImageChampE);
-                // imageDirectionChampE.setZoneChampNegatif(false);
+                if (donnesCurling.getChampE().getY() > 0) {
+                    imageDirectionChampE = new DirectionChampE(
+                            ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+                            (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
+                                    hauteurPlaque)) - (dimensionImage / 2)),
+                            dimensionImage, dimensionImage, lienImageChampE);
+                    imageDirectionChampE.setZoneChampNegatif(false);
 
-                // imageSingesPlaqueHaut = new SingesPlaques(
-                // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                // (int) yPlaqueHaut - dimensionImage / 2,
-                // dimensionImage, dimensionImage, lienImageParticuleNegatif);
+                    // imageSingesPlaqueHaut = new SingesPlaques(
+                    // (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+                    // yPlaqueHaut - dimensionImage / 2,
+                    // dimensionImage, dimensionImage, lienImageParticuleNegatif);
 
-                // imageSingesPlaqueBas = new SingesPlaques(
-                // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                // (int) yPlaqueBas - dimensionImage / 2,
-                // dimensionImage, dimensionImage, lienImageParticulePositif);
+                    // imageSingesPlaqueBas = new SingesPlaques(
+                    // (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+                    // yPlaqueBas - dimensionImage / 2,
+                    // dimensionImage, dimensionImage, lienImageParticulePositif);
 
-                // } else if (donnesCurling.getChampE().getY() < 0) {
-                // imageDirectionChampE = new DirectionChampE(
-                // (int) ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
-                // (int) (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
-                // hauteurPlaque))
-                // - (dimensionImage / 2)),
-                // dimensionImage, dimensionImage, lienImageChampE);
-                // imageDirectionChampE.setZoneChampNegatif(true);
+                } else if (donnesCurling.getChampE().getY() < 0) {
+                    imageDirectionChampE = new DirectionChampE(
+                            ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
+                            (((yPlaqueBas - (yPlaqueHaut + hauteurPlaque)) / 2 + (yPlaqueHaut +
+                                    hauteurPlaque))
+                                    - (dimensionImage / 2)),
+                            dimensionImage, dimensionImage, lienImageChampE);
+                    imageDirectionChampE.setZoneChampNegatif(true);
 
-                // imageSingesPlaqueHaut = new SingesPlaques(
-                // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                // (int) yPlaqueHaut - dimensionImage / 2,
-                // dimensionImage, dimensionImage, lienImageParticulePositif);
+                    // imageSingesPlaqueHaut = new SingesPlaques(
+                    // (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+                    // yPlaqueHaut - dimensionImage / 2,
+                    // dimensionImage, dimensionImage, lienImageParticulePositif);
 
-                // imageSingesPlaqueBas = new SingesPlaques(
-                // (int) (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
-                // (int) yPlaqueBas - dimensionImage / 2,
-                // dimensionImage, dimensionImage, lienImageParticuleNegatif);
+                    // imageSingesPlaqueBas = new SingesPlaques(
+                    // (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
+                    // yPlaqueBas - dimensionImage / 2,
+                    // dimensionImage, dimensionImage, lienImageParticuleNegatif);
 
-                // }
+                }
 
             }
         });

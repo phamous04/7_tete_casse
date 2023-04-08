@@ -1,8 +1,15 @@
 package curling;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Shape;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Rectangle2D;
+import java.io.IOException;
+import java.net.URL;
+
+import javax.imageio.ImageIO;
 
 import outils.OutilsImage;
 
@@ -15,17 +22,21 @@ import outils.OutilsImage;
  */
 public class DirectionChampE {
 	/** Position de l'image en x */
-	private int x;
+	private double x;
 	/** Position de l'image en y */
-	private int y;
+	private double y;
 	/** Largeur de l'image */
-	private int largeur;
+	private double largeur;
 	/** Hauteur de l'image */
-	private int hauteur;
+	private double hauteur;
 	/** L'image de la direction du champ électrique */
 	private Image image = null;
 	/** La zone du champ électrique est négatif ou pas */
 	private boolean zoneChampNegatif = true;
+
+	private URL lienImageChampE;
+
+	private double pixelParMetre = 1;
 
 	/**
 	 * Constructeur pour l'image de la direction du champ électrique
@@ -38,13 +49,25 @@ public class DirectionChampE {
 	 *                électrique
 	 */
 	// Michel Vuu
-	public DirectionChampE(int x, int y, int largeur, int hauteur, String image) {
+	public DirectionChampE(Double x, Double y, Double largeur, Double hauteur, URL image) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		this.lienImageChampE = image;
+
+		creerLaGeometrie();
 	}// fin constructeur
+
+	private void creerLaGeometrie() {
+		image = null;
+		try {
+			image = ImageIO.read(lienImageChampE);
+		} catch (IOException e) {
+			System.out.println("Erreur pendant la lecture du fichier d'image");
+		}
+
+	}
 
 	/**
 	 * Permet de dessiner l'image du champ électrique sur le contexte graphique qui
@@ -56,17 +79,21 @@ public class DirectionChampE {
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelParMetre, pixelParMetre);
+
+		mat.translate(x, y);
+
+		mat.scale(largeur / image.getWidth(null),
+				hauteur / image.getHeight(null));
 
 		if (zoneChampNegatif == true) {
-			mat.rotate(Math.toRadians(90), x + largeur / 2, y + hauteur / 2);
-			g2dCopie.setTransform(mat);
+			mat.rotate(Math.toRadians(90), x + (largeur / 2), y + (hauteur / 2));
 
 		} else {
 			mat.rotate(Math.toRadians(270), x + largeur / 2, y + hauteur / 2);
-			g2dCopie.setTransform(mat);
 		} // fin if
-			// g2dPrive.rotate(Math.toRadians(90), largeur / 2, hauteur / 2);
-		g2dCopie.drawImage(image, x, y, null);
+
+		g2dCopie.drawImage(image, mat, null);
 
 	}// fin méthode
 
@@ -78,12 +105,20 @@ public class DirectionChampE {
 		this.zoneChampNegatif = particuleNegatif;
 	}// fin méthode
 
+	public double getPixelParMetre() {
+		return pixelParMetre;
+	}
+
+	public void setPixelParMetre(double pixelParMetre) {
+		this.pixelParMetre = pixelParMetre;
+	}
+
 	/**
 	 * Retourne la valeur de la position en x du trésor
 	 * 
 	 * @return La position en x du trésor
 	 */
-	public int getX() {
+	public double getX() {
 		return x;
 	}// fin méthode
 
@@ -93,7 +128,7 @@ public class DirectionChampE {
 	 * 
 	 * @param x La position en x du trésor
 	 */
-	public void setX(int x) {
+	public void setX(double x) {
 		this.x = x;
 	}// fin méthode
 
@@ -102,7 +137,7 @@ public class DirectionChampE {
 	 * 
 	 * @return La position en y du trésor
 	 */
-	public int getY() {
+	public double getY() {
 		return y;
 	}// fin méthode
 
@@ -112,7 +147,7 @@ public class DirectionChampE {
 	 * 
 	 * @param y La position en y du trésor
 	 */
-	public void setY(int y) {
+	public void setY(double y) {
 		this.y = y;
 	}// fin méthode
 
@@ -121,7 +156,7 @@ public class DirectionChampE {
 	 * 
 	 * @return La largeur du trésor
 	 */
-	public int getLargeur() {
+	public double getLargeur() {
 		return largeur;
 	}// fin méthode
 
@@ -131,7 +166,7 @@ public class DirectionChampE {
 	 * 
 	 * @param largeur La largeur du trésor
 	 */
-	public void setLargeur(int largeur) {
+	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 	}// fin méthode
 
@@ -140,7 +175,7 @@ public class DirectionChampE {
 	 * 
 	 * @return La hauteur du trésor
 	 */
-	public int getHauteur() {
+	public double getHauteur() {
 		return hauteur;
 	}// fin méthode
 
