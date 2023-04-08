@@ -52,7 +52,7 @@ public class Plaque implements Dessinable {
         plaques = new Rectangle2D.Double(x, y, largeur, hauteur);
 
     }// fin creerLaGeometrie
-
+    
     /**
      * Permet de dessiner les éléments sur le contexte graphique qui passe en
      * parametre.
@@ -67,8 +67,8 @@ public class Plaque implements Dessinable {
 
         g2dCopie.setColor(Color.darkGray);
         // g2dCopie.scale(pixelsParMetre, pixelsParMetre);
-        // g2dCopie.fill(mat.createTransformedShape(plaques));
-        g2dCopie.fill(plaques);
+        g2dCopie.fill(mat.createTransformedShape(plaques));
+        // g2dCopie.fill(plaques);
     }// fin méthode
 
     public double getPixelsParMetre() {

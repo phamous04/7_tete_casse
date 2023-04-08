@@ -70,10 +70,9 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
         this.acceleration = acceleration;
         this.sommeDesForces = sommeDesForce;
         this.diametre = diametre;
-        // this.vitesseInit = vitesseInit;
         this.pixelsParMetre = pixelsParMetre;
 
-        this.image = OutilsImage.lireImageEtRedimensionner(image, (int) diametre, (int) diametre);
+        // this.image = OutilsImage.lireImageEtRedimensionner(image, (int) diametre, (int) diametre);
 
         creerLaGeometrie();
     }// fin constructeur
@@ -100,12 +99,12 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
         if (particuleSelectionne) {
             g2dCopie.setStroke(new BasicStroke(4));
             g2dCopie.setColor(Color.black);
-            g2dCopie.draw(particule);
+            g2dCopie.draw(mat.createTransformedShape(particule));
         } // fin if
 
         g2dCopie.setColor(couleur);
-        g2dCopie.fill(particule);
-        g2dCopie.drawImage(image, (int) position.getX(), (int) position.getY(), null);
+        g2dCopie.fill(mat.createTransformedShape(particule));
+        // g2dCopie.drawImage(image, (int) position.getX(), (int) position.getY(), null);
     }// fin méthode
 
     /**
@@ -139,6 +138,14 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
 
         } // fin if else
     }// fin méthode
+
+    public double getPixelsParMetre() {
+        return pixelsParMetre;
+    }
+
+    public void setPixelsParMetre(double pixelsParMetre) {
+        this.pixelsParMetre = pixelsParMetre;
+    }
 
     public Image getImage() {
         return image;

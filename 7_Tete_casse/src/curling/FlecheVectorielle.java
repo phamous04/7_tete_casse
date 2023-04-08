@@ -41,7 +41,7 @@ public class FlecheVectorielle implements Dessinable {
 	private double longueurTraitDeTete = 1; // longueur par defaut des segments formant la tete
 	// Convertion de pixels en m�tres
 	private double pixelsParMetre = 1;
-	
+
 	private Color couleurFleche;
 
 	private double longueurFleche;
@@ -118,8 +118,9 @@ public class FlecheVectorielle implements Dessinable {
 		AffineTransform mat = new AffineTransform();
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		g2dCopie.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		//mat.scale(pixelsParMetre, pixelsParMetre);
+		// mat.scale(pixelsParMetre, pixelsParMetre);
 		g2dCopie.setColor(couleurFleche);
 		g2dCopie.draw(mat.createTransformedShape(corps)); // corps de la fleche
 
@@ -127,8 +128,12 @@ public class FlecheVectorielle implements Dessinable {
 		g2dCopie.draw(mat.createTransformedShape(traitDeTete)); // un des deux traits qui formeront la tete de la fleche
 		mat.rotate(Math.toRadians(-(angleTete)), x2, y2);
 		g2dCopie.draw(mat.createTransformedShape(traitDeTete)); // deuxieme trait qui formeront la tete de la fleche
-			
+
 	}// fin
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
 
 	public double getLongueurFleche() {
 		return longueurFleche;
@@ -237,6 +242,5 @@ public class FlecheVectorielle implements Dessinable {
 	public void setCouleurFleche(Color couleurFleche) {
 		this.couleurFleche = couleurFleche;
 	}
-	
 
 }

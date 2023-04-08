@@ -13,9 +13,9 @@ public class DonnesCurling implements Serializable {
     /** Version de sérialisation de la classe */
     private static final long serialVersionUID = 102L;
     /** Position de la particule en x */
-    private double xParticule = 150;
+    private double xParticule = 1.5;
     /** Position de la particule en y */
-    private double yParticule = 250;
+    private double yParticule = 2.5;
     /** Charge de la particule */
     private double chargeQ = 1;
     /** Masse de la particule */
@@ -29,9 +29,17 @@ public class DonnesCurling implements Serializable {
 
     private double temps = 0;
 
+    private long tempsEcoule = 0;
+
     private double tirsRestants = 5;
 
-    
+    public long getTempsEcoule() {
+        return tempsEcoule;
+    }
+
+    public void setTempsEcoule(long tempsEcoule) {
+        this.tempsEcoule = tempsEcoule;
+    }
 
     public double getxParticule() {
         return xParticule;

@@ -3,6 +3,7 @@ package curling;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
 import interfaces.Dessinable;
@@ -46,7 +47,7 @@ public class ZoneBut implements Dessinable {
         this.hauteur = hauteur;
         this.pixelsParMetre = pixelsParMetre;
 
-        this.image = OutilsImage.lireImageEtRedimensionner(image, (int) largeur, (int) hauteur);
+        // this.image = OutilsImage.lireImageEtRedimensionner(image, (int) largeur, (int) hauteur);
 
         creerLaGeometrie();
     }// fin constructeur
@@ -68,11 +69,15 @@ public class ZoneBut implements Dessinable {
     @Override
     public void dessiner(Graphics2D g2d) {
         Graphics2D g2dCopie = (Graphics2D) g2d.create();
+        AffineTransform mat = new AffineTransform();
+        mat.scale(pixelsParMetre, pixelsParMetre);
 
         g2dCopie.setColor(Color.magenta);
-        g2dCopie.fill(zoneBut);
-        g2dCopie.drawImage(image, (int) x, (int) y, null);
+        g2dCopie.fill(mat.createTransformedShape(zoneBut));
+        // g2dCopie.drawImage(image, (int) x, (int) y, null);
     }// fin méthode
+
+    
 
     public double getX() {
         return x;
@@ -120,6 +125,14 @@ public class ZoneBut implements Dessinable {
 
     public void setZoneBut(Rectangle2D.Double zoneBut) {
         this.zoneBut = zoneBut;
+    }
+
+    public Image getImage() {
+        return image;
+    }
+
+    public void setImage(Image image) {
+        this.image = image;
     }
 
 }
