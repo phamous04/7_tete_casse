@@ -81,18 +81,19 @@ public class DirectionChampE {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelParMetre, pixelParMetre);
 
+		
+		if (zoneChampNegatif == true) {
+			mat.rotate(Math.toRadians(90), x + (largeur / 2), y + (hauteur / 2));
+			
+		} else {
+			mat.rotate(Math.toRadians(270), x + largeur / 2, y + hauteur / 2);
+		} // fin if
+		
 		mat.translate(x, y);
 
 		mat.scale(largeur / image.getWidth(null),
 				hauteur / image.getHeight(null));
-
-		if (zoneChampNegatif == true) {
-			mat.rotate(Math.toRadians(90), x + (largeur / 2), y + (hauteur / 2));
-
-		} else {
-			mat.rotate(Math.toRadians(270), x + largeur / 2, y + hauteur / 2);
-		} // fin if
-
+		
 		g2dCopie.drawImage(image, mat, null);
 
 	}// fin méthode
