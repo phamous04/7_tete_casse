@@ -156,7 +156,6 @@ public class AppPrincipale7 extends JFrame {
 		menuAccueil.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setTitle("Tête-Cassée");
-
 		setResizable(false);
 		setContentPane(menuAccueil);
 		requestFocusInWindow();

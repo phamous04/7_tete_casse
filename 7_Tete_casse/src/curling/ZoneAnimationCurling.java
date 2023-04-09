@@ -23,6 +23,7 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.net.URL;
 
 import javax.swing.ButtonGroup;
@@ -334,6 +335,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     private double yMaxSeperatorMetres = 5.6;
 
+    private double xMaxEchelle;
+    private double xMinEchelle;
+    private double xMilieuEchelle;
+
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
     /**
      * Constructeur de la scène
      */
@@ -605,13 +612,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         } // fin if
 
         Path2D.Double echelle = creerEchelle();
-        g2d.drawString("1 mètre = 100 pixels ", (int) (xMaxSeparator - 105), 555);
+        g2d.drawString("1 mètre = 100 pixels ", (int) (xMaxSeparator - 135), 556);
         g2d.setColor(Color.magenta);
         g2d.draw(echelle);
+
+        fires();
 
         repaint();
 
     }// fin methode
+
+    private void fires() {
+        pcs.firePropertyChange("vitesseX", -1, particule.getVitesse().getX());
+        pcs.firePropertyChange("vitesseY", -1, particule.getVitesse().getY());
+        pcs.firePropertyChange("accX", -1, particule.getAcceleration().getX());
+        pcs.firePropertyChange("accY", -1, particule.getAcceleration().getY());
+
+    }
 
     public void calculerTempsEcoule(boolean panelOuvert) {
         if (panelOuvert) {
@@ -1736,13 +1753,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelVitY.add(textPaneVitY);
 
         btnGraphiques = new JButton("Graphiques");
+        fenetreGraphiques = new FenetreGraphiques();
         btnGraphiques.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-                fenetreGraphiques = new FenetreGraphiques();
                 fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
                         (int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
                 fenetreGraphiques.setVisible(true);
+                fenetreGraphiques.requestFocusInWindow();
 
             }
         });
@@ -1757,6 +1775,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         textPaneAvertissement.setVisible(false);
         textPaneAvertissement.setBounds(287, 503, 595, 45);
         add(textPaneAvertissement);
+
+        Graphiques graphiques = new Graphiques();
+        graphiques.setBounds(920, 364, 190, 184);
+        add(graphiques);
 
     }// fin méthode
 
@@ -1969,20 +1991,20 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Jason Yin
     private Path2D.Double creerEchelle() {
         Path2D.Double echelle = new Path2D.Double();
-        echelle.moveTo(xMaxSeparator - 30, 538);
-        echelle.lineTo(xMaxSeparator - 30, 545);
-        echelle.lineTo(xMaxSeparator - 42, 545);
-        echelle.lineTo(xMaxSeparator - 42, 538);
-        echelle.lineTo(xMaxSeparator - 42, 545);
-        echelle.lineTo(xMaxSeparator - 54, 545);
-        echelle.lineTo(xMaxSeparator - 54, 538);
-        echelle.lineTo(xMaxSeparator - 54, 545);
-        echelle.lineTo(xMaxSeparator - 66, 545);
-        echelle.lineTo(xMaxSeparator - 66, 538);
-        echelle.lineTo(xMaxSeparator - 66, 545);
-        echelle.lineTo(xMaxSeparator - 78, 545);
-        echelle.lineTo(xMaxSeparator - 78, 538);
-        echelle.lineTo(xMaxSeparator - 78, 545);
+
+        xMaxEchelle = 130 / pixelsParMetre;
+        xMinEchelle = 30 / pixelsParMetre;
+        xMilieuEchelle = ((130 + 30) / 2) / pixelsParMetre;
+
+        echelle.moveTo((xMaxSeparatorMetres - xMinEchelle) * pixelsParMetre, 538);
+        echelle.lineTo((xMaxSeparatorMetres - xMinEchelle) * pixelsParMetre, 545);
+        echelle.lineTo((xMaxSeparatorMetres - xMaxEchelle) * pixelsParMetre, 545);
+        echelle.lineTo((xMaxSeparatorMetres - xMaxEchelle) * pixelsParMetre, 538);
+        echelle.lineTo((xMaxSeparatorMetres - xMaxEchelle) * pixelsParMetre, 545);
+        echelle.lineTo((xMaxSeparatorMetres - xMilieuEchelle) * pixelsParMetre, 545);
+        echelle.lineTo((xMaxSeparatorMetres - xMilieuEchelle) * pixelsParMetre, 538);
+        echelle.lineTo((xMaxSeparatorMetres - xMilieuEchelle) * pixelsParMetre, 545);
+
         return echelle;
     }// fin méthode
 
