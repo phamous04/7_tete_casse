@@ -623,10 +623,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }// fin methode
 
     private void fires() {
-        pcs.firePropertyChange("vitesseX", -1, particule.getVitesse().getX());
-        pcs.firePropertyChange("vitesseY", -1, particule.getVitesse().getY());
-        pcs.firePropertyChange("accX", -1, particule.getAcceleration().getX());
-        pcs.firePropertyChange("accY", -1, particule.getAcceleration().getY());
+        // firePropertyChange("vitesseX", -1, particule.getVitesse().getX());
+        // firePropertyChange("vitesseY", -1, particule.getVitesse().getY());
+        // firePropertyChange("accX", -1, particule.getAcceleration().getX());
+        // firePropertyChange("accY", -1, particule.getAcceleration().getY());
 
     }
 

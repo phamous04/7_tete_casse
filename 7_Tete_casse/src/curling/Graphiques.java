@@ -47,6 +47,10 @@ public class Graphiques extends JPanel {
 
 	private ZoneAnimationCurling zoneAnimationCurling;
 
+	private boolean enCoursDAnimation = false;
+
+	private double xEvalFonction, yEvalFonction;
+
 	/**
 	 * Constructeur du panel.
 	 */
@@ -136,7 +140,16 @@ public class Graphiques extends JPanel {
 		AffineTransform mat = new AffineTransform();
 
 		creerAxes();
-		creerApproxCourbe();
+		if (enCoursDAnimation) {
+			creerApproxCourbe();
+
+		} else {
+			yEvalFonction = 0;
+			yEvalFonction = 0;
+			creerApproxCourbe();
+
+		}
+
 		creerQuadrillage();
 
 		mat.scale(pixelsParUniteX, pixelsParUniteY);
@@ -205,20 +218,19 @@ public class Graphiques extends JPanel {
 	 * Creation de l'approximation de la courbe sous la forme d'un Path2D
 	 */
 	private void creerApproxCourbe() {
-		double x, y;
 
 		ligneBrisee = new Path2D.Double();
-		x = xMin; // on commence a l'extreme gauche
-		y = evalFonction(x);
-		ligneBrisee.moveTo(x, y);
+		xEvalFonction = xMin; // on commence a l'extreme gauche
+		yEvalFonction = evalFonction(xEvalFonction);
+		ligneBrisee.moveTo(xEvalFonction, yEvalFonction);
 
 		for (int k = 1; k < nbSegmentsPourApproximer + 1; k++) {
 
-			x = xMin + k * (xMax - xMin) / nbSegmentsPourApproximer; // on calcule le nouveau x, un peu plus loin,
+			xEvalFonction = xMin + k * (xMax - xMin) / nbSegmentsPourApproximer; // on calcule le nouveau x, un peu plus loin,
 			// où on évaluera la fonction de nouveau
 
-			y = evalFonction(x); // modifier cette ligne!!!
-			ligneBrisee.lineTo(x, y); // modifier cette ligne!!!
+			yEvalFonction = evalFonction(xEvalFonction); // modifier cette ligne!!!
+			ligneBrisee.lineTo(xEvalFonction, yEvalFonction); // modifier cette ligne!!!
 
 		} // fin for
 
@@ -243,6 +255,14 @@ public class Graphiques extends JPanel {
 
 	}// fin méthode
 
+	public boolean isEnCoursDAnimation() {
+		return enCoursDAnimation;
+	}
+
+	public void setEnCoursDAnimation(boolean enCoursDAnimation) {
+		this.enCoursDAnimation = enCoursDAnimation;
+	}
+
 	/**
 	 * Evaluation de la valeur de la fonction en vigueur pour un x donné
 	 * 
@@ -252,7 +272,6 @@ public class Graphiques extends JPanel {
 	 */
 	// Par Liangchen Liu
 	private double evalFonction(double x) {
-
 		return x;
 
 	}// fin méthode
