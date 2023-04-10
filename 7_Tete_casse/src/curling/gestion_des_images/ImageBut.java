@@ -1,50 +1,68 @@
-package curling;
+package curling.gestion_des_images;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.geom.AffineTransform;
+import java.net.URL;
 
-import outils.OutilsImage;
+import javax.imageio.ImageIO;
 
 /**
- * Classe qui représente la direction de l'image du champ magnétique
+ * Classe qui représente le signe des plaques
  * 
  * @author Michel Vuu
  * @author Liangchen Liu
+ *
  */
-public class DirectionChampM {
-	/** Position du trésor en x */
-	private int x;
-	/** Position du trésor en y */
-	private int y;
-	/** Largeur du trésor */
-	private int largeur;
-	/** Hauteur du trésor */
-	private int hauteur;
-	/** L'image du trésor */
+public class ImageBut {
+	/** Position de l'image en x */
+	private double x;
+	/** Position de l'image en y */
+	private double y;
+	/** Largeur de l'image */
+	private double largeur;
+	/** Hauteur de l'image */
+	private double hauteur;
+	/** L'image de la direction du champ électrique */
 	private Image image = null;
 
+	private URL lienImage;
+
+	private double pixelsParMetre;
+
 	/**
-	 * Constructeur pour l'image de la direction du champ magnétique
+	 * Constructeur
 	 * 
-	 * @param x       Position du trésor en x
-	 * @param y       Position du trésor en y
-	 * @param largeur Largeur du trésor
-	 * @param hauteur Hauteur du trésor
-	 * @param image   Le chemin d'accès à l'image du champ magnétique
+	 * @param x       Position du l'image en x
+	 * @param y       Position du l'image en y
+	 * @param largeur Largeur du l'image
+	 * @param hauteur Hauteur du l'image
+	 * @param image   Le chemin d'accès à l'image
 	 */
 	// Michel Vuu
-	public DirectionChampM(int x, int y, int largeur, int hauteur, String image) {
+	public ImageBut(double x, double y, double largeur, double hauteur, URL image) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		this.lienImage = image;
+
+		creerLaGeometrie();
 	}// fin constructeur
 
+	private void creerLaGeometrie() {
+		image = null;
+		try {
+			image = ImageIO.read(lienImage);
+		} catch (Exception e) {
+			System.out.println("Erreur pendant la lecture du fichier d'image");
+
+		}
+	}// fin méthode
+
 	/**
-	 * Permet de dessiner l'image du champ magnétique sur le contexte graphique qui
-	 * passe en parametre.
+	 * Permet de dessiner les éléments sur le contexte graphique qui passe en
+	 * parametre.
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
@@ -52,17 +70,33 @@ public class DirectionChampM {
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
-		mat.rotate(Math.toRadians(90), x, y);
-		g2dCopie.setTransform(mat);
-		g2dCopie.drawImage(image, x, y, null);
+		mat.scale(pixelsParMetre, pixelsParMetre);
+
+		mat.translate(x, y);
+		mat.scale(largeur / image.getWidth(null),
+				hauteur / image.getHeight(null));
+
+		g2dCopie.drawImage(image, mat, null);
+
 	}// fin méthode
+
+	
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
+
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
+	}
+
 
 	/**
 	 * Retourne la valeur de la position en x du trésor
 	 * 
 	 * @return La position en x du trésor
 	 */
-	public int getX() {
+	public double getX() {
 		return x;
 	}// fin méthode
 
@@ -72,7 +106,7 @@ public class DirectionChampM {
 	 * 
 	 * @param x La position en x du trésor
 	 */
-	public void setX(int x) {
+	public void setX(double x) {
 		this.x = x;
 	}// fin méthode
 
@@ -81,7 +115,7 @@ public class DirectionChampM {
 	 * 
 	 * @return La position en y du trésor
 	 */
-	public int getY() {
+	public double getY() {
 		return y;
 	}// fin méthode
 
@@ -91,7 +125,7 @@ public class DirectionChampM {
 	 * 
 	 * @param y La position en y du trésor
 	 */
-	public void setY(int y) {
+	public void setY(double y) {
 		this.y = y;
 	}// fin méthode
 
@@ -100,7 +134,7 @@ public class DirectionChampM {
 	 * 
 	 * @return La largeur du trésor
 	 */
-	public int getLargeur() {
+	public double getLargeur() {
 		return largeur;
 	}// fin méthode
 
@@ -110,7 +144,7 @@ public class DirectionChampM {
 	 * 
 	 * @param largeur La largeur du trésor
 	 */
-	public void setLargeur(int largeur) {
+	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 	}// fin méthode
 
@@ -119,7 +153,7 @@ public class DirectionChampM {
 	 * 
 	 * @return La hauteur du trésor
 	 */
-	public int getHauteur() {
+	public double getHauteur() {
 		return hauteur;
 	}// fin méthode
 
@@ -132,4 +166,5 @@ public class DirectionChampM {
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
 	}// fin méthode
+
 }// fin classe

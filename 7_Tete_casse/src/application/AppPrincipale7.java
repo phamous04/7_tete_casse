@@ -146,7 +146,6 @@ public class AppPrincipale7 extends JFrame {
 
 		victoire = new MenuFinJeu();
 
-
 		fenetreGraphiques = new FenetreGraphiques();
 		fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2 + 1300,
 				(int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
@@ -156,7 +155,6 @@ public class AppPrincipale7 extends JFrame {
 		menuAccueil.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setTitle("Tête-Cassée");
-
 		setResizable(false);
 		setContentPane(menuAccueil);
 		requestFocusInWindow();
@@ -399,6 +397,7 @@ public class AppPrincipale7 extends JFrame {
 						curling.reini();
 
 						curling.calculerTempsEcoule(false);
+						fenetreGraphiques.calculerGraphique(false);
 
 						if (curling.getFenetreGraphiques() != null) {
 							curling.getFenetreGraphiques().setVisible(false);
@@ -429,11 +428,18 @@ public class AppPrincipale7 extends JFrame {
 						victoire.requestFocusInWindow();
 
 						curling.calculerTempsEcoule(false);
+						fenetreGraphiques.calculerGraphique(false);
 
 						if (curling.getFenetreGraphiques() != null) {
 							curling.getFenetreGraphiques().setVisible(false);
 
 						}
+
+						break;
+
+					case "graphiques":
+						fenetreGraphiques.setVisible(true);
+						fenetreGraphiques.calculerGraphique(true);
 
 						break;
 

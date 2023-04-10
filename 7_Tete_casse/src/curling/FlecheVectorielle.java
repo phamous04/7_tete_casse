@@ -120,7 +120,6 @@ public class FlecheVectorielle implements Dessinable {
 		g2dCopie.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		// mat.scale(pixelsParMetre, pixelsParMetre);
 		g2dCopie.setColor(couleurFleche);
 		g2dCopie.draw(mat.createTransformedShape(corps)); // corps de la fleche
 
