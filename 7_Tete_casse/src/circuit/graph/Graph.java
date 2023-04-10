@@ -49,11 +49,11 @@ public class Graph {
 	/**
 	 * Matrice de résistance
 	 */
-	private int[][] resistanceMatrix;
+	private double[][] resistanceMatrix;
 	/**
 	 * Matrice de tension
 	 */
-	private int[][] voltageMatrix;
+	private double[][] voltageMatrix;
 
 	/**
 	 * Contructeur créant une nouveau graphe.
@@ -96,8 +96,8 @@ public class Graph {
 
 		adjacencyMatrix = new int[this.V][this.V];
 		adjacencyList = new ArrayList<ArrayList<Integer>>();
-		resistanceMatrix = new int[this.V][this.V];
-		voltageMatrix = new int[this.V][this.V];
+		resistanceMatrix = new double[this.V][this.V];
+		voltageMatrix = new double[this.V][this.V];
 
 		for (int i = 0; i < this.V; i++) {
 			adjacencyList.add(new ArrayList<Integer>());
@@ -370,7 +370,7 @@ public class Graph {
 	 * @param node2 Le deuxième noeud
 	 * @param resistance
 	 */
-	public void addResistance(int node1, int node2, int resistance) {
+	public void addResistance(int node1, int node2, double resistance) {
 		resistanceMatrix[node1][node2] = resistance;
 		resistanceMatrix[node2][node1] = resistance; // La matrice de résistance est symétrique!
 
@@ -382,7 +382,7 @@ public class Graph {
 	 * @param node2 Le deuxième noeud
 	 * @param voltage La tension
 	 */
-	public void addVoltage(int node1, int node2, int voltage) {
+	public void addVoltage(int node1, int node2, double voltage) {
 		voltageMatrix[node1][node2] = voltage;
 		voltageMatrix[node2][node1] = -voltage; // La matrice de voltage est anti-symétrique!
 
@@ -392,7 +392,7 @@ public class Graph {
 	 * Méthode affectant la matrice de résistance.
 	 * @param resistanceMatrix La nouvelle matrice de résistance
 	 */
-	public void setResistanceMatrix(int[][] resistanceMatrix) {
+	public void setResistanceMatrix(double[][] resistanceMatrix) {
 		this.resistanceMatrix = resistanceMatrix;
 	}
 
@@ -400,7 +400,7 @@ public class Graph {
 	 * Méthode affectant la matrice de tension.
 	 * @param voltageMatrix La nouvelle matrice de tension
 	 */
-	public void setVoltageMatrix(int[][] voltageMatrix) {
+	public void setVoltageMatrix(double[][] voltageMatrix) {
 		this.voltageMatrix = voltageMatrix;
 	}
 
@@ -433,8 +433,8 @@ public class Graph {
 			for (int j = 0; j<currentCycleSize; j++) { // Pour chaque noeud du cycle
 				int node1 = currentCycle.get(j);
 				int node2 = currentCycle.get((j+1)%currentCycleSize);
-				int resistance = resistanceMatrix[node1][node2];
-				int voltage = voltageMatrix[node1][node2];
+				double resistance = resistanceMatrix[node1][node2];
+				double voltage = voltageMatrix[node1][node2];
 				if (resistance != 0) { // Si il y a une résistance entre les deux noeuds, il faut l'ajouter à l'équation.
 					equations.get(i)[i] += resistance;
 					for (int k = 0; k < nbCycles; k++) { // On parcourt les autres cycles pour voir s'il y a des branches communes. Si c'est le cas, il faut soustraire la résistance de la branche commune.
