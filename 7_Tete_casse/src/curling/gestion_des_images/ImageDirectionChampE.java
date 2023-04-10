@@ -1,71 +1,113 @@
-package curling;
+package curling.gestion_des_images;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.geom.AffineTransform;
+import java.io.IOException;
+import java.net.URL;
 
-import outils.OutilsImage;
+import javax.imageio.ImageIO;
 
 /**
- * Classe qui représente le signe des plaques
+ * Classe qui représente la direction de l'image du champ électrique
  * 
  * @author Michel Vuu
  * @author Liangchen Liu
  *
  */
-public class SingesPlaques {
+public class ImageDirectionChampE {
 	/** Position de l'image en x */
-	private int x;
+	private double x;
 	/** Position de l'image en y */
-	private int y;
+	private double y;
 	/** Largeur de l'image */
-	private int largeur;
+	private double largeur;
 	/** Hauteur de l'image */
-	private int hauteur;
+	private double hauteur;
 	/** L'image de la direction du champ électrique */
 	private Image image = null;
 	/** La zone du champ électrique est négatif ou pas */
 	private boolean zoneChampNegatif = true;
 
+	private URL lienImage;
+
+	private double pixelsParMetre;
+
 	/**
-	 * Constructeur
+	 * Constructeur pour l'image de la direction du champ électrique
 	 * 
 	 * @param x       Position du l'image en x
 	 * @param y       Position du l'image en y
 	 * @param largeur Largeur du l'image
 	 * @param hauteur Hauteur du l'image
-	 * @param image   Le chemin d'accès à l'image
+	 * @param image   Le chemin d'accès à l'image de la direction du champ
+	 *                électrique
 	 */
 	// Michel Vuu
-	public SingesPlaques(int x, int y, int largeur, int hauteur, String image) {
+	public ImageDirectionChampE(Double x, Double y, Double largeur, Double hauteur, URL image) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		this.lienImage = image;
+
+		creerLaGeometrie();
 	}// fin constructeur
 
+	private void creerLaGeometrie() {
+		image = null;
+		try {
+			image = ImageIO.read(lienImage);
+		} catch (IOException e) {
+			System.out.println("Erreur pendant la lecture du fichier d'image");
+		}
+
+	}
+
 	/**
-	 * Permet de dessiner les éléments sur le contexte graphique qui passe en
-	 * parametre.
+	 * Permet de dessiner l'image du champ électrique sur le contexte graphique qui
+	 * passe en parametre.
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
 	// Par Liangchen Liu
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
-		// AffineTransform mat = new AffineTransform();
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		// g2dPrive.rotate(Math.toRadians(90), largeur / 2, hauteur / 2);
-		g2dCopie.drawImage(image, x, y, null);
+		
+		if (zoneChampNegatif == true) {
+			mat.rotate(Math.toRadians(90), x + (largeur / 2), y + (hauteur / 2));
+			
+		} else {
+			mat.rotate(Math.toRadians(270), x + largeur / 2, y + hauteur / 2);
+		} // fin if
+		
+		mat.translate(x, y);
+
+		mat.scale(largeur / image.getWidth(null),
+				hauteur / image.getHeight(null));
+		
+		g2dCopie.drawImage(image, mat, null);
 
 	}// fin méthode
 
+	
 	public boolean getZoneChampNegatif() {
 		return zoneChampNegatif;
-	}
+	}// fin méthode
 
 	public void setZoneChampNegatif(boolean particuleNegatif) {
 		this.zoneChampNegatif = particuleNegatif;
+	}// fin méthode
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
+
+	public void setPixelsParMetre(double pixelParMetre) {
+		this.pixelsParMetre = pixelParMetre;
 	}
 
 	/**
@@ -73,7 +115,7 @@ public class SingesPlaques {
 	 * 
 	 * @return La position en x du trésor
 	 */
-	public int getX() {
+	public double getX() {
 		return x;
 	}// fin méthode
 
@@ -83,7 +125,7 @@ public class SingesPlaques {
 	 * 
 	 * @param x La position en x du trésor
 	 */
-	public void setX(int x) {
+	public void setX(double x) {
 		this.x = x;
 	}// fin méthode
 
@@ -92,7 +134,7 @@ public class SingesPlaques {
 	 * 
 	 * @return La position en y du trésor
 	 */
-	public int getY() {
+	public double getY() {
 		return y;
 	}// fin méthode
 
@@ -102,7 +144,7 @@ public class SingesPlaques {
 	 * 
 	 * @param y La position en y du trésor
 	 */
-	public void setY(int y) {
+	public void setY(double y) {
 		this.y = y;
 	}// fin méthode
 
@@ -111,7 +153,7 @@ public class SingesPlaques {
 	 * 
 	 * @return La largeur du trésor
 	 */
-	public int getLargeur() {
+	public double getLargeur() {
 		return largeur;
 	}// fin méthode
 
@@ -121,7 +163,7 @@ public class SingesPlaques {
 	 * 
 	 * @param largeur La largeur du trésor
 	 */
-	public void setLargeur(int largeur) {
+	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 	}// fin méthode
 
@@ -130,7 +172,7 @@ public class SingesPlaques {
 	 * 
 	 * @return La hauteur du trésor
 	 */
-	public int getHauteur() {
+	public double getHauteur() {
 		return hauteur;
 	}// fin méthode
 
@@ -143,5 +185,4 @@ public class SingesPlaques {
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
 	}// fin méthode
-
 }// fin classe

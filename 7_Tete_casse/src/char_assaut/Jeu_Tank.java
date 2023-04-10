@@ -8,7 +8,6 @@ import javax.swing.border.EmptyBorder;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 
-import javax.swing.JButton;
 
 /**
  * Classe qui contient le jeu de char d'assault

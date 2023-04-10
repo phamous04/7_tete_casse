@@ -2,12 +2,10 @@ package curling;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
 import interfaces.Dessinable;
-import outils.OutilsImage;
 
 /**
  * Classe représentant la zone de but.
@@ -27,8 +25,6 @@ public class ZoneBut implements Dessinable {
     private double hauteur;
     /** Nombre de pixels par mètre */
     private double pixelsParMetre;
-    /** Image de la zone de but */
-    private Image image = null;
 
     /**
      * Crée une zone de but avec les paramètres donnés.
@@ -38,16 +34,12 @@ public class ZoneBut implements Dessinable {
      * @param largeur        Largeur de la zone de but
      * @param hauteur        Hauteur de la zone de but
      * @param pixelsParMetre Nombre de pixels par mètre
-     * @param image          Line de l'image de la zone de but
      */
-    public ZoneBut(double x, double y, double largeur, double hauteur, double pixelsParMetre, String image) {
+    public ZoneBut(double x, double y, double largeur, double hauteur) {
         this.x = x;
         this.y = y;
         this.largeur = largeur;
         this.hauteur = hauteur;
-        this.pixelsParMetre = pixelsParMetre;
-
-        // this.image = OutilsImage.lireImageEtRedimensionner(image, (int) largeur, (int) hauteur);
 
         creerLaGeometrie();
     }// fin constructeur
@@ -74,10 +66,7 @@ public class ZoneBut implements Dessinable {
 
         g2dCopie.setColor(Color.magenta);
         g2dCopie.fill(mat.createTransformedShape(zoneBut));
-        // g2dCopie.drawImage(image, (int) x, (int) y, null);
     }// fin méthode
-
-    
 
     public double getX() {
         return x;
@@ -125,14 +114,6 @@ public class ZoneBut implements Dessinable {
 
     public void setZoneBut(Rectangle2D.Double zoneBut) {
         this.zoneBut = zoneBut;
-    }
-
-    public Image getImage() {
-        return image;
-    }
-
-    public void setImage(Image image) {
-        this.image = image;
     }
 
 }

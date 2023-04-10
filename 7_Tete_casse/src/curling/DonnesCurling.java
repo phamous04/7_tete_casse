@@ -33,6 +33,26 @@ public class DonnesCurling implements Serializable {
 
     private double tirsRestants = 5;
 
+    private SVector3d vitesse = new SVector3d(0, 0, 0);
+
+    private SVector3d acceleration = new SVector3d(0, 0, 0);
+
+    public SVector3d getVitesse() {
+        return vitesse;
+    }
+
+    public void setVitesse(SVector3d vitesse) {
+        this.vitesse = vitesse;
+    }
+
+    public SVector3d getAcceleration() {
+        return acceleration;
+    }
+
+    public void setAcceleration(SVector3d acceleration) {
+        this.acceleration = acceleration;
+    }
+
     public long getTempsEcoule() {
         return tempsEcoule;
     }
