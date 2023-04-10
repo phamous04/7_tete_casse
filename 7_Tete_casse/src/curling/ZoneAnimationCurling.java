@@ -616,24 +616,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         g2d.setColor(Color.magenta);
         g2d.draw(echelle);
 
-        fires();
+        donnesVitAcc();
 
         repaint();
 
     }// fin methode
 
-    private void fires() {
-        // firePropertyChange("vitesseX", -1, particule.getVitesse().getX());
-        // firePropertyChange("vitesseY", -1, particule.getVitesse().getY());
-        // firePropertyChange("accX", -1, particule.getAcceleration().getX());
-        // firePropertyChange("accY", -1, particule.getAcceleration().getY());
+    private void donnesVitAcc() {
+        donnesCurling.setVitesse(particule.getVitesse());
+        donnesCurling.setAcceleration(particule.getAcceleration());
+
+        GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
     }
 
     public void calculerTempsEcoule(boolean panelOuvert) {
         if (panelOuvert) {
             classeTemps.demarrer();
-
             classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
                 public void propertyChange(PropertyChangeEvent evt) {
                     switch (evt.getPropertyName()) {
@@ -891,9 +890,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Par Liangchen Liu
     @Override
     public void run() {
-
         while (enCoursDAnimation) {
             calculerUneIterationPhysique(deltaT);
+
             try {
                 Thread.sleep(tempsDuSleep);
 
@@ -916,6 +915,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             Thread proc = new Thread(this);
             proc.start();
             enCoursDAnimation = true;
+            fenetreGraphiques.calculerGraphique(enCoursDAnimation);
 
         } // fin if
 
@@ -943,6 +943,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Caroline Houle
     public void arreter() {
         enCoursDAnimation = false;
+        fenetreGraphiques.calculerGraphique(enCoursDAnimation);
     }// fin methode
 
     /**
@@ -1313,7 +1314,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnSauvegarder.setBounds(40, 81, 45, 45);
 
         setBackground(Color.white);
-        setPreferredSize(new Dimension(1300, 700));
+        setPreferredSize(new Dimension(1500, 700));
 
         lblInfoEtudiant = new JLabel("Allo");
         lblInfoEtudiant.setBounds(117, 137, 38, 45);
@@ -1756,11 +1757,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         fenetreGraphiques = new FenetreGraphiques();
         btnGraphiques.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-                fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
-                        (int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
-                fenetreGraphiques.setVisible(true);
-                fenetreGraphiques.requestFocusInWindow();
+                firePropertyChange("graphiques", 0, 1);
 
             }
         });
@@ -1775,10 +1772,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         textPaneAvertissement.setVisible(false);
         textPaneAvertissement.setBounds(287, 503, 595, 45);
         add(textPaneAvertissement);
-
-        Graphiques graphiques = new Graphiques();
-        graphiques.setBounds(920, 364, 190, 184);
-        add(graphiques);
 
     }// fin méthode
 

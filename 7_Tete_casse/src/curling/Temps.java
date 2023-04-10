@@ -39,16 +39,16 @@ public class Temps implements Runnable {
 
             tempsEcoule = tempsFin - (tempsDebut);
 
-            temps = tempsEcoule / 1000000000;
+            temps = tempsEcoule / 1000000000.0;
 
             donnesCurling.setTemps(temps);
             GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
-            pcs.firePropertyChange("temps", -1, (temps));
+            pcs.firePropertyChange("temps", -1, (Math.round(temps)));
             pcs.firePropertyChange("tempsEcoule", -1, (tempsEcoule));
 
             try {
-                Thread.sleep(1000);
+                Thread.sleep(10);
 
             } catch (InterruptedException e) {
                 e.printStackTrace();
@@ -71,14 +71,6 @@ public class Temps implements Runnable {
         }
 
     }
-
-    // public void setPanneauOuvert(boolean panneauOuvert) {
-    // if (!this.panelOuvert && panneauOuvert) {
-    // proc = new Thread(this);
-    // }
-    // this.panelOuvert = panneauOuvert;
-
-    // }
 
     private void chargerLesDonnees() {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
