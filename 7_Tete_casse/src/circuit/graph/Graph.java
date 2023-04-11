@@ -54,6 +54,14 @@ public class Graph {
 	 * Matrice de tension
 	 */
 	private double[][] voltageMatrix;
+	/**
+	 * Matrice des courants
+	 */
+	private double[][] currentMatrix;
+	/**
+	 * Courants
+	 */
+	private double[] currents;
 
 	/**
 	 * Contructeur créant une nouveau graphe.
@@ -98,6 +106,7 @@ public class Graph {
 		adjacencyList = new ArrayList<ArrayList<Integer>>();
 		resistanceMatrix = new double[this.V][this.V];
 		voltageMatrix = new double[this.V][this.V];
+		currentMatrix = new double[this.V][this.V];
 
 		for (int i = 0; i < this.V; i++) {
 			adjacencyList.add(new ArrayList<Integer>());
@@ -451,8 +460,33 @@ public class Graph {
 		}
 		
 		SMatrix kirchhofEquations = new SMatrix(equations);
+		currents = kirchhofEquations.solvingLinearEquationsSystem();
 		printEquationsSystem(equations);
 		return kirchhofEquations;
+	}
+
+	public void generateCurrentMatrix() {
+		int nbCycles = cyclesForAnalysis.size();
+		int length = currentMatrix.length;
+		for (int i = 0; i<length; i++) {
+			for (int j = 0; j<i ; j++) {
+				for (int k = 0; k<nbCycles; k++) {
+					int node1 = i;
+					int node2 = j;
+					if (adjacencyMatrixOfCycles.get(k)[node1][node2] == 1) {
+						int posNode1 = cyclesForAnalysis.get(k).indexOf(node1);
+						int posNode2 = cyclesForAnalysis.get(k).indexOf(node2);
+						if ((posNode1 < posNode2)||(posNode1 == nbCycles-1 && posNode2 == 0)) {
+							currentMatrix[node1][node2] += currents[k];
+							currentMatrix[node2][node1] -= currents[k];
+						} else {
+							currentMatrix[node1][node2] -= currents[k];
+							currentMatrix[node2][node1] += currents[k];
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/**
@@ -549,21 +583,21 @@ public class Graph {
 	return result;
   }
 
-public List<ArrayList<Integer>> getCycles() {
-	return cycles;
-}
+	public List<ArrayList<Integer>> getCycles() {
+		return cycles;
+	}
 
-public void setCycles(List<ArrayList<Integer>> cycles) {
-	this.cycles = cycles;
-}
+	public void setCycles(List<ArrayList<Integer>> cycles) {
+		this.cycles = cycles;
+	}
 
-public List<ArrayList<Integer>> getCyclesForAnalysis() {
-	return cyclesForAnalysis;
-}
+	public List<ArrayList<Integer>> getCyclesForAnalysis() {
+		return cyclesForAnalysis;
+	}
 
-public void setCyclesForAnalysis(List<ArrayList<Integer>> cyclesForAnalysis) {
-	this.cyclesForAnalysis = cyclesForAnalysis;
-}
+	public void setCyclesForAnalysis(List<ArrayList<Integer>> cyclesForAnalysis) {
+		this.cyclesForAnalysis = cyclesForAnalysis;
+	}
 
 //   public void removeDependentCycles() {
 // 	List<Integer> otherCycles = new ArrayList<Integer>();
@@ -584,6 +618,15 @@ public void setCyclesForAnalysis(List<ArrayList<Integer>> cyclesForAnalysis) {
 // 	cycles.removeAll(dependentCycles);
 //   }
 
+	public void printCurrentMatrix() {
+		System.out.println("Matrice des courants :");
+		for (int i = 0; i < currentMatrix.length; i++) {
+			for (int j = 0; j < currentMatrix.length; j++) {
+				System.out.print(currentMatrix[i][j] + " ");
+			}
+			System.out.println();
+		}
+	}
 }
 
 
