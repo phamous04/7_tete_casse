@@ -478,7 +478,7 @@ public class Circuit extends InterfaceCircuit {
 	public void reini() {
 		fils.clear();;
 		lesResistors.clear();
-
+		clicks = 0;
 		donnesCircuit.setFils(fils);
 
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
@@ -654,8 +654,8 @@ public class Circuit extends InterfaceCircuit {
 					getLastCreatedWire().setX(getLastCreatedWire().getX() + dx);
 					getLastCreatedWire().setWidth(Math.abs(dx) + 4);
 					getLastCreatedWire()
-							.setOrigine(new Point((int) selection.getX(), (int) getLastCreatedWire().getY() + 2));
-					getLastCreatedWire().setDestination(
+							.setDestination(new Point((int) selection.getX(), (int) getLastCreatedWire().getY() + 2));
+					getLastCreatedWire().setOrigine(
 							new Point((int) selectionPrecedente.getX(), (int) getLastCreatedWire().getY() + 2));
 
 					donnesCircuit.setFils(fils);
@@ -668,10 +668,8 @@ public class Circuit extends InterfaceCircuit {
 			} else {
 				if (dy > 0) {
 					getLastCreatedWire().setHeight(dy + 4);
-					getLastCreatedWire()
-							.setOrigine(new Point((int) getLastCreatedWire().getX() + 2, (int) selection.getY()));
-					getLastCreatedWire().setDestination(
-							new Point((int) getLastCreatedWire().getX() + 2, (int) selectionPrecedente.getY()));
+					getLastCreatedWire().setDestination(new Point((int) getLastCreatedWire().getX() + 2, (int) selection.getY()));
+					getLastCreatedWire().setOrigine(new Point((int) getLastCreatedWire().getX() + 2, (int) selectionPrecedente.getY()));
 
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
@@ -869,6 +867,8 @@ public class Circuit extends InterfaceCircuit {
 	private void circuitToGraph() {
 		Stack<Fil> wiresToVisit = new Stack<Fil>();
 		List<Fil> visitedWires = new ArrayList<Fil>();
+		listOfEdges.clear();
+		listOfNodes.clear();
 		boolean firstIteration = true;
 		try {
 			wiresToVisit.add(fils.get(0));
@@ -915,7 +915,8 @@ public class Circuit extends InterfaceCircuit {
 					}
 					else if (wire.getDestination().equals(currentWire.getDestination())) {
 						wire.setOrigineNode(currentWire.getDestinationNode());
-
+						
+						
 						boolean nodeAlreadyExists = false;
 						for (Node node : listOfNodes) {
 							if (node.getPosition().equals(wire.getOrigine())) { // Si le noeud existe déjà
@@ -929,24 +930,31 @@ public class Circuit extends InterfaceCircuit {
 							wire.setDestinationNode(new Node(wire.getOrigine(), 0, 0));
 							listOfNodes.add(wire.getDestinationNode());
 						}
-
+						
+						wire.setDestination(wire.getOrigine());
+						wire.setOrigine(currentWire.getDestination());
+						
 						listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()), listOfNodes.indexOf(wire.getDestinationNode())));
 						addResistanceOrVoltageSource(wire);
 						wiresToVisit.add(wire);
 					}
+					
 				}
 			}
-
-			graph = new Graph(listOfEdges, listOfNodes.size());
-			for (double[] potentiel : listOfVoltage) {
-				graph.addVoltage((int)potentiel[0], (int)potentiel[1], potentiel[2]);
-			}
-			for (double[] resistance : listOfResistance) {
-				graph.addResistance((int)resistance[0], (int)resistance[1], resistance[2]);
-			}
 		}
-
-
+		graph = new Graph(listOfEdges, listOfNodes.size());
+		for (double[] potentiel : listOfVoltage) {
+			graph.addVoltage((int)potentiel[0], (int)potentiel[1], potentiel[2]);
+		}
+		for (double[] resistance : listOfResistance) {
+			graph.addResistance((int)resistance[0], (int)resistance[1], resistance[2]);
+		}
+		
+		graph.findAllPossibleCycles();
+		graph.printListOfEdges();
+		if (graph.getCycles().isEmpty()) {
+			System.out.println("Le circuit n'est pas fermé!");
+		}
 	}
 	
 	/**

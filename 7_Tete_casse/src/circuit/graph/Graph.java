@@ -17,19 +17,19 @@ public class Graph {
 	/**
 	 * Tous les cycles du graphe
 	 */
-	public List<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
+	private List<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des cycles déjà vus
 	 */
-	List<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
+	private List<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des cycles à analyser
 	 */
-	List<ArrayList<Integer>> cyclesForAnalysis = new ArrayList<ArrayList<Integer>>();
+	private List<ArrayList<Integer>> cyclesForAnalysis = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des arrêtes
 	 */
-	public List<Edge> edges = new ArrayList<Edge>();
+	private List<Edge> edges = new ArrayList<Edge>();
 	/**
 	 * Nombre de sommets (noeuds)
 	 */
@@ -548,6 +548,22 @@ public class Graph {
 	}
 	return result;
   }
+
+public List<ArrayList<Integer>> getCycles() {
+	return cycles;
+}
+
+public void setCycles(List<ArrayList<Integer>> cycles) {
+	this.cycles = cycles;
+}
+
+public List<ArrayList<Integer>> getCyclesForAnalysis() {
+	return cyclesForAnalysis;
+}
+
+public void setCyclesForAnalysis(List<ArrayList<Integer>> cyclesForAnalysis) {
+	this.cyclesForAnalysis = cyclesForAnalysis;
+}
 
 //   public void removeDependentCycles() {
 // 	List<Integer> otherCycles = new ArrayList<Integer>();
