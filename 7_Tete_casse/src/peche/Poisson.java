@@ -26,7 +26,7 @@ public class Poisson {
 
 	private double pixelsParMetre;
 
-	private Rectangle2D.Double rectFantome;
+	private Rectangle2D.Double poisson;
 
 	/**
 	 * Constructeur
@@ -48,7 +48,7 @@ public class Poisson {
 	}// fin constructeur
 
 	private void creerLaGeometrie() {
-		rectFantome = new Rectangle2D.Double(x, y, largeur, hauteur);
+		poisson = new Rectangle2D.Double(x, y, largeur, hauteur);
 
 	}
 
@@ -62,8 +62,8 @@ public class Poisson {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		g2dPrive.setColor(Color.black);
-		g2dPrive.draw(rectFantome);
+		g2dPrive.setColor(Color.white);
+		g2dPrive.draw(mat.createTransformedShape(poisson));
 	}// fin méthode
 
 	/**
@@ -142,20 +142,36 @@ public class Poisson {
 		this.hauteur = hauteur;
 	}// fin méthode
 
+	/**
+	 * 
+	 * @return
+	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}
+	}// fin méthode
 
+	/**
+	 * 
+	 * @param pixelsParMetre
+	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}
+	}// fin méthode
 
-	public Rectangle2D.Double getRectFantome() {
-		return rectFantome;
-	}
+	/**
+	 * 
+	 * @return
+	 */
+	public Rectangle2D.Double getPoisson() {
+		return poisson;
+	}// fin méthode
 
-	public void setRectFantome(Rectangle2D.Double rectFantome) {
-		this.rectFantome = rectFantome;
-	}
+	/**
+	 * 
+	 * @param poisson
+	 */
+	public void setPoisson(Rectangle2D.Double poisson) {
+		this.poisson = poisson;
+	}// fin méthode
 
 }// fin classe

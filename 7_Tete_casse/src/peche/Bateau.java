@@ -20,7 +20,7 @@ public class Bateau {
 	private double largeur;
 	private double hauteur;
 	private double pixelsParMetre;
-	private Rectangle2D.Double rectFantome;
+	private Rectangle2D.Double bateau;
 
 	/**
 	 * Constructeur
@@ -42,7 +42,7 @@ public class Bateau {
 	}
 
 	private void creerLaGeometrie() {
-		rectFantome = new Rectangle2D.Double(x, y, largeur, hauteur);
+		bateau = new Rectangle2D.Double(x, y, largeur, hauteur);
 
 	}
 
@@ -56,8 +56,8 @@ public class Bateau {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		g2dPrive.setColor(Color.black);
-		g2dPrive.draw(rectFantome);
+		g2dPrive.setColor(Color.white);
+		g2dPrive.draw(mat.createTransformedShape(bateau));
 	}// fin méthode
 
 	/**
@@ -136,20 +136,36 @@ public class Bateau {
 		this.hauteur = hauteur;
 	}// fin méthode
 
+	/**
+	 * 
+	 * @return
+	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}
+	}// fin méthode
 
+	/**
+	 * 
+	 * @param pixelsParMetre
+	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}
+	}// fin méthode
 
-	public Rectangle2D.Double getRectFantome() {
-		return rectFantome;
-	}
+	/**
+	 * 
+	 * @return
+	 */
+	public Rectangle2D.Double getBateau() {
+		return bateau;
+	}// fin méthode
 
-	public void setRectFantome(Rectangle2D.Double rectFantome) {
-		this.rectFantome = rectFantome;
-	}
+	/**
+	 * 
+	 * @param bateau
+	 */
+	public void setBateau(Rectangle2D.Double bateau) {
+		this.bateau = bateau;
+	}// fin méthode
 
 }// fin classe

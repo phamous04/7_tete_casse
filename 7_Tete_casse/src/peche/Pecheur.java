@@ -20,7 +20,7 @@ public class Pecheur {
 	private double largeur;
 	private double hauteur;
 	private double pixelsParMetre;
-	private Rectangle2D.Double rectFantome;
+	private Rectangle2D.Double pecheur;
 
 	/**
 	 * Constructeur
@@ -42,7 +42,7 @@ public class Pecheur {
 	}
 
 	private void creerLaGeometrie() {
-		rectFantome = new Rectangle2D.Double(x, y, largeur, hauteur);
+		pecheur = new Rectangle2D.Double(x, y, largeur, hauteur);
 
 	}
 
@@ -56,8 +56,8 @@ public class Pecheur {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		g2dPrive.setColor(Color.black);
-		g2dPrive.draw(rectFantome);
+		g2dPrive.setColor(Color.white);
+		g2dPrive.draw(mat.createTransformedShape(pecheur));
 	}// fin méthode
 
 	/**
@@ -136,20 +136,36 @@ public class Pecheur {
 		this.hauteur = hauteur;
 	}// fin méthode
 
+	/**
+	 * 
+	 * @return
+	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}
+	}// fin méthode
 
+	/**
+	 * 
+	 * @param pixelsParMetre
+	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}
+	}// fin méthode
 
-	public Rectangle2D.Double getRectFantome() {
-		return rectFantome;
-	}
+	/**
+	 * 
+	 * @return
+	 */
+	public Rectangle2D.Double getPecheur() {
+		return pecheur;
+	}// fin méthode
 
-	public void setRectFantome(Rectangle2D.Double rectFantome) {
-		this.rectFantome = rectFantome;
-	}
+	/**
+	 * 
+	 * @param pecheur
+	 */
+	public void setPecheur(Rectangle2D.Double pecheur) {
+		this.pecheur = pecheur;
+	}// fin méthode
 
 }// fin classe

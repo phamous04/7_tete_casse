@@ -28,7 +28,7 @@ public class ObstacleSousEau {
 
 	private double pixelsParMetre;
 
-	private Rectangle2D.Double rectFantome;
+	private Rectangle2D.Double mine;
 
 	/**
 	 * Constructeur
@@ -50,7 +50,7 @@ public class ObstacleSousEau {
 	}// fin constructeur
 
 	private void creerLaGeometrie() {
-		rectFantome = new Rectangle2D.Double(x, y, largeur, hauteur);
+		mine = new Rectangle2D.Double(x, y, largeur, hauteur);
 
 	}
 
@@ -65,8 +65,8 @@ public class ObstacleSousEau {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		g2dPrive.setColor(Color.black);
-		g2dPrive.draw(rectFantome);
+		g2dPrive.setColor(Color.white);
+		g2dPrive.draw(mat.createTransformedShape(mine));
 	}// fin méthode
 
 	/**
@@ -145,20 +145,36 @@ public class ObstacleSousEau {
 		this.hauteur = hauteur;
 	}// fin méthode
 
+	/**
+	 * 
+	 * @return
+	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}
+	}// fin méthode
 
+	/**
+	 * 
+	 * @param pixelsParMetre
+	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}
+	}// fin méthode
 
-	public Rectangle2D.Double getRectFantome() {
-		return rectFantome;
-	}
+	/**
+	 * 
+	 * @return
+	 */
+	public Rectangle2D.Double getMine() {
+		return mine;
+	}// fin méthode
 
-	public void setRectFantome(Rectangle2D.Double rectFantome) {
-		this.rectFantome = rectFantome;
-	}
+	/**
+	 * 
+	 * @param mine
+	 */
+	public void setMine(Rectangle2D.Double mine) {
+		this.mine = mine;
+	}// fin méthode
 
 }// fin classe

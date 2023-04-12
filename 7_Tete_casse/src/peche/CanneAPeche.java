@@ -1,8 +1,10 @@
 package peche;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Rectangle2D;
 
 import outils.OutilsImage;
 
@@ -24,6 +26,8 @@ public class CanneAPeche {
 
 	private double pixelsParMetre;
 
+	private Rectangle2D.Double canne;
+
 	/**
 	 * Constructeur
 	 * 
@@ -39,7 +43,13 @@ public class CanneAPeche {
 		this.largeur = largeur;
 		this.hauteur = hauteur;
 		this.pixelsParMetre = pixelsParMetre;
+
+		creerLaGeometrie();
 	}// fin constructeur
+
+	private void creerLaGeometrie() {
+		canne = new Rectangle2D.Double(x, y, largeur, hauteur);
+	}
 
 	/**
 	 * Permet de dessiner le char d'assaut, sur le contexte graphique passe en
@@ -50,6 +60,10 @@ public class CanneAPeche {
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
+
+		g2dPrive.setColor(Color.white);
+		g2dPrive.draw(mat.createTransformedShape(canne));
 	}// fin méthode
 
 	/**
@@ -128,12 +142,36 @@ public class CanneAPeche {
 		this.hauteur = hauteur;
 	}// fin méthode
 
+	/**
+	 * 
+	 * @return
+	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}
+	}// fin méthode
 
+	/**
+	 * 
+	 * @param pixelsParMetre
+	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}
+	}// fin méthode
+
+	/**
+	 * 
+	 * @return
+	 */
+	public Rectangle2D.Double getCanne() {
+		return canne;
+	}// fin méthode
+
+	/**
+	 * 
+	 * @param canne
+	 */
+	public void setCanne(Rectangle2D.Double canne) {
+		this.canne = canne;
+	}// fin méthode
 
 }// fin classe
