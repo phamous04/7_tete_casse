@@ -10,10 +10,18 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.geom.Path2D;
+import java.net.URL;
 import java.util.ArrayList;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import menus.InterfaceGenerale;
+import peche.gestion_des_images.ImageBateau;
+import peche.gestion_des_images.ImageCanneAPeche;
+import peche.gestion_des_images.ImageObstacleSousEau;
+import peche.gestion_des_images.ImagePecheur;
+import peche.gestion_des_images.ImagePoisson;
+import peche.gestion_des_images.ImageTresor;
+
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
@@ -61,7 +69,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double largeurPecheur = 100;
 	private double hauteurPecheur = 100;
 
-	private double xBateau = 5.9;
+	private double xBateau = 30.9;
 	private double yBateau = 20.3;
 	private double largeurBateau = 30.0;
 	private double hauteurBateau = 8.0;
@@ -121,6 +129,20 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double xMaxEchelle;
 	private double xMinEchelle;
 	private double xMilieuEchelle;
+
+	private URL lienImagePoisson = getClass().getClassLoader().getResource("poisson.png");
+	private URL lienImageTresor = getClass().getClassLoader().getResource("trésor.png");
+	private URL lienImageCanne = getClass().getClassLoader().getResource("canne_a_peche.png");
+	private URL lienImageMine = getClass().getClassLoader().getResource("obstacle_sous_eau.png");
+	private URL lienImagePecheur = getClass().getClassLoader().getResource("pecheur.png");
+	private URL lienImageBateau = getClass().getClassLoader().getResource("bateau.png");
+
+	private ImageBateau imageBateau;
+	private ImageCanneAPeche imageCanne;
+	private ImageObstacleSousEau imageMine;
+	private ImagePecheur imagePecheur;
+	private ImageTresor imageTresor;
+	private ImagePoisson imagePoisson;
 
 	/**
 	 * Création du panneau.
@@ -264,6 +286,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		pecheur = new Pecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, pixelsParMetre);
 
 		bateau = new Bateau(xBateau, yBateau, largeurBateau, hauteurBateau, pixelsParMetre);
+
+		imageBateau = new ImageBateau(xBateau, yBateau, largeurBateau, hauteurBateau, lienImageBateau);
+
+		imageCanne = new ImageCanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, lienImageCanne);
+
+		imageMine = new ImageObstacleSousEau(xObstacleEau, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
+				lienImageMine);
+
+		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
+
 	}// fin constructeur
 
 	/**
@@ -291,7 +323,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			int rangeYPoisson = maxY - minY + 1;
 			int randXPoisson = (int) (Math.random() * rangeXPoisson);
 			int randYPoisson = (int) (Math.random() * rangeYPoisson) + minY;
-			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 70, 50,pixelsParMetre));
+			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 70, 50, pixelsParMetre));
+
+			imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, 70, 50, lienImagePoisson);
+
 			poissonRandom.get(i).dessiner(g2d);
 		} // fin pour
 		for (int j = 0; j <= 8; j++) {
@@ -300,7 +335,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			int rangeXMine = maxXMine - minXMine + 1;
 			int randXMine = (int) (Math.random() * rangeXMine) + minXMine;
 			mineRandom.add(new ObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
-					 pixelsParMetre));
+					pixelsParMetre));
 			mineRandom.get(j).dessiner(g2d);
 		} // fin pour
 
@@ -310,6 +345,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			int rangeXTresor = maxXTresor - minXTresor + 1;
 			int randXTresor = (int) (Math.random() * rangeXTresor);
 			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
+
+			imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
+
 			tresor.dessiner(g2d);
 		} // fin pour
 
@@ -323,9 +361,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			pecheur.setPixelsParMetre(pixelsParMetre);
 			obstacleEau.setPixelsParMetre(pixelsParMetre);
 			canne.setPixelsParMetre(pixelsParMetre);
-
+			imageBateau.setPixelsParMetre(pixelsParMetre);
 		} // fin si
-		
+
 		chargerLesDonnees();
 
 		canne.dessiner(g2d);
