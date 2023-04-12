@@ -1,16 +1,10 @@
 package curling;
 
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-
 import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
-import GestionDesFichiers.GestionnaireDesDonnes;
-
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
 
 public class FenetreGraphiques extends JFrame {
 
@@ -37,6 +31,7 @@ public class FenetreGraphiques extends JFrame {
 		graphiqueVitX.setBounds(10, 50, 464, 300);
 		graphiqueVitX.setGraphiqueNum(1);
 		contentPane.add(graphiqueVitX);
+	
 
 		graphiquesAccX = new Graphiques();
 		graphiquesAccX.setBounds(10, 400, 464, 300);
@@ -74,20 +69,24 @@ public class FenetreGraphiques extends JFrame {
 		contentPane.add(lblAccY);
 	}
 
-	public void calculerGraphique(boolean enCoursDAnimation) {
-		if (enCoursDAnimation) {
-			graphiqueVitX.demarrer();
-			graphiquesAccX.demarrer();
-			graphiqueVitY.demarrer();
-			graphiquesAccY.demarrer();
+	public void setDonnes(double temps, double vitesseX, double vitesseY, double accelerationX, double accelerationY){
+		graphiqueVitX.setPosY(vitesseX);
+		graphiqueVitX.setTemps(temps);
 
-		} else {
-			graphiqueVitX.arreter();
-			graphiquesAccX.arreter();
-			graphiqueVitY.arreter();
-			graphiquesAccY.arreter();
+		graphiquesAccX.setPosY(accelerationX);
+		graphiquesAccX.setTemps(temps);
 
-		}
+		graphiqueVitY.setPosY(vitesseY);
+		graphiqueVitY.setTemps(temps);
+
+		graphiquesAccY.setPosY(accelerationY);
+		graphiquesAccY.setTemps(temps);
+
+		graphiqueVitX.repaint();
+		graphiquesAccX.repaint();
+		graphiqueVitY.repaint();
+		graphiquesAccY.repaint();
+
+
 	}
-
 }

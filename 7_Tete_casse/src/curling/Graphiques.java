@@ -3,39 +3,31 @@ package curling;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Point;
 import java.awt.Shape;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
+import java.awt.event.MouseWheelEvent;
+import java.awt.event.MouseWheelListener;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
-import java.util.concurrent.TimeUnit;
 
 import javax.swing.JPanel;
-
-import GestionDesFichiers.GestionnaireDesDonnes;
-import interfaces.Dessinable;
-
-import java.awt.event.MouseWheelListener;
-import java.awt.event.MouseWheelEvent;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseMotionAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseAdapter;
 
 /**
  * Classe représentant les graphiques pour la vitesse et l'accélération.
  * 
  * @author Liangchen Liu
  */
-public class Graphiques extends JPanel implements Runnable {
+public class Graphiques extends JPanel {
 	private final double DEFAUT_X_MIN = 0;
 	private final double DEFAUT_X_MAX = 5;
-	private final double DEFAUT_Y_MIN = -1;
-	private final double DEFAUT_Y_MAX = 1;
+	private final double DEFAUT_Y_MIN = -4;
+	private final double DEFAUT_Y_MAX = 4;
 
 	private double xMin = DEFAUT_X_MIN;
 	private double xMax = DEFAUT_X_MAX;
@@ -47,13 +39,9 @@ public class Graphiques extends JPanel implements Runnable {
 
 	private Path2D.Double axes, ligneBrisee, quadrillage;
 
-	private ZoneAnimationCurling zoneAnimationCurling;
-
 	private boolean enCoursDAnimation = false;
 
-	private Thread proc;
-
-	private DonnesCurling donnesCurling;
+	// private DonnesCurling donnesCurling;
 
 	private ArrayList<Point2D.Double> points = new ArrayList<Point2D.Double>();
 
@@ -66,11 +54,13 @@ public class Graphiques extends JPanel implements Runnable {
 
 	private int compteur = 0;
 
+	private double temps;
+	private double posY;
+
 	/**
 	 * Constructeur du panel.
 	 */
 	public Graphiques() {
-		donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
@@ -147,24 +137,6 @@ public class Graphiques extends JPanel implements Runnable {
 
 				}
 
-				// int directionY = e.getY() - (int) yClick;
-				// if (directionY > 0) {
-				// 	yMax += 1;
-				// 	yMin += 1;
-				// 	yClick = e.getY();
-				// 	recadrer(xMin, xMax, yMin, yMax);
-
-				// } else {
-				// 	if (yMin + 5 != yMax) {
-				// 		yMax -= 1;
-				// 		yMin -= 1;
-				// 		yClick = e.getY();
-				// 		recadrer(xMin, xMax, yMin, yMax);
-
-				// 	}
-
-				// }
-
 			}
 		});
 		addMouseWheelListener(new MouseWheelListener() {
@@ -195,15 +167,8 @@ public class Graphiques extends JPanel implements Runnable {
 
 	}// fin constructeur
 
-	/**
-	 * Permet de dessiner les éléments du graphique sur le contexte graphique qui
-	 * passe en parametre.
-	 * 
-	 * @param g2d Le contexte graphique
-	 */
 	@Override
 	public void paintComponent(Graphics g) {
-		donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
 		pixelsParUniteX = getWidth() / (xMax - xMin);
 		pixelsParUniteY = getHeight() / (yMax - yMin);
 
@@ -216,7 +181,7 @@ public class Graphiques extends JPanel implements Runnable {
 		mat.translate(-xMin, yMax);
 		mat.scale(1, -1);
 
-		determinerGraphique();
+		addPoint(temps, posY);
 
 		creerAxes();
 		creerApproxCourbe();
@@ -243,63 +208,6 @@ public class Graphiques extends JPanel implements Runnable {
 		g2d.setColor(Color.magenta);
 
 		g2d.draw(ligneBriseeTranfo);
-
-	}// fin paintComponent
-
-	public void determinerGraphique() {
-		switch (graphiqueNum) {
-			case 1:
-				addPoint(donnesCurling.getTemps(), donnesCurling.getVitesse().getX() * pixelsParUniteY);
-
-				break;
-
-			case 2:
-				addPoint(donnesCurling.getTemps(), donnesCurling.getAcceleration().getX() * pixelsParUniteY);
-
-				break;
-			case 3:
-				addPoint(donnesCurling.getTemps(), -donnesCurling.getVitesse().getY() * pixelsParUniteY);
-
-				break;
-			case 4:
-				addPoint(donnesCurling.getTemps(), -donnesCurling.getAcceleration().getY() * pixelsParUniteY);
-
-				break;
-
-		}
-
-	}
-
-	@Override
-	public void run() {
-		while (enCoursDAnimation) {
-			creerApproxCourbe();
-
-			repaint();
-			try {
-				Thread.sleep(10);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
-			}
-		}
-
-	}
-
-	public void demarrer() {
-		System.out.println("Le thread est démarré...! (Graphiques)");
-
-		if (!enCoursDAnimation) {
-			proc = new Thread(this);
-			proc.start();
-
-			enCoursDAnimation = true;
-		}
-
-	}
-
-	public void arreter() {
-		enCoursDAnimation = false;
-
 	}
 
 	/**
@@ -311,23 +219,20 @@ public class Graphiques extends JPanel implements Runnable {
 		axes.lineTo(xMax, 0);
 		axes.moveTo(xMin, yMin);
 		axes.lineTo(xMin, yMax);
-
-	}// fin méthode
+	}
 
 	/**
 	 * Creation de l'approximation de la courbe sous la forme d'un Path2D
 	 */
 	private void creerApproxCourbe() {
-		donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
 		ligneBrisee = new Path2D.Double();
 
 		for (int i = 0; i + 1 < points.size(); i++) {
 			Point2D.Double p1 = points.get(i);
 			Point2D.Double p2 = points.get((i + 1));
-			ligneBrisee.moveTo(p1.getX(), p1.getY());
+			ligneBrisee.moveTo(p1.getX(), p1.getY() * pixelsParUniteY);
 
-			// ligneBrisee.moveTo(p2.getX(), p2.getY());
-			ligneBrisee.lineTo(p2.getX(), p2.getY());
+			ligneBrisee.lineTo(p2.getX(), p2.getY() * pixelsParUniteY);
 
 			if (deplacementGraphique) {
 				if (p2.getX() > xMax) {
@@ -442,6 +347,22 @@ public class Graphiques extends JPanel implements Runnable {
 
 		repaint();
 	}// fin méthode
+
+	public double getTemps() {
+		return temps;
+	}
+
+	public void setTemps(double temps) {
+		this.temps = temps;
+	}
+
+	public double getPosY() {
+		return posY;
+	}
+
+	public void setPosY(double posY) {
+		this.posY = posY;
+	}
 
 	/**
 	 * Getter pour récuperer la valeur de xMin

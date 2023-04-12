@@ -7,9 +7,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 import java.awt.RenderingHints;
-import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -23,7 +21,6 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
 import java.net.URL;
 
 import javax.swing.ButtonGroup;
@@ -333,13 +330,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** La position maximale en x du séparateur en mètres */
     private double xMaxSeparatorMetres = 11.25;
 
-    private double yMaxSeperatorMetres = 5.6;
+    // private double yMaxSeperatorMetres = 5.6;
 
     private double xMaxEchelle;
     private double xMinEchelle;
     private double xMilieuEchelle;
 
-    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     /**
      * Constructeur de la scène
@@ -509,6 +505,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 "<html><font color='red'><center>" + String.format("%.3f", particule.getVitesse().getY())
                         + "</center></font></html>");
 
+        fenetreGraphiques = new FenetreGraphiques();
+
         composantsJSwing();
 
         imageDirectionChampE();
@@ -616,17 +614,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         g2d.setColor(Color.magenta);
         g2d.draw(echelle);
 
-        donnesVitAcc();
+        // donnesVitAcc();
 
         repaint();
 
     }// fin methode
 
-    private void donnesVitAcc() {
-        donnesCurling.setVitesse(particule.getVitesse());
-        donnesCurling.setAcceleration(particule.getAcceleration());
-
-        GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+    private void donnesGraphiques() {
+        fenetreGraphiques.setDonnes(tempsEcoule / 1000000000.0, particule.getVitesse().getX(),
+                particule.getVitesse().getY(),
+                particule.getAcceleration().getX(), particule.getAcceleration().getY());
 
     }
 
@@ -644,6 +641,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         case "tempsEcoule":
 
                             tempsEcoule = (long) evt.getNewValue();
+
+                            donnesGraphiques();
 
                             break;
 
@@ -892,6 +891,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void run() {
         while (enCoursDAnimation) {
             calculerUneIterationPhysique(deltaT);
+            donnesGraphiques();
 
             try {
                 Thread.sleep(tempsDuSleep);
@@ -956,7 +956,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         champM = donnesCurling.getChampM();
 
         points = donnesCurling.getPoints();
-        temps = donnesCurling.getTemps();
 
         tirsRestants = donnesCurling.getTirsRestants();
 
@@ -1129,7 +1128,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         chargeQ = CHARGE_Q_INITIALE;
         masse = MASSE_INITIALE;
         points = 0;
-        temps = 0;
         tirsRestants = 5;
 
         afficherFlecheVitesse = true;
@@ -1753,10 +1751,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelVitY.add(textPaneVitY);
 
         btnGraphiques = new JButton("Graphiques");
-        fenetreGraphiques = new FenetreGraphiques();
+
         btnGraphiques.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                firePropertyChange("graphiques", 0, 1);
+                fenetreGraphiques.setVisible(true);
+
+                // donnesVitAcc();
 
             }
         });

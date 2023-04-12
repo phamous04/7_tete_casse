@@ -75,7 +75,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      * Méthode permettant la création des géométries
      */
     private void creerLaGeometrie() {
-
+        
         particule = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
 
     }// fin méthode
