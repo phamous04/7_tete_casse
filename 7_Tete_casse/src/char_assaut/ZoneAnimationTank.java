@@ -218,6 +218,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private boolean tirRebondSelectionne = false;
 	private boolean tirEparpilleSelectionne = false;
 
+	private BouletCanonNormal bouletCanonRebond;
+	private int nbRebond = 0;
 	private BouletCanonNormal bouletCanonEparpillePetit;
 	private BouletCanonNormal bouletCanonEparpilleMoyen;
 	private BouletCanonNormal bouletCanonEparpilleGrand;
@@ -527,7 +529,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonEparpilleGrand = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse+5, deltaT, diametre+2, angleTir, vitesseInit);
 			bouletCanonEparpillePetit = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse-5, deltaT, diametre-2, angleTir, vitesseInit);
 			bouletCanonEparpilleMoyen = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT, diametre, angleTir, vitesseInit);
-			}// fin constructeur
+			
+			bouletCanonRebond = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT, diametre, angleTir, vitesseInit);
+		}// fin constructeur
 
 	/**
 	 * On redéfinit la methode de dessin
@@ -603,6 +607,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonEparpilleMoyen.dessiner(g2d);
 			bouletCanonEparpillePetit.dessiner(g2d);
 		}
+		if(tirRebondSelectionne){
+			bouletCanonRebond.dessiner(g2d);
+		}
 
 		if (etatTire) {
 			if (tourJoueur) {
@@ -610,6 +617,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				tirDuJoueurNormal();
 				else if (tirEparpilleSelectionne)
 					tirDuJoueurEparp();
+				else if (tirRebondSelectionne)
+					tirDuJoueurRebond();
 			}
 			if (!tourJoueur) {
 				tirEnnemi();
@@ -675,6 +684,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					firePropertyChange("x1", null, x1);
 					firePropertyChange("x2", null, x2);
 					gereurCarburant();
+					//amelioTouche();
 				} // fin si
 				break;
 			case KeyEvent.VK_LEFT:
@@ -699,6 +709,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					firePropertyChange("x2", null, x2);
 
 					gereurCarburant();
+					//amelioTouche();
 
 				} // fin si
 				break;
@@ -738,6 +749,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonEparpilleGrand.setVitesse(vitesse);
 				bouletCanonEparpilleMoyen.setVitesse(vitesse);
 			}
+			if(tirRebondSelectionne){
+				bouletCanonRebond.setVitesse(vitesse);
+			}
 		} // fin if
 		else {
 			angleTir = 80;
@@ -750,6 +764,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonEparpilleGrand.setVitesse(vitesse);
 				bouletCanonEparpilleMoyen.setVitesse(vitesse);
 				}
+			if(tirRebondSelectionne){
+				bouletCanonRebond.setVitesse(vitesse);
+			}
 			canon.setAngle(angleTir);
 		} // fin else
 		trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
@@ -775,6 +792,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonEparpilleGrand.setVitesse(vitesse);
 				bouletCanonEparpilleMoyen.setVitesse(vitesse);
 				}
+			if(tirRebondSelectionne){
+				bouletCanonRebond.setVitesse(vitesse);
+			}
 			canon.setAngle(angleTir);
 		} // fin if
 		else {
@@ -787,6 +807,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonEparpillePetit.setVitesse(vitesse);
 				bouletCanonEparpilleGrand.setVitesse(vitesse);
 				bouletCanonEparpilleMoyen.setVitesse(vitesse);
+			}
+			if(tirRebondSelectionne){
+				bouletCanonRebond.setVitesse(vitesse);
 			}
 			canon.setAngle(angleTir);
 		} // fin else
@@ -849,6 +872,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if(!arretTirEparpMoyen)
 			bouletCanonEparpilleMoyen.avancerUnPas(deltaT);
 			System.out.println("calculerUneIterationPhysique");
+		}
+		if(tourJoueur && tirRebondSelectionne){
+			bouletCanonRebond.avancerUnPas(deltaT);
 		}
 		if (!tourJoueur) {
 			bouletCanonEnnemi.avancerUnPas(deltaT);
@@ -1074,6 +1100,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonEparpillePetit.setPosition(posTank);
 				bouletCanonEparpilleMoyen.setPosition(posTank);
 				bouletCanonEparpilleGrand.setPosition(posTank);
+			}
+			if(tirRebondSelectionne){
+				bouletCanonRebond.setPosition(posTank);
 			}
 			textAreaPositionBoulet.setText("postion boulet: " + "\n" + bouletCanonNormal.getPosition().toString());
 			textAreaVitesseBoulet.setText("vitesse boulet" + "\n" + bouletCanonNormal.getVitesse().toString());
@@ -1634,16 +1663,22 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void amelioTouche(){
 		Area aireBouletAmelio = bouletCanonNormal.getAireBoulet();
 		Area aireTank = char_assaut.getAireTank();
+		Area aireBouletEparpPetit = bouletCanonEparpillePetit.getAireBoulet();
+		Area aireBouletEparpGrand = bouletCanonEparpilleGrand.getAireBoulet();
+		Area aireBouletEparpMoyen = bouletCanonEparpilleMoyen.getAireBoulet();
+		Area aireBouletCanonRebond = bouletCanonRebond.getAireBoulet();
 		if(randAmelio==0) {
-			if(bouclier.estTouche(aireBouletAmelio)||bouclier.estTouche(aireTank)){
-			nbBouclierJoueur+=10;
-			amelioDessine=false;
-
+			if(etatTire){
+				if(bouclier.estTouche(aireBouletAmelio)||bouclier.estTouche(aireBouletEparpPetit)||bouclier.estTouche(aireBouletEparpGrand)||bouclier.estTouche(aireBouletEparpMoyen)||bouclier.estTouche(aireBouletCanonRebond)){
+					nbBouclierJoueur+=10;
+					amelioDessine=false;
+			
 			System.out.println("bouclier touché");
+				}
 			}
-		}
+		}	
 		if(randAmelio==1) {
-			if(degat.estTouche(aireBouletAmelio)||degat.estTouche(aireTank)){
+			if(degat.estTouche(aireBouletAmelio)||degat.estTouche(aireTank)||degat.estTouche(aireBouletEparpPetit)||degat.estTouche(aireBouletEparpGrand)||degat.estTouche(aireBouletEparpMoyen)||degat.estTouche(aireBouletCanonRebond)){
 			nbDegatJoueur+=10;
 			amelioDessine=false;
 		
@@ -1651,7 +1686,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			}
 		}
 		if(randAmelio==2) {
-			if(pointsDeVie.estTouche(aireBouletAmelio)||pointsDeVie.estTouche(aireTank)){
+			if(pointsDeVie.estTouche(aireBouletAmelio)||pointsDeVie.estTouche(aireTank)||pointsDeVie.estTouche(aireBouletEparpPetit)||pointsDeVie.estTouche(aireBouletEparpGrand)||pointsDeVie.estTouche(aireBouletEparpMoyen)||pointsDeVie.estTouche(aireBouletCanonRebond)){
 			nbPointDeVieJoueur+=10;
 			amelioDessine=false;
 			
@@ -1659,7 +1694,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			}
 		}
 		if(randAmelio==3) {
-			if(carburant.estTouche(aireBouletAmelio)||carburant.estTouche(aireTank)){
+			if(carburant.estTouche(aireBouletAmelio)||carburant.estTouche(aireTank)||carburant.estTouche(aireBouletEparpPetit)||carburant.estTouche(aireBouletEparpGrand)||carburant.estTouche(aireBouletEparpMoyen)||carburant.estTouche(aireBouletCanonRebond)){
 			carburantBonusJoueur+=10;
 			amelioDessine=false;
 			
@@ -1667,7 +1702,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			}
 		}
 		if(randAmelio==4) {
-			if(tirs.estTouche(aireBouletAmelio)||tirs.estTouche(aireTank)){
+			if(tirs.estTouche(aireBouletAmelio)||tirs.estTouche(aireTank)||tirs.estTouche(aireBouletEparpPetit)||tirs.estTouche(aireBouletEparpGrand)||tirs.estTouche(aireBouletEparpMoyen)||tirs.estTouche(aireBouletCanonRebond)){
 			amelioDessine=false;
 		
 			System.out.println("tir touché");
@@ -1856,6 +1891,87 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			gereurTour();
 		}
 
+	private void tirDuJoueurRebond(){
+			Area aireBoulet = bouletCanonRebond.getAireBoulet();
+			Area aireTerrain = terrain.getAireTerrain();
+			Area aireEnnemi = char_ennemi.getAireTank();
+
+			Area aireMouvement = new Area(aireBoulet);
+			Area aireTerrainInter = new Area(aireTerrain);
+			Area aireTankEnnemi = new Area(aireEnnemi);
+			Area aireBouletVersLeTank = new Area(aireBoulet);
+
+			bouletCanonRebond.setPosition(
+					new SVector3d(bouletCanonRebond.getPosition().getX(), bouletCanonRebond.getPosition().getY(), 0));
+			aireMouvement.intersect(aireTerrainInter);
+
+			if (!aireMouvement.isEmpty() || bouletCanonRebond.getPosition().getX() > xMaxSeparator) {
+				if(nbRebond<2){
+				bouletCanonRebond.setVitesse(calculRebond());
+				
+			}
+				else{
+					vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+							((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+					bouletCanonRebond.setVitesse(vitesse);
+					bouletCanonRebond.setPosition(new SVector3d(char_assaut.getX(), char_assaut.getY(), 0));
+					bouletCanonRebond.dessiner(g2d);
+					etatTire = false;
+					tireFini = true;
+					arreter();
+					repaint();
+					nbRebond = 0;
+				}
+			}
+
+			else if (aireMouvement.isEmpty()) {
+				bouletCanonRebond.dessiner(g2d);
+				dessinerFlecheVecJoueur();
+			}
+			aireBouletVersLeTank.intersect(aireTankEnnemi);
+			if (!aireBouletVersLeTank.isEmpty()) {
+				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+				bouletCanonRebond.setVitesse(vitesse);
+				bouletCanonRebond.setPosition(new SVector3d(char_assaut.getX(), char_assaut.getY(), 0));
+				bouletCanonRebond.dessiner(g2d);
+				etatTire = false;
+				tireFini = true;
+				arreter();
+				repaint();
+				gereurDegatEnnemi();
+				nbRebond=0;
+				System.out.println("Ennemi touche");
+			}
+			if(amelioDessine){
+			//amelioTouche();
+			}
+			gereurTour();
+	}
+	
+
+	private SVector3d calculRebond(){
+		double x1Boulet = bouletCanonRebond.getPosition().getX()-(diametre/2);
+		double x2Boulet = bouletCanonRebond.getPosition().getX()+(diametre/2);
+		double y1Boulet = terrain.evalFonction(x1Boulet);
+		double y2Boulet = terrain.evalFonction(x2Boulet);
+
+		SVector3d p1p2 = new SVector3d(x2Boulet-x1Boulet,y2Boulet-y1Boulet,0);
+		SVector3d normalP1p2 = new SVector3d(-p1p2.getY(),p1p2.getX(),0).normalize();
+		SVector3d vitesseBoulet = bouletCanonRebond.getVitesse();
+		double vitesseBouletNormale = vitesseBoulet.dot(normalP1p2);
+		SVector3d vitesseRebond =vitesseBoulet.substract((normalP1p2.multiply(vitesseBouletNormale*2)));
+		if(bouletCanonRebond.getPosition().getX()>xMaxSeparator){
+			y1Boulet=bouletCanonRebond.getPosition().getY()-(diametre/2);
+			y2Boulet=bouletCanonRebond.getPosition().getY()+(diametre/2);
+			p1p2 = new SVector3d(xMaxSeparator,getHeight(),0);
+			normalP1p2 = new SVector3d(-p1p2.getY(),p1p2.getX(),0).normalize();
+			vitesseBoulet = bouletCanonRebond.getVitesse();
+			vitesseBouletNormale = vitesseBoulet.dot(normalP1p2);
+		 	vitesseRebond =vitesseBoulet.substract((normalP1p2.multiply(vitesseBouletNormale*2)));
+		}
+		return vitesseRebond;
+	}
 
 	/**
 	 * Méthode qui gère les collisons du tir de l'ennemi
