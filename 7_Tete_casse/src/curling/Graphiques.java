@@ -3,6 +3,7 @@ package curling;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.Shape;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -25,9 +26,9 @@ import javax.swing.JPanel;
  */
 public class Graphiques extends JPanel {
 	private final double DEFAUT_X_MIN = 0;
-	private final double DEFAUT_X_MAX = 5;
-	private final double DEFAUT_Y_MIN = -4;
-	private final double DEFAUT_Y_MAX = 4;
+	private final double DEFAUT_X_MAX = 10;
+	private final double DEFAUT_Y_MIN = -5;
+	private final double DEFAUT_Y_MAX = 5;
 
 	private double xMin = DEFAUT_X_MIN;
 	private double xMax = DEFAUT_X_MAX;
@@ -137,6 +138,21 @@ public class Graphiques extends JPanel {
 
 				}
 
+				int directionY = e.getY() - (int) yClick;
+				if (directionY > 0) {
+					yMax += 1;
+					yMin += 1;
+					yClick = e.getY();
+					recadrer(xMin, xMax, yMin, yMax);
+
+				} else {
+					yMax -= 1;
+					yMin -= 1;
+					yClick = e.getY();
+					recadrer(xMin, xMax, yMin, yMax);
+
+				}
+
 			}
 		});
 		addMouseWheelListener(new MouseWheelListener() {
@@ -155,8 +171,8 @@ public class Graphiques extends JPanel {
 					xMax += direction;
 					xMin -= direction;
 
-					yMax += direction;
-					yMin -= direction;
+					// yMax += direction;
+					// yMin -= direction;
 					recadrer(xMin, xMax, yMin, yMax);
 
 				}
@@ -174,7 +190,7 @@ public class Graphiques extends JPanel {
 
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
-
+		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		AffineTransform mat = new AffineTransform();
 
 		mat.scale(pixelsParUniteX, pixelsParUniteY);
@@ -236,16 +252,9 @@ public class Graphiques extends JPanel {
 
 			if (deplacementGraphique) {
 				if (p2.getX() > xMax) {
-					xMin += 5;
-					xMax += 5;
+					xMin += 1;
+					xMax += 1;
 					recadrer(xMin, xMax, yMin, yMax);
-				}
-
-				if (p2.getY() > yMax) {
-					yMin -= 5;
-					yMax += 5;
-					recadrer(xMin, xMax, yMin, yMax);
-
 				}
 
 			}
@@ -268,18 +277,25 @@ public class Graphiques extends JPanel {
 	 * @param pixelsParUniteX Nombre de pixels par unité de x
 	 * @param pixelsParUniteY Nombre de pixels par unité de y
 	 */
-	// Par Alex Phung
+	// Par Liangchen Liu
 	private void drawNbReperes(Graphics2D g2d, double pixelsParUniteX, double pixelsParUniteY) {
 		g2d.setColor(Color.GRAY);
-		double posTexteX;
+		double posTexteXx;
+		double posTexteXy;
 		for (int k = (int) xMin; k <= (int) (xMax); k++) {
-			posTexteX = (-xMin + k) * pixelsParUniteX + 5;
-			g2d.drawString(k + "", (int) (posTexteX), (int) (getHeight() / (yMax - yMin) * yMax) - 5);
+			posTexteXx = (-xMin + k) * pixelsParUniteX + 5;
+			posTexteXy = (getHeight() / (yMax - yMin) * yMax) - 5;
+			if (posTexteXy < 0) {
+				if (k != xMin)
+					posTexteXy = 15;
+			} else if (posTexteXy > getHeight())
+				posTexteXy = getHeight() - 5;
+			g2d.drawString(k + "", (int) (posTexteXx), (int) (posTexteXy));
 		}
 		double posTexteY;
 		for (int k = (int) yMin; k <= (int) (yMax); k++) {
 			posTexteY = getHeight() - (-yMin + k) * pixelsParUniteY + 15;
-			g2d.drawString(k + "", (int) (getWidth() / (xMax - xMin) * -xMin) + 5, (int) (posTexteY));
+			g2d.drawString(k + "", (int) Math.max((getWidth() / (xMax - xMin) * -xMin), 0) + 5, (int) (posTexteY));
 
 		}
 	}// fin méthode
