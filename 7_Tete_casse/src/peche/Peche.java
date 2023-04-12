@@ -10,10 +10,18 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.geom.Path2D;
+import java.net.URL;
 import java.util.ArrayList;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import menus.InterfaceGenerale;
+import peche.gestion_des_images.ImageBateau;
+import peche.gestion_des_images.ImageCanneAPeche;
+import peche.gestion_des_images.ImageObstacleSousEau;
+import peche.gestion_des_images.ImagePecheur;
+import peche.gestion_des_images.ImagePoisson;
+import peche.gestion_des_images.ImageTresor;
+
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
@@ -23,7 +31,7 @@ import javax.swing.JOptionPane;
  * @author Michel Vuu
  *
  */
-public class Peche extends InterfaceGenerale {
+public class Peche extends InterfaceGenerale implements Runnable {
 
 	private Graphics2D g2d;
 	private Tresor tresor;
@@ -37,39 +45,39 @@ public class Peche extends InterfaceGenerale {
 	private ArrayList<ObstacleSousEau> mineRandom = new ArrayList<ObstacleSousEau>();
 	private boolean premiereFois = true;
 
-	private int yTresor = 480;
-	private int largeurTresor = 75;
-	private int hauteurTresor = 60;
+	private double yTresor = 480;
+	private double largeurTresor = 75;
+	private double hauteurTresor = 60;
 
-	private int xCanne = 335;
-	private int yCanne = 35;
-	private int largeurCanne = 90;
-	private int hauteurCanne = 90;
+	private double xCanne = 335;
+	private double yCanne = 35;
+	private double largeurCanne = 90;
+	private double hauteurCanne = 90;
 
 	private int xObstacleEau = 500;
 	private int yObstacleEau = 480;
 	private int largeurObstacleEau = 90;
 	private int hauteurObstacleEau = 90;
 
-	private int xBarreMagnet = 50;
-	private int yBarreMagnet = 580;
-	private int largeurBarreMagnet = 325;
-	private int hauteurBarreMagnet = 45;
+	private double xBarreMagnet = 50;
+	private double yBarreMagnet = 580;
+	private double largeurBarreMagnet = 325;
+	private double hauteurBarreMagnet = 45;
 
-	private int xPecheur = 280;
-	private int yPecheur = 70;
-	private int largeurPecheur = 100;
-	private int hauteurPecheur = 100;
+	private double xPecheur = 280;
+	private double yPecheur = 70;
+	private double largeurPecheur = 100;
+	private double hauteurPecheur = 100;
 
-	private int xBateau = 85;
-	private int yBateau = 110;
-	private int largeurBateau = 300;
-	private int hauteurBateau = 80;
+	private double xBateau = 30.9;
+	private double yBateau = 20.3;
+	private double largeurBateau = 30.0;
+	private double hauteurBateau = 8.0;
 
 	private String instructions = "Voici les éléments qui seront présents pour le jeu de pêche. Rien n'est fonctionnel pour l'instant.";
-	private int largeurDuComposantEnMetres = 100;
-	private Object hauteurDuComposantEnMetres;
-	private int pixelsParMetre;
+	private double largeurDuComposantEnMetres = 12.84;
+	private double hauteurDuComposantEnMetres;
+	private double pixelsParMetre;
 	private DonnesPeche donnesPeche;
 	private JLabel lblChampMagnetiqueX;
 	private JLabel lblChampMagnetiqueY;
@@ -101,6 +109,40 @@ public class Peche extends InterfaceGenerale {
 	private JLabel lblValeurNbEssai;
 	private JLabel lblInfoEtudiant;
 	private double xMaxSeparator = 1125;
+
+	private int rangeXPoisson;
+	private int minY;
+	private int maxY;
+	private int rangeYPoisson;
+	private int randXPoisson;
+	private int randYPoisson;
+	private boolean enCoursDAnimation = false;
+	private double tempsTotal;
+	private long tempsDuSleep = 12;
+	private double deltaT = 0.05;
+
+	/** La position maximale en x du séparateur en mètres */
+	private double xMaxSeparatorMetres = 11.25;
+
+	private double yMaxSeperatorMetres = 5.6;
+
+	private double xMaxEchelle;
+	private double xMinEchelle;
+	private double xMilieuEchelle;
+
+	private URL lienImagePoisson = getClass().getClassLoader().getResource("poisson.png");
+	private URL lienImageTresor = getClass().getClassLoader().getResource("trésor.png");
+	private URL lienImageCanne = getClass().getClassLoader().getResource("canne_a_peche.png");
+	private URL lienImageMine = getClass().getClassLoader().getResource("obstacle_sous_eau.png");
+	private URL lienImagePecheur = getClass().getClassLoader().getResource("pecheur.png");
+	private URL lienImageBateau = getClass().getClassLoader().getResource("bateau.png");
+
+	private ImageBateau imageBateau;
+	private ImageCanneAPeche imageCanne;
+	private ImageObstacleSousEau imageMine;
+	private ImagePecheur imagePecheur;
+	private ImageTresor imageTresor;
+	private ImagePoisson imagePoisson;
 
 	/**
 	 * Création du panneau.
@@ -235,14 +277,25 @@ public class Peche extends InterfaceGenerale {
 		lblInfoEtudiant.setBounds(117, 137, 38, 45);
 		add(lblInfoEtudiant);
 
-		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, "canne_a_peche.png");
+		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, pixelsParMetre);
 		obstacleEau = new ObstacleSousEau(xObstacleEau, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
-				"obstacle_sous_eau.png");
-		barreMagnetique = new BarreMagnetique(xBarreMagnet, yBarreMagnet, largeurBarreMagnet, hauteurBarreMagnet);
+				pixelsParMetre);
+		barreMagnetique = new BarreMagnetique(xBarreMagnet, yBarreMagnet, largeurBarreMagnet, hauteurBarreMagnet,
+				pixelsParMetre);
 
-		pecheur = new Pecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, "pecheur.png");
+		pecheur = new Pecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, pixelsParMetre);
 
-		bateau = new Bateau(xBateau, yBateau, largeurBateau, hauteurBateau, "bateau.png");
+		bateau = new Bateau(xBateau, yBateau, largeurBateau, hauteurBateau, pixelsParMetre);
+
+		imageBateau = new ImageBateau(xBateau, yBateau, largeurBateau, hauteurBateau, lienImageBateau);
+
+		imageCanne = new ImageCanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, lienImageCanne);
+
+		imageMine = new ImageObstacleSousEau(xObstacleEau, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
+				lienImageMine);
+
+		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
+
 	}// fin constructeur
 
 	/**
@@ -262,17 +315,6 @@ public class Peche extends InterfaceGenerale {
 		g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		if (premiereFois) {
-			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
-			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
-		} // fin si
-		chargerLesDonnees();
-
-		canne.dessiner(g2d);
-		obstacleEau.dessiner(g2d);
-		barreMagnetique.dessiner(g2d);
-		pecheur.dessiner(g2d);
-		bateau.dessiner(g2d);
 
 		for (int i = 0; i <= 10; i++) {
 			int rangeXPoisson = 1000;
@@ -281,7 +323,10 @@ public class Peche extends InterfaceGenerale {
 			int rangeYPoisson = maxY - minY + 1;
 			int randXPoisson = (int) (Math.random() * rangeXPoisson);
 			int randYPoisson = (int) (Math.random() * rangeYPoisson) + minY;
-			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 70, 50, "poisson.png"));
+			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 70, 50, pixelsParMetre));
+
+			imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, 70, 50, lienImagePoisson);
+
 			poissonRandom.get(i).dessiner(g2d);
 		} // fin pour
 		for (int j = 0; j <= 8; j++) {
@@ -290,7 +335,7 @@ public class Peche extends InterfaceGenerale {
 			int rangeXMine = maxXMine - minXMine + 1;
 			int randXMine = (int) (Math.random() * rangeXMine) + minXMine;
 			mineRandom.add(new ObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
-					"obstacle_sous_eau.png"));
+					pixelsParMetre));
 			mineRandom.get(j).dessiner(g2d);
 		} // fin pour
 
@@ -299,14 +344,39 @@ public class Peche extends InterfaceGenerale {
 			int maxXTresor = 900;
 			int rangeXTresor = maxXTresor - minXTresor + 1;
 			int randXTresor = (int) (Math.random() * rangeXTresor);
-			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, "trésor.png");
+			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
+
+			imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
+
 			tresor.dessiner(g2d);
 		} // fin pour
+
+		if (premiereFois) {
+			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
+			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
+
+			barreMagnetique.setPixelsParMetre(pixelsParMetre);
+			bateau.setPixelsParMetre(pixelsParMetre);
+			tresor.setPixelsParMetre(pixelsParMetre);
+			pecheur.setPixelsParMetre(pixelsParMetre);
+			obstacleEau.setPixelsParMetre(pixelsParMetre);
+			canne.setPixelsParMetre(pixelsParMetre);
+			imageBateau.setPixelsParMetre(pixelsParMetre);
+		} // fin si
+
+		chargerLesDonnees();
+
+		canne.dessiner(g2d);
+		obstacleEau.dessiner(g2d);
+		barreMagnetique.dessiner(g2d);
+		pecheur.dessiner(g2d);
+		bateau.dessiner(g2d);
 
 		Path2D.Double echelle = creerEchelle();
 		g2d.drawString("1 mètre = 12 pixels ", (int) (xMaxSeparator - 105), 555);
 		g2d.setColor(Color.magenta);
 		g2d.draw(echelle);
+
 	}// fin méthode
 
 	private void chargerLesDonnees() {
@@ -388,20 +458,73 @@ public class Peche extends InterfaceGenerale {
 	// Jason Yin
 	private Path2D.Double creerEchelle() {
 		Path2D.Double echelle = new Path2D.Double();
-		echelle.moveTo(xMaxSeparator - 30, 538);
-		echelle.lineTo(xMaxSeparator - 30, 545);
-		echelle.lineTo(xMaxSeparator - 42, 545);
-		echelle.lineTo(xMaxSeparator - 42, 538);
-		echelle.lineTo(xMaxSeparator - 42, 545);
-		echelle.lineTo(xMaxSeparator - 54, 545);
-		echelle.lineTo(xMaxSeparator - 54, 538);
-		echelle.lineTo(xMaxSeparator - 54, 545);
-		echelle.lineTo(xMaxSeparator - 66, 545);
-		echelle.lineTo(xMaxSeparator - 66, 538);
-		echelle.lineTo(xMaxSeparator - 66, 545);
-		echelle.lineTo(xMaxSeparator - 78, 545);
-		echelle.lineTo(xMaxSeparator - 78, 538);
-		echelle.lineTo(xMaxSeparator - 78, 545);
+		xMaxEchelle = 130 / pixelsParMetre;
+		xMinEchelle = 30 / pixelsParMetre;
+		xMilieuEchelle = ((130 + 30) / 2) / pixelsParMetre;
+
+		echelle.moveTo((xMaxSeparatorMetres - xMinEchelle) * pixelsParMetre, 538);
+		echelle.lineTo((xMaxSeparatorMetres - xMinEchelle) * pixelsParMetre, 545);
+		echelle.lineTo((xMaxSeparatorMetres - xMaxEchelle) * pixelsParMetre, 545);
+		echelle.lineTo((xMaxSeparatorMetres - xMaxEchelle) * pixelsParMetre, 538);
+		echelle.lineTo((xMaxSeparatorMetres - xMaxEchelle) * pixelsParMetre, 545);
+		echelle.lineTo((xMaxSeparatorMetres - xMilieuEchelle) * pixelsParMetre, 545);
+		echelle.lineTo((xMaxSeparatorMetres - xMilieuEchelle) * pixelsParMetre, 538);
+		echelle.lineTo((xMaxSeparatorMetres - xMilieuEchelle) * pixelsParMetre, 545);
+
 		return echelle;
 	}// fin méthode
+
+	private void mouvementPoisson() {
+
+		for (int i = 0; i <= 10; i++) {
+			double xPoisson = poissonRandom.get(i).getX();
+			xPoisson = +10;
+			if (xPoisson == xMaxSeparatorMetres) {
+				xPoisson = 0;
+
+			}
+			repaint();
+		}
+
+	}
+
+	/**
+	 * Demande l'arret du thread (prochain tour de boucle)
+	 */
+	// Caroline Houle
+	public void arreter() {
+		enCoursDAnimation = false;
+	}
+
+	/**
+	 * Demarre le thread s'il n'est pas deja demarre
+	 */
+	// Par Caroline Houle
+	public void demarrer() {
+		if (!enCoursDAnimation) {
+			Thread proc = new Thread(this);
+			proc.start();
+			enCoursDAnimation = true;
+		} // fin if
+	}// fin methode
+
+	/**
+	 * Méthode qui effectue l'animation des poissons
+	 */
+	// Michel Vuu
+	@Override
+	public void run() {
+		// TODO Auto-generated method stub
+		while (enCoursDAnimation) {
+			mouvementPoisson();
+			try {
+				Thread.sleep(tempsDuSleep);
+
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			} // fin try-catch
+		} // fin while
+		System.out.println("Le thread est mort...!");
+	}// fin méthode
+
 }// fin classe

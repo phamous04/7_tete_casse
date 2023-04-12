@@ -5,7 +5,8 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Ellipse2D;
 import java.io.Serializable;
-import java.util.LinkedList;
+import java.util.ArrayList;
+import java.util.List;
 
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
@@ -23,10 +24,10 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	private double voltage;
 	private double courant;
 	private Point position;
-	private Node next;
 	private Ellipse2D.Double cercle;
 	private final double rayon = 10;
 	private boolean afficherVoltage = false;
+	private List<Node> neighbours = new ArrayList<Node>();
 	
 	/**
 	*	Construit un nouveau nœud avec la position, la tension et le courant spécifiés.
@@ -39,7 +40,6 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		this.courant = courant;
 		this.position = position;
 		cercle = new Ellipse2D.Double(position.getX()-rayon/2,position.getY()-rayon/2,rayon,rayon);
-		next = null;
 	}
 	
 	/**
@@ -57,7 +57,46 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)position.getX()-15, (int)position.getY()-35);
 		}
 	}
+
 	
+	/**
+	 * Méthode ajoutant un voisin au noeud.
+	 * @param neighbour Voisin à ajouter
+	 */
+	public void addNeighbour(Node neighbour) {
+		if (!neighbours.contains(neighbour)){
+			neighbours.add(neighbour);
+			neighbour.addNeighbour(this);
+		}
+	}
+
+	/**
+	 * Méthode retournant la liste des voisins du noeud.
+	 * @return
+	 */
+	public List<Node> getNeighbours() {
+		return neighbours;
+	}
+
+	/**
+	 * Méthode permettant de modifier la liste des voisins du noeud.
+	 * @param neighbours Nouvelle liste de voisins
+	 */
+	public void setNeighbours(List<Node> neighbours) {
+		this.neighbours = neighbours;
+	}
+
+	/**
+	Détermine si le point spécifié est à l'intérieur du nœud.
+	@param xPix la coordonnée x du point
+	@param yPix la coordonnée y du point
+	@return true si le point est à l'intérieur du nœud, false sinon.
+	*/
+	@Override
+	public boolean contient(double xPix, double yPix) {
+		return cercle.contains(xPix, yPix);
+	}
+
 	/**
 	 *	Retourne l'indicateur pour afficher ou non la tension et le courant du nœud.
 	 *	@return true si la tension et le courant doivent être affichés, false sinon.
@@ -93,34 +132,6 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	public void setPosition(Point position) {
 		this.position = position;
 	}
-	/**
-	 * Méthode retournant le prochain noeud.
-	 * @return Prochain noeud
-	 */
-	public Node next() {
-		return next;
-	}
-	
-	/**
-	 * Méthode modifiant le prochain noeud.
-	 * @param next Prochain noeud
-	 */
-	public void setNext(Node next) {
-		this.next = next;
-	}
-	
-	/**
-	Détermine si le point spécifié est à l'intérieur du nœud.
-	@param xPix la coordonnée x du point
-	@param yPix la coordonnée y du point
-	@return true si le point est à l'intérieur du nœud, false sinon.
-	*/
-	@Override
-	public boolean contient(double xPix, double yPix) {
-		return cercle.contains(xPix, yPix);
-	}
-
-	
 
 	
 }

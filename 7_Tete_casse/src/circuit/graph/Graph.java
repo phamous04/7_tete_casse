@@ -17,19 +17,19 @@ public class Graph {
 	/**
 	 * Tous les cycles du graphe
 	 */
-	public List<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
+	private List<ArrayList<Integer>> cycles = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des cycles déjà vus
 	 */
-	List<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
+	private List<ArrayList<Integer>> seenCycles = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des cycles à analyser
 	 */
-	List<ArrayList<Integer>> cyclesForAnalysis = new ArrayList<ArrayList<Integer>>();
+	private List<ArrayList<Integer>> cyclesForAnalysis = new ArrayList<ArrayList<Integer>>();
 	/**
 	 * Liste des arrêtes
 	 */
-	public List<Edge> edges = new ArrayList<Edge>();
+	private List<Edge> edges = new ArrayList<Edge>();
 	/**
 	 * Nombre de sommets (noeuds)
 	 */
@@ -49,11 +49,19 @@ public class Graph {
 	/**
 	 * Matrice de résistance
 	 */
-	private int[][] resistanceMatrix;
+	private double[][] resistanceMatrix;
 	/**
 	 * Matrice de tension
 	 */
-	private int[][] voltageMatrix;
+	private double[][] voltageMatrix;
+	/**
+	 * Matrice des courants
+	 */
+	private double[][] currentMatrix;
+	/**
+	 * Courants
+	 */
+	private double[] currents;
 
 	/**
 	 * Contructeur créant une nouveau graphe.
@@ -96,8 +104,9 @@ public class Graph {
 
 		adjacencyMatrix = new int[this.V][this.V];
 		adjacencyList = new ArrayList<ArrayList<Integer>>();
-		resistanceMatrix = new int[this.V][this.V];
-		voltageMatrix = new int[this.V][this.V];
+		resistanceMatrix = new double[this.V][this.V];
+		voltageMatrix = new double[this.V][this.V];
+		currentMatrix = new double[this.V][this.V];
 
 		for (int i = 0; i < this.V; i++) {
 			adjacencyList.add(new ArrayList<Integer>());
@@ -370,7 +379,7 @@ public class Graph {
 	 * @param node2 Le deuxième noeud
 	 * @param resistance
 	 */
-	public void addResistance(int node1, int node2, int resistance) {
+	public void addResistance(int node1, int node2, double resistance) {
 		resistanceMatrix[node1][node2] = resistance;
 		resistanceMatrix[node2][node1] = resistance; // La matrice de résistance est symétrique!
 
@@ -382,7 +391,7 @@ public class Graph {
 	 * @param node2 Le deuxième noeud
 	 * @param voltage La tension
 	 */
-	public void addVoltage(int node1, int node2, int voltage) {
+	public void addVoltage(int node1, int node2, double voltage) {
 		voltageMatrix[node1][node2] = voltage;
 		voltageMatrix[node2][node1] = -voltage; // La matrice de voltage est anti-symétrique!
 
@@ -392,7 +401,7 @@ public class Graph {
 	 * Méthode affectant la matrice de résistance.
 	 * @param resistanceMatrix La nouvelle matrice de résistance
 	 */
-	public void setResistanceMatrix(int[][] resistanceMatrix) {
+	public void setResistanceMatrix(double[][] resistanceMatrix) {
 		this.resistanceMatrix = resistanceMatrix;
 	}
 
@@ -400,7 +409,7 @@ public class Graph {
 	 * Méthode affectant la matrice de tension.
 	 * @param voltageMatrix La nouvelle matrice de tension
 	 */
-	public void setVoltageMatrix(int[][] voltageMatrix) {
+	public void setVoltageMatrix(double[][] voltageMatrix) {
 		this.voltageMatrix = voltageMatrix;
 	}
 
@@ -433,8 +442,8 @@ public class Graph {
 			for (int j = 0; j<currentCycleSize; j++) { // Pour chaque noeud du cycle
 				int node1 = currentCycle.get(j);
 				int node2 = currentCycle.get((j+1)%currentCycleSize);
-				int resistance = resistanceMatrix[node1][node2];
-				int voltage = voltageMatrix[node1][node2];
+				double resistance = resistanceMatrix[node1][node2];
+				double voltage = voltageMatrix[node1][node2];
 				if (resistance != 0) { // Si il y a une résistance entre les deux noeuds, il faut l'ajouter à l'équation.
 					equations.get(i)[i] += resistance;
 					for (int k = 0; k < nbCycles; k++) { // On parcourt les autres cycles pour voir s'il y a des branches communes. Si c'est le cas, il faut soustraire la résistance de la branche commune.
@@ -449,10 +458,34 @@ public class Graph {
 
 			}
 		}
-		
 		SMatrix kirchhofEquations = new SMatrix(equations);
+		currents = kirchhofEquations.solvingLinearEquationsSystem();
 		printEquationsSystem(equations);
 		return kirchhofEquations;
+	}
+
+	public void generateCurrentMatrix() {
+		int nbCycles = cyclesForAnalysis.size();
+		int length = currentMatrix.length;
+		for (int i = 0; i<length; i++) {
+			for (int j = 0; j<i ; j++) {
+				for (int k = 0; k<nbCycles; k++) {
+					int node1 = i;
+					int node2 = j;
+					if (adjacencyMatrixOfCycles.get(k)[node1][node2] == 1) {
+						int posNode1 = cyclesForAnalysis.get(k).indexOf(node1);
+						int posNode2 = cyclesForAnalysis.get(k).indexOf(node2);
+						if ((posNode1 + 1 == posNode2)||(posNode1 == nbCycles-1 && posNode2 == 0)) {
+							currentMatrix[node1][node2] += currents[k];
+							currentMatrix[node2][node1] -= currents[k];
+						} else {
+							currentMatrix[node1][node2] -= currents[k];
+							currentMatrix[node2][node1] += currents[k];
+						}
+					}
+				}
+			}
+		}
 	}
 
 	/**
@@ -549,6 +582,22 @@ public class Graph {
 	return result;
   }
 
+	public List<ArrayList<Integer>> getCycles() {
+		return cycles;
+	}
+
+	public void setCycles(List<ArrayList<Integer>> cycles) {
+		this.cycles = cycles;
+	}
+
+	public List<ArrayList<Integer>> getCyclesForAnalysis() {
+		return cyclesForAnalysis;
+	}
+
+	public void setCyclesForAnalysis(List<ArrayList<Integer>> cyclesForAnalysis) {
+		this.cyclesForAnalysis = cyclesForAnalysis;
+	}
+
 //   public void removeDependentCycles() {
 // 	List<Integer> otherCycles = new ArrayList<Integer>();
 // 	List<ArrayList<Integer>> dependentCycles = new ArrayList<ArrayList<Integer>>();
@@ -568,6 +617,19 @@ public class Graph {
 // 	cycles.removeAll(dependentCycles);
 //   }
 
+	public void printCurrentMatrix() {
+		System.out.println("Matrice des courants :");
+		for (int i = 0; i < currentMatrix.length; i++) {
+			for (int j = 0; j < currentMatrix.length; j++) {
+				System.out.print(currentMatrix[i][j] + " ");
+			}
+			System.out.println();
+		}
+	}
+
+	public double getCurrent(int node1, int node2) {
+		return currentMatrix[node1][node2];
+	}
 }
 
 

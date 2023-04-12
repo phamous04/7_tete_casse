@@ -129,5 +129,9 @@ public class Source extends Fil implements Selectionnable {
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
 	}//Fin méthode
-
+	
+	@Override
+	public boolean contient(double xPix, double yPix) {
+		return false;
+	}
 }

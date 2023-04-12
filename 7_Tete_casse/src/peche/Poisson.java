@@ -1,7 +1,10 @@
 package peche;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.geom.AffineTransform;
+import java.awt.geom.Rectangle2D;
 
 import outils.OutilsImage;
 
@@ -13,15 +16,17 @@ import outils.OutilsImage;
  */
 public class Poisson {
 	/** Position du poisson en x */
-	private int x;
+	private double x;
 	/** Position du poisson en y */
-	private int y;
+	private double y;
 	/** Largeur du poisson */
-	private int largeur;
+	private double largeur;
 	/** Hauteur du poisson */
-	private int hauteur;
-	/** L'image du poisson */
-	private Image image = null;
+	private double hauteur;
+
+	private double pixelsParMetre;
+
+	private Rectangle2D.Double rectFantome;
 
 	/**
 	 * Constructeur
@@ -32,13 +37,20 @@ public class Poisson {
 	 * @param hauteur Hauteur du poisson
 	 * @param image   Le chemin d'accès à l'image du poisson
 	 */
-	public Poisson(int x, int y, int largeur, int hauteur, String image) {
+	public Poisson(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		this.pixelsParMetre = pixelsParMetre;
+
+		creerLaGeometrie();
 	}// fin constructeur
+
+	private void creerLaGeometrie() {
+		rectFantome = new Rectangle2D.Double(x, y, largeur, hauteur);
+
+	}
 
 	/**
 	 * Permet de dessiner le poisson, sur le contexte graphique passe en parametre.
@@ -47,7 +59,11 @@ public class Poisson {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		g2dPrive.drawImage(image, x, y, null);
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
+
+		g2dPrive.setColor(Color.black);
+		g2dPrive.draw(rectFantome);
 	}// fin méthode
 
 	/**
@@ -55,7 +71,7 @@ public class Poisson {
 	 * 
 	 * @return La position en x du poisson
 	 */
-	public int getX() {
+	public double getX() {
 		return x;
 	}// fin méthode
 
@@ -65,7 +81,7 @@ public class Poisson {
 	 * 
 	 * @param x La position en x du poisson
 	 */
-	public void setX(int x) {
+	public void setX(double x) {
 		this.x = x;
 	}// fin méthode
 
@@ -74,7 +90,7 @@ public class Poisson {
 	 * 
 	 * @return La position en y du poisson
 	 */
-	public int getY() {
+	public double getY() {
 		return y;
 	}// fin méthode
 
@@ -84,7 +100,7 @@ public class Poisson {
 	 * 
 	 * @param y La position en y du poisson
 	 */
-	public void setY(int y) {
+	public void setY(double y) {
 		this.y = y;
 	}// fin méthode
 
@@ -93,7 +109,7 @@ public class Poisson {
 	 * 
 	 * @return La largeur du poisson
 	 */
-	public int getLargeur() {
+	public double getLargeur() {
 		return largeur;
 	}// fin méthode
 
@@ -103,7 +119,7 @@ public class Poisson {
 	 * 
 	 * @param largeur La largeur du poisson
 	 */
-	public void setLargeur(int largeur) {
+	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 	}// fin méthode
 
@@ -112,7 +128,7 @@ public class Poisson {
 	 * 
 	 * @return La hauteur du poisson
 	 */
-	public int getHauteur() {
+	public double getHauteur() {
 		return hauteur;
 	}// fin méthode
 
@@ -122,8 +138,24 @@ public class Poisson {
 	 * 
 	 * @param hauteur La hauteur du poisson
 	 */
-	public void setHauteur(int hauteur) {
+	public void setHauteur(double hauteur) {
 		this.hauteur = hauteur;
 	}// fin méthode
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
+
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
+	}
+
+	public Rectangle2D.Double getRectFantome() {
+		return rectFantome;
+	}
+
+	public void setRectFantome(Rectangle2D.Double rectFantome) {
+		this.rectFantome = rectFantome;
+	}
 
 }// fin classe

@@ -11,11 +11,12 @@ import java.awt.geom.Rectangle2D;
  *
  */
 public class BarreMagnetique {
-	private int x;
-	private int y;
-	private int largeur;
-	private int hauteur;
+	private double x;
+	private double y;
+	private double largeur;
+	private double hauteur;
 	private Rectangle2D.Double rect;
+	private double pixelsParMetre;
 
 	/**
 	 * Constructeur
@@ -25,11 +26,12 @@ public class BarreMagnetique {
 	 * @param largeur Largeur de la barre magnétique
 	 * @param hauteur Hauteur de la barre magnétique
 	 */
-	public BarreMagnetique(int x, int y, int largeur, int hauteur) {
+	public BarreMagnetique(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
+		this.pixelsParMetre = pixelsParMetre;
 		creerLaGeometrie();
 	}
 
@@ -48,15 +50,15 @@ public class BarreMagnetique {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		g2d.draw(rect);
-		g2d.setColor(Color.red);
-		g2d.fillRect(x, y, largeur / 5, hauteur);
-		g2d.fillRect(x + (4 * (largeur / 5)), y, largeur / 5, hauteur);
-		g2d.setColor(Color.yellow);
-		g2d.fillRect(x + largeur / 5, y, largeur / 5, hauteur);
-		g2d.fillRect(x + (3 * (largeur / 5)), y, largeur / 5, hauteur);
-		g2d.setColor(Color.green);
-		g2d.fillRect(x + (2 * (largeur / 5)), y, largeur / 5, hauteur);
+		g2dPrive.draw(rect);
+		g2dPrive.setColor(Color.red);
+		g2dPrive.fillRect((int)x,(int) y,(int) largeur / 5,(int) hauteur);
+		g2dPrive.fillRect((int)(x + (4 * (largeur / 5))),(int) y, (int)largeur / 5,(int) hauteur);
+		g2dPrive.setColor(Color.yellow);
+		g2dPrive.fillRect((int)(x + largeur / 5),(int) y,(int) largeur / 5,(int) hauteur);
+		g2dPrive.fillRect((int)(x + (3 * (largeur / 5))),(int) y,(int) largeur / 5, (int)hauteur);
+		g2dPrive.setColor(Color.green);
+		g2dPrive.fillRect((int)(x + (2 * (largeur / 5))),(int) y,(int) largeur / 5,(int) hauteur);
 
 	}
 
@@ -65,7 +67,7 @@ public class BarreMagnetique {
 	 * 
 	 * @return La position en x de la barre magnétique
 	 */
-	public int getX() {
+	public double getX() {
 		return x;
 	}// fin méthode
 
@@ -75,7 +77,7 @@ public class BarreMagnetique {
 	 * 
 	 * @param x La position en x de la barre magnétique
 	 */
-	public void setX(int x) {
+	public void setX(double x) {
 		this.x = x;
 	}// fin méthode
 
@@ -84,7 +86,7 @@ public class BarreMagnetique {
 	 * 
 	 * @return La position en y de la barre magnétique
 	 */
-	public int getY() {
+	public double getY() {
 		return y;
 	}// fin méthode
 
@@ -94,7 +96,7 @@ public class BarreMagnetique {
 	 * 
 	 * @param y La position en y de la barre magnétique
 	 */
-	public void setY(int y) {
+	public void setY(double y) {
 		this.y = y;
 	}// fin méthode
 
@@ -103,7 +105,7 @@ public class BarreMagnetique {
 	 * 
 	 * @return La largeur de la barre magnétique
 	 */
-	public int getLargeur() {
+	public double getLargeur() {
 		return largeur;
 	}// fin méthode
 
@@ -113,7 +115,7 @@ public class BarreMagnetique {
 	 * 
 	 * @param largeur La largeur de la barre magnétique
 	 */
-	public void setLargeur(int largeur) {
+	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 	}// fin méthode
 
@@ -122,7 +124,7 @@ public class BarreMagnetique {
 	 * 
 	 * @return La hauteur de la barre magnétique
 	 */
-	public int getHauteur() {
+	public double getHauteur() {
 		return hauteur;
 	}// fin méthode
 
@@ -132,8 +134,16 @@ public class BarreMagnetique {
 	 * 
 	 * @param hauteur La hauteur de la barre magnétique
 	 */
-	public void setHauteur(int hauteur) {
+	public void setHauteur(double hauteur) {
 		this.hauteur = hauteur;
+	}// fin méthode
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}// fin méthode
+
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
 	}// fin méthode
 
 }// fin classe

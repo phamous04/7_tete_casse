@@ -258,8 +258,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Vecteur du champ électrique */
     private SVector3d champE;
 
-    private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 50);
-    private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -1000, 0);
+    private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 2.0);
+    private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -25.0, 0);
 
     private SVector3d forceM;
     private SVector3d forceE;
@@ -910,12 +910,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Par Caroline Houle
     public void demarrer() {
-
         if (!enCoursDAnimation) {
             Thread proc = new Thread(this);
             proc.start();
             enCoursDAnimation = true;
-            fenetreGraphiques.calculerGraphique(enCoursDAnimation);
+            // fenetreGraphiques.calculerGraphique(enCoursDAnimation);
 
         } // fin if
 
@@ -943,7 +942,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Caroline Houle
     public void arreter() {
         enCoursDAnimation = false;
-        fenetreGraphiques.calculerGraphique(enCoursDAnimation);
+        // fenetreGraphiques.calculerGraphique(enCoursDAnimation);
     }// fin methode
 
     /**
@@ -1347,7 +1346,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             }// fin méthode
         });// fin listener
-        spinnerChampM.setModel(new SpinnerNumberModel(champM.getZ(), -500.0, 500.0, 1.0));
+        spinnerChampM.setModel(new SpinnerNumberModel(0.0, -40.0, 40.0, 0.002d));
         add(spinnerChampM);
 
         spinnerChampE = new JSpinner();
@@ -1390,7 +1389,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             }
         });
-        spinnerChampE.setModel(new SpinnerNumberModel(champE.getY(), -1000.0, 1000.0, 1.0));
+        spinnerChampE.setModel(new SpinnerNumberModel(0.0, -500.0, 500.0, 1.0));
         add(spinnerChampE);
 
         rdbtnVecteurVitesse = new JRadioButton("Vecteur Vitesse");
@@ -1446,10 +1445,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         sliderChampM = new JSlider();
         sliderChampM.setPaintTicks(true);
-        sliderChampM.setMinorTickSpacing(50);
-        sliderChampM.setMajorTickSpacing(100);
-        sliderChampM.setMinimum(-500);
-        sliderChampM.setMaximum(500);
+        sliderChampM.setMinorTickSpacing(2);
+        sliderChampM.setMajorTickSpacing(10);
+        sliderChampM.setMinimum(-40);
+        sliderChampM.setMaximum(40);
         sliderChampM.setBounds(30, 650, 190, 30);
         sliderChampM.setValue((int) donnesCurling.getChampM().getZ());
         add(sliderChampM);
@@ -1480,10 +1479,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         sliderChampE = new JSlider();
         sliderChampE.setPaintTicks(true);
-        sliderChampE.setMinorTickSpacing(50);
+        sliderChampE.setMinorTickSpacing(20);
         sliderChampE.setMajorTickSpacing(100);
-        sliderChampE.setMinimum(-1000);
-        sliderChampE.setMaximum(1000);
+        sliderChampE.setMinimum(-500);
+        sliderChampE.setMaximum(500);
         sliderChampE.setBounds(430, 650, 190, 30);
         sliderChampE.setValue((int) donnesCurling.getChampE().getY());
         add(sliderChampE);
