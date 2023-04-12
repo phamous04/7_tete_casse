@@ -11,6 +11,7 @@ import java.awt.geom.Point2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
 
 import javax.swing.JPanel;
 
@@ -61,6 +62,10 @@ public class Graphiques extends JPanel implements Runnable {
 	private double pixelsParUniteX;
 	private double pixelsParUniteY;
 
+	private boolean deplacementGraphique = true;
+
+	private int compteur = 0;
+
 	/**
 	 * Constructeur du panel.
 	 */
@@ -74,6 +79,7 @@ public class Graphiques extends JPanel implements Runnable {
 						yMax += 1;
 						yMin += 1;
 						recadrer(xMin, xMax, yMin, yMax);
+
 						break;
 					case KeyEvent.VK_DOWN:
 						yMax -= 1;
@@ -86,6 +92,7 @@ public class Graphiques extends JPanel implements Runnable {
 							xMax -= 1;
 							xMin -= 1;
 							recadrer(xMin, xMax, yMin, yMax);
+
 						}
 
 						break;
@@ -93,6 +100,18 @@ public class Graphiques extends JPanel implements Runnable {
 						xMax += 1;
 						xMin += 1;
 						recadrer(xMin, xMax, yMin, yMax);
+
+						break;
+
+					case KeyEvent.VK_L:
+						if (compteur % 2 == 0) {
+							deplacementGraphique = false;
+
+						} else {
+							deplacementGraphique = true;
+						}
+						compteur++;
+
 						break;
 				}
 
@@ -128,23 +147,23 @@ public class Graphiques extends JPanel implements Runnable {
 
 				}
 
-				int directionY = e.getY() - (int) yClick;
-				if (directionY > 0) {
-					yMax += 1;
-					yMin += 1;
-					yClick = e.getY();
-					recadrer(xMin, xMax, yMin, yMax);
+				// int directionY = e.getY() - (int) yClick;
+				// if (directionY > 0) {
+				// 	yMax += 1;
+				// 	yMin += 1;
+				// 	yClick = e.getY();
+				// 	recadrer(xMin, xMax, yMin, yMax);
 
-				} else {
-					if (yMin + 5 != yMax) {
-						yMax -= 1;
-						yMin -= 1;
-						yClick = e.getY();
-						recadrer(xMin, xMax, yMin, yMax);
+				// } else {
+				// 	if (yMin + 5 != yMax) {
+				// 		yMax -= 1;
+				// 		yMin -= 1;
+				// 		yClick = e.getY();
+				// 		recadrer(xMin, xMax, yMin, yMax);
 
-					}
+				// 	}
 
-				}
+				// }
 
 			}
 		});
@@ -309,6 +328,22 @@ public class Graphiques extends JPanel implements Runnable {
 
 			// ligneBrisee.moveTo(p2.getX(), p2.getY());
 			ligneBrisee.lineTo(p2.getX(), p2.getY());
+
+			if (deplacementGraphique) {
+				if (p2.getX() > xMax) {
+					xMin += 5;
+					xMax += 5;
+					recadrer(xMin, xMax, yMin, yMax);
+				}
+
+				if (p2.getY() > yMax) {
+					yMin -= 5;
+					yMax += 5;
+					recadrer(xMin, xMax, yMin, yMax);
+
+				}
+
+			}
 
 		}
 

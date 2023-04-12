@@ -2,6 +2,7 @@ package peche;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.geom.AffineTransform;
 
 import outils.OutilsImage;
 
@@ -13,15 +14,15 @@ import outils.OutilsImage;
  */
 public class CanneAPeche {
 	/** Position de la canne à pêche en x */
-	private int x;
+	private double x;
 	/** Position de la canne à pêche en y */
-	private int y;
+	private double y;
 	/** Largeur de la canne à pêche */
-	private int largeur;
+	private double largeur;
 	/** Hauteur de la canne à pêche */
-	private int hauteur;
-	/** L'image de la canne à pêche */
-	private Image image = null;
+	private double hauteur;
+
+	private double pixelsParMetre;
 
 	/**
 	 * Constructeur
@@ -32,12 +33,12 @@ public class CanneAPeche {
 	 * @param hauteur Hauteur de la canne à pêche
 	 * @param image   Le chemin d'accès à l'image de la canne à pêche
 	 */
-	public CanneAPeche(int x, int y, int largeur, int hauteur, String image) {
+	public CanneAPeche(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-		this.image = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		this.pixelsParMetre = pixelsParMetre;
 	}// fin constructeur
 
 	/**
@@ -48,7 +49,7 @@ public class CanneAPeche {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		g2dPrive.drawImage(image, x, y, null);
+		AffineTransform mat = new AffineTransform();
 	}// fin méthode
 
 	/**
@@ -56,7 +57,7 @@ public class CanneAPeche {
 	 * 
 	 * @return La position en x de la canne à pêche
 	 */
-	public int getX() {
+	public double getX() {
 		return x;
 	}// fin méthode
 
@@ -66,7 +67,7 @@ public class CanneAPeche {
 	 * 
 	 * @param x La position en x de la canne à pêche
 	 */
-	public void setX(int x) {
+	public void setX(double x) {
 		this.x = x;
 	}// fin méthode
 
@@ -75,7 +76,7 @@ public class CanneAPeche {
 	 * 
 	 * @return La position en y de la canne à pêche
 	 */
-	public int getY() {
+	public double getY() {
 		return y;
 	}// fin méthode
 
@@ -85,7 +86,7 @@ public class CanneAPeche {
 	 * 
 	 * @param y La position en y de la canne à pêche
 	 */
-	public void setY(int y) {
+	public void setY(double y) {
 		this.y = y;
 	}// fin méthode
 
@@ -94,7 +95,7 @@ public class CanneAPeche {
 	 * 
 	 * @return La largeur de la canne à pêche
 	 */
-	public int getLargeur() {
+	public double getLargeur() {
 		return largeur;
 	}// fin méthode
 
@@ -104,7 +105,7 @@ public class CanneAPeche {
 	 * 
 	 * @param largeur La largeur de la canne à pêche
 	 */
-	public void setLargeur(int largeur) {
+	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 	}// fin méthode
 
@@ -113,7 +114,7 @@ public class CanneAPeche {
 	 * 
 	 * @return La hauteur de la canne à pêche
 	 */
-	public int getHauteur() {
+	public double getHauteur() {
 		return hauteur;
 	}// fin méthode
 
@@ -123,8 +124,16 @@ public class CanneAPeche {
 	 * 
 	 * @param hauteur La hauteur de la canne à pêche
 	 */
-	public void setHauteur(int hauteur) {
+	public void setHauteur(double hauteur) {
 		this.hauteur = hauteur;
 	}// fin méthode
+
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
+
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
+	}
 
 }// fin classe

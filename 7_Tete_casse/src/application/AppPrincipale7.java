@@ -271,6 +271,7 @@ public class AppPrincipale7 extends JFrame {
 						curling.requestFocusInWindow();
 
 						curling.calculerTempsEcoule(true);
+						fenetreGraphiques.calculerGraphique(true);
 
 						break;
 
@@ -439,7 +440,7 @@ public class AppPrincipale7 extends JFrame {
 
 					case "graphiques":
 						fenetreGraphiques.setVisible(true);
-						fenetreGraphiques.calculerGraphique(true);
+						// fenetreGraphiques.calculerGraphique(true);
 
 						break;
 

@@ -21,9 +21,9 @@ public class DonnesCurling implements Serializable {
     /** Masse de la particule */
     private float masse = 100;
     /** Champ magnétique */
-    private SVector3d champM = new SVector3d(0, 0, 50);
+    private SVector3d champM = new SVector3d(0, 0, 2.0);
     /** Champ électrique */
-    private SVector3d champE = new SVector3d(0, -1000, 0);
+    private SVector3d champE = new SVector3d(0, -25.0, 0);
 
     private double points = 0;
 
