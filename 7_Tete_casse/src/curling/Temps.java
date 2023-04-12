@@ -41,11 +41,12 @@ public class Temps implements Runnable {
 
             temps = tempsEcoule / 1000000000.0;
 
+            pcs.firePropertyChange("temps", -1, (Math.round(temps)));
+            pcs.firePropertyChange("tempsEcoule", -1, (tempsEcoule));
+            
             donnesCurling.setTemps(temps);
             GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
-            pcs.firePropertyChange("temps", -1, (Math.round(temps)));
-            pcs.firePropertyChange("tempsEcoule", -1, (tempsEcoule));
 
             try {
                 Thread.sleep(10);
