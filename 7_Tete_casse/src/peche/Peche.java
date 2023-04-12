@@ -45,14 +45,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private ArrayList<ObstacleSousEau> mineRandom = new ArrayList<ObstacleSousEau>();
 	private boolean premiereFois = true;
 
-	private double yTresor = 480;
-	private double largeurTresor = 75;
-	private double hauteurTresor = 60;
+	private double yTresor = 3;
+	private double largeurTresor = 0.6;
+	private double hauteurTresor = 0.6;
 
-	private double xCanne = 335;
-	private double yCanne = 35;
-	private double largeurCanne = 90;
-	private double hauteurCanne = 90;
+	private double xCanne = 3.5;
+	private double yCanne = 2;
+	private double largeurCanne = 1.3;
+	private double hauteurCanne = 1.3;
 
 	private int xObstacleEau = 500;
 	private int yObstacleEau = 480;
@@ -64,18 +64,18 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double largeurBarreMagnet = 325;
 	private double hauteurBarreMagnet = 45;
 
-	private double xPecheur = 280;
-	private double yPecheur = 70;
-	private double largeurPecheur = 100;
-	private double hauteurPecheur = 100;
+	private double xPecheur = 3.7;
+	private double yPecheur = 0.55;
+	private double largeurPecheur = 0.90;
+	private double hauteurPecheur = 0.90;
 
-	private double xBateau = 30.9;
-	private double yBateau = 20.3;
-	private double largeurBateau = 30.0;
-	private double hauteurBateau = 8.0;
+	private double xBateau = 1.0;
+	private double yBateau = 0.50;
+	private double largeurBateau = 3.5;
+	private double hauteurBateau = 1.3;
 
 	private String instructions = "Voici les éléments qui seront présents pour le jeu de pêche. Rien n'est fonctionnel pour l'instant.";
-	private double largeurDuComposantEnMetres = 12.84;
+	private double largeurDuComposantEnMetres = 13.00;
 	private double hauteurDuComposantEnMetres;
 	private double pixelsParMetre;
 	private DonnesPeche donnesPeche;
@@ -143,6 +143,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private ImagePecheur imagePecheur;
 	private ImageTresor imageTresor;
 	private ImagePoisson imagePoisson;
+	private double minXTresor;
+	private double maxXTresor;
+	private double rangeXTresor;
+	private double randXTresor;
+	private double minXMine;
+	private double maxXMine;
+	private double rangeXMine;
+	private double randXMine;
 
 	/**
 	 * Création du panneau.
@@ -296,6 +304,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
 
+		for (int k = 0; k <= 0; k++) {
+			minXTresor = 1;
+			maxXTresor = 13;
+			rangeXTresor = maxXTresor - minXTresor + 1;
+			randXTresor = (int) (Math.random() * rangeXTresor);
+			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
+			// imageTresor = new ImageTresor(tresor.getX(), yTresor, largeurTresor,
+			// hauteurTresor, lienImageTresor);
+		} // fin pour
+
 	}// fin constructeur
 
 	/**
@@ -317,38 +335,28 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		for (int i = 0; i <= 10; i++) {
-			int rangeXPoisson = 1000;
-			int minY = 300;
-			int maxY = 450;
-			int rangeYPoisson = maxY - minY + 1;
-			int randXPoisson = (int) (Math.random() * rangeXPoisson);
-			int randYPoisson = (int) (Math.random() * rangeYPoisson) + minY;
-			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 70, 50, pixelsParMetre));
-
-			imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, 70, 50, lienImagePoisson);
-
+			rangeXPoisson = 10;
+			minY = 3;
+			maxY = 4;
+			rangeYPoisson = maxY - minY + 1;
+			randXPoisson = (int) (Math.random() * rangeXPoisson);
+			randYPoisson = (int) (Math.random() * rangeYPoisson) + minY;
+			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 0.7, 0.5, pixelsParMetre));
+			imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, 0.7, 0.5, lienImagePoisson);
+			imagePoisson.dessiner(g2d);
 			poissonRandom.get(i).dessiner(g2d);
 		} // fin pour
 		for (int j = 0; j <= 8; j++) {
-			int minXMine = 1;
-			int maxXMine = 1000;
-			int rangeXMine = maxXMine - minXMine + 1;
-			int randXMine = (int) (Math.random() * rangeXMine) + minXMine;
+			minXMine = 10;
+			maxXMine = 90;
+			rangeXMine = maxXMine - minXMine + 1;
+			randXMine = (int) (Math.random() * rangeXMine) + minXMine;
 			mineRandom.add(new ObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 					pixelsParMetre));
+			imageMine = new ImageObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
+					lienImageMine);
+			imageMine.dessiner(g2d);
 			mineRandom.get(j).dessiner(g2d);
-		} // fin pour
-
-		for (int k = 0; k <= 0; k++) {
-			int minXTresor = 200;
-			int maxXTresor = 900;
-			int rangeXTresor = maxXTresor - minXTresor + 1;
-			int randXTresor = (int) (Math.random() * rangeXTresor);
-			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
-
-			imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
-
-			tresor.dessiner(g2d);
 		} // fin pour
 
 		if (premiereFois) {
@@ -362,6 +370,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			obstacleEau.setPixelsParMetre(pixelsParMetre);
 			canne.setPixelsParMetre(pixelsParMetre);
 			imageBateau.setPixelsParMetre(pixelsParMetre);
+			imageCanne.setPixelsParMetre(pixelsParMetre);
+			imageMine.setPixelsParMetre(pixelsParMetre);
+			imagePecheur.setPixelsParMetre(pixelsParMetre);
+			imagePoisson.setPixelsParMetre(pixelsParMetre);
+			// imageTresor.setPixelsParMetre(pixelsParMetre);
 		} // fin si
 
 		chargerLesDonnees();
@@ -371,9 +384,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		barreMagnetique.dessiner(g2d);
 		pecheur.dessiner(g2d);
 		bateau.dessiner(g2d);
+		tresor.dessiner(g2d);
+
+		// imageTresor.dessiner(g2d);
+		imageBateau.dessiner(g2d);
+		imagePecheur.dessiner(g2d);
 
 		Path2D.Double echelle = creerEchelle();
-		g2d.drawString("1 mètre = 12 pixels ", (int) (xMaxSeparator - 105), 555);
+		g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
 		g2d.setColor(Color.magenta);
 		g2d.draw(echelle);
 

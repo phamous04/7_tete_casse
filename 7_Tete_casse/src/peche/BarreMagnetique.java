@@ -2,6 +2,7 @@ package peche;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
 /**
@@ -50,7 +51,9 @@ public class BarreMagnetique {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		g2dPrive.draw(rect);
+		AffineTransform mat = new AffineTransform();
+		
+		g2dPrive.draw(mat.createTransformedShape(rect));
 		g2dPrive.setColor(Color.red);
 		g2dPrive.fillRect((int)x,(int) y,(int) largeur / 5,(int) hauteur);
 		g2dPrive.fillRect((int)(x + (4 * (largeur / 5))),(int) y, (int)largeur / 5,(int) hauteur);
