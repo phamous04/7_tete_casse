@@ -23,9 +23,9 @@ import interfaces.Selectionnable;
 public class Fil implements Dessinable, Serializable, Selectionnable {
 
 	/** Le courant traversant le fil */
-	private double courant;
+	protected double courant = 0;
 	/** Le potentiel électrique du fil */
-	private double potentiel;
+	protected double potentiel = 0;
 	/** La géométrie du fil */
 	private Rectangle2D.Double fil = null;
 	/** Les coordonnées x et y de l'extrémité de départ du fil */
@@ -107,6 +107,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		if (selectionne) {
 			g2dCopie.setColor(Color.ORANGE);
 			g2dCopie.fill(rectangleDeSelection);
+			g2dCopie.setColor(Color.RED);
+			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+width/2-15), (int)(y+height/2-15));
+			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
 		}
 		g2dCopie.setColor(Color.BLACK);
 		g2dCopie.fill(fil);

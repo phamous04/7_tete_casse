@@ -458,7 +458,6 @@ public class Graph {
 
 			}
 		}
-		
 		SMatrix kirchhofEquations = new SMatrix(equations);
 		currents = kirchhofEquations.solvingLinearEquationsSystem();
 		printEquationsSystem(equations);
@@ -476,7 +475,7 @@ public class Graph {
 					if (adjacencyMatrixOfCycles.get(k)[node1][node2] == 1) {
 						int posNode1 = cyclesForAnalysis.get(k).indexOf(node1);
 						int posNode2 = cyclesForAnalysis.get(k).indexOf(node2);
-						if ((posNode1 < posNode2)||(posNode1 == nbCycles-1 && posNode2 == 0)) {
+						if ((posNode1 + 1 == posNode2)||(posNode1 == nbCycles-1 && posNode2 == 0)) {
 							currentMatrix[node1][node2] += currents[k];
 							currentMatrix[node2][node1] -= currents[k];
 						} else {
@@ -626,6 +625,10 @@ public class Graph {
 			}
 			System.out.println();
 		}
+	}
+
+	public double getCurrent(int node1, int node2) {
+		return currentMatrix[node1][node2];
 	}
 }
 

@@ -238,22 +238,10 @@ public class Circuit extends InterfaceCircuit {
 		btnTestCircuit.setBackground(new Color(236, 255, 255));
 		btnTestCircuit.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				circuitToGraph();
-//				connectionDesNoeuds();
-//				if (isCircuitClosed()) {
-//					System.out.println("Le cicuit est ferme! Calcul des valeurs scientifiques...");
-//					try {
-//						calculDesValeursScientifiques();
-//						circuitFerme = true;
-//
-//						repaint();
-//					} catch (Exception e1) {
-//						e1.printStackTrace();
-//						System.out.println("Erreur dans le calcul des valeurs scientifiques");
-//					}
-//				} else {
-//					System.out.println("Le cicuit n'est pas ferme!");
-//				}
+				circuitToGraph2();
+				if (circuitFerme) {
+					calculDesValeursScientifiques();
+				}
 			}
 		});
 		btnTestCircuit.setBounds(1060, 511, 212, 140);
@@ -372,10 +360,9 @@ public class Circuit extends InterfaceCircuit {
 
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
-		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "source.png");
+		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 10, "source.png");
 		source.setOrigine(new Point(posXSource+25, posYSource+50));
 		source.setDestination(new Point(posXSource+25, posYSource));
-		initialisationDesFils();
 		lesResistors = new ArrayList<Resistance>();
 		sources.add(source);
 		fils.add(source);
@@ -956,6 +943,93 @@ public class Circuit extends InterfaceCircuit {
 			System.out.println("Le circuit n'est pas fermé!");
 		}
 	}
+
+	private void circuitToGraph2() {
+		resetNodesOfWires();
+		Stack<Node> nodesToVisit = new Stack<Node>();
+		List<Node> visitedNodes = new ArrayList<Node>();
+		listOfEdges.clear();
+		listOfNodes.clear();
+		Fil currentWire = null;
+		try {
+			currentWire = fils.get(0);
+		} catch (IndexOutOfBoundsException e) {
+			System.out.println("Le circuit est vide. Ajoutez des fils et complétez le circuit!");
+		}
+		currentWire.setOrigineNode(new Node(currentWire.getOrigine(), 0, 0));
+		currentWire.setDestinationNode(new Node(currentWire.getDestination(), 0, 0));
+		listOfNodes.add(currentWire.getOrigineNode());
+		listOfNodes.add(currentWire.getDestinationNode());
+		listOfEdges.add(new Edge(0, 1));
+		currentWire.getDestinationNode().addNeighbour(currentWire.getOrigineNode());
+		nodesToVisit.add(currentWire.getDestinationNode());
+		nodesToVisit.add(currentWire.getOrigineNode());
+		addResistanceOrVoltageSource(currentWire);
+		while (!nodesToVisit.isEmpty()) {
+			Node currentNode = nodesToVisit.pop();
+			Point nodePosition = currentNode.getPosition();
+			visitedNodes.add(currentNode);
+			for (Fil wire : fils) {
+				if (wire.getOrigineNode()==null && wire.getDestinationNode()==null) {
+					if (wire.getOrigine().equals(nodePosition)) {
+						wire.setOrigineNode(currentNode);
+						boolean nodeAlreadyExists = false;
+						for (Node node : listOfNodes) {
+							if (node.getPosition().equals(wire.getDestination())) { // Si le noeud existe déjà
+								wire.setDestinationNode(node);
+								nodeAlreadyExists = true;
+								break;
+							}
+						}
+						if (!nodeAlreadyExists) {
+							wire.setDestinationNode(new Node(wire.getDestination(), 0, 0));
+							listOfNodes.add(wire.getDestinationNode());
+							nodesToVisit.add(wire.getDestinationNode());
+						}
+						wire.getOrigineNode().addNeighbour(wire.getDestinationNode());
+						listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()), listOfNodes.indexOf(wire.getDestinationNode())));
+						addResistanceOrVoltageSource(wire);
+					}
+					else if (wire.getDestination().equals(nodePosition)){
+						wire.setOrigineNode(currentNode);
+						boolean nodeAlreadyExists = false;
+						for (Node node : listOfNodes) {
+							if (node.getPosition().equals(wire.getOrigine())) { // Si le noeud existe déjà
+								wire.setDestinationNode(node);
+								nodeAlreadyExists = true;
+								break;
+							}
+						}
+						if (!nodeAlreadyExists) {
+							wire.setDestinationNode(new Node(wire.getOrigine(), 0, 0));
+							listOfNodes.add(wire.getDestinationNode());
+							nodesToVisit.add(wire.getDestinationNode());
+						}
+						wire.getOrigineNode().addNeighbour(wire.getDestinationNode());
+						listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()), listOfNodes.indexOf(wire.getDestinationNode())));
+						addResistanceOrVoltageSource(wire);
+					}
+				}
+			}
+		}
+		graph = new Graph(listOfEdges, listOfNodes.size());
+		for (double[] potentiel : listOfVoltage) {
+			graph.addVoltage((int)potentiel[0], (int)potentiel[1], potentiel[2]);
+		}
+		for (double[] resistance : listOfResistance) {
+			graph.addResistance((int)resistance[0], (int)resistance[1], resistance[2]);
+		}
+		
+		graph.findAllPossibleCycles();
+		graph.printListOfEdges();
+		if (graph.getCycles().isEmpty()) {
+			circuitFerme = false;
+			System.out.println("Le circuit n'est pas fermé!");
+		}
+		else {
+			circuitFerme = true;
+		}
+	}
 	
 	/**
 	 * Méthode déterminant si le circuit est fermé ou non.
@@ -982,38 +1056,27 @@ public class Circuit extends InterfaceCircuit {
 	// Ismaïl Boukari
 	private void calculDesValeursScientifiques() {
 
-		Node referenceNode = filSourceInferieur.getOrigineNode();
-		Node currentNode = referenceNode;
-		resistanceEquivalente = 0;
-
-		do { // Calcul de la résistance équilalente
-			for (int i = 0; i < fils.size(); i++) {
-				if (currentNode.equals(fils.get(i).getOrigineNode())) {
-					resistanceEquivalente += fils.get(i).getResistanceType().getResistance();
-					break;
-				}
+		graph.findCyclesForAnalysis();
+		graph.printCyclesForAnalysis();
+		graph.generateAdjacencyMatrixOfCycles();
+		graph.printAdjacencyMatrixOfCycles();
+		graph.generateKirchhofEquations();
+		graph.generateCurrentMatrix();
+		graph.printCurrentMatrix();
+		
+		for (Fil wire : fils) {
+			int node1 = listOfNodes.indexOf(wire.getOrigineNode());
+			int node2 = listOfNodes.indexOf(wire.getDestinationNode());
+			double courant = graph.getCurrent(node1, node2);
+			if (courant < 0) {
+				Node origine = wire.getOrigineNode();
+				wire.setOrigineNode(wire.getDestinationNode());
+				wire.setDestinationNode(origine);
 			}
-			// currentNode = currentNode.next();
-		} while (currentNode != referenceNode);
+			wire.setCourant(Math.abs(courant));
+		}
 
-		System.out.println("Résistance équilalente: " + resistanceEquivalente + " ohm(s)");
-		courant = ELECTROMOTANCE_DE_LA_SOURCE / resistanceEquivalente; // Calcul du courant
-		System.out.println("Courant: " + courant + " ampère(s)");
 
-		referenceNode = filSourceSuperieur.getOrigineNode();
-		currentNode = referenceNode;
-
-		do { // Calcul des différences de potentiel
-			for (int i = 0; i < fils.size(); i++) {
-				if (currentNode.equals(fils.get(i).getOrigineNode())) {
-					currentNode.setCourant(courant);
-					// currentNode.next().setVoltage(
-					// 		currentNode.getVoltage() - (fils.get(i).getResistanceType().getResistance() * courant));
-					break;
-				}
-			}
-			// currentNode = currentNode.next();
-		} while (currentNode != referenceNode);
 	}
 
 	/**
@@ -1032,15 +1095,10 @@ public class Circuit extends InterfaceCircuit {
 	 */
 	// Ismaïl Boukari
 	private void resetNodesOfWires() {
-		for (int i = 3; i < fils.size(); i++) {
+		for (int i = 0; i < fils.size(); i++) {
 			fils.get(i).setOrigineNode(null);
 			fils.get(i).setDestinationNode(null);
 		}
-		for (int i = 3; i < lesResistors.size(); i++) {
-			lesResistors.get(i).setOrigineNode(null);
-			lesResistors.get(i).setDestinationNode(null);
-		}
-		initialisationDesFils();
 	}
 
 	/**
@@ -1049,14 +1107,14 @@ public class Circuit extends InterfaceCircuit {
 	 */
 	// Ismaïl Boukari
 	private void drawNodesVoltagesCurrent(Graphics2D g2d) {
-		if (circuitFerme) {
-			Node referenceNode = filSourceSuperieur.getDestinationNode();
-			Node currentNode = filSourceSuperieur.getDestinationNode();
-			do {
-				currentNode.dessiner(g2d);
-				// currentNode = currentNode.next();
-			} while (currentNode != referenceNode);
-		}
+		// if (circuitFerme) {
+		// 	Node referenceNode = filSourceSuperieur.getDestinationNode();
+		// 	Node currentNode = filSourceSuperieur.getDestinationNode();
+		// 	do {
+		// 		currentNode.dessiner(g2d);
+		// 		// currentNode = currentNode.next();
+		// 	} while (currentNode != referenceNode);
+		// }
 	}
 
 	/**
@@ -1064,18 +1122,18 @@ public class Circuit extends InterfaceCircuit {
 	 */
 	// Ismaïl Boukari
 	private void gestionDeLAffichageDuVoltageEtCourant(MouseEvent e) {
-		if (circuitFerme) {
-			Node referenceNode = filSourceSuperieur.getDestinationNode();
-			Node currentNode = filSourceSuperieur.getDestinationNode();
-			do {
-				if (currentNode.contient(e.getX(), e.getY())) {
-					currentNode.setAfficherVoltage(true);
-				} else {
-					currentNode.setAfficherVoltage(false);
-				}
-				// currentNode = currentNode.next();
-			} while (currentNode != referenceNode);
-		}
+		// if (circuitFerme) {
+		// 	Node referenceNode = filSourceSuperieur.getDestinationNode();
+		// 	Node currentNode = filSourceSuperieur.getDestinationNode();
+		// 	do {
+		// 		if (currentNode.contient(e.getX(), e.getY())) {
+		// 			currentNode.setAfficherVoltage(true);
+		// 		} else {
+		// 			currentNode.setAfficherVoltage(false);
+		// 		}
+		// 		// currentNode = currentNode.next();
+		// 	} while (currentNode != referenceNode);
+		// }
 	}
 
 	/**
@@ -1104,6 +1162,7 @@ public class Circuit extends InterfaceCircuit {
 		} 
 		else if (Source.class.isInstance(fil)) {
 			double[] voltageSource = new double[3];
+			System.out.println("Source!");
 			if (fil.getOrigine().equals(fil.getOrigineNode().getPosition())) {
 				voltageSource[0] = node1; //{0,1,((Source) currentWire).getPotentiel()};
 				voltageSource[1] = node2;

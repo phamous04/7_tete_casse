@@ -64,7 +64,10 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	 * @param neighbour Voisin à ajouter
 	 */
 	public void addNeighbour(Node neighbour) {
-		neighbours.add(neighbour);
+		if (!neighbours.contains(neighbour)){
+			neighbours.add(neighbour);
+			neighbour.addNeighbour(this);
+		}
 	}
 
 	/**

@@ -76,6 +76,9 @@ public class Resistance extends Fil implements Selectionnable {
 			g2dPrive.setColor(Color.yellow);
 			g2dPrive.setStroke(new BasicStroke(5));
 			g2dPrive.draw(rectangleDeSelection);
+			g2dPrive.setColor(Color.GREEN);
+			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistanceType().getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+			g2dPrive.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-35));
 		}
 		
 	}
