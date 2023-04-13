@@ -271,7 +271,7 @@ public class AppPrincipale7 extends JFrame {
 						curling.requestFocusInWindow();
 
 						curling.calculerTempsEcoule(true);
-						fenetreGraphiques.calculerGraphique(true);
+						// fenetreGraphiques.calculerGraphique(true);
 
 						break;
 
@@ -398,7 +398,7 @@ public class AppPrincipale7 extends JFrame {
 						curling.reini();
 
 						curling.calculerTempsEcoule(false);
-						fenetreGraphiques.calculerGraphique(false);
+						// fenetreGraphiques.calculerGraphique(false);
 
 						if (curling.getFenetreGraphiques() != null) {
 							curling.getFenetreGraphiques().setVisible(false);
@@ -429,7 +429,7 @@ public class AppPrincipale7 extends JFrame {
 						victoire.requestFocusInWindow();
 
 						curling.calculerTempsEcoule(false);
-						fenetreGraphiques.calculerGraphique(false);
+						// fenetreGraphiques.calculerGraphique(false);
 
 						if (curling.getFenetreGraphiques() != null) {
 							curling.getFenetreGraphiques().setVisible(false);
@@ -439,7 +439,7 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "graphiques":
-						fenetreGraphiques.setVisible(true);
+						// fenetreGraphiques.setVisible(true);
 						// fenetreGraphiques.calculerGraphique(true);
 
 						break;

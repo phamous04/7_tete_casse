@@ -7,9 +7,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 import java.awt.RenderingHints;
-import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -23,7 +21,6 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import java.beans.PropertyChangeSupport;
 import java.net.URL;
 
 import javax.swing.ButtonGroup;
@@ -333,13 +330,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** La position maximale en x du séparateur en mètres */
     private double xMaxSeparatorMetres = 11.25;
 
-    private double yMaxSeperatorMetres = 5.6;
+    // private double yMaxSeperatorMetres = 5.6;
 
     private double xMaxEchelle;
     private double xMinEchelle;
     private double xMilieuEchelle;
-
-    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
     /**
      * Constructeur de la scène
@@ -359,7 +354,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         addMouseMotionListener(new MouseMotionAdapter() {
             @Override
             public void mouseDragged(MouseEvent e) {
-                if (particuleSelectionnee && !enCoursDAnimation && xParticule == X_PARTICULE_INITIALE
+                if (particuleSelectionnee &&
+                        particule.getPosition().getX() == X_PARTICULE_INITIALE
+                        && !enCoursDAnimation
                         && tirsRestants > 0) {
                     pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
                     hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
@@ -410,8 +407,21 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                if (particule.contient(e.getX() / pixelsParMetre, e.getY() / pixelsParMetre) && !enCoursDAnimation
-                        && xParticule == X_PARTICULE_INITIALE && tirsRestants > 0
+                System.out.println(xParticule == X_PARTICULE_INITIALE);
+                System.out.println(xParticule);
+                System.out.println(donnesCurling.getXParticule());
+
+                // if (xParticule != X_PARTICULE_INITIALE && !enCoursDAnimation) {
+                // xParticule = X_PARTICULE_INITIALE;
+                // yParticule = Y_PARTICULE_INITIALE;
+
+                // posParticule = new SVector3d(xParticule, yParticule, 0);
+                // particule.setPosition(posParticule);
+                // }
+
+                if (particule.contient(e.getX() / pixelsParMetre, e.getY() / pixelsParMetre)
+                        && particule.getPosition().getX() == X_PARTICULE_INITIALE && !enCoursDAnimation
+                        && tirsRestants > 0
                         && (double) spinnerChargeParticule.getValue() != 0
                         && (double) spinnerChampE.getValue() != 0
                         && (double) spinnerChampM.getValue() != 0) {
@@ -426,7 +436,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             @Override
             public void mouseReleased(MouseEvent arg0) {
-                if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE && particuleLancee && tirsRestants > 0) {
+                if (!enCoursDAnimation && particule.getPosition().getX() == X_PARTICULE_INITIALE && particuleLancee
+                        && tirsRestants > 0) {
                     particuleSelectionnee = false;
                     particule.setParticuleSelectionne(particuleSelectionnee);
 
@@ -434,7 +445,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     flecheVit = new FlecheVectorielle(0, 0, 0, 0);
 
                     demarrer();
-                } else if (!enCoursDAnimation && xParticule == X_PARTICULE_INITIALE) {
+                } else if (!enCoursDAnimation && particule.getPosition().getX() == X_PARTICULE_INITIALE) {
                     particuleSelectionnee = false;
                     particule.setParticuleSelectionne(particuleSelectionnee);
 
@@ -508,6 +519,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         htmlTexteVitesseY = new String(
                 "<html><font color='red'><center>" + String.format("%.3f", particule.getVitesse().getY())
                         + "</center></font></html>");
+
+        fenetreGraphiques = new FenetreGraphiques();
 
         composantsJSwing();
 
@@ -616,17 +629,16 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         g2d.setColor(Color.magenta);
         g2d.draw(echelle);
 
-        donnesVitAcc();
+        // donnesVitAcc();
 
         repaint();
 
     }// fin methode
 
-    private void donnesVitAcc() {
-        donnesCurling.setVitesse(particule.getVitesse());
-        donnesCurling.setAcceleration(particule.getAcceleration());
-
-        GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+    private void donnesGraphiques() {
+        fenetreGraphiques.setDonnes(tempsEcoule / 1000000000.0, particule.getVitesse().getX(),
+                particule.getVitesse().getY(),
+                particule.getAcceleration().getX(), particule.getAcceleration().getY());
 
     }
 
@@ -644,6 +656,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         case "tempsEcoule":
 
                             tempsEcoule = (long) evt.getNewValue();
+
+                            donnesGraphiques();
 
                             break;
 
@@ -892,6 +906,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     public void run() {
         while (enCoursDAnimation) {
             calculerUneIterationPhysique(deltaT);
+            donnesGraphiques();
 
             try {
                 Thread.sleep(tempsDuSleep);
@@ -956,7 +971,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         champM = donnesCurling.getChampM();
 
         points = donnesCurling.getPoints();
-        temps = donnesCurling.getTemps();
 
         tirsRestants = donnesCurling.getTirsRestants();
 
@@ -1070,6 +1084,15 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         xParticule = X_PARTICULE_INITIALE;
         yParticule = Y_PARTICULE_INITIALE;
 
+        // donnesCurling.setXParticule(xParticule);
+        // donnesCurling.setYParticule(yParticule);
+
+        System.out.println(xParticule);
+        System.out.println(yParticule);
+        System.out.println(posParticule.toString());
+        System.out.println(donnesCurling.getxParticule());
+        System.out.println(donnesCurling.getyParticule());
+
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
                 vitesseInit, masse, deltaT, pixelsParMetre);
 
@@ -1078,6 +1101,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         donnesCurling.setXParticule(xParticule);
         donnesCurling.setYParticule(yParticule);
+
+        posParticule = new SVector3d(xParticule, yParticule, 0);
+        particule.setPosition(posParticule);
 
         htmlTexteVitesseX = new String("<html><font color='red'><center>" +
                 String.format("%.3f", 0.0) + "</center></font></html>");
@@ -1129,7 +1155,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         chargeQ = CHARGE_Q_INITIALE;
         masse = MASSE_INITIALE;
         points = 0;
-        temps = 0;
         tirsRestants = 5;
 
         afficherFlecheVitesse = true;
@@ -1144,6 +1169,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         particule.setChampE(champE);
         particule.setChargeQ(CHARGE_Q_INITIALE);
         particule.setMasse(MASSE_INITIALE);
+
+        posParticule = new SVector3d(xParticule, yParticule, 0);
 
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
                 vitesseInit, masse, deltaT, pixelsParMetre);
@@ -1753,10 +1780,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelVitY.add(textPaneVitY);
 
         btnGraphiques = new JButton("Graphiques");
-        fenetreGraphiques = new FenetreGraphiques();
+
         btnGraphiques.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                firePropertyChange("graphiques", 0, 1);
+                fenetreGraphiques.setVisible(true);
+
+                // donnesVitAcc();
 
             }
         });
