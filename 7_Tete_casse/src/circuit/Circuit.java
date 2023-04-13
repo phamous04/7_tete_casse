@@ -389,7 +389,6 @@ public class Circuit extends InterfaceCircuit {
 		
 		if (circuitFerme) {
 			for (Node node : listOfNodes) {
-				node.setNumber(listOfNodes.indexOf(node));
 				node.dessiner(g2d);
 			}
 		}
@@ -1076,6 +1075,10 @@ public class Circuit extends InterfaceCircuit {
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
 		
+		for (Node node : listOfNodes) {
+			node.setNumber(listOfNodes.indexOf(node));
+		}
+
 		for (Fil wire : fils) {
 			int node1 = listOfNodes.indexOf(wire.getOrigineNode());
 			int node2 = listOfNodes.indexOf(wire.getDestinationNode());
@@ -1088,6 +1091,77 @@ public class Circuit extends InterfaceCircuit {
 			wire.setCourant(Math.abs(courant));
 		}
 
+		Stack<Node> nodesToVisit = new Stack<Node>();
+		Stack<Node> visitedNodes = new Stack<Node>();
+		Node currentNode = listOfNodes.get(0);
+		nodesToVisit.add(currentNode);
+
+		while (!nodesToVisit.isEmpty()) {
+			currentNode = nodesToVisit.pop();
+			visitedNodes.add(currentNode);
+			for (Node neighbour : currentNode.getNeighbours()) {
+				if (!visitedNodes.contains(neighbour)) {
+					nodesToVisit.add(neighbour);
+					System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
+					for (Fil wire : fils) {
+						if (wire.getOrigineNode().equals(currentNode) && wire.getDestinationNode().equals(neighbour)) {
+							if (Resistance.class.isInstance(wire)) {
+								double resistance = ((Resistance) wire).getResistanceType().getResistance();
+								neighbour.setVoltage(currentNode.getVoltage() - resistance * wire.getCourant());
+							}
+							else if (Source.class.isInstance(wire)) {
+								double electromotance = ((Source) wire).getPotentiel();
+								if (wire.getOrigine().equals(currentNode.getPosition())) {
+									neighbour.setVoltage(currentNode.getVoltage() + electromotance);
+								}
+								else {
+									neighbour.setVoltage(currentNode.getVoltage() - electromotance);
+								}
+								System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
+								System.out.println("Electromotance = " + electromotance);
+								currentNode.addNdVisited(neighbour);
+							}
+							else {
+								if (!neighbour.getNdVisited().contains(currentNode)) {
+									System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
+									System.out.println("Vi = " + neighbour.getVoltage());
+									neighbour.setVoltage(neighbour.getVoltage()+currentNode.getVoltage());
+									System.out.println("Vf = " + neighbour.getVoltage());
+								}
+							}
+						}
+						else if (wire.getOrigineNode().equals(neighbour) && wire.getDestinationNode().equals(currentNode)) {
+							if (Resistance.class.isInstance(wire)) {
+								double resistance = ((Resistance) wire).getResistanceType().getResistance();
+								neighbour.setVoltage(currentNode.getVoltage() + resistance * wire.getCourant());
+							}
+							else if (Source.class.isInstance(wire)) {
+								double electromotance = ((Source) wire).getPotentiel();
+								if (wire.getOrigine().equals(neighbour.getPosition())) {
+									
+									neighbour.setVoltage(currentNode.getVoltage() - electromotance);
+								}
+								else {
+									neighbour.setVoltage(currentNode.getVoltage() + electromotance);
+								}
+								System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
+								System.out.println("2Electromotance = " + electromotance);
+								currentNode.addNdVisited(neighbour);
+
+							}
+							else {
+								if (!neighbour.getNdVisited().contains(currentNode)) {
+									System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
+									System.out.println("Vi = " + neighbour.getVoltage());
+									neighbour.setVoltage(neighbour.getVoltage()+currentNode.getVoltage());
+									System.out.println("Vf = " + neighbour.getVoltage());
+								}
+							}
+						}
+					}
+				}
+			}
+		}
 
 	}
 
@@ -1171,7 +1245,6 @@ public class Circuit extends InterfaceCircuit {
 		} 
 		else if (Source.class.isInstance(fil)) {
 			double[] voltageSource = new double[3];
-			System.out.println("Source!");
 			if (fil.getOrigine().equals(fil.getOrigineNode().getPosition())) {
 				voltageSource[0] = node1; //{0,1,((Source) currentWire).getPotentiel()};
 				voltageSource[1] = node2;

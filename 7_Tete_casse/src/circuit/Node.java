@@ -21,13 +21,14 @@ import interfaces.Selectionnable;
 */
 public class Node implements Serializable,Dessinable,Selectionnable{
 	
-	private double voltage;
+	private double voltage = 0; 
 	private double courant;
 	private Point position;
 	private Ellipse2D.Double cercle;
 	private final double rayon = 10;
 	private boolean afficherVoltage = false;
 	private List<Node> neighbours = new ArrayList<Node>();
+	private List<Node> neighboursVisited = new ArrayList<Node>();
 	int number = 0;
 
 	public Ellipse2D.Double getCercle() {
@@ -78,9 +79,10 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		Graphics2D g2dCopie = g2d;
 		g2dCopie.setColor(Color.BLUE);
 		g2dCopie.fill(cercle);
-		g2dCopie.setColor(Color.RED);
-		if (afficherVoltage)
+		if (afficherVoltage) {
+			g2dCopie.drawString("V = " + voltage, (int)position.getX()-15, (int)position.getY()-15);
 			g2dCopie.drawString("Nmb = " + number, (int)position.getX()-15, (int)position.getY()-35);
+		}
 	}
 
 	
@@ -109,6 +111,24 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	 */
 	public void setNeighbours(List<Node> neighbours) {
 		this.neighbours = neighbours;
+	}
+	
+	/**
+	 * Méthode permettant d'ajouter un voisin visité au noeud.
+	 * @param node Voisin visité à ajouter
+	 */
+	public void addNdVisited(Node node) {
+		if (!neighboursVisited.contains(node)){
+			neighboursVisited.add(node);
+		}
+	}
+
+	/**
+	 * Méthode retournant la liste des voisins visités du noeud.
+	 * @return Liste des voisins visités
+	 */
+	public List<Node> getNdVisited() {
+		return neighboursVisited;
 	}
 
 	/**
