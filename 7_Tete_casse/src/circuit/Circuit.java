@@ -15,7 +15,9 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 import java.util.Stack;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
@@ -1091,13 +1093,13 @@ public class Circuit extends InterfaceCircuit {
 			wire.setCourant(Math.abs(courant));
 		}
 
-		Stack<Node> nodesToVisit = new Stack<Node>();
-		Stack<Node> visitedNodes = new Stack<Node>();
+		Queue<Node> nodesToVisit = new LinkedList<Node>();
+		List<Node> visitedNodes = new ArrayList<Node>();
 		Node currentNode = listOfNodes.get(0);
 		nodesToVisit.add(currentNode);
 
 		while (!nodesToVisit.isEmpty()) {
-			currentNode = nodesToVisit.pop();
+			currentNode = nodesToVisit.remove();
 			visitedNodes.add(currentNode);
 			for (Node neighbour : currentNode.getNeighbours()) {
 				if (!visitedNodes.contains(neighbour)) {
@@ -1122,18 +1124,16 @@ public class Circuit extends InterfaceCircuit {
 								currentNode.addNdVisited(neighbour);
 							}
 							else {
-								if (!neighbour.getNdVisited().contains(currentNode)) {
-									System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
-									System.out.println("Vi = " + neighbour.getVoltage());
-									neighbour.setVoltage(neighbour.getVoltage()+currentNode.getVoltage());
-									System.out.println("Vf = " + neighbour.getVoltage());
-								}
+								System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
+								System.out.println("Vi = " + neighbour.getVoltage());
+								neighbour.setVoltage(neighbour.getVoltage()+currentNode.getVoltage());
+								System.out.println("Vf = " + neighbour.getVoltage());
 							}
 						}
 						else if (wire.getOrigineNode().equals(neighbour) && wire.getDestinationNode().equals(currentNode)) {
 							if (Resistance.class.isInstance(wire)) {
-								double resistance = ((Resistance) wire).getResistanceType().getResistance();
-								neighbour.setVoltage(currentNode.getVoltage() + resistance * wire.getCourant());
+								// double resistance = ((Resistance) wire).getResistanceType().getResistance();
+								// neighbour.setVoltage(currentNode.getVoltage() + resistance * wire.getCourant());
 							}
 							else if (Source.class.isInstance(wire)) {
 								double electromotance = ((Source) wire).getPotentiel();
@@ -1150,12 +1150,10 @@ public class Circuit extends InterfaceCircuit {
 
 							}
 							else {
-								if (!neighbour.getNdVisited().contains(currentNode)) {
-									System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
-									System.out.println("Vi = " + neighbour.getVoltage());
-									neighbour.setVoltage(neighbour.getVoltage()+currentNode.getVoltage());
-									System.out.println("Vf = " + neighbour.getVoltage());
-								}
+								System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
+								System.out.println("Vi = " + neighbour.getVoltage());
+								neighbour.setVoltage(neighbour.getVoltage()+currentNode.getVoltage());
+								System.out.println("Vf = " + neighbour.getVoltage());
 							}
 						}
 					}
