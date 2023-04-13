@@ -28,6 +28,33 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	private final double rayon = 10;
 	private boolean afficherVoltage = false;
 	private List<Node> neighbours = new ArrayList<Node>();
+	int number = 0;
+
+	public Ellipse2D.Double getCercle() {
+		return this.cercle;
+	}
+
+	public void setCercle(Ellipse2D.Double cercle) {
+		this.cercle = cercle;
+	}
+
+	public double getRayon() {
+		return this.rayon;
+	}
+
+
+	public boolean getAfficherVoltage() {
+		return this.afficherVoltage;
+	}
+
+
+	public int getNumber() {
+		return this.number;
+	}
+
+	public void setNumber(int number) {
+		this.number = number;
+	}
 	
 	/**
 	*	Construit un nouveau nœud avec la position, la tension et le courant spécifiés.
@@ -51,11 +78,9 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		Graphics2D g2dCopie = g2d;
 		g2dCopie.setColor(Color.BLUE);
 		g2dCopie.fill(cercle);
-		g2dCopie.setColor(Color.GREEN);
-		if (afficherVoltage){
-			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", voltage) + " volt(s)", (int)position.getX()-15, (int)position.getY()-15);
-			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)position.getX()-15, (int)position.getY()-35);
-		}
+		g2dCopie.setColor(Color.RED);
+		if (afficherVoltage)
+			g2dCopie.drawString("Nmb = " + number, (int)position.getX()-15, (int)position.getY()-35);
 	}
 
 	

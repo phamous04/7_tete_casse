@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -360,7 +361,7 @@ public class Circuit extends InterfaceCircuit {
 
 	private void creerObjetsDessinables() {
 		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
-		source = new Source(posXSource, posYSource, IMAGE_SIZE, IMAGE_SIZE, 0, 10, "source.png");
+		source = new Source(posXSource, posYSource, 0,10);
 		source.setOrigine(new Point(posXSource+25, posYSource+50));
 		source.setDestination(new Point(posXSource+25, posYSource));
 		lesResistors = new ArrayList<Resistance>();
@@ -384,19 +385,26 @@ public class Circuit extends InterfaceCircuit {
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
 
+		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); 
+		
+		if (circuitFerme) {
+			for (Node node : listOfNodes) {
+				node.setNumber(listOfNodes.indexOf(node));
+				node.dessiner(g2d);
+			}
+		}
+		
+
 		creerGrid();
 		g2d.setColor(Color.lightGray);
 		g2d.draw(gridX);
 		g2d.draw(gridY);
-		g2d.setColor(Color.red);
-		g2d.fill(pointDeSelection);
 		// Fil fil = new Fil((7*cellSpacing)-(2), (7*cellSpacing)-(2),
 		// (3*cellSpacing)+(4), 4,0,0);
 		// fil.dessiner(g2d);
 		for (int i = 0; i < fils.size(); i++) {
 			fils.get(i).dessiner(g2d);
 		} // Fin pour
-		drawNodesVoltagesCurrent(g2d);
 
 		if (volt != null) {
 			volt.dessiner(g2d);
@@ -404,6 +412,9 @@ public class Circuit extends InterfaceCircuit {
 		if (ampere != null) {
 			ampere.dessiner(g2d);
 		} // Fin si
+
+		g2d.setColor(Color.red);
+		g2d.fill(pointDeSelection);
 	} // Fin méthode
 
 	/**
@@ -1061,6 +1072,7 @@ public class Circuit extends InterfaceCircuit {
 		graph.generateAdjacencyMatrixOfCycles();
 		graph.printAdjacencyMatrixOfCycles();
 		graph.generateKirchhofEquations();
+		graph.printArrayCurrents();
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
 		
@@ -1122,18 +1134,15 @@ public class Circuit extends InterfaceCircuit {
 	 */
 	// Ismaïl Boukari
 	private void gestionDeLAffichageDuVoltageEtCourant(MouseEvent e) {
-		// if (circuitFerme) {
-		// 	Node referenceNode = filSourceSuperieur.getDestinationNode();
-		// 	Node currentNode = filSourceSuperieur.getDestinationNode();
-		// 	do {
-		// 		if (currentNode.contient(e.getX(), e.getY())) {
-		// 			currentNode.setAfficherVoltage(true);
-		// 		} else {
-		// 			currentNode.setAfficherVoltage(false);
-		// 		}
-		// 		// currentNode = currentNode.next();
-		// 	} while (currentNode != referenceNode);
-		// }
+		if (circuitFerme) {
+			for (Node node : listOfNodes) {
+				if (node.contient(e.getX(),e.getY())) {
+					node.setAfficherVoltage(true);
+				} else {
+					node.setAfficherVoltage(false);
+				}
+			}
+		}
 	}
 
 	/**
