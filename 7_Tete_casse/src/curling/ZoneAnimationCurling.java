@@ -407,18 +407,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                System.out.println(xParticule == X_PARTICULE_INITIALE);
-                System.out.println(xParticule);
-                System.out.println(donnesCurling.getXParticule());
-
-                // if (xParticule != X_PARTICULE_INITIALE && !enCoursDAnimation) {
-                // xParticule = X_PARTICULE_INITIALE;
-                // yParticule = Y_PARTICULE_INITIALE;
-
-                // posParticule = new SVector3d(xParticule, yParticule, 0);
-                // particule.setPosition(posParticule);
-                // }
-
                 if (particule.contient(e.getX() / pixelsParMetre, e.getY() / pixelsParMetre)
                         && particule.getPosition().getX() == X_PARTICULE_INITIALE && !enCoursDAnimation
                         && tirsRestants > 0
@@ -851,6 +839,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zonePlaqueBas.intersect(airePlaqueBasForme);
 
         if (!zonePlaqueBas.isEmpty()) {
+            xParticule = X_PARTICULE_INITIALE;
+            yParticule = Y_PARTICULE_INITIALE;
+
             reiniPartielle();
 
         } // fin if
@@ -862,6 +853,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         zonePlaqueHaut.intersect(airePlaqueHautForme);
 
         if (!zonePlaqueHaut.isEmpty()) {
+            xParticule = X_PARTICULE_INITIALE;
+            yParticule = Y_PARTICULE_INITIALE;
+
             reiniPartielle();
         } // fin if
 
@@ -1083,15 +1077,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         xParticule = X_PARTICULE_INITIALE;
         yParticule = Y_PARTICULE_INITIALE;
-
-        // donnesCurling.setXParticule(xParticule);
-        // donnesCurling.setYParticule(yParticule);
-
-        System.out.println(xParticule);
-        System.out.println(yParticule);
-        System.out.println(posParticule.toString());
-        System.out.println(donnesCurling.getxParticule());
-        System.out.println(donnesCurling.getyParticule());
 
         particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
                 vitesseInit, masse, deltaT, pixelsParMetre);
