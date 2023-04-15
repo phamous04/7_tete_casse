@@ -363,8 +363,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                     flecheVit.setPixelsParMetre(pixelsParMetre);
                     flecheVit.setLongueurTraitDeTete(5 / pixelsParMetre);
 
-                    x2Fleche = xParticule + diametreParticule / 2;
-                    y2Fleche = yParticule + diametreParticule / 2;
+                    particule.setPosition(new SVector3d(X_PARTICULE_INITIALE, Y_PARTICULE_INITIALE, 0));
+
+                    x2Fleche = particule.getPosition().getX() + diametreParticule / 2;
+                    y2Fleche = particule.getPosition().getY() + diametreParticule / 2;
                     x1Fleche = e.getX() / pixelsParMetre;
                     y1Fleche = e.getY() / pixelsParMetre;
 
@@ -1078,17 +1080,21 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         xParticule = X_PARTICULE_INITIALE;
         yParticule = Y_PARTICULE_INITIALE;
 
-        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule,
-                vitesseInit, masse, deltaT, pixelsParMetre);
-
-        vitParticule = new SVector3d(0, 0, 0);
-        particule.setVitesse(vitParticule);
-
         donnesCurling.setXParticule(xParticule);
         donnesCurling.setYParticule(yParticule);
 
-        posParticule = new SVector3d(xParticule, yParticule, 0);
+        vitParticule = new SVector3d(0, 0, 0);
+        acceleration = new SVector3d(0, 0, 0);
+        sommeDesForces = new SVector3d(0, 0, 0);
+
+        posParticule = new SVector3d(donnesCurling.getXParticule(), donnesCurling.getYParticule(), 0);
         particule.setPosition(posParticule);
+        particule.setVitesse(vitParticule);
+        particule.setAcceleration(acceleration);
+        particule.setSommeDesForces(sommeDesForces);
+
+        particule = new Particule(posParticule, vitParticule, acceleration, sommeDesForces, diametreParticule, 0, masse,
+                deltaT, pixelsParMetre);
 
         htmlTexteVitesseX = new String("<html><font color='red'><center>" +
                 String.format("%.3f", 0.0) + "</center></font></html>");
