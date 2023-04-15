@@ -5,11 +5,17 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Point;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
+import java.awt.geom.Line2D;
+import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
+import java.util.ArrayList;
+import java.util.List;
 
 import interfaces.Selectionnable;
 import outils.OutilsImage;
+import outils.Utils;
 
 /**
  * La classe Resistance représente une résistance dans un circuit. Elle hérite
@@ -19,6 +25,9 @@ import outils.OutilsImage;
  *
  */
 public class Resistance extends Fil implements Selectionnable {
+
+	private final double pi = Math.PI;
+	private final double piSur2 = pi/2;
 
 	/** La résistance de la résistance */
 	/** La coordonnée x du coin supérieur gauche de la résistance */
@@ -34,7 +43,14 @@ public class Resistance extends Fil implements Selectionnable {
 	/** */
 	private Rectangle2D.Double resFantome;
 	private Rectangle2D.Double rectangleDeSelection;
-	
+	private Path2D.Double path = new Path2D.Double();
+	List<Line2D.Double> lines = new ArrayList<>();
+
+	private Point pointDeRotation;
+	private double theta = 0;
+	private AffineTransform mat;
+
+
 	/**
 	 * Constructeur de la classe Resistance.
 	 *
@@ -47,21 +63,106 @@ public class Resistance extends Fil implements Selectionnable {
 	 * @param resistance la résistance de la résistance
 	 * @param image      le chemin d'accès à l'image de la résistance
 	 */
-	public Resistance(int x, int y, int largeur, int hauteur, double courant, double potentiel, TypeResistance resistance,
-			String image) {
-		super(courant, potentiel);
+	public Resistance(int x, int y, TypeResistance resistance) {
+		super(0, 0);
 		this.x = x;
 		this.y = y;
-		this.largeur = largeur;
-		this.hauteur = hauteur;
-		this.resFantome = new Rectangle2D.Double(this.x, this.y, largeur, hauteur);
-		this.rectangleDeSelection = new Rectangle2D.Double(this.x-5, this.y-5, largeur+10, hauteur+10);
-		this.resistor = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
-		this.setOrigine(new Point(x,y-25));
-		this.setDestination(new Point(x+50,y-25));
+		this.largeur = 50;
+		this.hauteur = 50;
+		this.resFantome = new Rectangle2D.Double(this.x, this.y+10, 50, 30);
+		origine = new Point(x,y+25);
+		destination = new Point(x+50,y+25);
 		setResistanceType(resistance);
+		pointDeRotation = new Point(x+25, y+25);
+		creerLaGeometrie();
 	} //Fin constructeur
 	
+	public void creerLaGeometrie() {
+		double x = this.x;
+		double y = this.y+25;
+		this.resFantome = new Rectangle2D.Double(this.x, this.y+10, 50, 30);
+		double step = 3.15;
+		double spike = 10;
+		lines.clear();
+		lines.add(new Line2D.Double(x, y, x+step, y));
+		x+=step;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+step, y+spike));
+		x+=step;
+		y+=spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+2*step, y-2*spike));
+		x+=2*step;
+		y-=2*spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		// lines.add(new Line2D.Double(x, y, x+step, y-spike));
+		// x+=step;
+		// y-=spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+2*step, y+2*spike));
+		x+=2*step;
+		y+=2*spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		// lines.add(new Line2D.Double(x, y, x+step, y+spike));
+		// x+=step;
+		// y+=spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+2*step, y-2*spike));
+		x+=2*step;
+		y-=2*spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		// lines.add(new Line2D.Double(x, y, x+step, y-spike));
+		// x+=step;
+		// y-=spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+2*step, y+2*spike));
+		x+=2*step;
+		y+=2*spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		// lines.add(new Line2D.Double(x, y, x+step, y+spike));
+		// x+=step;
+		// y+=spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+2*step, y-2*spike));
+		x+=2*step;
+		y-=2*spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		// lines.add(new Line2D.Double(x, y, x+step, y-spike));
+		// x+=step;
+		// y-=spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+2*step, y+2*spike));
+		x+=2*step;
+		y+=2*spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		// lines.add(new Line2D.Double(x, y, x+step, y+spike));
+		// x+=step;
+		// y+=spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+step, y-spike));
+		x+=step;
+		y-=spike;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+		lines.add(new Line2D.Double(x, y, x+step, y));
+		// x+=step;
+		// path.lineTo(x, y);
+		// path.moveTo(x, y);
+	}
 	
 	/**
 	 * Cette méthode dessine la résistance. Elle prend en paramètre un objet "Graphics2D".
@@ -70,17 +171,40 @@ public class Resistance extends Fil implements Selectionnable {
 	public void dessiner(Graphics2D g2d) {
 		
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		g2dPrive.drawImage(resistor, x, y, null);
+		mat = g2dPrive.getTransform();
+		mat.rotate(theta, pointDeRotation.x, pointDeRotation.y);
+		// g2dPrive.draw(path);
+		if (enPlacement) {
+			g2dPrive.setColor(PLACEMENT_COLOR);
+			g2dPrive.setStroke(new BasicStroke(4));
+			for (Line2D line: lines) {
+				g2dPrive.draw(mat.createTransformedShape(line));
+			}
+		} else {
+			if (selectionne) {
+				g2dPrive.setColor(SELECTION_COLOR);
+				g2dPrive.setStroke(new BasicStroke(7));
+				for (Line2D line: lines) {
+					g2dPrive.draw(mat.createTransformedShape(line));
+				}
+			}
+			if (survole) {
+				g2dPrive.setColor(HOVER_COLOR);
+				g2dPrive.setStroke(new BasicStroke(7));
+				for (Line2D line: lines) {
+					g2dPrive.draw(mat.createTransformedShape(line));
+				}
+				g2dPrive.setColor(Color.GREEN);
+				g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistanceType().getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+				g2dPrive.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-35));
+			}
 
-		if (selectionne) {
-			g2dPrive.setColor(Color.yellow);
-			g2dPrive.setStroke(new BasicStroke(5));
-			g2dPrive.draw(rectangleDeSelection);
-			g2dPrive.setColor(Color.GREEN);
-			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistanceType().getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
-			g2dPrive.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-35));
+			g2dPrive.setColor(Color.black);
+			g2dPrive.setStroke(new BasicStroke(4));
+			for (Line2D line: lines) {
+				g2dPrive.draw(mat.createTransformedShape(line));
+			}
 		}
-		
 	}
 
 	/**
@@ -89,7 +213,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 *
 	 * @return la coordonnée x du coin supérieur gauche de la résistance
 	 */
-	public double getX() {
+	public int getX() {
 		return x;
 	}//Fin méthode
 
@@ -101,10 +225,12 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setX(int x) {
 		this.x = x;
-		this.resFantome.setFrame(x, y, largeur, hauteur);
-		this.rectangleDeSelection.setFrame(x-5, y-5, largeur+10, hauteur+10);
-		this.getOrigine().setLocation(x, getOrigine().getY());
-		this.getDestination().setLocation(x+50, getDestination().getY());
+		pointDeRotation.x = x+largeur/2;
+		origine = new Point(x,y+25);
+		destination = new Point(x+50,y+25);
+		Utils.rotatePoint(origine, pointDeRotation, theta);
+		Utils.rotatePoint(destination, pointDeRotation, theta);
+		creerLaGeometrie();
 	}//Fin méthode
 
 	/**
@@ -112,7 +238,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @return la coordonnée y de l'angle supérieur gauche de la résistance
 	 */
-	public double getY() {
+	public int getY() {
 		return y;
 	}//Fin méthode
 
@@ -124,10 +250,12 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	public void setY(int y) {
 		this.y = y;
-		this.resFantome.setFrame(x, y, largeur, hauteur);
-		this.rectangleDeSelection.setFrame(x-5, y-5, largeur+10, hauteur+10);
-		this.getOrigine().setLocation(getOrigine().getX(), y+25);
-		this.getDestination().setLocation(getDestination().getX(), y+25);
+		pointDeRotation.y = y+hauteur/2;
+		origine = new Point(x,y+25);
+		destination = new Point(x+50,y+25);
+		Utils.rotatePoint(origine, pointDeRotation, theta);
+		Utils.rotatePoint(destination, pointDeRotation, theta);
+		creerLaGeometrie();
 	}//Fin méthode
 
 	/**
@@ -174,12 +302,42 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	@Override
 	public boolean contient(double xPix, double yPix) {
-		return resFantome.contains(xPix, yPix);
+		return mat.createTransformedShape(resFantome).contains(xPix, yPix);
 	}//Fin méthode
 	
 	@Override
 	public Area getArea() {
 		return new Area(resFantome);
+	}
+
+	// Ismaïl Boukari
+	@Override
+	public void rotate90Deg() {
+		if (Utils.almostEqual(theta,2*pi, 0.01f)) {
+			theta = piSur2;
+		}
+		else {
+			theta += piSur2;
+		}
+		origine = new Point(x+25,y+50);
+		destination = new Point(x+25,y);
+		Utils.rotatePoint(origine, pointDeRotation, theta);
+		Utils.rotatePoint(destination, pointDeRotation, theta);
+	}
+	
+	// Ismaïl Boukari
+	@Override
+	public void rotateMinus90Deg() {
+		if (Utils.almostEqual(theta,-2*pi, 0.01f)) {
+			theta = -piSur2;
+		}
+		else {
+			theta -= piSur2;
+		}
+		origine = new Point(x+25,y+50);
+		destination = new Point(x+25,y);
+		Utils.rotatePoint(origine, pointDeRotation, theta);
+		Utils.rotatePoint(destination, pointDeRotation, theta);
 	}
 	
 }

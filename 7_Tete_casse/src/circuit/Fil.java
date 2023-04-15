@@ -18,29 +18,37 @@ import interfaces.Selectionnable;
  * fin. Il implémente les interfaces "Dessinable" et "Selectionnable".
  * 
  * @author Tin Pham
+ * @author Ismaïl Boukari
  *
  */
 public class Fil implements Dessinable, Serializable, Selectionnable {
 
+	final protected Color PLACEMENT_COLOR = new Color(0,0,0,100);
+	final protected Color SELECTION_COLOR = new Color(127,255,212); 
+	final protected Color HOVER_COLOR = new Color(108,180,238,180);
+
+	protected Point origine;
+	protected Point destination;
+	protected Node origineNode;
+	protected Node destinationNode;
+	protected boolean enPlacement = true;
+	protected boolean survole = false;
+	protected boolean selectionne = false;
 	/** Le courant traversant le fil */
 	protected double courant = 0;
 	/** Le potentiel électrique du fil */
 	protected double potentiel = 0;
+	
 	/** La géométrie du fil */
 	private Rectangle2D.Double fil = null;
 	/** Les coordonnées x et y de l'extrémité de départ du fil */
-	private double x, width;
+	private int x, width;
 	/** Les coordonnées x et y de l'extrémité d'arrivée du fil */
-	private double y, height;
-	
+	private int y, height;
 	private TypeResistance resistance = TypeResistance.RES_NUL;
-	
-	private Point origine;
-	private Point destination;
-	private Node origineNode;
-	private Node destinationNode;
-	protected boolean selectionne = false;
 	private Rectangle2D.Double rectangleDeSelection;
+
+
 	/**
 	 * Crée un nouveau fil avec le courant et le potentiel donnés. Les coordonnées
 	 * des extrémités ne sont pas spécifiées.
@@ -62,7 +70,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * @param courant Le courant traversant le fil.
 	 * @param potentiel Le potentiel électrique du fil.
 	 */
-	public Fil(double x, double y, double width, double height, double courant, double potentiel) {
+	public Fil(int x, int y, int width, int height, double courant, double potentiel) {
 		this.x = x;
 		this.y = y;
 		this.width = width;
@@ -95,7 +103,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 */
 	private void creerLaGeometrie() {
 		fil = new Rectangle2D.Double(x, y, width, height);
-		rectangleDeSelection = new Rectangle2D.Double(x-5, y-5, width+10, height+10);
+		rectangleDeSelection = new Rectangle2D.Double(x-2, y-2, width+4, height+4);
 	}//Fin méthode
 
 	/**
@@ -105,12 +113,16 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = g2d;
 		if (selectionne) {
-			g2dCopie.setColor(Color.ORANGE);
+			g2dCopie.setColor(SELECTION_COLOR);
+			g2dCopie.fill(rectangleDeSelection);
+		} else if (survole) {
+			g2dCopie.setColor(HOVER_COLOR);
 			g2dCopie.fill(rectangleDeSelection);
 			g2dCopie.setColor(Color.RED);
 			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+width/2-15), (int)(y+height/2-15));
 			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
-		}
+		} 
+
 		g2dCopie.setColor(Color.BLACK);
 		g2dCopie.fill(fil);
 
@@ -164,91 +176,139 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		return fil.contains(xPix, yPix);
 	}//Fin méthode
 	
-	public double getX() {
+	public int getX() {
 		return x;
 	}
 
-	public double getWidth() {
+	public int getWidth() {
 		return width;
 	}
 
-	public double getY() {
+	public int getY() {
 		return y;
 	}
 
-	public double getHeight() {
+	public int getHeight() {
 		return height;
 	}
 
-	public void setX(double x) {
+	public void setX(int x) {
 		this.x = x;
 		creerLaGeometrie();
 	}
-
-	public void setWidth(double width) {
+	
+	// Tin Pham
+	public void setWidth(int width) {
 		this.width = width;
 		creerLaGeometrie();
 	}
-
-	public void setY(double y) {
+	
+	// Tin Pham
+	public void setY(int y) {
 		this.y = y;
 		creerLaGeometrie();
 	}
-
-	public void setHeight(double height) {
+	
+	// Tin Pham
+	public void setHeight(int height) {
 		this.height = height;
 		creerLaGeometrie();
 	}
 
+	// Ismaïl Boukari
 	public Point getOrigine() {
 		return origine;
 	}
 
+	// Ismaïl Boukari
 	public void setOrigine(Point origine) {
 		this.origine = origine;
 	}
 
+	// Ismaïl Boukari
 	public Point getDestination() {
 		return destination;
 	}
 
+	// Ismaïl Boukari
 	public void setDestination(Point destination) {
 		this.destination = destination;
 	}
 
+	// Ismaïl Boukari
 	public Node getOrigineNode() {
 		return origineNode;
 	}
 
+	// Ismaïl Boukari
 	public void setOrigineNode(Node origineNode) {
 		this.origineNode = origineNode;
 	}
-
+	
+	// Ismaïl Boukari
 	public Node getDestinationNode() {
 		return destinationNode;
 	}
 
+	// Tin Pham
 	public TypeResistance getResistanceType() {
 		return resistance;
 	}
 
+	// Tin Pham
 	public void setResistanceType(TypeResistance resistance) {
 		this.resistance = resistance;
 	}
 
+		
+	// Ismaïl Boukari
 	public void setDestinationNode(Node destinationNode) {
 		this.destinationNode = destinationNode;
 	}
 
+	// Ismaïl Boukari
 	public boolean isSelectionne() {
 		return selectionne;
 	}
 
+	// Ismaïl Boukari
 	public void setSelectionne(boolean filSelectionne) {
 		this.selectionne = filSelectionne;
 	}
+
+	// Ismaïl Boukari
+	public boolean isSurvole() {
+		return survole;
+	}
+
+	// Ismaïl Boukari
+	public void setSurvole(boolean filSurvole) {
+		this.survole = filSurvole;
+	}
 	
+	// Ismaïl Boukari
 	public Area getArea() {
 		return new Area(fil);
 	}
+
+	// Ismaïl Boukari
+	public void rotate90Deg() {
+		// Les fils ne seront pas tournés.
+	}
+	
+	// Ismaïl Boukari
+	public void rotateMinus90Deg() {
+		// Les fils ne seront pas tournés.
+	}
+
+	// Ismaïl Boukari
+	public boolean isEnPlacement() {
+		return enPlacement;
+	}
+
+	// Ismaïl Boukari
+	public void setEnPlacement(boolean enPlacement) {
+		this.enPlacement = enPlacement;
+	}
+
 }
