@@ -1451,14 +1451,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         add(rdbtnVecteurForce);
 
-        lblChampMTexte = new JLabel("Champ Magnétique");
+        lblChampMTexte = new JLabel("Champ Magnétique (T)");
         lblChampMTexte.setHorizontalAlignment(SwingConstants.CENTER);
-        lblChampMTexte.setBounds(54, 590, 141, 13);
+        lblChampMTexte.setBounds(30, 590, 190, 13);
         add(lblChampMTexte);
 
-        lblChampETexte = new JLabel("Champ Électrique");
+        lblChampETexte = new JLabel("Champ Électrique (N/C)");
         lblChampETexte.setHorizontalAlignment(SwingConstants.CENTER);
-        lblChampETexte.setBounds(471, 590, 109, 13);
+        lblChampETexte.setBounds(430, 590, 190, 13);
         add(lblChampETexte);
 
         sliderChampM = new JSlider();
@@ -1583,7 +1583,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         spinnerChargeParticule.setBounds(817, 604, 117, 25);
         add(spinnerChargeParticule);
 
-        lblChargeParticule = new JLabel("Charge Particule");
+        lblChargeParticule = new JLabel("Charge Particule (C)");
         lblChargeParticule.setHorizontalAlignment(SwingConstants.CENTER);
         lblChargeParticule.setBounds(817, 584, 117, 13);
         add(lblChargeParticule);
@@ -1595,7 +1595,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblTemps.setText("Temps écoulé : " + temps + " s");
         add(lblTemps);
 
-        lblMasseParticule = new JLabel("Masse Particule");
+        lblMasseParticule = new JLabel("Masse Particule (kg)");
         lblMasseParticule.setHorizontalAlignment(SwingConstants.CENTER);
         lblMasseParticule.setBounds(817, 640, 117, 13);
         add(lblMasseParticule);
@@ -1634,10 +1634,14 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblTirsRestantsNb);
 
         panelBordureChampM = new JPanel();
-        panelBordureChampM.setBorder(new TitledBorder(
-                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Champ magn\u00E9tique", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panelBordureChampM
+                .setBorder(new TitledBorder(
+                        new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+                        "<html><font size = '2'><center>" + "Champ Magnétique (T)"
+                                + "</center></font></html>",
+                        TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelBordureChampM.setBounds(1139, 19, 137, 67);
+        // panelBordureChampMActionPerformed(null);
         add(panelBordureChampM);
         panelBordureChampM.setLayout(null);
 
@@ -1652,7 +1656,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelBordureChampE = new JPanel();
         panelBordureChampE.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Champ \u00E9lectrique", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "<html><font size = '2'><center>" + "Champ électrique (N/C)"
+                        + "</center></font></html>",
+                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelBordureChampE.setBounds(1139, 99, 137, 67);
         add(panelBordureChampE);
         panelBordureChampE.setLayout(null);
@@ -1668,7 +1674,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelForceE = new JPanel();
         panelForceE.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Force \u00E9lectrique", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "<html><font size = '2'><center>" + "Force électrique (N)"
+                        + "</center></font></html>",
+                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelForceE.setBounds(1139, 180, 137, 66);
         add(panelForceE);
         panelForceE.setLayout(null);
@@ -1684,7 +1692,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelForceM = new JPanel();
         panelForceM.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Force magn\u00E9tique", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "<html><font size = '2'><center>" + "Force magnétique (N)"
+                        + "</center></font></html>",
+                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelForceM.setBounds(1139, 259, 137, 67);
         add(panelForceM);
         panelForceM.setLayout(null);
@@ -1702,7 +1712,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelAccX.setLayout(null);
         panelAccX.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Acc\u00E9l\u00E9ration (x)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "<html><font size = '2'><center>" + "Accélération X (m/s²)"
+                        + "</center></font></html>",
+                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelAccX.setBounds(1139, 337, 137, 67);
         add(panelAccX);
 
@@ -1720,7 +1732,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelAccY.setLayout(null);
         panelAccY.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Acc\u00E9l\u00E9ration (y)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "<html><font size = '2'><center>" + "Accélération Y (m/s²)"
+                        + "</center></font></html>",
+                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelAccY.setBounds(1139, 415, 137, 67);
         add(panelAccY);
 
@@ -1738,7 +1752,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelVitX.setLayout(null);
         panelVitX.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Vitesse (x)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "<html><font size = '2'><center>" + "Vitesse X (m/s)"
+                        + "</center></font></html>",
+                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelVitX.setBounds(1139, 493, 137, 67);
         add(panelVitX);
 
@@ -1756,7 +1772,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         panelVitY.setLayout(null);
         panelVitY.setBorder(new TitledBorder(
                 new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
-                "Vitesse (y)", TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                "<html><font size = '2'><center>" + "Vitesse Y (m/s)"
+                        + "</center></font></html>",
+                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
         panelVitY.setBounds(1139, 571, 137, 67);
         add(panelVitY);
 
@@ -1775,8 +1793,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnGraphiques.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 fenetreGraphiques.setVisible(true);
-
-                // donnesVitAcc();
 
             }
         });
