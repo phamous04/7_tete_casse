@@ -31,7 +31,6 @@ public class FenetreGraphiques extends JFrame {
 		graphiqueVitX.setBounds(10, 50, 464, 300);
 		graphiqueVitX.setGraphiqueNum(1);
 		contentPane.add(graphiqueVitX);
-	
 
 		graphiquesAccX = new Graphiques();
 		graphiquesAccX.setBounds(10, 400, 464, 300);
@@ -48,28 +47,32 @@ public class FenetreGraphiques extends JFrame {
 		graphiquesAccY.setGraphiqueNum(4);
 		contentPane.add(graphiquesAccY);
 
-		JLabel lblVitX = new JLabel("Vitesse (x)");
+		JLabel lblVitX = new JLabel("<html><font size = '4'><center>" + "Vitesse X (m/s)"
+		+ "</center></font></html>");
 		lblVitX.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVitX.setBounds(10, 11, 464, 28);
 		contentPane.add(lblVitX);
 
-		JLabel lblVitY = new JLabel("Vitesse (y)");
+		JLabel lblVitY = new JLabel("<html><font size = '4'><center>" + "Vitesse Y (m/s)"
+		+ "</center></font></html>");
 		lblVitY.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVitY.setBounds(510, 11, 464, 28);
 		contentPane.add(lblVitY);
 
-		JLabel lblAccX = new JLabel("Accélération (x)");
+		JLabel lblAccX = new JLabel("<html><font size = '4'><center>" + "Accélération X (m/s²)"
+				+ "</center></font></html>");
 		lblAccX.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAccX.setBounds(10, 361, 464, 28);
 		contentPane.add(lblAccX);
 
-		JLabel lblAccY = new JLabel("Accélération (y)");
+		JLabel lblAccY = new JLabel("<html><font size = '4'><center>" + "Accélération Y (m/s²)"
+				+ "</center></font></html>");
 		lblAccY.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAccY.setBounds(510, 361, 464, 28);
 		contentPane.add(lblAccY);
 	}
 
-	public void setDonnes(double temps, double vitesseX, double vitesseY, double accelerationX, double accelerationY){
+	public void setDonnes(double temps, double vitesseX, double vitesseY, double accelerationX, double accelerationY) {
 		graphiqueVitX.setPosY(vitesseX);
 		graphiqueVitX.setTemps(temps);
 
@@ -86,7 +89,6 @@ public class FenetreGraphiques extends JFrame {
 		graphiquesAccX.repaint();
 		graphiqueVitY.repaint();
 		graphiquesAccY.repaint();
-
 
 	}
 }
