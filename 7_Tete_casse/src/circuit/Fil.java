@@ -38,6 +38,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	protected double courant = 0;
 	/** Le potentiel électrique du fil */
 	protected double potentiel = 0;
+	protected double resistance = 0;
 	
 	/** La géométrie du fil */
 	private Rectangle2D.Double fil = null;
@@ -45,7 +46,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	private int x, width;
 	/** Les coordonnées x et y de l'extrémité d'arrivée du fil */
 	private int y, height;
-	private TypeResistance resistance = TypeResistance.RES_NUL;
+	// private Point origineReference = new Point();
+	// private Point destinationReference = new Point();
 	private Rectangle2D.Double rectangleDeSelection;
 
 
@@ -122,7 +124,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+width/2-15), (int)(y+height/2-15));
 			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
 		} 
-
 		g2dCopie.setColor(Color.BLACK);
 		g2dCopie.fill(fil);
 
@@ -193,6 +194,13 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	}
 
 	public void setX(int x) {
+		int dx = x - this.x;
+		System.out.println("dx: " + dx);
+		if (origine != null && destination != null) {
+			origine.setLocation(origine.getX() + dx, origine.getY());
+			destination.setLocation(destination.getX() + dx, destination.getY());
+			System.out.println("(DRAG) Origine: " + origine + ", Destination: " + destination);
+		}
 		this.x = x;
 		creerLaGeometrie();
 	}
@@ -205,6 +213,13 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	
 	// Tin Pham
 	public void setY(int y) {
+		int dy = y - this.y;
+		System.out.println("dy: " + dy);
+		if (origine != null && destination != null) {
+			origine.setLocation(origine.getX(), origine.getY() + dy);
+			destination.setLocation(destination.getX(), destination.getY() + dy);
+			System.out.println("(DRAG) Origine: " + origine + ", Destination: " + destination);
+		}
 		this.y = y;
 		creerLaGeometrie();
 	}
@@ -251,12 +266,12 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	}
 
 	// Tin Pham
-	public TypeResistance getResistanceType() {
+	public double getResistance() {
 		return resistance;
 	}
 
 	// Tin Pham
-	public void setResistanceType(TypeResistance resistance) {
+	public void setResistance(double resistance) {
 		this.resistance = resistance;
 	}
 
@@ -310,5 +325,21 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	public void setEnPlacement(boolean enPlacement) {
 		this.enPlacement = enPlacement;
 	}
+
+	// public Point getOrigineReference() {
+	// 	return origineReference;
+	// }
+
+	// public void setOrigineReference(Point origineReference) {
+	// 	this.origineReference = origineReference;
+	// }
+
+	// public Point getDestinationReference() {
+	// 	return destinationReference;
+	// }
+
+	// public void setDestinationReference(Point destinationReference) {
+	// 	this.destinationReference = destinationReference;
+	// }
 
 }

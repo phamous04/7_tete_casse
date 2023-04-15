@@ -150,8 +150,8 @@ public class Source extends Fil implements Selectionnable {
 	public void setX(int x) {
 		this.x = x;
 		pointDeRotation.x = x+largeur/2;
-		origine = new Point(x+25,y+50);
-		destination = new Point(x+25,y);
+		origine.setLocation(x+25,y+50);
+		destination.setLocation(x+25,y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
@@ -178,8 +178,8 @@ public class Source extends Fil implements Selectionnable {
 	public void setY(int y) {
 		this.y = y;
 		pointDeRotation.y = y+hauteur/2;
-		origine = new Point(x+25,y+50);
-		destination = new Point(x+25,y);
+		origine.setLocation(x+25,y+50);
+		destination.setLocation(x+25,y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
@@ -242,8 +242,8 @@ public class Source extends Fil implements Selectionnable {
 		else {
 			theta += piSur2;
 		}
-		origine = new Point(x+25,y+50);
-		destination = new Point(x+25,y);
+		origine.setLocation(x+25,y+50);
+		destination.setLocation(x+25,y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 	}
@@ -257,8 +257,8 @@ public class Source extends Fil implements Selectionnable {
 		else {
 			theta -= piSur2;
 		}
-		origine = new Point(x+25,y+50);
-		destination = new Point(x+25,y);
+		origine.setLocation(x+25,y+50);
+		destination.setLocation(x+25,y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 	}

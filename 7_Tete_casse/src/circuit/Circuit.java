@@ -32,6 +32,10 @@ import javax.swing.JToggleButton;
 import javax.swing.event.ChangeListener;
 import javax.swing.event.ChangeEvent;
 import javax.swing.JLabel;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.SpinnerNumberModel;
 
 /**
  * 
@@ -167,7 +171,12 @@ public class Circuit extends InterfaceCircuit {
 	private JToggleButton tglbtnRes1;
 	private Fil composantSelectionne = null;
 	private JToggleButton tglbtnFil;
-	
+	private double resistance = 2;
+	private double electromotance = 10;
+	private JSpinner spinnerElectromotance;
+	private JSpinner spinnerResistance;
+	private Point pointDeSelectionPrecedent = new Point(0, 0);
+	private Point pointDrag = new Point(0, 0);
 	/**
 	 * Crée le panneau.
 	 */
@@ -175,12 +184,15 @@ public class Circuit extends InterfaceCircuit {
 	public Circuit() {
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		chargerLesDonnees();
-
 		pointDeSelection = new Ellipse2D.Double(0 - 2.5d, 0 - 2.5d, 5, 5);
 		setBackground(Color.white);
 		creerObjetsDessinables();
-
-		tglbtnRes1 = new JToggleButton("Résisteur 1");
+		btnSuppComp.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				deleteSelected();
+			}
+		});
+		tglbtnRes1 = new JToggleButton("Résisteur");
 		tglbtnRes1.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				if (tglbtnRes1.isSelected() && composantEnAjout==null) {
@@ -188,7 +200,7 @@ public class Circuit extends InterfaceCircuit {
 					cancelWireCreation();
 					System.out.println("Pos X res = " + posXRes);
 					System.out.println("Pos Y res = " + posYRes);
-					composantEnAjout = new Resistance((int)selection.getX(), (int)selection.getY(), TypeResistance.RES_FAIBLE);
+					composantEnAjout = new Resistance((int)selection.getX(), (int)selection.getY(), resistance);
 					lesResistors.add((Resistance)composantEnAjout);
 					fils.add((Resistance)composantEnAjout);
 					repaint();
@@ -196,37 +208,8 @@ public class Circuit extends InterfaceCircuit {
 				focus(); 
 			}
 		});
-		tglbtnRes1.setBounds(160, 511, 140, 140);
+		tglbtnRes1.setBounds(482, 514, 186, 186);
 		add(tglbtnRes1);
-
-		JButton btnRes2 = new JButton("Résisteur 2");
-		btnRes2.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				// cancelWireCreation();
-				// curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_MOYEN,
-				// 		"resistor_moyen.png");
-				// lesResistors.add(curRes);
-				// fils.add(curRes);
-				// repaint();
-			}
-		});
-
-		btnRes2.setBounds(310, 511, 140, 140);
-		add(btnRes2);
-
-		JButton btnRes3 = new JButton("Résisteur 3");
-		btnRes3.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				// cancelWireCreation();
-				// curRes = new Resistance(posXRes, posYRes, IMAGE_SIZE, IMAGE_SIZE, 0, 0, TypeResistance.RES_FORT,
-				// 		"resistor_fort.png");
-				// lesResistors.add(curRes);
-				// fils.add(curRes);
-				// repaint();
-			}
-		});
-		btnRes3.setBounds(460, 511, 140, 140);
-		add(btnRes3);
 
 		tglbtnFil = new JToggleButton("Fil");
 		tglbtnFil.addChangeListener(new ChangeListener() {
@@ -239,9 +222,10 @@ public class Circuit extends InterfaceCircuit {
 				} else {
 					filSelec = true;
 				}
+				focus();
 			}
 		});
-		tglbtnFil.setBounds(10, 511, 140, 140);
+		tglbtnFil.setBounds(10, 514, 186, 186);
 		add(tglbtnFil);
 
 		JButton btnTestCircuit = new JButton("SIMULER LE CICRUIT");
@@ -266,7 +250,7 @@ public class Circuit extends InterfaceCircuit {
 				repaint();
 			}
 		});
-		btnVoltmetre.setBounds(610, 511, 140, 140);
+		btnVoltmetre.setBounds(790, 514, 116, 186);
 		add(btnVoltmetre);
 
 		JButton btnAmperemetre = new JButton("Ampèremètre");
@@ -277,7 +261,7 @@ public class Circuit extends InterfaceCircuit {
 				repaint();
 			}
 		});
-		btnAmperemetre.setBounds(760, 511, 140, 140);
+		btnAmperemetre.setBounds(910, 511, 140, 140);
 		add(btnAmperemetre);
 
 		lblTimer = new JLabel("00:00:00.000");
@@ -288,39 +272,62 @@ public class Circuit extends InterfaceCircuit {
 		tglbtnSource.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				if (tglbtnSource.isSelected() && composantEnAjout==null) {
+					tglbtnFil.setSelected(false);
 					cancelWireCreation();
 					tglbtnFil.setSelected(false);
 					System.out.println("Ajout d'une source");
-					composantEnAjout = new Source(selection.x-cellSpacing, selection.y-2*cellSpacing, 10);
+					composantEnAjout = new Source(selection.x-cellSpacing, selection.y-2*cellSpacing, electromotance);
 					fils.add(composantEnAjout);
 					repaint();
 				}
 				focus();
 			}
 		});
-		tglbtnSource.setBounds(910, 511, 140, 140);
+		tglbtnSource.setBounds(205, 514, 186, 186);
 		add(tglbtnSource);
+		
+		spinnerElectromotance = new JSpinner();
+		spinnerElectromotance.addChangeListener(new ChangeListener() {
+			public void stateChanged(ChangeEvent e) {
+				if (composantSelectionne instanceof Source) {
+					electromotance = (double)spinnerElectromotance.getValue();
+					composantSelectionne.setPotentiel((double)spinnerElectromotance.getValue());
+				}
+				else {
+					electromotance = (double)spinnerElectromotance.getValue();
+				}
+			}
+		});
+		spinnerElectromotance.setModel(new SpinnerNumberModel(Double.valueOf(10),  Double.valueOf(0.1),  Double.valueOf(100), Double.valueOf(0.1)));
+		spinnerElectromotance.setToolTipText("Electromotance de la source (V)");
+		spinnerElectromotance.setBounds(401, 514, 71, 186);
+		add(spinnerElectromotance);
+		
+		spinnerResistance = new JSpinner();
+		spinnerResistance.addChangeListener(new ChangeListener() {
+			public void stateChanged(ChangeEvent e) {
+				if (composantSelectionne instanceof Resistance) {		
+					resistance = (double)spinnerResistance.getValue();
+					composantSelectionne.setResistance((double)spinnerResistance.getValue());
+				}
+				else {
+					resistance = (double)spinnerResistance.getValue();
+				}
+			}
+		});
+		spinnerResistance.setModel(new SpinnerNumberModel(Double.valueOf(2),  Double.valueOf(0.1),  Double.valueOf(100), Double.valueOf(0.1)));
+		spinnerResistance.setToolTipText("Résistance du résisteur (Ω)");
+		spinnerResistance.setBounds(678, 514, 71, 186);
+		add(spinnerResistance);
 		// changeTimer();
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseDragged(MouseEvent e) {
 				pointSelection(e.getX(), e.getY());
-				if (curRes != null && resSelec && !filSelec) {
-					curRes.setX((e.getX() / cellSpacing) * cellSpacing);
-					curRes.setY((e.getY() / cellSpacing) * cellSpacing);
-					System.out.println("Origine (drag) = " + curRes.getOrigine().toString());
-					System.out.println("Destination (drag) = " + curRes.getDestination().toString());
-					repaint();
-				}
-				if (ampere != null && ampeSelec && !filSelec) {
-					ampere.setX((e.getX() / cellSpacing) * cellSpacing);
-					ampere.setY((e.getY() / cellSpacing) * cellSpacing);
-					repaint();
-				}
-				if (volt != null && voltSelec && !filSelec) {
-					volt.setX((e.getX() / cellSpacing) * cellSpacing);
-					volt.setY((e.getY() / cellSpacing) * cellSpacing);
+				if (composantSelectionne != null && !filSelec) {
+					composantSelectionne.setX((int)(pointDrag.getX()+(selection.getX()-pointDeSelectionPrecedent.getX())));
+					composantSelectionne.setY((int)(pointDrag.getY()+(selection.getY()-pointDeSelectionPrecedent.getY())));
 					repaint();
 				}
 			} // fin drag
@@ -345,19 +352,24 @@ public class Circuit extends InterfaceCircuit {
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
-				
 				// ampeSelec = isAmpeSelec(e.getX(), e.getY());
 				// voltSelec = isVoltSelec(e.getX(), e.getY());
+				pointDeSelectionPrecedent = new Point(selection);
 				if (composantEnAjout != null) {
 					placementComposant();
 				} else {
-					gestionMousePressed(e);
-					curRes = getResPos(e.getX(), e.getY());
 					if (filSelec) {
 						clicks++;
 						creationFilAuPointDeSelection();
 						repaint();
 					} else {
+						gestionMousePressed(e);
+						if (composantSelectionne != null) {
+							pointDrag = new Point(composantSelectionne.getX(), composantSelectionne.getY());
+							// composantSelectionne.setOrigineReference(new Point(composantSelectionne.getOrigine()));
+							// composantSelectionne.setDestinationReference(new Point(composantSelectionne.getDestination()));
+							System.out.println("pointDrag = " + pointDrag);
+						}
 						cancelWireCreation();
 						repaint();
 					}
@@ -366,7 +378,6 @@ public class Circuit extends InterfaceCircuit {
 
 			@Override
 			public void mouseReleased(MouseEvent arg0) {
-				gestionDeSuppressionRes();
 				resSelec = false;
 				ampeSelec = false;
 				voltSelec = false;
@@ -409,7 +420,6 @@ public class Circuit extends InterfaceCircuit {
 	@Override
 	// Tin Pham
 	public void paintComponent(Graphics g) {
-
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		chargerLesDonnees();
 
@@ -703,7 +713,7 @@ public class Circuit extends InterfaceCircuit {
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
 				} else if (dy < 0) {
-					getLastCreatedWire().setY(fils.get(fils.size() - 1).getY() + dy);
+					getLastCreatedWire().setY(getLastCreatedWire().getY() + dy);
 					getLastCreatedWire().setHeight(Math.abs(dy) + 4);
 					getLastCreatedWire().setOrigine(
 							new Point((int) getLastCreatedWire().getX() + 2, (int) selectionPrecedente.getY()));
@@ -1137,7 +1147,7 @@ public class Circuit extends InterfaceCircuit {
 					for (Fil wire : fils) {
 						if (wire.getOrigineNode().equals(currentNode) && wire.getDestinationNode().equals(neighbour)) {
 							if (Resistance.class.isInstance(wire)) {
-								double resistance = ((Resistance) wire).getResistanceType().getResistance();
+								double resistance = ((Resistance) wire).getResistance();
 								neighbour.setVoltage(currentNode.getVoltage() - resistance * wire.getCourant());
 							}
 							else if (Source.class.isInstance(wire)) {
@@ -1197,6 +1207,7 @@ public class Circuit extends InterfaceCircuit {
 	 */
 	// Ismaïl Boukari
 	private void cancelWireCreation() {
+		tglbtnFil.setSelected(false);
 		if (clicks > 0) {
 			clicks = 0;
 			deleteLastCreatedWire();
@@ -1246,28 +1257,12 @@ public class Circuit extends InterfaceCircuit {
 		}
 	}
 
-	/**
-	 * Méthode qui gère la suppression des résisteurs.
-	 */
 	// Ismaïl Boukari
-	public void gestionDeSuppressionRes() {
-		if (curRes != null) {
-			Rectangle2D.Double recDelete = new Rectangle2D.Double(btnSuppComp.getX(), btnSuppComp.getY(),
-					btnSuppComp.getWidth(), btnSuppComp.getHeight());
-			Area aireIntersection = curRes.getArea();
-			aireIntersection.intersect(new Area(recDelete));
-			if (!aireIntersection.isEmpty()) {
-				fils.remove(fils.indexOf(curRes));
-				circuitFerme = false;
-			}
-		}
-	}
-
 	public void addResistanceOrVoltageSource(Fil fil) {
 		int node1 = listOfNodes.indexOf(fil.getOrigineNode());
 		int node2 = listOfNodes.indexOf(fil.getDestinationNode());
 		if (Resistance.class.isInstance(fil)) {
-			double[] resistance = {node1,node2,((Resistance) fil).getResistanceType().getResistance()};
+			double[] resistance = {node1,node2,((Resistance) fil).getResistance()};
 			listOfResistance.add(resistance);
 		} 
 		else if (Source.class.isInstance(fil)) {
@@ -1315,6 +1310,7 @@ public class Circuit extends InterfaceCircuit {
 		}
 	}
 
+	// Ismaïl Boukari
 	public void placementComposant() {
 		if (composantEnAjout!=null) {
 			composantEnAjout.setEnPlacement(false);
@@ -1355,7 +1351,14 @@ public class Circuit extends InterfaceCircuit {
 			}
 			repaint();
 		}
-		
+		else if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+			cancelCreation();
+			cancelWireCreation();
+		}
+		else if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
+			deleteSelected();
+			repaint();
+		}
 	}
 
 	// Ismaïl Boukari
@@ -1365,6 +1368,13 @@ public class Circuit extends InterfaceCircuit {
 				if (fil.contient(e.getX(), e.getY())) {
 					fil.setSelectionne(true);
 					composantSelectionne = fil;
+					if (composantSelectionne instanceof Resistance) {
+						spinnerResistance.setValue(composantSelectionne.getResistance());
+					}
+					else if (composantSelectionne instanceof Source) {
+						spinnerElectromotance.setValue(composantSelectionne.getPotentiel());
+					}
+					break;
 				}
 				else {
 					fil.setSelectionne(false);
@@ -1373,4 +1383,24 @@ public class Circuit extends InterfaceCircuit {
 			}
 		}
 	}
+
+	// Ismaïl Boukari
+	public void cancelCreation() {
+		if (composantEnAjout != null) {
+			fils.remove(composantEnAjout); 
+			composantEnAjout = null;
+			tglbtnSource.setSelected(false);
+			tglbtnRes1.setSelected(false);
+			repaint();
+		}
+	}
+
+	public void deleteSelected() {
+		if (composantSelectionne != null) {
+			fils.remove(composantSelectionne);
+			composantSelectionne = null;
+			repaint();
+		}
+	}
+	
 }

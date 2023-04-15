@@ -63,16 +63,16 @@ public class Resistance extends Fil implements Selectionnable {
 	 * @param resistance la résistance de la résistance
 	 * @param image      le chemin d'accès à l'image de la résistance
 	 */
-	public Resistance(int x, int y, TypeResistance resistance) {
+	public Resistance(int x, int y, double resistance) {
 		super(0, 0);
 		this.x = x;
 		this.y = y;
 		this.largeur = 50;
 		this.hauteur = 50;
 		this.resFantome = new Rectangle2D.Double(this.x, this.y+10, 50, 30);
-		origine = new Point(x,y+25);
-		destination = new Point(x+50,y+25);
-		setResistanceType(resistance);
+		this.origine = new Point(x,y+25);
+		this.destination = new Point(x+50,y+25);
+		this.resistance = resistance;
 		pointDeRotation = new Point(x+25, y+25);
 		creerLaGeometrie();
 	} //Fin constructeur
@@ -195,7 +195,7 @@ public class Resistance extends Fil implements Selectionnable {
 					g2dPrive.draw(mat.createTransformedShape(line));
 				}
 				g2dPrive.setColor(Color.GREEN);
-				g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistanceType().getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+				g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
 				g2dPrive.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-35));
 			}
 
@@ -226,8 +226,8 @@ public class Resistance extends Fil implements Selectionnable {
 	public void setX(int x) {
 		this.x = x;
 		pointDeRotation.x = x+largeur/2;
-		origine = new Point(x,y+25);
-		destination = new Point(x+50,y+25);
+		origine.setLocation(x,y+25);
+		destination.setLocation(x+50,y+25);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
@@ -251,8 +251,8 @@ public class Resistance extends Fil implements Selectionnable {
 	public void setY(int y) {
 		this.y = y;
 		pointDeRotation.y = y+hauteur/2;
-		origine = new Point(x,y+25);
-		destination = new Point(x+50,y+25);
+		origine.setLocation(x,y+25);
+		destination.setLocation(x+50,y+25);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
@@ -319,8 +319,8 @@ public class Resistance extends Fil implements Selectionnable {
 		else {
 			theta += piSur2;
 		}
-		origine = new Point(x+25,y+50);
-		destination = new Point(x+25,y);
+		origine.setLocation(x+25,y+50);
+		destination.setLocation(x+25,y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 	}
@@ -334,8 +334,8 @@ public class Resistance extends Fil implements Selectionnable {
 		else {
 			theta -= piSur2;
 		}
-		origine = new Point(x+25,y+50);
-		destination = new Point(x+25,y);
+		origine.setLocation(x+25,y+50);
+		destination.setLocation(x+25,y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 	}
