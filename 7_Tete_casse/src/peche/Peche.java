@@ -53,17 +53,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private boolean premiereFois = true;
 
-
 	private double xFleche = 205;
 	private double yFleche = 595;
 	private double largeurFleche = 15;
 	private double hauteurFleche = 20;
 
-
 	private double yTresor = 4.8;
 	private double largeurTresor = 0.6;
 	private double hauteurTresor = 0.6;
-
 
 	private double xCanne = 4.2;
 	private double yCanne = 0.415;
@@ -560,13 +557,20 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
-		while (enCoursDAnimation) {
 
+		
+
+		while (enCoursDAnimation) {
 			
-			mouvementFleche();
+			//mouvementFleche();
+			double deplacement = 0.55;
+			xFleche += deplacement;
 			System.out.println("Animation");
 
 			mouvementPoisson(poissonRandom);
+			
+			repaint();
+			
 			try {
 				Thread.sleep(tempsDuSleep);
 
@@ -577,23 +581,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		System.out.println("Le thread est mort...!");
 	}// fin méthode
 
-
 	// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
 
 		double xTemp = fleche.getX();
 
-		if (fleche.getX() > barreMagnetique.getX()
-				&& (fleche.getX() + largeurFleche / 2) < (barreMagnetique.getX() + largeurBarreMagnet)) {
-			xTemp += deplacement;
-		}
+		
+		xTemp += deplacement;
 
-		if ((fleche.getX() + largeurFleche / 2) > (barreMagnetique.getX() + largeurBarreMagnet)) {
-			xTemp -= deplacement;
-		}
-
-		fleche.setX(xTemp);
+		fleche.setX(fleche.getX()+ deplacement);
 
 	}
 
@@ -604,12 +601,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			demarrer();
 		}
 	}
-	
+
 	private void setForceMagnétique() {
 		aimant.setChampMag(null);
-		
-	}
 
+	}
 
 	private void tempsPoisson() {
 		Area hook = new Area();
