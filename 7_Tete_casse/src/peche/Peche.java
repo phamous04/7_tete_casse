@@ -9,6 +9,8 @@ import java.awt.RenderingHints;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.geom.Path2D;
 import java.net.URL;
 import java.util.ArrayList;
@@ -29,6 +31,7 @@ import javax.swing.JOptionPane;
  * Classe qui représente le panneau de jeu pour le jeu de pêche.
  * 
  * @author Michel Vuu
+ * @author Tin Pham
  *
  */
 public class Peche extends InterfaceGenerale implements Runnable {
@@ -43,7 +46,15 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private Bateau bateau;
 	private ArrayList<Poisson> poissonRandom = new ArrayList<Poisson>();
 	private ArrayList<ObstacleSousEau> mineRandom = new ArrayList<ObstacleSousEau>();
+	private FlecheAnimeForce fleche;
+	private Aimant aimant;
+
 	private boolean premiereFois = true;
+
+	private double xFleche = 205;
+	private double yFleche = 595;
+	private double largeurFleche = 15;
+	private double hauteurFleche = 20;
 
 	private double yTresor = 480;
 	private double largeurTresor = 75;
@@ -118,7 +129,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private int randYPoisson;
 	private boolean enCoursDAnimation = false;
 	private double tempsTotal;
-	private long tempsDuSleep = 12;
+	private long tempsDuSleep = 30;
 	private double deltaT = 0.05;
 
 	/** La position maximale en x du séparateur en mètres */
@@ -148,6 +159,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Création du panneau.
 	 */
 	public Peche() {
+
+		addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				gestionClicSourisDemarrerArreter();
+			}
+		});
+
 		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
 		chargerLesDonnees();
 
@@ -296,6 +315,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
 
+		fleche = new FlecheAnimeForce(xFleche, yFleche, hauteurFleche, largeurFleche);
 	}// fin constructeur
 
 	/**
@@ -371,6 +391,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		barreMagnetique.dessiner(g2d);
 		pecheur.dessiner(g2d);
 		bateau.dessiner(g2d);
+		fleche.dessiner(g2d);
 
 		Path2D.Double echelle = creerEchelle();
 		g2d.drawString("1 mètre = 12 pixels ", (int) (xMaxSeparator - 105), 555);
@@ -517,6 +538,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		// TODO Auto-generated method stub
 		while (enCoursDAnimation) {
 			mouvementPoisson();
+			mouvementFleche();
+			System.out.println("Animation");
 			try {
 				Thread.sleep(tempsDuSleep);
 
@@ -526,5 +549,37 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		} // fin while
 		System.out.println("Le thread est mort...!");
 	}// fin méthode
+
+	// Tin Pham
+	private void mouvementFleche() {
+		double deplacement = 0.55;
+
+		double xTemp = fleche.getX();
+
+		if (fleche.getX() > barreMagnetique.getX()
+				&& (fleche.getX() + largeurFleche / 2) < (barreMagnetique.getX() + largeurBarreMagnet)) {
+			xTemp += deplacement;
+		}
+
+		if ((fleche.getX() + largeurFleche / 2) > (barreMagnetique.getX() + largeurBarreMagnet)) {
+			xTemp -= deplacement;
+		}
+
+		fleche.setX(xTemp);
+
+	}
+
+	private void gestionClicSourisDemarrerArreter() {
+		if (enCoursDAnimation) {
+			arreter();
+		} else {
+			demarrer();
+		}
+	}
+	
+	private void setForceMagnétique() {
+		aimant.setChampMag(null);
+		
+	}
 
 }// fin classe
