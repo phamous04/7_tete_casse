@@ -47,7 +47,7 @@ import javax.swing.SpinnerNumberModel;
  * @author Liangchen Liu
  *
  */
-public class Circuit extends InterfaceCircuit {
+public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/** Le Path2D.Double pour la grille en x */
 	private Path2D.Double gridX;
@@ -177,6 +177,12 @@ public class Circuit extends InterfaceCircuit {
 	private JSpinner spinnerResistance;
 	private Point pointDeSelectionPrecedent = new Point(0, 0);
 	private Point pointDrag = new Point(0, 0);
+	private boolean enAnimation = false;
+	private JButton btnVoltmetre;
+	private JButton btnAmperemetre;
+	private JButton btnTestCircuit;
+	private JToggleButton tglbtnAmpoule;
+
 	/**
 	 * Crée le panneau.
 	 */
@@ -208,7 +214,7 @@ public class Circuit extends InterfaceCircuit {
 				focus(); 
 			}
 		});
-		tglbtnRes1.setBounds(482, 514, 186, 186);
+		tglbtnRes1.setBounds(351, 514, 120, 186);
 		add(tglbtnRes1);
 
 		tglbtnFil = new JToggleButton("Fil");
@@ -225,24 +231,25 @@ public class Circuit extends InterfaceCircuit {
 				focus();
 			}
 		});
-		tglbtnFil.setBounds(10, 514, 186, 186);
+		tglbtnFil.setBounds(10, 514, 120, 186);
 		add(tglbtnFil);
 
-		JButton btnTestCircuit = new JButton("SIMULER LE CICRUIT");
+		btnTestCircuit = new JButton("SIMULER LE CICRUIT");
 		btnTestCircuit.setBackground(new Color(236, 255, 255));
 		btnTestCircuit.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				circuitToGraph2();
 				if (circuitFerme) {
 					calculDesValeursScientifiques();
+					demarrer();
 				}
 				focus();
 			}
 		});
-		btnTestCircuit.setBounds(1060, 511, 212, 140);
+		btnTestCircuit.setBounds(955, 513, 317, 187);
 		add(btnTestCircuit);
 
-		JButton btnVoltmetre = new JButton("Voltmètre");
+		btnVoltmetre = new JButton("Voltmètre");
 		btnVoltmetre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cancelWireCreation();
@@ -250,10 +257,10 @@ public class Circuit extends InterfaceCircuit {
 				repaint();
 			}
 		});
-		btnVoltmetre.setBounds(790, 514, 116, 186);
+		btnVoltmetre.setBounds(692, 514, 120, 186);
 		add(btnVoltmetre);
 
-		JButton btnAmperemetre = new JButton("Ampèremètre");
+		btnAmperemetre = new JButton("Ampèremètre");
 		btnAmperemetre.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				cancelWireCreation();
@@ -261,7 +268,7 @@ public class Circuit extends InterfaceCircuit {
 				repaint();
 			}
 		});
-		btnAmperemetre.setBounds(910, 511, 140, 140);
+		btnAmperemetre.setBounds(822, 514, 120, 186);
 		add(btnAmperemetre);
 
 		lblTimer = new JLabel("00:00:00.000");
@@ -283,7 +290,7 @@ public class Circuit extends InterfaceCircuit {
 				focus();
 			}
 		});
-		tglbtnSource.setBounds(205, 514, 186, 186);
+		tglbtnSource.setBounds(140, 514, 120, 186);
 		add(tglbtnSource);
 		
 		spinnerElectromotance = new JSpinner();
@@ -300,7 +307,7 @@ public class Circuit extends InterfaceCircuit {
 		});
 		spinnerElectromotance.setModel(new SpinnerNumberModel(Double.valueOf(10),  Double.valueOf(0.1),  Double.valueOf(100), Double.valueOf(0.1)));
 		spinnerElectromotance.setToolTipText("Electromotance de la source (V)");
-		spinnerElectromotance.setBounds(401, 514, 71, 186);
+		spinnerElectromotance.setBounds(270, 514, 71, 186);
 		add(spinnerElectromotance);
 		
 		spinnerResistance = new JSpinner();
@@ -317,8 +324,12 @@ public class Circuit extends InterfaceCircuit {
 		});
 		spinnerResistance.setModel(new SpinnerNumberModel(Double.valueOf(2),  Double.valueOf(0.1),  Double.valueOf(100), Double.valueOf(0.1)));
 		spinnerResistance.setToolTipText("Résistance du résisteur (Ω)");
-		spinnerResistance.setBounds(678, 514, 71, 186);
+		spinnerResistance.setBounds(481, 514, 71, 186);
 		add(spinnerResistance);
+		
+		tglbtnAmpoule = new JToggleButton("Ampoule");
+		tglbtnAmpoule.setBounds(562, 514, 120, 186);
+		add(tglbtnAmpoule);
 		// changeTimer();
 
 		addMouseMotionListener(new MouseMotionAdapter() {
@@ -408,7 +419,7 @@ public class Circuit extends InterfaceCircuit {
 	// Tin Pham
 
 	private void creerObjetsDessinables() {
-		amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
+		// amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0, "light-bulb.png");
 		lesResistors = new ArrayList<Resistance>();
 	} // Fin méthode
 
@@ -428,12 +439,11 @@ public class Circuit extends InterfaceCircuit {
 
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); 
 		
-		if (circuitFerme) {
-			for (Node node : listOfNodes) {
-				node.dessiner(g2d);
-			}
-		}
-		
+		// if (circuitFerme) {
+		// 	for (Node node : listOfNodes) {
+		// 		node.dessiner(g2d);
+		// 	}
+		// }
 
 		creerGrid();
 		g2d.setColor(Color.lightGray);
@@ -452,9 +462,15 @@ public class Circuit extends InterfaceCircuit {
 		if (ampere != null) {
 			ampere.dessiner(g2d);
 		} // Fin si
-
+		if (true){
+			for (int i = 0; i < fils.size(); i++) { 
+				fils.get(i).dessinerCourant(g2d);
+			} // Fin pour
+		}
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
+		g2d.setColor(Color.WHITE);
+		g2d.fillRect(0, yMaxSeperator+1, getWidth(), getHeight()-yMaxSeperator+1);
 	} // Fin méthode
 
 	/**
@@ -688,6 +704,12 @@ public class Circuit extends InterfaceCircuit {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
+					// getLastCreatedWire().generatePoints();
+					// getLastCreatedWire().generateCurrentRectangles();
+					// System.out.println("Liste de points:");
+					// for (Point p : getLastCreatedWire().getPoints()) {
+					// 	System.out.println(p.toString());
+					// }
 				} else if (dx < 0) {
 					getLastCreatedWire().setX(getLastCreatedWire().getX() + dx);
 					getLastCreatedWire().setWidth(Math.abs(dx) + 4);
@@ -699,6 +721,12 @@ public class Circuit extends InterfaceCircuit {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
+					// getLastCreatedWire().generatePoints();
+					// getLastCreatedWire().generateCurrentRectangles();
+					// System.out.println("Liste de points:");
+					// for (Point p : getLastCreatedWire().getPoints()) {
+					// 	System.out.println(p.toString());
+					// }
 				} else {
 					deleteLastCreatedWire();
 				}
@@ -712,6 +740,12 @@ public class Circuit extends InterfaceCircuit {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
+					// getLastCreatedWire().generatePoints();
+					// getLastCreatedWire().generateCurrentRectangles();
+					// System.out.println("Liste de points:");
+					// for (Point p : getLastCreatedWire().getPoints()) {
+					// 	System.out.println(p.toString());
+					// }
 				} else if (dy < 0) {
 					getLastCreatedWire().setY(getLastCreatedWire().getY() + dy);
 					getLastCreatedWire().setHeight(Math.abs(dy) + 4);
@@ -723,7 +757,12 @@ public class Circuit extends InterfaceCircuit {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-
+					// getLastCreatedWire().generatePoints();
+					// getLastCreatedWire().generateCurrentRectangles();
+					// System.out.println("Liste de points:");
+					// for (Point p : getLastCreatedWire().getPoints()) {
+					// 	System.out.println(p.toString());
+					// }
 				} else {
 					deleteLastCreatedWire();
 				}
@@ -1130,6 +1169,7 @@ public class Circuit extends InterfaceCircuit {
 				wire.setDestinationNode(origine);
 			}
 			wire.setCourant(Math.abs(courant));
+			genPointsAndCurrentRectangles(wire);
 		}
 
 		Queue<Node> nodesToVisit = new LinkedList<Node>();
@@ -1354,6 +1394,7 @@ public class Circuit extends InterfaceCircuit {
 		else if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
 			cancelCreation();
 			cancelWireCreation();
+			unselectAllTglButtons();
 		}
 		else if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
 			deleteSelected();
@@ -1370,14 +1411,21 @@ public class Circuit extends InterfaceCircuit {
 					composantSelectionne = fil;
 					if (composantSelectionne instanceof Resistance) {
 						spinnerResistance.setValue(composantSelectionne.getResistance());
+						disableAllButtons();
+						spinnerElectromotance.setEnabled(false);
 					}
 					else if (composantSelectionne instanceof Source) {
 						spinnerElectromotance.setValue(composantSelectionne.getPotentiel());
+						disableAllButtons();
+						spinnerResistance.setEnabled(false);
 					}
 					break;
 				}
 				else {
 					fil.setSelectionne(false);
+					enableAllButtons();
+					spinnerElectromotance.setEnabled(true);
+					spinnerResistance.setEnabled(true);
 					composantSelectionne = null;
 				}
 			}
@@ -1402,5 +1450,65 @@ public class Circuit extends InterfaceCircuit {
 			repaint();
 		}
 	}
+
+	@Override
+	public void run() {
+		while (enAnimation) {
+			try {
+				for (Fil fil : fils) {
+					fil.currentAnimationStep();
+				}
+				repaint();
+				Thread.sleep(20);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			repaint();
+		}
+	}
+
+	public void demarrer() {
+		if (!enAnimation) {
+			enAnimation = true;
+			Thread t = new Thread(this);
+			t.start();
+		}
+	}
 	
+	public void arreter() {
+		enAnimation = false;
+	}
+
+	public void genPointsAndCurrentRectangles(Fil fil) {
+		fil.generatePoints();
+		fil.generateCurrentRectangles();
+	}
+
+	public void unselectAllTglButtons() {
+		tglbtnSource.setSelected(false);
+		tglbtnRes1.setSelected(false);
+		tglbtnFil.setSelected(false);
+		tglbtnAmpoule.setSelected(false);
+	}
+
+	public void disableAllButtons() {
+		tglbtnSource.setEnabled(false);
+		tglbtnRes1.setEnabled(false);
+		tglbtnFil.setEnabled(false);
+		tglbtnAmpoule.setEnabled(false);
+		btnAmperemetre.setEnabled(false);
+		btnVoltmetre.setEnabled(false);
+		btnTestCircuit.setEnabled(false);
+	}
+
+	public void enableAllButtons() {
+		tglbtnSource.setEnabled(true);
+		tglbtnRes1.setEnabled(true);
+		tglbtnFil.setEnabled(true);
+		tglbtnAmpoule.setEnabled(true);
+		btnAmperemetre.setEnabled(true);
+		btnVoltmetre.setEnabled(true);
+		btnTestCircuit.setEnabled(true);
+	}
+
 }
