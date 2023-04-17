@@ -729,7 +729,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				changerAngleTirBas();
 				break;
 			case KeyEvent.VK_SPACE:
-				if (tourJoueur&&(tirEparpilleSelectionne&&nbTirEparp!=0)||(tirRebondSelectionne&&nbTirRebond!=0)) {
+				if (tourJoueur||(tirEparpilleSelectionne&&nbTirEparp!=0)||(tirRebondSelectionne&&nbTirRebond!=0)) {
 					etatTire = true;
 					spnVitesse.setEnabled(false);
 					demarrer();
