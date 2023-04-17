@@ -29,12 +29,13 @@ public class Canon implements Dessinable{
 	 * @param longueur Longueur du tank
 	 * @param angle Angle de tir
 	 */
-	public Canon (double x, double y, double largeur, double longueur,double angle) {
+	public Canon (double x, double y, double largeur, double longueur,double angle,double pixelsParMetre) {
 		this.x=x;
 		this.y=y;
 		this.largeur=largeur;
 		this.longueur=longueur;
 		this.angle=angle;
+		this.pixelsParMetre=pixelsParMetre;
 		creerLaGeometrie();
 	}
 	/**
