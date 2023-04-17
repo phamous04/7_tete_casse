@@ -53,17 +53,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private boolean premiereFois = true;
 
-
 	private double xFleche = 205;
 	private double yFleche = 595;
 	private double largeurFleche = 15;
 	private double hauteurFleche = 20;
 
-
-	private double yTresor = 4.8;
+	private double yTresor = 1;
 	private double largeurTresor = 0.6;
 	private double hauteurTresor = 0.6;
-
 
 	private double xCanne = 4.2;
 	private double yCanne = 0.415;
@@ -167,6 +164,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double maxXMine;
 	private double rangeXMine;
 	private double randXMine;
+	private Poisson poisson;
 
 	/**
 	 * Création du panneau.
@@ -336,10 +334,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			rangeXTresor = maxXTresor - minXTresor + 1;
 			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
 			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
-
-		} // fin pour
-		imageTresor = new ImageTresor(tresor.getX(), yTresor, largeurTresor, hauteurTresor, lienImageTresor);
-
+		}
 	}// fin constructeur
 
 	/**
@@ -353,6 +348,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
 
+		if (premiereFois) {
+			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
+			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
+		} // fin si
+
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -361,20 +361,22 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
 		for (int i = 0; i < 10; i++) {
+
 			rangeXPoisson = 10;
-			minY = 3;
-			maxY = 4;
+			minY = 2.5;
+			maxY = 3;
 			rangeYPoisson = maxY - minY + 1;
 			randXPoisson = (Math.random() * rangeXPoisson);
 			randYPoisson = (Math.random() * rangeYPoisson) + minY;
+
 			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 0.7, 0.5, pixelsParMetre));
 			imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, 0.7, 0.5, lienImagePoisson);
-
-			poissonRandom.get(i).dessiner(g2d);
+			imagePoisson.setPixelsParMetre(pixelsParMetre);
 			imagePoisson.dessiner(g2d);
 		} // fin pour
+
 		for (int j = 0; j < 8; j++) {
-			minXMine = 1;
+			minXMine = 2;
 			maxXMine = 9;
 			rangeXMine = maxXMine - minXMine + 1;
 			randXMine = (Math.random() * rangeXMine) + minXMine;
@@ -382,28 +384,30 @@ public class Peche extends InterfaceGenerale implements Runnable {
 					pixelsParMetre));
 			imageMine = new ImageObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 					lienImageMine);
-			mineRandom.get(j).dessiner(g2d);
-
+			imageMine.setPixelsParMetre(pixelsParMetre);
+			
 			imageMine.dessiner(g2d);
 		} // fin pour
-
-		if (premiereFois) {
-			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
-			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
-
-			barreMagnetique.setPixelsParMetre(pixelsParMetre);
-			bateau.setPixelsParMetre(pixelsParMetre);
+		for (int k = 0; k <= 0; k++) {
+			minXTresor = 3.5;
+			maxXTresor = 7.5;
+			rangeXTresor = maxXTresor - minXTresor + 1;
+			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
+			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
+			imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 			tresor.setPixelsParMetre(pixelsParMetre);
-			pecheur.setPixelsParMetre(pixelsParMetre);
-			obstacleEau.setPixelsParMetre(pixelsParMetre);
-			canne.setPixelsParMetre(pixelsParMetre);
-			imageBateau.setPixelsParMetre(pixelsParMetre);
-			imageCanne.setPixelsParMetre(pixelsParMetre);
-			imageMine.setPixelsParMetre(pixelsParMetre);
-			imagePecheur.setPixelsParMetre(pixelsParMetre);
-			imagePoisson.setPixelsParMetre(pixelsParMetre);
 			imageTresor.setPixelsParMetre(pixelsParMetre);
-		} // fin si
+
+		} // fin pour
+
+		barreMagnetique.setPixelsParMetre(pixelsParMetre);
+		bateau.setPixelsParMetre(pixelsParMetre);
+		pecheur.setPixelsParMetre(pixelsParMetre);
+		obstacleEau.setPixelsParMetre(pixelsParMetre);
+		canne.setPixelsParMetre(pixelsParMetre);
+		imageBateau.setPixelsParMetre(pixelsParMetre);
+		imageCanne.setPixelsParMetre(pixelsParMetre);
+		imagePecheur.setPixelsParMetre(pixelsParMetre);
 
 		chargerLesDonnees();
 
@@ -415,14 +419,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		fleche.dessiner(g2d);
 
-		tresor.dessiner(g2d);
-
 		imageCanne.dessiner(g2d);
 		imageTresor.dessiner(g2d);
 		imageBateau.dessiner(g2d);
 		imagePecheur.dessiner(g2d);
-		imagePoisson.dessiner(g2d);
-		imageMine.dessiner(g2d);
 
 		Path2D.Double echelle = creerEchelle();
 		g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
@@ -560,13 +560,25 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
+
+		
+
 		while (enCoursDAnimation) {
 
 			
+			//mouvementFleche();
+			double deplacement = 0.55;
+			xFleche += deplacement;
+
+
 			mouvementFleche();
+
 			System.out.println("Animation");
 
 			mouvementPoisson(poissonRandom);
+			
+			repaint();
+			
 			try {
 				Thread.sleep(tempsDuSleep);
 
@@ -577,23 +589,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		System.out.println("Le thread est mort...!");
 	}// fin méthode
 
-
 	// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
 
 		double xTemp = fleche.getX();
 
-		if (fleche.getX() > barreMagnetique.getX()
-				&& (fleche.getX() + largeurFleche / 2) < (barreMagnetique.getX() + largeurBarreMagnet)) {
-			xTemp += deplacement;
-		}
+		
+		xTemp += deplacement;
 
-		if ((fleche.getX() + largeurFleche / 2) > (barreMagnetique.getX() + largeurBarreMagnet)) {
-			xTemp -= deplacement;
-		}
-
-		fleche.setX(xTemp);
+		fleche.setX(fleche.getX()+ deplacement);
 
 	}
 
@@ -604,12 +609,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			demarrer();
 		}
 	}
-	
+
 	private void setForceMagnétique() {
 		aimant.setChampMag(null);
-		
-	}
 
+	}
 
 	private void tempsPoisson() {
 		Area hook = new Area();

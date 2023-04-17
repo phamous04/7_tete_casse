@@ -531,9 +531,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnSauvegarder.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
-						JOptionPane.INFORMATION_MESSAGE);
 
+				GestionnaireDesDonnes.getInstance().setNiveau(1);
 				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 				GestionnaireDesDonnes.getInstance().sauvegarder();
 

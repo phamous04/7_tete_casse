@@ -1024,9 +1024,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             @Override
             public void actionPerformed(java.awt.event.ActionEvent arg0) {
                 if (!enCoursDAnimation) {
-                    JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
-                            JOptionPane.INFORMATION_MESSAGE);
-
                     donnesCurling.setXParticule(xParticule);
                     donnesCurling.setYParticule(yParticule);
                     donnesCurling.setChampE(champE);
@@ -1036,11 +1033,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
                     donnesCurling.setPoints(points);
                     donnesCurling.setTirsRestants(tirsRestants);
-
                     donnesCurling.setTempsEcoule(tempsEcoule);
 
+                    GestionnaireDesDonnes.getInstance().setNiveau(2);
                     GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
-
                     GestionnaireDesDonnes.getInstance().sauvegarder();
 
                     requestFocusInWindow();
