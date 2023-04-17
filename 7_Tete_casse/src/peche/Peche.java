@@ -9,6 +9,7 @@ import java.awt.RenderingHints;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.geom.Area;
 import java.awt.geom.Path2D;
 import java.net.URL;
 import java.util.ArrayList;
@@ -45,19 +46,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private ArrayList<ObstacleSousEau> mineRandom = new ArrayList<ObstacleSousEau>();
 	private boolean premiereFois = true;
 
-	private double yTresor = 3;
+	private double yTresor = 4.8;
 	private double largeurTresor = 0.6;
 	private double hauteurTresor = 0.6;
 
-	private double xCanne = 3.5;
-	private double yCanne = 2;
-	private double largeurCanne = 1.3;
-	private double hauteurCanne = 1.3;
+	private double xCanne = 4.2;
+	private double yCanne = 0.415;
+	private double largeurCanne = 0.7;
+	private double hauteurCanne = 0.7;
 
-	private int xObstacleEau = 500;
-	private int yObstacleEau = 480;
-	private int largeurObstacleEau = 90;
-	private int hauteurObstacleEau = 90;
+	private double xObstacleEau = 4;
+	private double yObstacleEau = 4.8;
+	private double largeurObstacleEau = 1;
+	private double hauteurObstacleEau = 1;
 
 	private double xBarreMagnet = 50;
 	private double yBarreMagnet = 580;
@@ -65,9 +66,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double hauteurBarreMagnet = 45;
 
 	private double xPecheur = 3.7;
-	private double yPecheur = 0.55;
-	private double largeurPecheur = 0.90;
-	private double hauteurPecheur = 0.90;
+	private double yPecheur = 0.5;
+	private double largeurPecheur = 1;
+	private double hauteurPecheur = 1;
 
 	private double xBateau = 1.0;
 	private double yBateau = 0.50;
@@ -110,12 +111,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private JLabel lblInfoEtudiant;
 	private double xMaxSeparator = 1125;
 
-	private int rangeXPoisson;
-	private int minY;
-	private int maxY;
-	private int rangeYPoisson;
-	private int randXPoisson;
-	private int randYPoisson;
+	private double rangeXPoisson;
+	private double minY;
+	private double maxY;
+	private double rangeYPoisson;
+	private double randXPoisson;
+	private double randYPoisson;
 	private boolean enCoursDAnimation = false;
 	private double tempsTotal;
 	private long tempsDuSleep = 12;
@@ -305,14 +306,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
 
 		for (int k = 0; k <= 0; k++) {
-			minXTresor = 1;
-			maxXTresor = 13;
+			minXTresor = 2.5;
+			maxXTresor = 9.5;
 			rangeXTresor = maxXTresor - minXTresor + 1;
-			randXTresor = (int) (Math.random() * rangeXTresor);
+			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
 			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
-			// imageTresor = new ImageTresor(tresor.getX(), yTresor, largeurTresor,
-			// hauteurTresor, lienImageTresor);
+
 		} // fin pour
+		imageTresor = new ImageTresor(tresor.getX(), yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 
 	}// fin constructeur
 
@@ -334,29 +335,31 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		for (int i = 0; i <= 10; i++) {
+		for (int i = 0; i < 10; i++) {
 			rangeXPoisson = 10;
 			minY = 3;
 			maxY = 4;
 			rangeYPoisson = maxY - minY + 1;
-			randXPoisson = (int) (Math.random() * rangeXPoisson);
-			randYPoisson = (int) (Math.random() * rangeYPoisson) + minY;
+			randXPoisson = (Math.random() * rangeXPoisson);
+			randYPoisson = (Math.random() * rangeYPoisson) + minY;
 			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 0.7, 0.5, pixelsParMetre));
 			imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, 0.7, 0.5, lienImagePoisson);
-			imagePoisson.dessiner(g2d);
+
 			poissonRandom.get(i).dessiner(g2d);
+			imagePoisson.dessiner(g2d);
 		} // fin pour
-		for (int j = 0; j <= 8; j++) {
-			minXMine = 10;
-			maxXMine = 90;
+		for (int j = 0; j < 8; j++) {
+			minXMine = 1;
+			maxXMine = 9;
 			rangeXMine = maxXMine - minXMine + 1;
-			randXMine = (int) (Math.random() * rangeXMine) + minXMine;
+			randXMine = (Math.random() * rangeXMine) + minXMine;
 			mineRandom.add(new ObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 					pixelsParMetre));
 			imageMine = new ImageObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 					lienImageMine);
-			imageMine.dessiner(g2d);
 			mineRandom.get(j).dessiner(g2d);
+
+			imageMine.dessiner(g2d);
 		} // fin pour
 
 		if (premiereFois) {
@@ -374,7 +377,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imageMine.setPixelsParMetre(pixelsParMetre);
 			imagePecheur.setPixelsParMetre(pixelsParMetre);
 			imagePoisson.setPixelsParMetre(pixelsParMetre);
-			// imageTresor.setPixelsParMetre(pixelsParMetre);
+			imageTresor.setPixelsParMetre(pixelsParMetre);
 		} // fin si
 
 		chargerLesDonnees();
@@ -386,9 +389,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		bateau.dessiner(g2d);
 		tresor.dessiner(g2d);
 
-		// imageTresor.dessiner(g2d);
+		imageCanne.dessiner(g2d);
+		imageTresor.dessiner(g2d);
 		imageBateau.dessiner(g2d);
 		imagePecheur.dessiner(g2d);
+		imagePoisson.dessiner(g2d);
+		imageMine.dessiner(g2d);
 
 		Path2D.Double echelle = creerEchelle();
 		g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
@@ -492,18 +498,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
-	private void mouvementPoisson() {
+	private void mouvementPoisson(ArrayList<Poisson> poissonRandom) {
 
-		for (int i = 0; i <= 10; i++) {
-			double xPoisson = poissonRandom.get(i).getX();
-			xPoisson = +10;
-			if (xPoisson == xMaxSeparatorMetres) {
-				xPoisson = 0;
+		for (Poisson poisson : poissonRandom) {
 
-			}
-			repaint();
 		}
-
 	}
 
 	/**
@@ -534,7 +533,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	public void run() {
 		// TODO Auto-generated method stub
 		while (enCoursDAnimation) {
-			mouvementPoisson();
+			mouvementPoisson(poissonRandom);
 			try {
 				Thread.sleep(tempsDuSleep);
 
@@ -545,4 +544,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		System.out.println("Le thread est mort...!");
 	}// fin méthode
 
+	private void tempsPoisson() {
+		Area hook = new Area();
+		Area poisson = new Area();
+
+	}
 }// fin classe
