@@ -385,7 +385,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imageMine = new ImageObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 					lienImageMine);
 			imageMine.setPixelsParMetre(pixelsParMetre);
-			
+			obstacleEau.setPixelsParMetre(pixelsParMetre);
 			imageMine.dessiner(g2d);
 		} // fin pour
 		for (int k = 0; k <= 0; k++) {
@@ -411,11 +411,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		chargerLesDonnees();
 
-		canne.dessiner(g2d);
-		obstacleEau.dessiner(g2d);
 		barreMagnetique.dessiner(g2d);
-		pecheur.dessiner(g2d);
-		bateau.dessiner(g2d);
 
 		fleche.dessiner(g2d);
 
@@ -529,7 +525,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private void mouvementPoisson(ArrayList<Poisson> poissonRandom) {
 
 		for (Poisson poisson : poissonRandom) {
-
+			
 		}
 	}
 
@@ -559,23 +555,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Michel Vuu
 	@Override
 	public void run() {
-		// TODO Auto-generated method stub
-
-		
 
 		while (enCoursDAnimation) {
 
-			
-			//mouvementFleche();
-			double deplacement = 0.55;
-			xFleche += deplacement;
-
-
 			mouvementFleche();
 
-			System.out.println("Animation");
-
-			mouvementPoisson(poissonRandom);
+		//	mouvementPoisson(poissonRandom);
 			
 			repaint();
 			
@@ -592,13 +577,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
+		double direction = 1;
 
-		double xTemp = fleche.getX();
-
+		double xTemp = fleche.getX();	
+		xTemp += direction * deplacement;
 		
-		xTemp += deplacement;
+		if((fleche.getX() + largeurFleche / 2) > (barreMagnetique.getX() + largeurBarreMagnet)) {
+			direction = -1;
+		}
+		else if((fleche.getX() + largeurFleche / 2) < barreMagnetique.getX()) {
+			direction = 1;
+		}
 
-		fleche.setX(fleche.getX()+ deplacement);
+		fleche.setX(xTemp);
 
 	}
 
