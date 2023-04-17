@@ -328,6 +328,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		fleche = new FlecheAnimeForce(xFleche, yFleche, hauteurFleche, largeurFleche);
 
+		for (int k = 0; k <= 0; k++) {
+			minXTresor = 2.5;
+			maxXTresor = 9.5;
+			rangeXTresor = maxXTresor - minXTresor + 1;
+			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
+			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
+		}
 	}// fin constructeur
 
 	/**
@@ -553,12 +560,25 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	@Override
 	public void run() {
 		// TODO Auto-generated method stub
+
+		
+
 		while (enCoursDAnimation) {
 
+			
+			//mouvementFleche();
+			double deplacement = 0.55;
+			xFleche += deplacement;
+
+
 			mouvementFleche();
+
 			System.out.println("Animation");
 
 			mouvementPoisson(poissonRandom);
+			
+			repaint();
+			
 			try {
 				Thread.sleep(tempsDuSleep);
 
@@ -575,16 +595,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		double xTemp = fleche.getX();
 
-		if (fleche.getX() > barreMagnetique.getX()
-				&& (fleche.getX() + largeurFleche / 2) < (barreMagnetique.getX() + largeurBarreMagnet)) {
-			xTemp += deplacement;
-		}
+		
+		xTemp += deplacement;
 
-		if ((fleche.getX() + largeurFleche / 2) > (barreMagnetique.getX() + largeurBarreMagnet)) {
-			xTemp -= deplacement;
-		}
-
-		fleche.setX(xTemp);
+		fleche.setX(fleche.getX()+ deplacement);
 
 	}
 
