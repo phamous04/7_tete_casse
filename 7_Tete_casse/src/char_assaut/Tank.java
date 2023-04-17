@@ -65,6 +65,7 @@ public class Tank implements Dessinable, Serializable {
 		this.carburant = carburant;
 		this.bouclier = bouclier;
 		this.nbProjectile = nbProjectile;
+		this.pixelsParMetre = pixelsParMetre;
 		creerLaGeometrie();
 	}// fin constructeur
 
