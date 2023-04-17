@@ -580,16 +580,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		double direction = 1;
 
 		double xTemp = fleche.getX();	
-		xTemp += direction * deplacement;
+		
 		
 		if((fleche.getX() + largeurFleche / 2) > (barreMagnetique.getX() + largeurBarreMagnet)) {
-			direction = -1;
+			direction =-1;
 		}
 		else if((fleche.getX() + largeurFleche / 2) < barreMagnetique.getX()) {
 			direction = 1;
 		}
 
-		fleche.setX(xTemp);
+		fleche.setX(xTemp += direction * deplacement);
+		repaint();
 
 	}
 
