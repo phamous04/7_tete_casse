@@ -28,11 +28,6 @@ import peche.DonnesPeche;
 public class GestionnaireDesDonnes extends JPanel {
     /** Instance JFileChooser */
     private JFileChooser fileChooser;
-    /** Variable offrant le nom du dossier sur le bureau */
-    private String sousDossierSurBureau = "Tête cassée";
-    /** Variable avec le nom du fichier binaire (objet) */
-    private String nomFichBin = "Sauv.dat";
-
     /**
      * Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en
      * 1 ou 0
@@ -48,6 +43,8 @@ public class GestionnaireDesDonnes extends JPanel {
     private DonnesPeche donnesPeche;
 
     private static GestionnaireDesDonnes instance = null;
+
+    private int niveau;
 
     public static GestionnaireDesDonnes getInstance() {
         if (instance == null) {
@@ -86,11 +83,28 @@ public class GestionnaireDesDonnes extends JPanel {
             try {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
                 sauvegarde = (Sauvegarde) ois.readObject();
+                niveau = sauvegarde.getNiveau();
+                System.out.println("Niveau: " + niveau);
 
-                donnesTank = sauvegarde.getDonnesTank();
-                donnesCircuit = sauvegarde.getDonnesCircuit();
-                donnesCurling = sauvegarde.getDonnesCurling();
-                donnesPeche = sauvegarde.getDonnesPeche();
+                switch (niveau) {
+                    case 1:
+                        donnesCircuit = sauvegarde.getDonnesCircuit();
+                        break;
+
+                    case 2:
+                        donnesCurling = sauvegarde.getDonnesCurling();
+                        break;
+
+                    case 3:
+                        donnesPeche = sauvegarde.getDonnesPeche();
+                        break;
+
+                    case 4:
+                        donnesTank = sauvegarde.getDonnesTank();
+
+                        break;
+
+                }
 
             } // fin try
 
@@ -134,44 +148,78 @@ public class GestionnaireDesDonnes extends JPanel {
      */
     // Par Liangchen Liu
     public void sauvegarder() {
-        File dossier = new File(System.getProperty("user.home"), "Desktop" + "\\" + sousDossierSurBureau);
-
-        if (dossier.mkdir()) {
-            System.out.println("\nLe dossier " + dossier.toString() + " a ete cree car il n'existait pas...");
-        } // fin if
-
-        File fichierDeTravail = new File(dossier + "\\" + nomFichBin);
+        File fichierDeTravail;
 
         ObjectOutputStream oos = null;
 
-        try {
-            oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
+        fileChooser = new JFileChooser();
 
-            sauvegarde.setDonnesTank(donnesTank);
-            sauvegarde.setDonnesCircuit(donnesCircuit);
-            sauvegarde.setDonnesCurling(donnesCurling);
-            sauvegarde.setDonnesPeche(donnesPeche);
+        reponse = fileChooser.showSaveDialog(null);
 
-            oos.writeObject(sauvegarde);
+        // Vérifier si l'utilisateur a cliqué sur le bouton ouvrir
+        if (reponse == JFileChooser.APPROVE_OPTION) {
+            fichierDeTravail = new File(fileChooser.getSelectedFile().getAbsolutePath());
 
-            System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
-                    + fichierDeTravail.toString() + " est pret pour la lecture!");
-
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(null, "Erreur � l'ecriture:");
-            e.printStackTrace();
-        } // fin try catch
-
-        finally {
             try {
-                oos.close();
+                oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
+
+                sauvegarde.setNiveau(niveau);
+                System.err.println("niveau: " + niveau);
+
+                switch (niveau) {
+                    case 1:
+                        sauvegarde.setDonnesCircuit(donnesCircuit);
+
+                        break;
+
+                    case 2:
+                        sauvegarde.setDonnesCurling(donnesCurling);
+
+                        break;
+
+                    case 3:
+                        sauvegarde.setDonnesPeche(donnesPeche);
+
+                        break;
+
+                    case 4:
+                        sauvegarde.setDonnesTank(donnesTank);
+
+                        break;
+
+                }
+
+                oos.writeObject(sauvegarde);
+
+                System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
+                        + fichierDeTravail.toString() + " est pret pour la lecture!");
+
             } catch (IOException e) {
-                JOptionPane.showMessageDialog(null, "Erreur rencontree lors de la fermeture!");
+                JOptionPane.showMessageDialog(null, "Erreur � l'ecriture:");
                 e.printStackTrace();
             } // fin try catch
-        } // fin finally
+
+            finally {
+                try {
+                    oos.close();
+                    JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
+                            JOptionPane.INFORMATION_MESSAGE);
+                } catch (IOException e) {
+                    JOptionPane.showMessageDialog(null, "Erreur rencontree lors de la fermeture!");
+                    e.printStackTrace();
+                } // fin try catch
+            } // fin finally
+        }
 
     }// fin de la méthode
+
+    public int getNiveau() {
+        return niveau;
+    }
+
+    public void setNiveau(int niveau) {
+        this.niveau = niveau;
+    }
 
     public DonnesPeche getDonnesPeche() {
         return donnesPeche;

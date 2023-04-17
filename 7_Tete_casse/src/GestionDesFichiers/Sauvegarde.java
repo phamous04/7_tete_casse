@@ -16,6 +16,7 @@ public class Sauvegarde implements Serializable {
     /** Version de séralisation de la classe */
     private static final long serialVersionUID = 100L;
 
+    private int niveau;
     private DonnesCircuit donnesCircuit;
     private DonnesTank donnesTank;
     private DonnesCurling donnesCurling;
@@ -30,6 +31,18 @@ public class Sauvegarde implements Serializable {
     }// fin constructeur
 
     
+
+    public int getNiveau() {
+        return niveau;
+    }
+
+
+
+    public void setNiveau(int niveau) {
+        this.niveau = niveau;
+    }
+
+
 
     public DonnesPeche getDonnesPeche() {
         return donnesPeche;
