@@ -385,7 +385,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imageMine = new ImageObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 					lienImageMine);
 			imageMine.setPixelsParMetre(pixelsParMetre);
-			
+			obstacleEau.setPixelsParMetre(pixelsParMetre);
 			imageMine.dessiner(g2d);
 		} // fin pour
 		for (int k = 0; k <= 0; k++) {
@@ -411,11 +411,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		chargerLesDonnees();
 
-		canne.dessiner(g2d);
-		obstacleEau.dessiner(g2d);
 		barreMagnetique.dessiner(g2d);
-		pecheur.dessiner(g2d);
-		bateau.dessiner(g2d);
 
 		fleche.dessiner(g2d);
 
@@ -529,7 +525,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private void mouvementPoisson(ArrayList<Poisson> poissonRandom) {
 
 		for (Poisson poisson : poissonRandom) {
-
+			
 		}
 	}
 

@@ -62,7 +62,6 @@ public class CanneAPeche {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		g2dPrive.setColor(Color.white);
 		g2dPrive.draw(mat.createTransformedShape(canne));
 	}// fin méthode
 
