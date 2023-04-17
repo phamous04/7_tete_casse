@@ -70,6 +70,7 @@ public class Tresor {
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		mat.rotate(Math.toRadians(theta));
 		g2dPrive.setColor(Color.black);
+		g2dPrive.setStroke(new BasicStroke(20));
 		g2dPrive.draw(mat.createTransformedShape(tresor));
 
 	}// fin méthode
