@@ -134,4 +134,20 @@ public class ImagePoisson {
 		this.hauteur = hauteur;
 	}// fin méthode
 
+	/**
+	 * 
+	 * @return
+	 */
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}// fin méthode
+
+	/**
+	 * 
+	 * @param pixelsParMetre
+	 */
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
+	}// fin méthode
+
 }// fin classe

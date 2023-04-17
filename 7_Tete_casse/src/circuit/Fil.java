@@ -8,9 +8,12 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.Rectangle2D.Double;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
+import outils.Utils;
 
 /**
  * Cette classe représente un fil électrique dans le circuit électrique. Un fil
@@ -18,29 +21,41 @@ import interfaces.Selectionnable;
  * fin. Il implémente les interfaces "Dessinable" et "Selectionnable".
  * 
  * @author Tin Pham
+ * @author Ismaïl Boukari
  *
  */
 public class Fil implements Dessinable, Serializable, Selectionnable {
 
+	final protected Color PLACEMENT_COLOR = new Color(0,0,0,100);
+	final protected Color SELECTION_COLOR = new Color(127,255,212); 
+	final protected Color HOVER_COLOR = new Color(108,180,238,180);
+	final protected Color CURRENT_COLOR = new Color(255,255,0);
+
+	protected Point origine;
+	protected Point destination;
+	protected Node origineNode;
+	protected Node destinationNode;
+	protected boolean enPlacement = true;
+	protected boolean survole = false;
+	protected boolean selectionne = false;
 	/** Le courant traversant le fil */
 	protected double courant = 0;
 	/** Le potentiel électrique du fil */
 	protected double potentiel = 0;
+	protected double resistance = 0;
+	protected List<Rectangle2D.Double> currentRectangles = new ArrayList<Rectangle2D.Double>();
+	protected List<Point> points = new ArrayList<Point>();
 	/** La géométrie du fil */
 	private Rectangle2D.Double fil = null;
 	/** Les coordonnées x et y de l'extrémité de départ du fil */
-	private double x, width;
+	private int x, width;
 	/** Les coordonnées x et y de l'extrémité d'arrivée du fil */
-	private double y, height;
-	
-	private TypeResistance resistance = TypeResistance.RES_NUL;
-	
-	private Point origine;
-	private Point destination;
-	private Node origineNode;
-	private Node destinationNode;
-	protected boolean selectionne = false;
+	private int y, height;
+	// private Point origineReference = new Point();
+	// private Point destinationReference = new Point();
 	private Rectangle2D.Double rectangleDeSelection;
+
+
 	/**
 	 * Crée un nouveau fil avec le courant et le potentiel donnés. Les coordonnées
 	 * des extrémités ne sont pas spécifiées.
@@ -48,6 +63,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * @param courant   Le courant traversant le fil.
 	 * @param potentiel Le potentiel électrique du fil.
 	 */
+	// Tin Pham
 	public Fil(double courant, double potentiel) {
 		this.courant = courant;
 		this.potentiel = potentiel;
@@ -62,7 +78,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * @param courant Le courant traversant le fil.
 	 * @param potentiel Le potentiel électrique du fil.
 	 */
-	public Fil(double x, double y, double width, double height, double courant, double potentiel) {
+	// Tin Pham
+	public Fil(int x, int y, int width, int height, double courant, double potentiel) {
 		this.x = x;
 		this.y = y;
 		this.width = width;
@@ -77,6 +94,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * Crée un nouveau fil à partir d'un fil déjà créé (copie)
 	 * @param fil
 	 */
+	// Ismaïl Boukari
 	public Fil(Fil fil) {
 		this.x = fil.getX();
 		this.y = fil.getY();
@@ -93,34 +111,49 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	/**
 	 * Cette méthode crée la géométrie du fil.
 	 */
+	// Ismaïl Boukari
 	private void creerLaGeometrie() {
 		fil = new Rectangle2D.Double(x, y, width, height);
-		rectangleDeSelection = new Rectangle2D.Double(x-5, y-5, width+10, height+10);
+		rectangleDeSelection = new Rectangle2D.Double(x-2, y-2, width+4, height+4);
 	}//Fin méthode
 
 	/**
 	 * Cette méthode dessine le fil. Elle prend en paramètre un objet "Graphics2D".
 	 */
 	@Override
+	// Tin Pham
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = g2d;
 		if (selectionne) {
-			g2dCopie.setColor(Color.ORANGE);
+			g2dCopie.setColor(SELECTION_COLOR);
+			g2dCopie.fill(rectangleDeSelection);
+		} else if (survole) {
+			g2dCopie.setColor(HOVER_COLOR);
 			g2dCopie.fill(rectangleDeSelection);
 			g2dCopie.setColor(Color.RED);
 			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+width/2-15), (int)(y+height/2-15));
 			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
-		}
+		} 
 		g2dCopie.setColor(Color.BLACK);
 		g2dCopie.fill(fil);
-
 	}//Fin méthode
+
+	public void dessinerCourant(Graphics2D g2d) {
+		Graphics2D g2dCopie = g2d;
+		if (courant>=0 && currentRectangles.size()>0) {
+			g2dCopie.setColor(CURRENT_COLOR);
+			for (int i = 0; i < currentRectangles.size()-1; i++) {
+				g2dCopie.fill(currentRectangles.get(i));
+			}
+		}
+	}
 
 	/**
 	 * Cette méthode retourne le courant dans le fil.
 	 * 
 	 * @return courant Le courant
 	 */
+	// Tin Pham
 	public double getCourant() {
 		return courant;
 	}//Fin méthode
@@ -131,6 +164,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * 
 	 * @param courant Le courant
 	 */
+	// Tin Pham
 	public void setCourant(double courant) {
 		this.courant = courant;
 	}//Fin méthode
@@ -140,6 +174,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * 
 	 * @return potentiel Le potentiel
 	 */
+	// Tin Pham
 	public double getPotentiel() {
 		return potentiel;
 	}//Fin méthode
@@ -150,6 +185,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * 
 	 * @param potentiel Le potentiel
 	 */
+	// Ismaïl Boukari
 	public void setPotentiel(double potentiel) {
 		this.potentiel = potentiel;
 	}//Fin méthode
@@ -160,95 +196,291 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * en paramètre les coordonnées du point en pixels.
 	 */
 	@Override
+	// Tin Pham
 	public boolean contient(double xPix, double yPix) {
 		return fil.contains(xPix, yPix);
 	}//Fin méthode
 	
-	public double getX() {
+	// Tin Pham
+	public int getX() {
 		return x;
 	}
 
-	public double getWidth() {
+	//	Tin Pham
+	public int getWidth() {
 		return width;
 	}
 
-	public double getY() {
+	//	Tin Pham
+	public int getY() {
 		return y;
 	}
 
-	public double getHeight() {
+	// Tin Pham
+	public int getHeight() {
 		return height;
 	}
-
-	public void setX(double x) {
+	
+	// Tin Pham
+	public void setX(int x) {
+		int dx = x - this.x;
+		if (origine != null && destination != null) {
+			origine.setLocation(origine.getX() + dx, origine.getY());
+			destination.setLocation(destination.getX() + dx, destination.getY());
+			System.out.println("(DRAG) Origine: " + origine + ", Destination: " + destination);
+		}
 		this.x = x;
 		creerLaGeometrie();
 	}
-
-	public void setWidth(double width) {
+	
+	// Tin Pham
+	public void setWidth(int width) {
 		this.width = width;
 		creerLaGeometrie();
 	}
-
-	public void setY(double y) {
+	
+	// Tin Pham
+	public void setY(int y) {
+		int dy = y - this.y;
+		if (origine != null && destination != null) {
+			origine.setLocation(origine.getX(), origine.getY() + dy);
+			destination.setLocation(destination.getX(), destination.getY() + dy);
+			System.out.println("(DRAG) Origine: " + origine + ", Destination: " + destination);
+		}
 		this.y = y;
 		creerLaGeometrie();
 	}
-
-	public void setHeight(double height) {
+	
+	// Tin Pham
+	public void setHeight(int height) {
 		this.height = height;
 		creerLaGeometrie();
 	}
 
+	// Ismaïl Boukari
 	public Point getOrigine() {
 		return origine;
 	}
 
+	// Ismaïl Boukari
 	public void setOrigine(Point origine) {
 		this.origine = origine;
 	}
 
+	// Ismaïl Boukari
 	public Point getDestination() {
 		return destination;
 	}
 
+	// Ismaïl Boukari
 	public void setDestination(Point destination) {
 		this.destination = destination;
 	}
 
+	// Ismaïl Boukari
 	public Node getOrigineNode() {
 		return origineNode;
 	}
 
+	// Ismaïl Boukari
 	public void setOrigineNode(Node origineNode) {
 		this.origineNode = origineNode;
 	}
-
+	
+	// Ismaïl Boukari
 	public Node getDestinationNode() {
 		return destinationNode;
 	}
 
-	public TypeResistance getResistanceType() {
+	// Tin Pham
+	public double getResistance() {
 		return resistance;
 	}
 
-	public void setResistanceType(TypeResistance resistance) {
+	// Tin Pham
+	public void setResistance(double resistance) {
 		this.resistance = resistance;
 	}
 
+		
+	// Ismaïl Boukari
 	public void setDestinationNode(Node destinationNode) {
 		this.destinationNode = destinationNode;
 	}
 
+	// Ismaïl Boukari
 	public boolean isSelectionne() {
 		return selectionne;
 	}
 
+	// Ismaïl Boukari
 	public void setSelectionne(boolean filSelectionne) {
 		this.selectionne = filSelectionne;
 	}
+
+	// Ismaïl Boukari
+	public boolean isSurvole() {
+		return survole;
+	}
+
+	// Ismaïl Boukari
+	public void setSurvole(boolean filSurvole) {
+		this.survole = filSurvole;
+	}
 	
+	// Ismaïl Boukari
 	public Area getArea() {
 		return new Area(fil);
 	}
+
+	// Ismaïl Boukari
+	public void rotate90Deg() {
+		// Les fils ne seront pas tournés.
+	}
+	
+	// Ismaïl Boukari
+	public void rotateMinus90Deg() {
+		// Les fils ne seront pas tournés.
+	}
+
+	// Ismaïl Boukari
+	public boolean isEnPlacement() {
+		return enPlacement;
+	}
+
+	// Ismaïl Boukari
+	public void setEnPlacement(boolean enPlacement) {
+		this.enPlacement = enPlacement;
+	}
+
+	// Ismaïl Boukari
+	public void generatePoints() {
+		points.clear();
+		int dx = (int) (destinationNode.getPosition().getX() - origineNode.getPosition().getX());
+		int dy = (int) (destinationNode.getPosition().getY() - origineNode.getPosition().getY());
+
+		System.out.println(" (GENERATION DE POINTS) dx: " + dx + ", dy: " + dy);
+		points.add(origine);
+
+		if (dx>25) {
+			for (int i = 1; i <= dx/25-1; i++) {
+				Point p = new Point((int) (origine.getX() + i*25), (int) (origine.getY()));
+				points.add(p);
+			}
+		}
+		else if (dx < -25) {
+			for (int i = 1; i <= (dx/-25)-1; i++) {
+				Point p = new Point((int) (origine.getX() - i*25), (int) (origine.getY()));
+				points.add(p);
+			}
+		}
+		else if (dy > 25) {
+			for (int i = 1; i <= dy/25-1; i++) {
+				Point p = new Point((int) (origine.getX()), (int) (origine.getY() + i*25));
+				points.add(p);
+			}
+		}
+		else if (dy < -25) {
+			for (int i = 1; i <= dy/-25-1; i++) {
+				Point p = new Point((int) (origine.getX()), (int) (origine.getY() - i*25));
+				points.add(p);
+			}
+		}
+		points.add(destination);
+
+	}
+
+	// Ismaïl Boukari
+	public void generateCurrentRectangles() {
+		currentRectangles.clear();
+		for (Point p : points) {
+			Rectangle2D.Double r = new Rectangle2D.Double(p.getX()-2, p.getY()-2, 4, 4);
+			currentRectangles.add(r);
+		}
+	}
+
+	// wow :o
+	// Ismaïl Boukari
+	public void currentAnimationStep() {
+		if (points.size()>0) {
+			int dx = (int) (destinationNode.getPosition().getX() - origineNode.getPosition().getX());
+			int dy = (int) (destinationNode.getPosition().getY() - origineNode.getPosition().getY());
+
+			double destinationNodePositionX = destinationNode.getPosition().getX();
+			double destinationNodePositionY = destinationNode.getPosition().getY();
+			double origineNodePositionX = origineNode.getPosition().getX();
+			double origineNodePositionY = origineNode.getPosition().getY();
+			int hauteur = 4;
+			int largeur = 4;
+			
+			if (dx != 0) {
+				dx = dx/Math.abs(dx);
+			}
+			if (dy != 0) {
+				dy = dy/Math.abs(dy);
+			}
+
+			double stepX = (dx*0.5*courant);
+			double stepY = (dy*0.5*courant);
+
+			if (courant > 0.0001) {
+				for (int i = 0; i < currentRectangles.size()-1; i++) {
+					Rectangle2D.Double r = currentRectangles.get(i);
+
+					double rX = r.getX();
+					double rY = r.getY();
+
+					if (dx < 0) { //
+						if (rX+stepX < destinationNodePositionX-2 || Utils.almostEqual(rX+stepX, destinationNodePositionX-2, 0.01)) {
+							r.setRect(origineNodePositionX-2, origineNodePositionY-2, largeur, hauteur);
+						} else {
+							r.setRect(rX+stepX, rY, largeur, hauteur);
+						}
+					}	
+					if (dx > 0) {
+						if (rX+stepX+largeur > destinationNodePositionX+2|| Utils.almostEqual(rX+stepX+largeur, destinationNodePositionX+2, 0.01)) {
+							r.setRect(origineNodePositionX-2, origineNodePositionY-2, largeur, hauteur);
+						} else {
+							r.setRect(rX+stepX, rY, largeur, hauteur);
+						}
+					}
+					if (dy < 0) {
+						if (r.getY()+stepY < destinationNodePositionY-2 || Utils.almostEqual(r.getY()+stepY, destinationNodePositionY-2, 0.01)) {
+							r.setRect(origineNodePositionX-2, origineNodePositionY-2, largeur, hauteur);
+						} else {
+							r.setRect(rX, rY+stepY, largeur, hauteur);
+						}
+					}
+					if (dy > 0) { //
+						if (r.getY()+stepY+hauteur > destinationNodePositionY+2 || Utils.almostEqual(r.getY()+stepY+hauteur, destinationNodePositionY+2, 0.01)) {
+							r.setRect(origineNodePositionX-2, origineNodePositionY-2, largeur, hauteur);
+						} else {
+							r.setRect(rX, rY+stepY, largeur, hauteur);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	public List<Point> getPoints() {
+		return points;
+	}
+
+	// public Point getOrigineReference() {
+	// 	return origineReference;
+	// }
+
+	// public void setOrigineReference(Point origineReference) {
+	// 	this.origineReference = origineReference;
+	// }
+
+	// public Point getDestinationReference() {
+	// 	return destinationReference;
+	// }
+
+	// public void setDestinationReference(Point destinationReference) {
+	// 	this.destinationReference = destinationReference;
+	// }
+
 }

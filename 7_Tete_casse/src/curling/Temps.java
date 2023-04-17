@@ -49,7 +49,7 @@ public class Temps implements Runnable {
 
 
             try {
-                Thread.sleep(10);
+                Thread.sleep(20);
 
             } catch (InterruptedException e) {
                 e.printStackTrace();
@@ -62,7 +62,7 @@ public class Temps implements Runnable {
 
     public void demarrer() {
         System.out.println("Le thread est démarré...! (temps)");
-
+        
         if (!enCoursDeCalcul) {
             proc = new Thread(this);
             tempsDebut = System.nanoTime() - tempsEcouleSauv;

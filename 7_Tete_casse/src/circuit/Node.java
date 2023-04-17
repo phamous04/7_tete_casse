@@ -21,13 +21,41 @@ import interfaces.Selectionnable;
 */
 public class Node implements Serializable,Dessinable,Selectionnable{
 	
-	private double voltage;
+	private double voltage = 0; 
 	private double courant;
 	private Point position;
 	private Ellipse2D.Double cercle;
 	private final double rayon = 10;
 	private boolean afficherVoltage = false;
 	private List<Node> neighbours = new ArrayList<Node>();
+	private List<Node> neighboursVisited = new ArrayList<Node>();
+	int number = 0;
+
+	public Ellipse2D.Double getCercle() {
+		return this.cercle;
+	}
+
+	public void setCercle(Ellipse2D.Double cercle) {
+		this.cercle = cercle;
+	}
+
+	public double getRayon() {
+		return this.rayon;
+	}
+
+
+	public boolean getAfficherVoltage() {
+		return this.afficherVoltage;
+	}
+
+
+	public int getNumber() {
+		return this.number;
+	}
+
+	public void setNumber(int number) {
+		this.number = number;
+	}
 	
 	/**
 	*	Construit un nouveau nœud avec la position, la tension et le courant spécifiés.
@@ -51,10 +79,9 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		Graphics2D g2dCopie = g2d;
 		g2dCopie.setColor(Color.BLUE);
 		g2dCopie.fill(cercle);
-		g2dCopie.setColor(Color.GREEN);
-		if (afficherVoltage){
-			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", voltage) + " volt(s)", (int)position.getX()-15, (int)position.getY()-15);
-			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)position.getX()-15, (int)position.getY()-35);
+		if (afficherVoltage) {
+			g2dCopie.drawString("V = " + voltage, (int)position.getX()-15, (int)position.getY()-15);
+			g2dCopie.drawString("Nmb = " + number, (int)position.getX()-15, (int)position.getY()-35);
 		}
 	}
 
@@ -84,6 +111,24 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	 */
 	public void setNeighbours(List<Node> neighbours) {
 		this.neighbours = neighbours;
+	}
+	
+	/**
+	 * Méthode permettant d'ajouter un voisin visité au noeud.
+	 * @param node Voisin visité à ajouter
+	 */
+	public void addNdVisited(Node node) {
+		if (!neighboursVisited.contains(node)){
+			neighboursVisited.add(node);
+		}
+	}
+
+	/**
+	 * Méthode retournant la liste des voisins visités du noeud.
+	 * @return Liste des voisins visités
+	 */
+	public List<Node> getNdVisited() {
+		return neighboursVisited;
 	}
 
 	/**

@@ -1,16 +1,10 @@
 package curling;
 
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
-
 import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
-
-import GestionDesFichiers.GestionnaireDesDonnes;
-
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
 
 public class FenetreGraphiques extends JFrame {
 
@@ -53,41 +47,48 @@ public class FenetreGraphiques extends JFrame {
 		graphiquesAccY.setGraphiqueNum(4);
 		contentPane.add(graphiquesAccY);
 
-		JLabel lblVitX = new JLabel("Vitesse (x)");
+		JLabel lblVitX = new JLabel("<html><font size = '4'><center>" + "Vitesse X (m/s)"
+		+ "</center></font></html>");
 		lblVitX.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVitX.setBounds(10, 11, 464, 28);
 		contentPane.add(lblVitX);
 
-		JLabel lblVitY = new JLabel("Vitesse (y)");
+		JLabel lblVitY = new JLabel("<html><font size = '4'><center>" + "Vitesse Y (m/s)"
+		+ "</center></font></html>");
 		lblVitY.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVitY.setBounds(510, 11, 464, 28);
 		contentPane.add(lblVitY);
 
-		JLabel lblAccX = new JLabel("Accélération (x)");
+		JLabel lblAccX = new JLabel("<html><font size = '4'><center>" + "Accélération X (m/s²)"
+				+ "</center></font></html>");
 		lblAccX.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAccX.setBounds(10, 361, 464, 28);
 		contentPane.add(lblAccX);
 
-		JLabel lblAccY = new JLabel("Accélération (y)");
+		JLabel lblAccY = new JLabel("<html><font size = '4'><center>" + "Accélération Y (m/s²)"
+				+ "</center></font></html>");
 		lblAccY.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAccY.setBounds(510, 361, 464, 28);
 		contentPane.add(lblAccY);
 	}
 
-	public void calculerGraphique(boolean enCoursDAnimation) {
-		if (enCoursDAnimation) {
-			graphiqueVitX.demarrer();
-			graphiquesAccX.demarrer();
-			graphiqueVitY.demarrer();
-			graphiquesAccY.demarrer();
+	public void setDonnes(double temps, double vitesseX, double vitesseY, double accelerationX, double accelerationY) {
+		graphiqueVitX.setPosY(vitesseX);
+		graphiqueVitX.setTemps(temps);
 
-		} else {
-			graphiqueVitX.arreter();
-			graphiquesAccX.arreter();
-			graphiqueVitY.arreter();
-			graphiquesAccY.arreter();
+		graphiquesAccX.setPosY(accelerationX);
+		graphiquesAccX.setTemps(temps);
 
-		}
+		graphiqueVitY.setPosY(vitesseY);
+		graphiqueVitY.setTemps(temps);
+
+		graphiquesAccY.setPosY(accelerationY);
+		graphiquesAccY.setTemps(temps);
+
+		graphiqueVitX.repaint();
+		graphiquesAccX.repaint();
+		graphiqueVitY.repaint();
+		graphiquesAccY.repaint();
+
 	}
-
 }
