@@ -555,23 +555,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Michel Vuu
 	@Override
 	public void run() {
-		// TODO Auto-generated method stub
-
-		
 
 		while (enCoursDAnimation) {
 
-			
-			//mouvementFleche();
-			double deplacement = 0.55;
-			xFleche += deplacement;
-
-
 			mouvementFleche();
 
-			System.out.println("Animation");
-
-			mouvementPoisson(poissonRandom);
+		//	mouvementPoisson(poissonRandom);
 			
 			repaint();
 			
@@ -588,13 +577,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
+		double direction = 1;
 
-		double xTemp = fleche.getX();
-
+		double xTemp = fleche.getX();	
+		xTemp += direction * deplacement;
 		
-		xTemp += deplacement;
+		if((fleche.getX() + largeurFleche / 2) > (barreMagnetique.getX() + largeurBarreMagnet)) {
+			direction = -1;
+		}
+		else if((fleche.getX() + largeurFleche / 2) < barreMagnetique.getX()) {
+			direction = 1;
+		}
 
-		fleche.setX(fleche.getX()+ deplacement);
+		fleche.setX(xTemp);
 
 	}
 
