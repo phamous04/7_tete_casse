@@ -465,8 +465,8 @@ public class Graph {
 			}
 		}
 		SMatrix kirchhofEquations = new SMatrix(equations);
-		currents = kirchhofEquations.solvingLinearEquationsSystem();
 		printEquationsSystem(equations);
+		currents = kirchhofEquations.solvingLinearEquationsSystem();
 		return kirchhofEquations;
 	}
 
