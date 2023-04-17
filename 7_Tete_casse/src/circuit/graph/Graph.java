@@ -448,7 +448,13 @@ public class Graph {
 					equations.get(i)[i] += resistance;
 					for (int k = 0; k < nbCycles; k++) { // On parcourt les autres cycles pour voir s'il y a des branches communes. Si c'est le cas, il faut soustraire la résistance de la branche commune.
 						if ((k != i) && (commonBranchesMatrices.get(k)[node1][node2]==1)) {
-							equations.get(i)[k] -= resistance * commonBranchesMatrices.get(k)[node1][node2];
+							int posNode1 = cyclesForAnalysis.get(k).indexOf(node1);
+							int posNode2 = cyclesForAnalysis.get(k).indexOf(node2);
+							int sizeOfCycle = cyclesForAnalysis.get(k).size();
+							if ((posNode1 + 1 == posNode2)||(posNode1 == sizeOfCycle-1 && posNode2 == 0))
+								equations.get(i)[k] += resistance * commonBranchesMatrices.get(k)[node1][node2];
+							else if ((posNode2 + 1 == posNode1)||(posNode2 == sizeOfCycle-1 && posNode1 == 0))
+								equations.get(i)[k] -= resistance * commonBranchesMatrices.get(k)[node1][node2];
 						}
 					}
 				}
@@ -475,12 +481,26 @@ public class Graph {
 					if (adjacencyMatrixOfCycles.get(k)[node1][node2] == 1) {
 						int posNode1 = cyclesForAnalysis.get(k).indexOf(node1);
 						int posNode2 = cyclesForAnalysis.get(k).indexOf(node2);
-						if ((posNode1 + 1 == posNode2)||(posNode1 == nbCycles-1 && posNode2 == 0)) {
+						int sizeOfCycle = cyclesForAnalysis.get(k).size();
+						if ((posNode1 + 1 == posNode2)||(posNode1 == sizeOfCycle-1 && posNode2 == 0)) {
 							currentMatrix[node1][node2] += currents[k];
 							currentMatrix[node2][node1] -= currents[k];
-						} else {
-							currentMatrix[node1][node2] -= currents[k];
-							currentMatrix[node2][node1] += currents[k];
+							if (node1 == 15 && node2 == 4) {
+								System.out.println("TYPE 1");
+								System.out.println("node1 = " + 11);
+								System.out.println("node2 = " + 4);
+								System.out.println("Currents[" + (k+1) +"] = " + currents[k]);
+							}
+						} 
+						else {
+						 	currentMatrix[node1][node2] -= currents[k];
+						 	currentMatrix[node2][node1] += currents[k];
+							 if (node1 == 15 && node2 == 4) {
+								System.out.println("TYPE 2");
+								System.out.println("node1 = " + node1);
+								System.out.println("node2 = " + node2);
+								System.out.println("Currents[" + (k+1) +"] = " + -currents[k]);
+							}
 						}
 					}
 				}
@@ -629,6 +649,12 @@ public class Graph {
 
 	public double getCurrent(int node1, int node2) {
 		return currentMatrix[node1][node2];
+	}
+
+	public void printArrayCurrents() {
+		for (int i = 0; i < currents.length; i++) {
+			System.out.println("I" + (i+1) + " = " + currents[i]);
+		}
 	}
 }
 

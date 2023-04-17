@@ -1,5 +1,6 @@
 package peche;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -30,7 +31,7 @@ public class Tresor {
 
 	private double pixelsParMetre;
 
-	private Rectangle2D.Double rectFantome;
+	private Rectangle2D.Double tresor;
 
 	/**
 	 * Constructeur
@@ -50,8 +51,11 @@ public class Tresor {
 		creerLaGeometrie();
 	}// fin constructeur
 
+	/**
+	 * Créer le trésor
+	 */
 	private void creerLaGeometrie() {
-		rectFantome = new Rectangle2D.Double(x, y, largeur, hauteur);
+		tresor = new Rectangle2D.Double(x, y, largeur, hauteur);
 
 	}
 
@@ -66,7 +70,7 @@ public class Tresor {
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		mat.rotate(Math.toRadians(theta));
 		g2dPrive.setColor(Color.black);
-		g2dPrive.draw(rectFantome);
+		g2dPrive.draw(mat.createTransformedShape(tresor));
 
 	}// fin méthode
 
@@ -146,20 +150,36 @@ public class Tresor {
 		this.hauteur = hauteur;
 	}// fin méthode
 
+	/**
+	 * 
+	 * @return
+	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
-	}
+	}// fin méthode
 
+	/**
+	 * 
+	 * @param pixelsParMetre
+	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
-	}
+	}// fin méthode
 
-	public Rectangle2D.Double getRectFantome() {
-		return rectFantome;
-	}
+	/**
+	 * 
+	 * @return
+	 */
+	public Rectangle2D.Double getTresor() {
+		return tresor;
+	}// fin méthode
 
-	public void setRectFantome(Rectangle2D.Double rectFantome) {
-		this.rectFantome = rectFantome;
-	}
+	/**
+	 * 
+	 * @param tresor
+	 */
+	public void setTresor(Rectangle2D.Double tresor) {
+		this.tresor = tresor;
+	}// fin méthode
 
-}
+}// fin classe
