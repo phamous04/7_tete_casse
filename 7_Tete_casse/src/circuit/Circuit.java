@@ -222,7 +222,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			public void stateChanged(ChangeEvent e) {
 				if (!tglbtnFil.isSelected()) {
 					filSelec = false;
-					if (clicks == 1) {
+					if (clicks > 0) {
+						cancelWireCreation();
 						clicks = 0;
 					}
 				} else {
@@ -274,6 +275,24 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		lblTimer = new JLabel("00:00:00.000");
 		lblTimer.setBounds(1177, 11, 95, 45);
 		add(lblTimer);
+		
+		tglbtnAmpoule = new JToggleButton("Ampoule");
+		tglbtnAmpoule.addChangeListener(new ChangeListener() {
+			public void stateChanged(ChangeEvent e) {
+				if (tglbtnAmpoule.isSelected() && composantEnAjout==null) {
+					tglbtnFil.setSelected(false);
+					cancelWireCreation();
+					tglbtnFil.setSelected(false);
+					System.out.println("Ajout d'une source");
+					composantEnAjout = new Ampoule(selection.x-cellSpacing, selection.y-2*cellSpacing);
+					fils.add(composantEnAjout);
+					repaint();
+				}
+				focus();
+			}
+		});
+		tglbtnAmpoule.setBounds(562, 514, 120, 186);
+		add(tglbtnAmpoule);
 		
 		tglbtnSource = new JToggleButton("Source");
 		tglbtnSource.addChangeListener(new ChangeListener() {
@@ -327,9 +346,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		spinnerResistance.setBounds(481, 514, 71, 186);
 		add(spinnerResistance);
 		
-		tglbtnAmpoule = new JToggleButton("Ampoule");
-		tglbtnAmpoule.setBounds(562, 514, 120, 186);
-		add(tglbtnAmpoule);
+		
 		// changeTimer();
 
 		addMouseMotionListener(new MouseMotionAdapter() {
@@ -439,11 +456,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON); 
 		
-		// if (circuitFerme) {
-		// 	for (Node node : listOfNodes) {
-		// 		node.dessiner(g2d);
-		// 	}
-		// }
+		
 
 		creerGrid();
 		g2d.setColor(Color.lightGray);
@@ -466,6 +479,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			for (int i = 0; i < fils.size(); i++) { 
 				fils.get(i).dessinerCourant(g2d);
 			} // Fin pour
+		}
+		if (circuitFerme) {
+			for (Node node : listOfNodes) {
+				node.dessiner(g2d);
+			}
 		}
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
@@ -530,13 +548,12 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Par Liangchen Liu
 	public void reini() {
-		fils.clear();;
+		fils.clear();
 		lesResistors.clear();
 		clicks = 0;
 		donnesCircuit.setFils(fils);
 
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
-		initialisationDesFils();
 		circuitFerme = false;
 		repaint();
 		requestFocusInWindow();
@@ -819,6 +836,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Ismaïl Boukari
 	private void deleteLastCreatedWire() {
 		fils.remove(fils.size() - 1);
+		repaint();
 	}
 
 	/**
@@ -1146,6 +1164,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Ismaïl Boukari
 	private void calculDesValeursScientifiques() {
 
+		for (Node node : listOfNodes) {
+			node.setNumber(listOfNodes.indexOf(node));
+		}
+		
 		graph.findCyclesForAnalysis();
 		graph.printCyclesForAnalysis();
 		graph.generateAdjacencyMatrixOfCycles();
@@ -1155,9 +1177,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
 		
-		for (Node node : listOfNodes) {
-			node.setNumber(listOfNodes.indexOf(node));
-		}
+		
 
 		for (Fil wire : fils) {
 			int node1 = listOfNodes.indexOf(wire.getOrigineNode());
@@ -1249,8 +1269,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private void cancelWireCreation() {
 		tglbtnFil.setSelected(false);
 		if (clicks > 0) {
-			clicks = 0;
 			deleteLastCreatedWire();
+			clicks = 0;
 		}
 	}
 
@@ -1354,8 +1374,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	public void placementComposant() {
 		if (composantEnAjout!=null) {
 			composantEnAjout.setEnPlacement(false);
-			tglbtnSource.setSelected(false);
-			tglbtnRes1.setSelected(false);
+			unselectAllTglButtons();
 			System.out.println("Source placée! - Origine: " + composantEnAjout.getOrigine() + ", Destination: " + composantEnAjout.getDestination());
 
 			composantEnAjout = null;
@@ -1392,9 +1411,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			repaint();
 		}
 		else if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-			cancelCreation();
-			cancelWireCreation();
 			unselectAllTglButtons();
+			cancelCreation();
 		}
 		else if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
 			deleteSelected();
@@ -1511,4 +1529,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnTestCircuit.setEnabled(true);
 	}
 
+	public void clearAllLists() {
+		fils.clear();
+		listOfEdges.clear();
+		listOfNodes.clear();
+		listOfResistance.clear();
+		listOfVoltage.clear();
+	}
 }
