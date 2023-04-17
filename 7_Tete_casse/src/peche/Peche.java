@@ -58,7 +58,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double largeurFleche = 15;
 	private double hauteurFleche = 20;
 
-	private double yTresor = 4.8;
+	private double yTresor = 1;
 	private double largeurTresor = 0.6;
 	private double hauteurTresor = 0.6;
 
@@ -365,12 +365,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			poissonRandom.add(new Poisson(randXPoisson, randYPoisson, 0.7, 0.5, pixelsParMetre));
 			imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, 0.7, 0.5, lienImagePoisson);
 			imagePoisson.setPixelsParMetre(pixelsParMetre);
-			poissonRandom.get(i).dessiner(g2d);
 			imagePoisson.dessiner(g2d);
 		} // fin pour
 
 		for (int j = 0; j < 8; j++) {
-			minXMine = 1;
+			minXMine = 2;
 			maxXMine = 9;
 			rangeXMine = maxXMine - minXMine + 1;
 			randXMine = (Math.random() * rangeXMine) + minXMine;
@@ -379,16 +378,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imageMine = new ImageObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 					lienImageMine);
 			imageMine.setPixelsParMetre(pixelsParMetre);
-			mineRandom.get(j).dessiner(g2d);
+			
 			imageMine.dessiner(g2d);
 		} // fin pour
 		for (int k = 0; k <= 0; k++) {
-			minXTresor = 2.5;
-			maxXTresor = 9.5;
+			minXTresor = 3.5;
+			maxXTresor = 7.5;
 			rangeXTresor = maxXTresor - minXTresor + 1;
 			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
 			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
-			imageTresor = new ImageTresor(tresor.getX(), yTresor, largeurTresor, hauteurTresor, lienImageTresor);
+			imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 			tresor.setPixelsParMetre(pixelsParMetre);
 			imageTresor.setPixelsParMetre(pixelsParMetre);
 
@@ -413,14 +412,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		fleche.dessiner(g2d);
 
-		tresor.dessiner(g2d);
-
 		imageCanne.dessiner(g2d);
 		imageTresor.dessiner(g2d);
 		imageBateau.dessiner(g2d);
 		imagePecheur.dessiner(g2d);
-		// imagePoisson.dessiner(g2d);
-		imageMine.dessiner(g2d);
 
 		Path2D.Double echelle = creerEchelle();
 		g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
