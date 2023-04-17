@@ -88,7 +88,7 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 * 
 	 * @return la coordonnée y de l'ampoule
 	 */
-	public double getY() {
+	public int getY() {
 		return y;
 
 	}// fin méthode
