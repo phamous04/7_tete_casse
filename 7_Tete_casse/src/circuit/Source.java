@@ -1,4 +1,4 @@
-package circuit;
+  package circuit;
 
 import java.awt.Color;
 import java.awt.Graphics2D;

@@ -1529,7 +1529,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	}
 
 	public void clearAllLists() {
-		fils.clear();
+  		fils.clear();
 		listOfEdges.clear();
 		listOfNodes.clear();
 		listOfResistance.clear();

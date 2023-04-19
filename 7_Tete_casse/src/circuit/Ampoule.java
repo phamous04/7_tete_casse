@@ -32,7 +32,8 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	private int hauteur;
 	/** L'image de l'ampoule */
 	private Image ampoule = null;
-	private AffineTransform mat;
+
+	private AffineTransform mat = new AffineTransform();
 
 	/**
 	 * Constructeur de la classe Ampoule.
@@ -73,8 +74,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		mat = new AffineTransform();
-		mat.rotate(theta, pointDeRotation.getX(), pointDeRotation.getY());
+  		mat.rotate(theta, pointDeRotation.getX(), pointDeRotation.getY());
 		mat.translate(x, y);
 		mat.scale(largeur/ampoule.getWidth(null), hauteur/ampoule.getHeight(null));
 		g2dPrive.drawImage(ampoule, mat, null);
