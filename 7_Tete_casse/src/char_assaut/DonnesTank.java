@@ -7,9 +7,11 @@ import java.io.Serializable;
  * 
  * @author Liangchen Liu
  */
-public class DonnesTank implements Serializable{
+public class DonnesTank implements Serializable {
 	/** Version de sérialisation de la classe */
 	private static final long serialVersionUID = 104L;
+
+	private final double largeurDuTank = 40;
 
 	private double hauteurDuComposantEnMetres;
 	/** Position du char d'assaut en x */
@@ -28,52 +30,127 @@ public class DonnesTank implements Serializable{
 	private double theta = 0;
 	private double angleTir = 20;
 	private double nbPVJoueur = 100;
-	private double nbBoucJoueur=50;
-	private double nbPVEnnemi=100;
-	private double nbBoucEnnemi=50;
-	private double nbTour=0;
-	
-	
-	
+	private double nbBoucJoueur = 50;
+	private double nbPVEnnemi = 100;
+	private double nbBoucEnnemi = 50;
+	private double nbTour = 0;
+
+	private double xTankEnnemi;
+	private double yTankEnnemi;
+	private double x3 = 1000;
+	private double x4 = x3 + largeurDuTank;
+	private double y3;
+	private double y4;
+	private double thetaEnnemi;
+
+	public double getxTankEnnemi() {
+		return xTankEnnemi;
+	}
+
+	public void setxTankEnnemi(double xTankEnnemi) {
+		this.xTankEnnemi = xTankEnnemi;
+	}
+
+	public double getyTankEnnemi() {
+		return yTankEnnemi;
+	}
+
+	public void setyTankEnnemi(double yTankEnnemi) {
+		this.yTankEnnemi = yTankEnnemi;
+	}
+
+	public double getX3() {
+		return x3;
+	}
+
+	public void setX3(double x3) {
+		this.x3 = x3;
+	}
+
+	public double getY3() {
+		return y3;
+	}
+
+	public void setY3(double y3) {
+		this.y3 = y3;
+	}
+
+	public double getX4() {
+		return x4;
+	}
+
+	public void setX4(double x4) {
+		this.x4 = x4;
+	}
+
+	public double getY4() {
+		return y4;
+	}
+
+	public void setY4(double y4) {
+		this.y4 = y4;
+	}
+
+	public double getThetaEnnemi() {
+		return thetaEnnemi;
+	}
+
+	public void setThetaEnnemi(double thetaEnnemi) {
+		this.thetaEnnemi = thetaEnnemi;
+	}
+
 	public double getXTank() {
 		return xTank;
 	}
+
 	public void setXTank(double xTank) {
 		this.xTank = xTank;
 	}
+
 	public double getYTank() {
 		return yTank;
 	}
+
 	public void setYTank(double yTank) {
 		this.yTank = yTank;
 	}
+
 	public double getX1() {
 		return x1;
 	}
+
 	public void setX1(double x1) {
 		this.x1 = x1;
 	}
+
 	public double getX2() {
 		return x2;
 	}
+
 	public void setX2(double x2) {
 		this.x2 = x2;
 	}
+
 	public double getY1() {
 		return y1;
 	}
+
 	public void setY1(double y1) {
 		this.y1 = y1;
 	}
+
 	public double getY2() {
 		return y2;
 	}
+
 	public void setY2(double y2) {
 		this.y2 = y2;
 	}
+
 	public double getTheta() {
 		return theta;
 	}
+
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}
@@ -81,36 +158,47 @@ public class DonnesTank implements Serializable{
 	public double getAngleTir() {
 		return angleTir;
 	}
+
 	public void setAngleTir(double angleTir) {
 		this.angleTir = angleTir;
 	}
+
 	public double getNbPVJoueur() {
 		return nbPVJoueur;
 	}
+
 	public void setNbPVJoueur(double nbPVJoueur) {
 		this.nbPVJoueur = nbPVJoueur;
 	}
+
 	public double getNbBoucJoueur() {
 		return nbBoucJoueur;
 	}
+
 	public void setNbBoucJoueur(double nbBoucJoueur) {
 		this.nbBoucJoueur = nbBoucJoueur;
 	}
+
 	public double getNbPVEnnemi() {
 		return nbPVEnnemi;
 	}
+
 	public void setNbPVEnnemi(double nbPVEnnemi) {
 		this.nbPVEnnemi = nbPVEnnemi;
 	}
+
 	public double getNbBoucEnnemi() {
 		return nbBoucEnnemi;
 	}
+
 	public void setNbBoucEnnemi(double nbBoucEnnemi) {
 		this.nbBoucEnnemi = nbBoucEnnemi;
 	}
+
 	public double getNbTour() {
 		return nbTour;
 	}
+
 	public void setNbTour(double nbTour) {
 		this.nbTour = nbTour;
 	}
