@@ -56,7 +56,6 @@ public class Bateau {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		g2dPrive.setColor(Color.white);
 		g2dPrive.draw(mat.createTransformedShape(bateau));
 	}// fin méthode
 

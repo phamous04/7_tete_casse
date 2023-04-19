@@ -40,11 +40,12 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	 * @param vitesseInit Vitesse de tir initial du boulet de canon
 	 */
 	public BouletCanonNormal(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
-			double masse, double dt, double diametre, double angle, double vitesseInit) {
+			double masse, double dt, double diametre, double angle, double vitesseInit,double pixelsParMetre) {
 		super(position, vitesse, acceleration, sommeDesForce, masse);
 		this.diametre = diametre;
 		this.angle = angle;
 		this.vitesseInit = vitesseInit;
+		this.pixelsParMetre = pixelsParMetre;
 		creerLaGeometrie();
 
 	}//fin du constructeur
@@ -70,8 +71,8 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		//aireBoulet= new Area(bouletTransfo);
 		//System.out.println(pixelsParMetre);
 		g2dPrive.setColor(Color.CYAN );
-		g2dPrive.fill(boulet);
-		//g2dPrive.fill(bouletTransfo);
+		//g2dPrive.fill(boulet);
+		g2dPrive.fill(bouletTransfo);
 	}//fin de méthode
 
 	/**
