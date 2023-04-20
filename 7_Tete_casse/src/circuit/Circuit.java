@@ -554,8 +554,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		circuitFerme = false;
-		repaint();
 		requestFocusInWindow();
+		repaint();
 	}// fin méthode
 
 	/**
@@ -566,16 +566,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnReinitialiser.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				fils = new ArrayList<Fil>();
-				lesResistors = new ArrayList<Resistance>();
-
-				donnesCircuit.setFils(fils);
-
-				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
-				circuitFerme = false;
-				repaint();
-				initialisationDesFils();
-				requestFocusInWindow();
 				reini();
 			}// fin méthode
 		});// fin listener
@@ -1057,6 +1047,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		List<Node> visitedNodes = new ArrayList<Node>();
 		listOfEdges.clear();
 		listOfNodes.clear();
+		listOfVoltage.clear();
+		listOfResistance.clear();
 		Fil currentWire = null;
 		try {
 			currentWire = fils.get(0);
