@@ -90,7 +90,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JSpinner spinnerChampE;
     private JSpinner spinnerChargeParticule;
     private JSpinner spinnerMasseParticule;
-    private JRadioButton rdbtnVecteurForce;
     private JRadioButton rdbtnVecteurAccel;
     private JRadioButton rdbtnVecteurVitesse;
     private final ButtonGroup buttonGroup = new ButtonGroup();
@@ -190,8 +189,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Instance de la fleche vectorielle pour l'accélération en x de la particule
      */
     private FlecheVectorielle flecheAccParticuleX;
-    /** Instance de la fleche vectorielle pour la force totale de la particule */
-    private FlecheVectorielle flecheForce;
     /** Variable pour la distance entre deux points d'une flèche */
     private double distanceFleche;
     /** Variable pour la position x1 de la flèche */
@@ -211,8 +208,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private boolean afficherFlecheVitesse = true;
     /** Booléen déterminant si les flèches d'accélérations sont affichées ou pas */
     private boolean afficherFlecheAccel = false;
-    /** Booléen déterminant si les flèches de force sont affichées ou pas */
-    private boolean afficherFlecheForce = false;
 
     // Instances des variables pour la plaque
 
@@ -1146,10 +1141,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         afficherFlecheVitesse = true;
         afficherFlecheAccel = false;
-        afficherFlecheForce = false;
         rdbtnVecteurVitesse.setSelected(true);
         rdbtnVecteurAccel.setSelected(false);
-        rdbtnVecteurForce.setSelected(false);
 
         particule.setVitesse(new SVector3d(0, 0, 0));
         particule.setChampM(champM);
@@ -1413,7 +1406,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             public void actionPerformed(ActionEvent e) {
                 afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
                 afficherFlecheAccel = rdbtnVecteurAccel.isSelected();
-                afficherFlecheForce = rdbtnVecteurForce.isSelected();
                 requestFocusInWindow();
             }// fin méthode
         });// fin listener
@@ -1427,25 +1419,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             public void actionPerformed(ActionEvent e) {
                 afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
                 afficherFlecheAccel = rdbtnVecteurAccel.isSelected();
-                afficherFlecheForce = rdbtnVecteurForce.isSelected();
                 requestFocusInWindow();
             }// fin méthode
         });// fin listener
         add(rdbtnVecteurAccel);
 
-        rdbtnVecteurForce = new JRadioButton("Vecteur Forces");
-        buttonGroup.add(rdbtnVecteurForce);
-        rdbtnVecteurForce.setBounds(975, 659, 127, 21);
-        rdbtnVecteurForce.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                afficherFlecheVitesse = rdbtnVecteurVitesse.isSelected();
-                afficherFlecheAccel = rdbtnVecteurAccel.isSelected();
-                afficherFlecheForce = rdbtnVecteurForce.isSelected();
-                requestFocusInWindow();
-            }// fin méthode
-        });// fin listener
-
-        add(rdbtnVecteurForce);
 
         lblChampMTexte = new JLabel("Champ Magnétique (T)");
         lblChampMTexte.setHorizontalAlignment(SwingConstants.CENTER);
@@ -1981,14 +1959,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         flecheAccParticuleY.setAngleTete(90);
         flecheAccParticuleY.setLongueurTraitDeTete(5 / pixelsParMetre);
 
-        flecheForce = new FlecheVectorielle(particule.getPosition().getX() + diametreParticule / 2,
-                particule.getPosition().getY() + diametreParticule / 2, particule.getSommeDesForces());
-
-        flecheForce.setPixelsParMetre(pixelsParMetre);
-        flecheForce.setCouleurFleche(Color.RED);
-        flecheForce.redimensionneCorps(100);
-        flecheForce.setAngleTete(90);
-        flecheForce.setLongueurTraitDeTete(5 / pixelsParMetre);
 
         if (afficherFlecheVitesse) {
             flecheVitParticuleX.dessiner(g2d);
@@ -2000,9 +1970,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             flecheAccParticuleY.dessiner(g2d);
             flecheAccParticuleTotal.dessiner(g2d);
         } // fin if
-        if (afficherFlecheForce) {
-            flecheForce.dessiner(g2d);
-        } // fin if
+ 
 
     }// fin méthode
 

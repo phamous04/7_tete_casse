@@ -54,7 +54,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private boolean premiereFois = true;
 
 	private double xFleche = 205;
-	private double yFleche = 595;
+	private double yFleche = 580+45;
 	private double largeurFleche = 15;
 	private double hauteurFleche = 20;
 
@@ -142,6 +142,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double xMaxEchelle;
 	private double xMinEchelle;
 	private double xMilieuEchelle;
+	
+	private double direction = 1;
 
 	private URL lienImagePoisson = getClass().getClassLoader().getResource("poisson.png");
 	private URL lienImageTresor = getClass().getClassLoader().getResource("trésor.png");
@@ -577,16 +579,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
-		double direction = 1;
 
 		double xTemp = fleche.getX();	
 		
 		
-		if((fleche.getX() + largeurFleche / 2) > (barreMagnetique.getX() + largeurBarreMagnet)) {
+		if((fleche.getX() + largeurFleche / 2) >= (barreMagnetique.getX() + largeurBarreMagnet)) {
 			direction =-1;
+			System.out.println("a");
 		}
-		else if((fleche.getX() + largeurFleche / 2) < barreMagnetique.getX()) {
+		else if((fleche.getX() + largeurFleche / 2) <= barreMagnetique.getX()) {
 			direction = 1;
+			System.out.println("b");
 		}
 
 		fleche.setX(xTemp += direction * deplacement);

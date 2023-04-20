@@ -7,10 +7,7 @@ import java.awt.Point;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
-import java.awt.geom.Rectangle2D.Double;
 
-import interfaces.Selectionnable;
-import outils.OutilsImage;
 import outils.Utils;
 
 /**
@@ -21,7 +18,7 @@ import outils.Utils;
  * @author Ismaïl Boukari
  *
  */
-public class Source extends Fil implements Selectionnable {
+public class Source extends Fil {
 
 	/** Position en x de la source */
 	private int x;
@@ -33,11 +30,11 @@ public class Source extends Fil implements Selectionnable {
 	private int hauteur;
 	/** L'image de la source */
 	private Image source;
-	Rectangle2D.Double ligneVertSup;
-	Rectangle2D.Double borneSup;
-	Rectangle2D.Double ligneVertInf;
-	Rectangle2D.Double borneInf;
-	Area aireDeDessin;
+	private Rectangle2D.Double ligneVertSup;
+	private Rectangle2D.Double borneSup;
+	private Rectangle2D.Double ligneVertInf;
+	private Rectangle2D.Double borneInf;
+	private Area aireDeDessin;
 
 	private double theta = 0;
 	private Point pointDeRotation;
@@ -46,13 +43,14 @@ public class Source extends Fil implements Selectionnable {
 	private Rectangle2D.Double borneSupSelec;
 	private Rectangle2D.Double borneInfSelec;
 	private Area aireDeSelection;
-	
+
 	private final double pi = Math.PI;
-	private final double piSur2 = pi/2;
+	private final double piSur2 = pi / 2;
 	private AffineTransform mat = new AffineTransform();
-	
+
 	/**
-	 * Crée une nouvelle source avec les coordonnées x et y, la largeur et la hauteur
+	 * Crée une nouvelle source avec les coordonnées x et y, la largeur et la
+	 * hauteur
 	 * données, ainsi que le courant et le potentiel.
 	 * 
 	 * @param x         La position en x de la source
@@ -68,24 +66,23 @@ public class Source extends Fil implements Selectionnable {
 		this.largeur = 50;
 		this.hauteur = 50;
 		this.potentiel = potentiel;
-		origine = new Point(x+25,y+50);
-		destination = new Point(x+25,y);
-		pointDeRotation = new Point(x+largeur/2, y+hauteur/2);
+		origine = new Point(x + 25, y + 50);
+		destination = new Point(x + 25, y);
+		pointDeRotation = new Point(x + largeur / 2, y + hauteur / 2);
 		creerLaGeometrie();
 	}
-	
+
 	// Ismaïl Boukari
 	public void creerLaGeometrie() {
-		ligneVertSup = new Rectangle2D.Double(x + largeur/2-2, y-2, 4, hauteur/2-3);
-		ligneVertInf = new Rectangle2D.Double(x + largeur/2-2, y+hauteur/2+4, 4, hauteur/2-2);
-		borneSup = new Rectangle2D.Double(x + largeur/2-15, y+hauteur/2-5, 30, 4);
-		borneInf = new Rectangle2D.Double(x + largeur/2-10, y+hauteur/2+2, 20, 4);
+		ligneVertSup = new Rectangle2D.Double(x + largeur / 2 - 2, y - 2, 4, hauteur / 2 - 3);
+		ligneVertInf = new Rectangle2D.Double(x + largeur / 2 - 2, y + hauteur / 2 + 4, 4, hauteur / 2 - 2);
+		borneSup = new Rectangle2D.Double(x + largeur / 2 - 15, y + hauteur / 2 - 5, 30, 4);
+		borneInf = new Rectangle2D.Double(x + largeur / 2 - 10, y + hauteur / 2 + 2, 20, 4);
 
-		ligneVertSupSelec = new Rectangle2D.Double(x + largeur/2-4, y-4, 8, hauteur/2+1);
-		ligneVertInfSelec = new Rectangle2D.Double(x + largeur/2-4, y+hauteur/2+2, 8, hauteur/2+2);
-		borneSupSelec = new Rectangle2D.Double(x + largeur/2-17, y+hauteur/2-7, 34, 8);
-		borneInfSelec = new Rectangle2D.Double(x + largeur/2-12, y+hauteur/2, 24, 8);
-
+		ligneVertSupSelec = new Rectangle2D.Double(x + largeur / 2 - 4, y - 4, 8, hauteur / 2 + 1);
+		ligneVertInfSelec = new Rectangle2D.Double(x + largeur / 2 - 4, y + hauteur / 2 + 2, 8, hauteur / 2 + 2);
+		borneSupSelec = new Rectangle2D.Double(x + largeur / 2 - 17, y + hauteur / 2 - 7, 34, 8);
+		borneInfSelec = new Rectangle2D.Double(x + largeur / 2 - 12, y + hauteur / 2, 24, 8);
 
 		aireDeDessin = new Area(ligneVertSup);
 		aireDeDessin.add(new Area(ligneVertInf));
@@ -112,8 +109,7 @@ public class Source extends Fil implements Selectionnable {
 			g2dPrive.setColor(PLACEMENT_COLOR);
 			g2dPrive.fill(mat.createTransformedShape(aireDeDessin));
 
-		}
-		else {
+		} else {
 			if (selectionne) {
 				g2dPrive.setColor(SELECTION_COLOR);
 				g2dPrive.fill(mat.createTransformedShape(aireDeSelection));
@@ -127,7 +123,7 @@ public class Source extends Fil implements Selectionnable {
 
 		}
 
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Retourne la position en x de la source
@@ -138,7 +134,7 @@ public class Source extends Fil implements Selectionnable {
 	@Override
 	public int getX() {
 		return x;
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Modifie la valeur de la position en x de la source
@@ -149,13 +145,13 @@ public class Source extends Fil implements Selectionnable {
 	@Override
 	public void setX(int x) {
 		this.x = x;
-		pointDeRotation.x = x+largeur/2;
-		origine.setLocation(x+25,y+50);
-		destination.setLocation(x+25,y);
+		pointDeRotation.x = x + largeur / 2;
+		origine.setLocation(x + 25, y + 50);
+		destination.setLocation(x + 25, y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Retourne la position en y de la source
@@ -166,7 +162,7 @@ public class Source extends Fil implements Selectionnable {
 	@Override
 	public int getY() {
 		return y;
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Modifie la valeur de la position en y de la source
@@ -177,14 +173,14 @@ public class Source extends Fil implements Selectionnable {
 	@Override
 	public void setY(int y) {
 		this.y = y;
-		pointDeRotation.y = y+hauteur/2;
-		origine.setLocation(x+25,y+50);
-		destination.setLocation(x+25,y);
+		pointDeRotation.y = y + hauteur / 2;
+		origine.setLocation(x + 25, y + 50);
+		destination.setLocation(x + 25, y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
 
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Retourne la largeur de la source
@@ -194,7 +190,7 @@ public class Source extends Fil implements Selectionnable {
 	// Tin Pham
 	public int getLargeur() {
 		return largeur;
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Modifie la valeur de la largeur de la source
@@ -204,7 +200,7 @@ public class Source extends Fil implements Selectionnable {
 	// Tin Pham
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Retourne la hauteur de la source
@@ -214,7 +210,7 @@ public class Source extends Fil implements Selectionnable {
 	// Tin Pham
 	public int getHauteur() {
 		return hauteur;
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Modifie la valeur de la hauteur de la source
@@ -224,41 +220,38 @@ public class Source extends Fil implements Selectionnable {
 	// Tin Pham
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
-	}//Fin méthode
-	
+	}// Fin méthode
+
 	// Ismaïl Boukari
 	@Override
 	public boolean contient(double xPix, double yPix) {
 		return mat.createTransformedShape(aireDeDessin).contains(xPix, yPix);
 	}
-	
 
 	// Ismaïl Boukari
 	@Override
 	public void rotate90Deg() {
-		if (Utils.almostEqual(theta,2*pi, 0.01d)) {
+		if (Utils.almostEqual(theta, 2 * pi, 0.01d)) {
 			theta = piSur2;
-		}
-		else {
+		} else {
 			theta += piSur2;
 		}
-		origine.setLocation(x+25,y+50);
-		destination.setLocation(x+25,y);
+		origine.setLocation(x + 25, y + 50);
+		destination.setLocation(x + 25, y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 	}
-	
+
 	// Ismaïl Boukari
 	@Override
 	public void rotateMinus90Deg() {
-		if (Utils.almostEqual(theta,-2*pi, 0.01d)) {
+		if (Utils.almostEqual(theta, -2 * pi, 0.01d)) {
 			theta = -piSur2;
-		}
-		else {
+		} else {
 			theta -= piSur2;
 		}
-		origine.setLocation(x+25,y+50);
-		destination.setLocation(x+25,y);
+		origine.setLocation(x + 25, y + 50);
+		destination.setLocation(x + 25, y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 	}

@@ -265,7 +265,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private BarreDeVieEtBouclier barreDeVieEtBouclierJoueur;
 	private BarreDeVieEtBouclier barreDeVieEtBouclierEnnemi;
 
-	private int nbTour = 0;
+	private int nbTour;
 	private DonnesTank donnesTank;
 	private double x3 = 1000;
 	private double x4 = x3 + largeurDuTank;
@@ -1159,6 +1159,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		x2 = donnesTank.getX2();
 		y2 = donnesTank.getY2();
 		theta = donnesTank.getTheta();
+
+		nbTour = donnesTank.getNbTour();
+
+
 	}// fin méthode
 
 	/**
@@ -1241,8 +1245,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		btnSauvegarder.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				JOptionPane.showMessageDialog(null, "Sauvegarde effectuée", "Notification",
-						JOptionPane.INFORMATION_MESSAGE);
+
+				// System.out.println(donnesTank.getNbTour());
 
 				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 				GestionnaireDesDonnes.getInstance().sauvegarder();
@@ -1274,7 +1278,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		donnesTank.setY1(y1);
 		donnesTank.setY2(y2);
 
-		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+		
 
 		etatTire = false;
 		arreter();
@@ -1305,6 +1309,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier(nbPointDeVieEnnemi, nbBouclierEnnemi, xPointDeVieEnnemi,
 				yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier);
 		lblCarburantJoueur.setText("Niveau de carburant: " + carburantJoueur);
+
+		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+
 		repaint();
 		requestFocusInWindow();
 

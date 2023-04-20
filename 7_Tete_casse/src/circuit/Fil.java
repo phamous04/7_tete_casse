@@ -328,10 +328,10 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.survole = filSurvole;
 	}
 	
-	// Ismaïl Boukari
-	public Area getArea() {
-		return new Area(fil);
-	}
+	// // Ismaïl Boukari
+	// public Area getArea() {
+	// 	return new Area(fil);
+	// }
 
 	// Ismaïl Boukari
 	public void rotate90Deg() {
