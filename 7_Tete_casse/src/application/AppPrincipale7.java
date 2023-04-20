@@ -220,6 +220,7 @@ public class AppPrincipale7 extends JFrame {
 						circuit.setVisible(true);
 						circuit.requestFocusInWindow();
 
+						circuit.calculerTempsEcoule(true);
 						break;
 
 					case "curling":
@@ -294,6 +295,8 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(circuit);
 						circuit.setVisible(true);
 						circuit.requestFocusInWindow();
+
+						circuit.calculerTempsEcoule(true);
 
 						break;
 
@@ -430,7 +433,6 @@ public class AppPrincipale7 extends JFrame {
 						curling.reini();
 
 						curling.calculerTempsEcoule(false);
-						// fenetreGraphiques.calculerGraphique(false);
 
 						if (curling.getFenetreGraphiques() != null) {
 							curling.getFenetreGraphiques().setVisible(false);
@@ -461,18 +463,11 @@ public class AppPrincipale7 extends JFrame {
 						victoire.requestFocusInWindow();
 
 						curling.calculerTempsEcoule(false);
-						// fenetreGraphiques.calculerGraphique(false);
 
 						if (curling.getFenetreGraphiques() != null) {
 							curling.getFenetreGraphiques().setVisible(false);
 
 						}
-
-						break;
-
-					case "graphiques":
-						// fenetreGraphiques.setVisible(true);
-						// fenetreGraphiques.calculerGraphique(true);
 
 						break;
 
@@ -495,6 +490,8 @@ public class AppPrincipale7 extends JFrame {
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
+
+						circuit.calculerTempsEcoule(false);
 
 						circuit.reini();
 						break;

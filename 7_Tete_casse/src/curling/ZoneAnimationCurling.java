@@ -40,6 +40,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import application.Temps;
 import curling.gestion_des_images.ImageBut;
 import curling.gestion_des_images.ImageDirectionChampE;
 import curling.gestion_des_images.ImageDirectionChampM;
@@ -339,7 +340,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
 
-        classeTemps = new Temps();
+        classeTemps = new Temps(2);
 
         largeurBut = 0.2;
         xBut = largeurZoneAnimation - largeurBut;

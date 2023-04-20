@@ -1,0 +1,161 @@
+package application;
+
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
+
+import GestionDesFichiers.GestionnaireDesDonnes;
+import char_assaut.DonnesTank;
+import circuit.DonnesCircuit;
+import curling.DonnesCurling;
+import peche.DonnesPeche;
+
+/**
+ * 
+ * Classe représentant le temps écoulé depuis le début de la partie.
+ * 
+ * @author Liangchen Liu
+ */
+
+public class Temps implements Runnable {
+
+    private boolean enCoursDeCalcul;
+
+    private long tempsDebut;
+    private long tempsFin;
+    private long tempsEcoule;
+    private long tempsEcouleSauv;
+    private double temps;
+
+    private int niveau;
+
+    private DonnesCircuit donnesCircuit;
+    private DonnesCurling donnesCurling;
+    private DonnesPeche donnesPeche;
+    private DonnesTank donnesTank;
+
+    private Thread proc;
+
+    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+
+    public Temps(int niveau) {
+        this.niveau = niveau;
+
+        chargerLesDonnees();
+
+
+    }
+
+    @Override
+    public void run() {
+        while (enCoursDeCalcul) {
+            chargerLesDonnees();
+
+            tempsFin = System.nanoTime();
+
+            tempsEcoule = tempsFin - (tempsDebut);
+
+            temps = tempsEcoule / 1000000000.0;
+
+            pcs.firePropertyChange("temps", -1, (Math.round(temps)));
+            pcs.firePropertyChange("tempsEcoule", -1, (tempsEcoule));
+
+            setLesDonnees();
+
+            try {
+                Thread.sleep(20);
+
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+
+            } // fin try-catch
+
+        } // fin while
+        System.out.println("Le thread est mort...!");
+    }
+
+    public void demarrer() {
+        System.out.println("Le thread est démarré...! (temps)");
+
+        if (!enCoursDeCalcul) {
+            proc = new Thread(this);
+            tempsDebut = System.nanoTime() - tempsEcouleSauv;
+            proc.start();
+
+            enCoursDeCalcul = true;
+        }
+
+    }
+
+    private void setLesDonnees() {
+        switch (niveau) {
+            case 1:
+                donnesCircuit.setTemps(temps);
+                GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
+
+                break;
+            case 2:
+                donnesCurling.setTemps(temps);
+                GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
+
+                break;
+            case 3:
+                // donnesPeche.setTemps(temps);
+                // GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
+
+                break;
+            case 4:
+                // donnesTank.setTemps(temps);
+                // GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+                break;
+
+        }
+
+    }
+
+    private void chargerLesDonnees() {
+        switch (niveau) {
+            case 1:
+                donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
+
+                tempsEcouleSauv = donnesCircuit.getTempsEcoule();
+                break;
+            case 2:
+                donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
+
+                tempsEcouleSauv = donnesCurling.getTempsEcoule();
+                break;
+            case 3:
+                donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
+
+                // tempsEcouleSauv = donnesPeche.getTempsEcoule();
+                break;
+            case 4:
+                donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
+
+                // tempsEcouleSauv = donnesTank.getTempsEcoule();
+                break;
+
+        }
+
+    }
+
+    public void arreter() {
+        enCoursDeCalcul = false;
+
+        tempsDebut = System.nanoTime();
+    }
+
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
+        this.pcs.addPropertyChangeListener(listener);
+
+    }
+
+    public boolean isEnCoursDeCalcul() {
+        return enCoursDeCalcul;
+    }
+
+    public void setEnCoursDeCalcul(boolean panelOuvert) {
+        this.enCoursDeCalcul = panelOuvert;
+    }
+
+}
