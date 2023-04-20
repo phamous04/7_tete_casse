@@ -189,7 +189,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Tin Pham
 	public Circuit() {
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
-		chargerLesDonnees();
+		
 		pointDeSelection = new Ellipse2D.Double(0 - 2.5d, 0 - 2.5d, 5, 5);
 		setBackground(Color.white);
 		creerObjetsDessinables();
@@ -426,6 +426,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			}
 		});
 
+
+		chargerLesDonnees();
+
 		sauv();
 		btnReini();
 	} // Fin constructeur
@@ -531,6 +534,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnSauvegarder.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+
+				arreter();
+				resetNodesOfWires();
+
 
 				GestionnaireDesDonnes.getInstance().setNiveau(1);
 				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);

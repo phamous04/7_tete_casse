@@ -208,8 +208,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private boolean afficherFlecheVitesse = true;
     /** Booléen déterminant si les flèches d'accélérations sont affichées ou pas */
     private boolean afficherFlecheAccel = false;
-    /** Booléen déterminant si les flèches de force sont affichées ou pas */
-    private boolean afficherFlecheForce = false;
 
     // Instances des variables pour la plaque
 
@@ -1143,7 +1141,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         afficherFlecheVitesse = true;
         afficherFlecheAccel = false;
-        afficherFlecheForce = false;
         rdbtnVecteurVitesse.setSelected(true);
         rdbtnVecteurAccel.setSelected(false);
 

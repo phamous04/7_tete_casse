@@ -309,10 +309,10 @@ public class Resistance extends Fil implements Selectionnable {
 		return mat.createTransformedShape(resFantome).contains(xPix, yPix);
 	}//Fin méthode
 	
-	@Override
-	public Area getArea() {
-		return new Area(resFantome);
-	}
+	// @Override
+	// public Area getArea() {
+	// 	return new Area(resFantome);
+	// }
 
 	// Ismaïl Boukari
 	@Override

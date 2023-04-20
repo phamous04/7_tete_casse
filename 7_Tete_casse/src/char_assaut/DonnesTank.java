@@ -33,7 +33,7 @@ public class DonnesTank implements Serializable {
 	private double nbBoucJoueur = 50;
 	private double nbPVEnnemi = 100;
 	private double nbBoucEnnemi = 50;
-	private double nbTour = 0;
+	private int nbTour = 0;
 
 	private double xTankEnnemi;
 	private double yTankEnnemi;
@@ -42,6 +42,8 @@ public class DonnesTank implements Serializable {
 	private double y3;
 	private double y4;
 	private double thetaEnnemi;
+
+
 
 	public double getxTankEnnemi() {
 		return xTankEnnemi;
@@ -195,11 +197,11 @@ public class DonnesTank implements Serializable {
 		this.nbBoucEnnemi = nbBoucEnnemi;
 	}
 
-	public double getNbTour() {
+	public int getNbTour() {
 		return nbTour;
 	}
 
-	public void setNbTour(double nbTour) {
+	public void setNbTour(int nbTour) {
 		this.nbTour = nbTour;
 	}
 
