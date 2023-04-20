@@ -19,11 +19,11 @@ public class DonnesCurling implements Serializable {
     /** Charge de la particule */
     private double chargeQ = 1;
     /** Masse de la particule */
-    private float masse = 100;
+    private double masse = 80;
     /** Champ magnétique */
-    private SVector3d champM = new SVector3d(0, 0, 2.0);
+    private SVector3d champM = new SVector3d(0, 0, 40);
     /** Champ électrique */
-    private SVector3d champE = new SVector3d(0, -25.0, 0);
+    private SVector3d champE = new SVector3d(0, 4, 0);
 
     private double points = 0;
 
@@ -101,11 +101,11 @@ public class DonnesCurling implements Serializable {
         this.tirsRestants = tireRestants;
     }
 
-    public float getMasse() {
+    public double getMasse() {
         return masse;
     }
 
-    public void setMasse(float masse) {
+    public void setMasse(double masse) {
         this.masse = masse;
     }
 
