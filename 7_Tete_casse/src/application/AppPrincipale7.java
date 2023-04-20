@@ -213,6 +213,39 @@ public class AppPrincipale7 extends JFrame {
 						badges.requestFocusInWindow();
 
 						break;
+
+					case "circuit":
+						selecNiveau.setVisible(false);
+						setContentPane(circuit);
+						circuit.setVisible(true);
+						circuit.requestFocusInWindow();
+
+						break;
+
+					case "curling":
+						selecNiveau.setVisible(false);
+						curling.setVisible(true);
+						setContentPane(curling);
+						curling.requestFocusInWindow();
+
+						curling.calculerTempsEcoule(true);
+						break;
+
+					case "peche":
+						selecNiveau.setVisible(false);
+						peche.setVisible(true);
+						setContentPane(peche);
+						peche.requestFocusInWindow();
+
+						break;
+
+					case "tank":
+						selecNiveau.setVisible(false);
+						tank.setVisible(true);
+						setContentPane(tank);
+						tank.requestFocusInWindow();
+						
+						break;
 				}// fin switch
 			}// fin propertyChange
 		});
@@ -271,7 +304,6 @@ public class AppPrincipale7 extends JFrame {
 						curling.requestFocusInWindow();
 
 						curling.calculerTempsEcoule(true);
-						// fenetreGraphiques.calculerGraphique(true);
 
 						break;
 
