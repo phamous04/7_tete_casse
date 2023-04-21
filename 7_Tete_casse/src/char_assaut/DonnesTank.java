@@ -7,9 +7,14 @@ import java.io.Serializable;
  * 
  * @author Liangchen Liu
  */
+
 public class DonnesTank implements Serializable {
 	/** Version de sérialisation de la classe */
 	private static final long serialVersionUID = 104L;
+
+	private int nbTour = 0;
+	private long tempsEcoule = 0;
+	private double temps = 0;
 
 	private final double largeurDuTank = 40;
 
@@ -33,8 +38,6 @@ public class DonnesTank implements Serializable {
 	private double nbBoucJoueur = 50;
 	private double nbPVEnnemi = 100;
 	private double nbBoucEnnemi = 50;
-	private int nbTour = 0;
-
 	private final double hauteurDuTank = 20;
 	private double x3 = 1000;
 	private double x4 = x3 + largeurDuTank;
@@ -43,11 +46,45 @@ public class DonnesTank implements Serializable {
 	private double thetaEnnemi = 0;
 	private double xTankEnnemi = x3 + (hauteurDuTank * Math.sin(thetaEnnemi));
 	private double yTankEnnemi = y3 - (hauteurDuTank * Math.cos(thetaEnnemi));
-
+	
 	private double vitesseInit = 100;
 
-	private long tempsEcoule = 0;
-	private double temps = 0;
+	private int carburantBonusJoueur = 0;
+	private int carburantBonusEnnemi = 0;
+	private int carburantJoueur = 75 + carburantBonusJoueur;
+	private int carburantEnnemi = 75 + carburantBonusEnnemi;
+
+	public int getCarburantBonusJoueur() {
+		return carburantBonusJoueur;
+	}
+
+	public void setCarburantBonusJoueur(int carburantBonusJoueur) {
+		this.carburantBonusJoueur = carburantBonusJoueur;
+	}
+
+	public int getCarburantBonusEnnemi() {
+		return carburantBonusEnnemi;
+	}
+
+	public void setCarburantBonusEnnemi(int carburantBonusEnnemi) {
+		this.carburantBonusEnnemi = carburantBonusEnnemi;
+	}
+
+	public int getCarburantJoueur() {
+		return carburantJoueur;
+	}
+
+	public void setCarburantJoueur(int carburantJoueur) {
+		this.carburantJoueur = carburantJoueur;
+	}
+
+	public int getCarburantEnnemi() {
+		return carburantEnnemi;
+	}
+
+	public void setCarburantEnnemi(int carburantEnnemi) {
+		this.carburantEnnemi = carburantEnnemi;
+	}
 
 	public double getVitesseInit() {
 		return vitesseInit;

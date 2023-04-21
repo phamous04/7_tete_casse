@@ -227,14 +227,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private boolean arretTirEparpMoyen = false;
 	private boolean arretTirEparpGrand = false;
 
-	private int CARBURANT_INIT = 75;
-	private int carburantBonusJoueur = 0;
-	private int carburantBonusEnnemi = 0;
+	private final int CARBURANT_INIT = 75;
+	private final int CARBURANT_BONUS = 0;
+	private int carburantBonusJoueur;
+	private int carburantBonusEnnemi;
+	private int carburantJoueur;
+	private int carburantEnnemi;
+	
 	private double xTankEnnemi;
 	private double yTankEnnemi;
 	private double vitesseInitEnnemi = vitesseInit;
-	private int carburantJoueur = CARBURANT_INIT + carburantBonusJoueur;
-	private int carburantEnnemi = CARBURANT_INIT + carburantBonusEnnemi;
 	private boolean tireFini = false;
 	private boolean tourJoueur = true;
 	private boolean tourFini = false;
@@ -487,13 +489,15 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		lblBouclierEnnemi = new JLabel("Point de bouclier ennemi:50");
 		lblBouclierEnnemi.setBounds(551, 601, 151, 13);
 		add(lblBouclierEnnemi);
-
+		
 		lblTemps = new JLabel();
 		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblTemps.setBounds(852, 20, 249, 21);
 		lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
 		add(lblTemps);
+		
+		chargerLesDonnees();
 
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				gravite, pixelsParMetre);
@@ -549,8 +553,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		bouletCanonRebond = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
 				diametre, angleTir, vitesseInit, pixelsParMetre);
 
-		chargerLesDonnees();
-		
+
 	}// fin constructeur
 
 	/**
@@ -1212,6 +1215,12 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		spnVitesse.setValue((int)vitesseInit);
 		nbTour = donnesTank.getNbTour();
 
+		carburantBonusEnnemi = donnesTank.getCarburantBonusEnnemi();
+		carburantBonusJoueur = donnesTank.getCarburantBonusJoueur();
+		carburantEnnemi = donnesTank.getCarburantEnnemi();
+		carburantJoueur = donnesTank.getCarburantJoueur();
+		lblCarburantJoueur.setText("Niveau de carburant: " + carburantJoueur);
+
 	}// fin méthode
 
 	/**
@@ -1323,7 +1332,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		y1 = Y1;
 		y2 = Y2;
 		theta = THETA_INI;
-
+		
 		donnesTank.setXTank(xTank);
 		donnesTank.setYTank(yTank);
 		donnesTank.setTheta(theta);
@@ -1332,21 +1341,30 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		donnesTank.setY1(y1);
 		donnesTank.setY2(y2);
 
-		donnesTank.setNbTour(nbTour);
+		vitesseInit = 100;
 		donnesTank.setVitesseInit(vitesseInit);
+
+		nbTour = 0;
+		donnesTank.setNbTour(nbTour);
+
+		carburantEnnemi = CARBURANT_INIT;
+		carburantJoueur = CARBURANT_INIT;
+		carburantBonusEnnemi = CARBURANT_BONUS;
+		carburantBonusJoueur = CARBURANT_BONUS;
+		donnesTank.setCarburantBonusEnnemi(carburantBonusEnnemi);
+		donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
+		donnesTank.setCarburantEnnemi(carburantEnnemi);
+		donnesTank.setCarburantJoueur(carburantJoueur);
 
 		etatTire = false;
 		arreter();
 		angleTir = 20;
-		vitesseInit = 100;
 		bouletCanonNormal.setVitesse(new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0));
 		spnVitesse.setValue((int) 100);
 		spnVitesse.setEnabled(true);
 		terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
 		cboTypeTerrain.setSelectedIndex(0);
-		carburantJoueur = CARBURANT_INIT;
-		carburantEnnemi = CARBURANT_INIT;
 		nbPointDeVieJoueur = NB_POINT_DE_VIE_INIT;
 		nbBouclierJoueur = NB_POINT_BOUCLIER_INIT;
 		nbPointDeVieEnnemi = NB_POINT_DE_VIE_INIT;
@@ -1832,6 +1850,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				if (tirNormalSelectionne) {
 					if (carburant.estTouche(aireBouletAmelio)) {
 						carburantBonusJoueur += 10;
+						donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
 						amelioDessine = false;
 						System.out.println("carburant touché");
 					}
@@ -1839,12 +1858,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					if (carburant.estTouche(aireBouletEparpPetit) || carburant.estTouche(aireBouletEparpGrand)
 							|| carburant.estTouche(aireBouletEparpMoyen)) {
 						carburantBonusJoueur += 10;
+						donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
 						amelioDessine = false;
 						System.out.println("carburant touché");
 					}
 				} else if (tirRebondSelectionne) {
 					if (carburant.estTouche(aireBouletCanonRebond)) {
 						carburantBonusJoueur += 10;
+						donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
 						amelioDessine = false;
 						System.out.println("carburant touché");
 					}
@@ -1853,6 +1874,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if (!etatTire) {
 				if (carburant.estTouche(aireTank)) {
 					carburantBonusJoueur += 10;
+					donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
 					amelioDessine = false;
 					System.out.println("carburant touché");
 				}
@@ -2295,6 +2317,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void gereurCarburant() {
 		if (tourJoueur) {
 			carburantJoueur -= 1;
+			donnesTank.setCarburantJoueur(carburantJoueur);
 			lblCarburantJoueur.setText("Niveau de carburant: " + carburantJoueur);
 		}
 	}
@@ -2323,6 +2346,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			tireFini = false;
 			tourJoueur = false;
 			carburantEnnemi = CARBURANT_INIT;
+			donnesTank.setCarburantEnnemi(carburantEnnemi);
 			actionTourEnnemi();
 			System.out.println("tourJ fini");
 
@@ -2331,6 +2355,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			tireFini = false;
 			tourJoueur = true;
 			carburantJoueur = CARBURANT_INIT;
+			donnesTank.setCarburantJoueur(carburantJoueur);
 			spnVitesse.setEnabled(tourJoueur);
 			if ((tirEparpilleSelectionne && nbTirEparp == 0) || (tirRebondSelectionne && nbTirRebond == 0)) {
 				btnTire.setEnabled(false);
@@ -2391,6 +2416,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			x4 -= deplacement;
 		}
 		carburantEnnemi -= 1;
+		donnesTank.setCarburantEnnemi(carburantEnnemi);
 		xPointDeVieEnnemi = xTankEnnemi;
 		yPointDeVieEnnemi = yTankEnnemi - espaceEntreTankEtBarre;
 		xBouclierEnnemi = xTankEnnemi;
