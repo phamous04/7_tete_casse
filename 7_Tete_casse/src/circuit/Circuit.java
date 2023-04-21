@@ -524,7 +524,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 * 
 	 * @param panelOuvert booléen qui détermine si le panel est ouvert ou non
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void calculerTempsEcoule(boolean panelOuvert) {
 		if (panelOuvert) {
 			classeTemps.demarrer();
@@ -568,8 +568,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	/**
 	 * Méthode chargeant les données du circuit à partir de la sauvegarde.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void chargerLesDonnees() {
+		tempsEcoule = donnesCircuit.getTempsEcoule();
 		fils = donnesCircuit.getFils();
 		
 	}
@@ -577,7 +578,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	/**
 	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void sauv() {
 		btnSauvegarder.addActionListener(new ActionListener() {
 			@Override
@@ -602,7 +603,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	/**
 	 * Méthode pour faire réinitialiser les données du niveau
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void reini() {
 		fils.clear();
 		lesResistors.clear();
@@ -618,7 +619,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	/**
 	 * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void btnReini() {
 		btnReinitialiser.addActionListener(new ActionListener() {
 			@Override

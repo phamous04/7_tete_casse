@@ -450,7 +450,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param panelOuvert booléen qui détermine si le panel est ouvert ou non
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void calculerTempsEcoule(boolean panelOuvert) {
 		if (panelOuvert) {
 			classeTemps.demarrer();
@@ -487,7 +487,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void sauv() {
 		btnSauvegarder.addActionListener(new ActionListener() {
 			@Override
@@ -508,7 +508,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour faire réinitialiser les données du niveau
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void reini() {
 
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
@@ -520,7 +520,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void aide() {
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -537,7 +537,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void infoJoueur() {
 		btnInformations.addMouseListener(new java.awt.event.MouseAdapter() {
 			public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -569,7 +569,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
 	 * sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void exProf() {
 		btnExProf.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {

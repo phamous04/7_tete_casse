@@ -36,7 +36,6 @@ public class DonnesTank implements Serializable {
 	private int nbTour = 0;
 
 	private final double hauteurDuTank = 20;
-
 	private double x3 = 1000;
 	private double x4 = x3 + largeurDuTank;
 	private double y3;
@@ -45,8 +44,18 @@ public class DonnesTank implements Serializable {
 	private double xTankEnnemi = x3 + (hauteurDuTank * Math.sin(thetaEnnemi));
 	private double yTankEnnemi = y3 - (hauteurDuTank * Math.cos(thetaEnnemi));
 
+	private double vitesseInit = 100;
+
 	private long tempsEcoule = 0;
 	private double temps = 0;
+
+	public double getVitesseInit() {
+		return vitesseInit;
+	}
+
+	public void setVitesseInit(double vitesseInt) {
+		this.vitesseInit = vitesseInt;
+	}
 
 	public double getTemps() {
 		return temps;

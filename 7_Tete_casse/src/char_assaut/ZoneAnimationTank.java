@@ -124,7 +124,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Angle de tir du boulet de canon */
 	private double angleTir = 20;
 	/** Vitesse initial du boulet de canon */
-	private double vitesseInit = 100;
+	private double vitesseInit;
+	private final double VITESSE_INITIALE = 100;
 	/** Position vectoriel du char d'assaut */
 	private SVector3d posTank = new SVector3d(xTank, yTank, 0);
 	/** Vitesse vectoriel du boulet de canon */
@@ -299,7 +300,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Par Michel Vuu
 	public ZoneAnimationTank() {
 		donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
-		chargerLesDonnees();
 
 		classeTemps = new Temps(4);
 
@@ -378,6 +378,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		spnVitesse.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				vitesseInit = (int) spnVitesse.getValue();
+				donnesTank.setVitesseInit(vitesseInit);
 				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
 				if (tirNormalSelectionne)
@@ -547,6 +548,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		bouletCanonRebond = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
 				diametre, angleTir, vitesseInit, pixelsParMetre);
+
+		chargerLesDonnees();
+		
 	}// fin constructeur
 
 	/**
@@ -674,7 +678,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param panelOuvert booléen qui détermine si le panel est ouvert ou non
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void calculerTempsEcoule(boolean panelOuvert) {
 		if (panelOuvert) {
 			classeTemps.demarrer();
@@ -1192,8 +1196,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour charger les données de la classe DonneesTank
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void chargerLesDonnees() {
+		tempsEcoule = donnesTank.getTempsEcoule();
+
 		xTank = donnesTank.getXTank();
 		yTank = donnesTank.getYTank();
 		x1 = donnesTank.getX1();
@@ -1202,6 +1208,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		y2 = donnesTank.getY2();
 		theta = donnesTank.getTheta();
 
+		vitesseInit = donnesTank.getVitesseInit();
+		spnVitesse.setValue((int)vitesseInit);
 		nbTour = donnesTank.getNbTour();
 
 	}// fin méthode
@@ -1209,7 +1217,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour instancier les étiquettes de données scientifiques
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void etiquettesDonnesSciences() {
 		lblXTank = new JLabel("New label");
 		lblXTank.setBounds(1163, 46, 100, 13);
@@ -1244,7 +1252,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour mettre à jour les étiquettes de données scientifiques
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void actuEtiquettes() {
 		lblXTank.setText(String.format("xTank = %.2f", char_assaut.getX()));
 		lblYTank.setText(String.format("yTank =  %.2f", yTank));
@@ -1259,7 +1267,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour faire apparaitre les instructions pour le professeur
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void instProf() {
 		addKeyListener(new KeyAdapter() {
 			@Override
@@ -1281,15 +1289,18 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void sauv() {
 		btnSauvegarder.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 
-				// System.out.println(donnesTank.getNbTour());
+				
 
+				donnesTank.setVitesseInit(vitesseInit);
 				donnesTank.setTempsEcoule(tempsEcoule);
+				donnesTank.setNbTour(nbTour);
+
 				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 				GestionnaireDesDonnes.getInstance().setNiveau(4);
 				GestionnaireDesDonnes.getInstance().sauvegarder();
@@ -1303,7 +1314,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour faire réinitialiser les données du niveau
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void reini() {
 		xTank = POSITION_INI_TANK_X;
 		yTank = POSITION_INI_TANK_Y;
@@ -1320,6 +1331,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		donnesTank.setX2(x2);
 		donnesTank.setY1(y1);
 		donnesTank.setY2(y2);
+
+		donnesTank.setNbTour(nbTour);
+		donnesTank.setVitesseInit(vitesseInit);
 
 		etatTire = false;
 		arreter();
@@ -1361,7 +1375,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void btnReini() {
 		btnReinitialiser.addActionListener(new ActionListener() {
 			@Override
@@ -1376,7 +1390,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void aide() {
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -1393,7 +1407,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void infoJoueur() {
 		btnInformations.addMouseListener(new java.awt.event.MouseAdapter() {
 			public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -1411,7 +1425,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
 	 * sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void exProf() {
 		btnExProf.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -1428,7 +1442,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour passer au prochaine image lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void prochImg() {
 		btnProchImg.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -1443,7 +1457,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/**
 	 * Retourne l'instance de bouletCanonNormal
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public BouletCanonNormal getBouletCanonNormal() {
 		return bouletCanonNormal;
 	}// fin méthode
@@ -1453,7 +1467,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param bouletCanonNormal Le boulet du canon normal
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void setBouletCanonNormal(BouletCanonNormal bouletCanonNormal) {
 		this.bouletCanonNormal = bouletCanonNormal;
 	}// fin méthode
@@ -1463,7 +1477,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return La position en x du premier coin du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public double getX1() {
 		return x1;
 	}// fin méthode
@@ -1474,7 +1488,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param x1 La position en x du premier coin du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void setX1(double x1) {
 		this.x1 = x1;
 		repaint();
@@ -1485,7 +1499,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return La position en x du deuxième coin du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public double getX2() {
 		return x2;
 	}// fin méthode
@@ -1506,7 +1520,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return La position en y du premier coin du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public double getY1() {
 		return y1;
 	}// fin méthode
@@ -1517,7 +1531,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param y1 La position en y du premier coin du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void setY1(double y1) {
 		this.y1 = y1;
 		repaint();
@@ -1528,7 +1542,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return La position en y du deuxième coin du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public double getY2() {
 		return y2;
 	}// fin méthode
@@ -1539,7 +1553,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param y2 La position en y du deuxième coin du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void setY2(double y2) {
 		this.y2 = y2;
 		repaint();
@@ -1550,7 +1564,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return La position en x du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public double getXTank() {
 		return xTank;
 	}// fin méthode
@@ -1561,7 +1575,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param xTank La position en x du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void setXTank(double xTank) {
 		this.xTank = xTank;
 		repaint();
@@ -1572,7 +1586,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return La position en y du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public double getYTank() {
 		return yTank;
 	}// fin méthode
@@ -1583,7 +1597,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param yTank La position en y du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void setYTank(double yTank) {
 		this.yTank = yTank;
 		repaint();
@@ -1594,7 +1608,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return L'angle de rotation lié au déplacement du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public double getTheta() {
 		return theta;
 	}// fin méthode
@@ -1604,7 +1618,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param theta L'angle de rotation lié au déplacement du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void setTheta(double theta) {
 		this.theta = theta;
 	}// fin méthode
@@ -1614,7 +1628,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return L'angle de rotation lié au déplacement du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public boolean getAmelioDessine() {
 		return amelioDessine;
 	}// fin méthode
@@ -1624,7 +1638,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param theta L'angle de rotation lié au déplacement du char d'assaut
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void setAmelioDes(boolean amelioDessine) {
 		this.amelioDessine = amelioDessine;
 	}// fin méthode

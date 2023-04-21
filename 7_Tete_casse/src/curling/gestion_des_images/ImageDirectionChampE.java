@@ -70,7 +70,7 @@ public class ImageDirectionChampE {
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
