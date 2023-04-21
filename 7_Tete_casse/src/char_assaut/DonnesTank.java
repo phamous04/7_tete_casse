@@ -58,6 +58,16 @@ public class DonnesTank implements Serializable {
 	private boolean tirRebondSelectionne = false;
 	private boolean tirEparpilleSelectionne = false;
 
+	private TypePlaneteTerrain typePlaneteTerrain = TypePlaneteTerrain.TERRE;
+
+	public TypePlaneteTerrain getTypePlaneteTerrain() {
+		return typePlaneteTerrain;
+	}
+
+	public void setTypePlaneteTerrain(TypePlaneteTerrain typePlaneteTerrain) {
+		this.typePlaneteTerrain = typePlaneteTerrain;
+	}
+
 	public boolean isTirNormalSelectionne() {
 		return tirNormalSelectionne;
 	}

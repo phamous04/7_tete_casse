@@ -497,10 +497,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
 		add(lblTemps);
 
-		chargerLesDonnees();
-
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
 				gravite, pixelsParMetre);
+
+		chargerLesDonnees();
 
 		char_assaut = new Tank(xTank, yTank, largeurDuTank, hauteurDuTank, nbPointDeVieJoueur, carburantJoueur,
 				nbBouclierJoueur, 3, pixelsParMetre);
@@ -1226,6 +1226,32 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 	}// fin méthode
 
+	public void determinerTypeTerrainApresChargement(boolean panelOuvert) {
+		if (panelOuvert) {
+			System.out.println(donnesTank.getTypePlaneteTerrain());
+			switch (donnesTank.getTypePlaneteTerrain()) {
+				case TERRE:
+					cboTypeTerrain.setSelectedIndex(0);
+
+					break;
+				case MARS:
+					cboTypeTerrain.setSelectedIndex(1);
+					break;
+				case MERCURE:
+					cboTypeTerrain.setSelectedIndex(2);
+					break;
+				case LUNE:
+					cboTypeTerrain.setSelectedIndex(3);
+					System.out.println(gravite);
+					break;
+			}
+			trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
+					pixelsParMetre);
+
+		}
+
+	}
+
 	/**
 	 * Méthode pour instancier les étiquettes de données scientifiques
 	 */
@@ -1683,6 +1709,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		switch (cboTypeTerrain.getSelectedIndex()) {
 			case (0):
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
+				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
 
 				terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
 				gravite = TypePlaneteTerrain.TERRE.getGravite();
@@ -1693,18 +1720,24 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			case (1):
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
 				terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
+				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
+
 				gravite = TypePlaneteTerrain.MARS.getGravite();
 				repaint();
 				break;
 			case (2):
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
 				terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
+				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
+
 				gravite = TypePlaneteTerrain.MERCURE.getGravite();
 				repaint();
 				break;
 			case (3):
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
 				terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
+				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
+
 				gravite = TypePlaneteTerrain.LUNE.getGravite();
 				repaint();
 				break;
