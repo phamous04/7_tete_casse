@@ -212,9 +212,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private int randY = new Random().nextInt(maxY + 1);
 	private JComboBox cboTypeTirs;
 	private TankEnnemi char_ennemi;
-	private boolean tirNormalSelectionne = true;
-	private boolean tirRebondSelectionne = false;
-	private boolean tirEparpilleSelectionne = false;
+	private boolean tirNormalSelectionne;
+	private boolean tirRebondSelectionne;
+	private boolean tirEparpilleSelectionne;
 	private int nbTirEparp = 5;
 	private int nbTirRebond = 5;
 
@@ -233,7 +233,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private int carburantBonusEnnemi;
 	private int carburantJoueur;
 	private int carburantEnnemi;
-	
+
 	private double xTankEnnemi;
 	private double yTankEnnemi;
 	private double vitesseInitEnnemi = vitesseInit;
@@ -489,14 +489,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		lblBouclierEnnemi = new JLabel("Point de bouclier ennemi:50");
 		lblBouclierEnnemi.setBounds(551, 601, 151, 13);
 		add(lblBouclierEnnemi);
-		
+
 		lblTemps = new JLabel();
 		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblTemps.setBounds(852, 20, 249, 21);
 		lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
 		add(lblTemps);
-		
+
 		chargerLesDonnees();
 
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
@@ -552,7 +552,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		bouletCanonRebond = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
 				diametre, angleTir, vitesseInit, pixelsParMetre);
-
 
 	}// fin constructeur
 
@@ -1212,7 +1211,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		theta = donnesTank.getTheta();
 
 		vitesseInit = donnesTank.getVitesseInit();
-		spnVitesse.setValue((int)vitesseInit);
+		spnVitesse.setValue((int) vitesseInit);
 		nbTour = donnesTank.getNbTour();
 
 		carburantBonusEnnemi = donnesTank.getCarburantBonusEnnemi();
@@ -1220,6 +1219,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		carburantEnnemi = donnesTank.getCarburantEnnemi();
 		carburantJoueur = donnesTank.getCarburantJoueur();
 		lblCarburantJoueur.setText("Niveau de carburant: " + carburantJoueur);
+
+		tirEparpilleSelectionne = donnesTank.isTirEparpilleSelectionne();
+		tirNormalSelectionne = donnesTank.isTirNormalSelectionne();
+		tirRebondSelectionne = donnesTank.isTirRebondSelectionne();
 
 	}// fin méthode
 
@@ -1304,8 +1307,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 
-				
-
 				donnesTank.setVitesseInit(vitesseInit);
 				donnesTank.setTempsEcoule(tempsEcoule);
 				donnesTank.setNbTour(nbTour);
@@ -1332,7 +1333,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		y1 = Y1;
 		y2 = Y2;
 		theta = THETA_INI;
-		
+
 		donnesTank.setXTank(xTank);
 		donnesTank.setYTank(yTank);
 		donnesTank.setTheta(theta);
@@ -2387,18 +2388,33 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				tirRebondSelectionne = false;
 				tirEparpilleSelectionne = false;
 				System.out.println("Tir normal");
+
+				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+
 				break;
 			case (1):
 				tirNormalSelectionne = false;
 				tirRebondSelectionne = true;
 				tirEparpilleSelectionne = false;
 				System.out.println("Tir rebondissant");
+
+				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+
 				break;
 			case (2):
 				tirNormalSelectionne = false;
 				tirRebondSelectionne = false;
 				tirEparpilleSelectionne = true;
 				System.out.println("Tir éparpillé");
+
+				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+
 				break;
 		}
 		// fin switch

@@ -54,6 +54,34 @@ public class DonnesTank implements Serializable {
 	private int carburantJoueur = 75 + carburantBonusJoueur;
 	private int carburantEnnemi = 75 + carburantBonusEnnemi;
 
+	private boolean tirNormalSelectionne = true;
+	private boolean tirRebondSelectionne = false;
+	private boolean tirEparpilleSelectionne = false;
+
+	public boolean isTirNormalSelectionne() {
+		return tirNormalSelectionne;
+	}
+
+	public void setTirNormalSelectionne(boolean tirNormalSelectionne) {
+		this.tirNormalSelectionne = tirNormalSelectionne;
+	}
+
+	public boolean isTirRebondSelectionne() {
+		return tirRebondSelectionne;
+	}
+
+	public void setTirRebondSelectionne(boolean tirRebondSelectionne) {
+		this.tirRebondSelectionne = tirRebondSelectionne;
+	}
+
+	public boolean isTirEparpilleSelectionne() {
+		return tirEparpilleSelectionne;
+	}
+
+	public void setTirEparpilleSelectionne(boolean tirEparpilleSelectionne) {
+		this.tirEparpilleSelectionne = tirEparpilleSelectionne;
+	}
+
 	public int getCarburantBonusJoueur() {
 		return carburantBonusJoueur;
 	}
