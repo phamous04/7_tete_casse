@@ -58,7 +58,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      * @param pixelsParMetre Nombre de pixels par mètre
      */
     public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
-            double diametre, double vitesseInit, float masse, double dt, double pixelsParMetre) {
+            double diametre, double vitesseInit, double masse, double dt, double pixelsParMetre) {
 
         super(position, vitesse, acceleration, sommeDesForce, masse);
         this.position = position;
@@ -75,7 +75,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      * Méthode permettant la création des géométries
      */
     private void creerLaGeometrie() {
-        
+
         particule = new Ellipse2D.Double(position.getX(), position.getY(), diametre, diametre);
 
     }// fin méthode
@@ -99,6 +99,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
 
         g2dCopie.setColor(couleur);
         g2dCopie.fill(mat.createTransformedShape(particule));
+        
     }// fin méthode
 
     /**

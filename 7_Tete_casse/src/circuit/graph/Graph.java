@@ -62,6 +62,22 @@ public class Graph {
 	 * Courants
 	 */
 	private double[] currents;
+	/**
+	 * Liste des équations
+	 */
+	List<double[]> equations = new ArrayList<double[]>();
+	/**
+	 * Matrice des équations
+	 */
+	SMatrix kirchhofEquations;
+	/**
+	 * Liste des index des cycles vides
+	 */
+	List<Integer> cyclesVidesIndex = new ArrayList<Integer>();
+	/**
+	 * Liste des index des cycles courts-circuités
+	 */
+	List<Integer> shortCircuitCycles = new ArrayList<Integer>();
 
 	/**
 	 * Contructeur créant une nouveau graphe.
@@ -172,22 +188,31 @@ public class Graph {
 	* Méthode trouve les cycles à analyser (pour les équations de Kirchhoff).
 	*/
 	public void findCyclesForAnalysis() {
-		int nbCyclesToAnalyze = this.edges.size()-this.V+1;
-		System.out.println("Nombre de cycles à analyser : " + nbCyclesToAnalyze);
+		int nbEdges = this.edges.size();
+		int nbNodes = this.V;
+		int nbCyclesToAnalyze = nbEdges-nbNodes+1;
+		// System.out.println("Nombre d'arrêts : " + nbEdges);
+		// System.out.println("Nombre de noeuds : " + nbNodes);
+		// System.out.println("Nombre de cycles à analyser : " + nbCyclesToAnalyze);
 		List<ArrayList<Integer>> sortedCycle = new ArrayList<ArrayList<Integer>>(cycles);
 		Collections.sort(sortedCycle, new Comparator<ArrayList<Integer>>(){
 			public int compare(ArrayList<Integer> a1, ArrayList<Integer> a2) {
-				return a1.size() - a2.size(); // assumes you want biggest to smallest
+				return a1.size() - a2.size(); 
 			}
 		});
-		for (int i = 0; i < nbCyclesToAnalyze; i++) {
-			cyclesForAnalysis.add(sortedCycle.get(i));
+		ArrayList<Integer> visitedNodes = new ArrayList<Integer>();
+		for (int i = 0; (cyclesForAnalysis.size() < nbCyclesToAnalyze); i++) {
+			ArrayList<Integer> currentCycle = sortedCycle.get(i);
+			if (!visitedNodes.containsAll(currentCycle)) { // On filtre les cycles qui contiennent des noeuds déjà visités (on veut des cycles indépendants)
+				cyclesForAnalysis.add(currentCycle);
+				visitedNodes.addAll(currentCycle);
+			}
 		}
 		printCyclesForAnalysis();
 	}
 
 	/**
-	 * Méthode trouvant tous les chemins possibles à partir d'un noeud.
+	 * Méthode explorant tous les chemins possibles à partir d'un noeud.
 	 * 
 	 * @param start_node  Noeud de départ
 	 * @param node1       Noeud d'origine
@@ -199,9 +224,9 @@ public class Graph {
 	public void explore(int start_node, int node1, int node2, ArrayList<Integer> path) {
 		ArrayList<Edge> paths = findAllPathsToMoveFromNode(node1, node2, path);
 		int numberOfPaths = paths.size();
-		if (numberOfPaths == 0) {
+		if (numberOfPaths == 0) { // "Dead end", on retourne au noeud précédent.
 			return;
-		} else if (numberOfPaths == 1) {
+		} else if (numberOfPaths == 1) {  // On explore le seul chemin possible.
 			node1 = node2;
 			node2 = paths.get(0).getDestination();
 			if (node2 == start_node) {
@@ -417,9 +442,9 @@ public class Graph {
 	 * Méthode générant les équations de Kirchhoff.
 	 * @return La matrice des équations de Kirchhoff
 	 */
-	public SMatrix generateKirchhofEquations() {
+	public void generateKirchhofEquations() {
 		int nbCycles = cyclesForAnalysis.size();
-		List<double[]> equations = new ArrayList<double[]>(); // Liste des équations
+		equations.clear();
 
 		for (int i = 0; i<nbCycles; i++) {
 			equations.add(new double[nbCycles+1]);
@@ -464,12 +489,76 @@ public class Graph {
 
 			}
 		}
-		SMatrix kirchhofEquations = new SMatrix(equations);
 		printEquationsSystem(equations);
-		currents = kirchhofEquations.solvingLinearEquationsSystem();
-		return kirchhofEquations;
 	}
 
+	/**
+	 * Méthode supprimant les lignes vides de la matrice des équations (branches non nécessaires).
+	 */
+	private void removeEmptyLines() {
+		cyclesVidesIndex.clear();
+		System.out.println("Equations avant suppression des lignes vides:");
+		printEquationsSystem(equations);
+		for (double[] equation: equations) {
+			boolean ligneVide = true;
+			for (int i = 0; i<equation.length; i++) {
+				if (equation[i] != 0) {
+					ligneVide = false;
+					continue;
+				}
+			}
+			if (ligneVide)
+				cyclesVidesIndex.add(equations.indexOf(equation));
+		}
+		int decalage = 0;
+		for (int index: cyclesVidesIndex) {
+			int i = index - decalage;
+			equations.remove(i);
+			decalage++;
+			for (double[]equation : equations) {
+				double[] nouvEquation = new double[equation.length-1];
+				for (int j = 0; j<i; j++) {
+					nouvEquation[j] = equation[j];
+				}
+				for (int j = i; j<nouvEquation.length; j++) {
+					nouvEquation[j] = equation[j+1];
+				}
+				equations.set(equations.indexOf(equation), nouvEquation);
+			}
+		}
+		System.out.println("Equations après suppression des lignes vides:");
+		printEquationsSystem(equations);
+	}
+
+	/**
+	 * Méthode résolvant le système d'équations.
+	 */
+	public void solveEquations () {
+		currents = new double[equations.size()];
+		removeEmptyLines();
+		kirchhofEquations = new SMatrix(equations);
+		double[] currentsArray = null;
+		try {
+			currentsArray = kirchhofEquations.solvingLinearEquationsSystem();
+		} catch (Exception e) {
+			e.printStackTrace();
+			System.out.println("Erreur dans la résolution du système d'équations!");
+		}
+		int decalage = 0;
+		for (int i = 0; i<currents.length; i++) {
+			if (cyclesVidesIndex.contains(i)) {
+				currents[i] = 0;
+				decalage++;
+			} else {
+				currents[i] = currentsArray[i-decalage];
+			}
+		}	
+	}
+
+	
+	/**
+	 * Méthode générant la matrice des courants.
+	 */
 	public void generateCurrentMatrix() {
 		int nbCycles = cyclesForAnalysis.size();
 		int length = currentMatrix.length;
@@ -485,22 +574,10 @@ public class Graph {
 						if ((posNode1 + 1 == posNode2)||(posNode1 == sizeOfCycle-1 && posNode2 == 0)) {
 							currentMatrix[node1][node2] += currents[k];
 							currentMatrix[node2][node1] -= currents[k];
-							if (node1 == 15 && node2 == 4) {
-								System.out.println("TYPE 1");
-								System.out.println("node1 = " + 11);
-								System.out.println("node2 = " + 4);
-								System.out.println("Currents[" + (k+1) +"] = " + currents[k]);
-							}
 						} 
 						else {
 						 	currentMatrix[node1][node2] -= currents[k];
 						 	currentMatrix[node2][node1] += currents[k];
-							 if (node1 == 15 && node2 == 4) {
-								System.out.println("TYPE 2");
-								System.out.println("node1 = " + node1);
-								System.out.println("node2 = " + node2);
-								System.out.println("Currents[" + (k+1) +"] = " + -currents[k]);
-							}
 						}
 					}
 				}
@@ -586,6 +663,28 @@ public class Graph {
 	}
   }
 
+  private void findShortCircuitCycle() {
+	shortCircuitCycles.clear();
+	boolean isThereAShortCircuit = true;
+	for (double[] e : equations) {
+		if (e[e.length-1] == 0) {
+			isThereAShortCircuit = false;
+			break;
+		}
+		for (int i = 0; i < e.length-1; i++) {
+			if (e[i] != 0) {
+				isThereAShortCircuit = false;
+				break;
+			}
+		}
+		if (isThereAShortCircuit) {
+			shortCircuitCycles.add(equations.indexOf(e));
+		}
+	}
+  }
+
+
+
   /**
    * Méthode qui effectue la multiplication élément par élément de deux matrices.
    * @param matrix1 La première matrice.
@@ -636,7 +735,9 @@ public class Graph {
 // 	}
 // 	cycles.removeAll(dependentCycles);
 //   }
-
+	/**
+	 * Méthode qui effectue l'affichage de la matrice des courants.
+	 */
 	public void printCurrentMatrix() {
 		System.out.println("Matrice des courants :");
 		for (int i = 0; i < currentMatrix.length; i++) {
@@ -647,10 +748,19 @@ public class Graph {
 		}
 	}
 
+	/**
+	 * 'Getter' de la matrice des courants.
+	 * @param node1 Le noeud de départ.
+	 * @param node2 Le noeud d'arrivée.
+	 * @return La valeur du courant.
+	 */
 	public double getCurrent(int node1, int node2) {
 		return currentMatrix[node1][node2];
 	}
 
+	/**
+	 * Méthode qui effectue l'affichage des courants.
+	 */
 	public void printArrayCurrents() {
 		for (int i = 0; i < currents.length; i++) {
 			System.out.println("I" + (i+1) + " = " + currents[i]);

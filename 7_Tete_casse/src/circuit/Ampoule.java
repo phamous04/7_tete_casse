@@ -31,7 +31,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	/** Hauteur de l'ampoule */
 	private int hauteur;
 	/** L'image de l'ampoule */
-	private Image ampoule = null;
+	private transient Image ampoule = null;
 	private AffineTransform mat;
 
 	/**
@@ -51,12 +51,11 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 		this.y = y;
 		this.largeur = 50;
 		this.hauteur = 50;
-		this.resFantome = new Rectangle2D.Double(this.x, this.y+10, 50, 30);
-		this.origine = new Point(x,y+25);
-		this.destination = new Point(x+50,y+25);
+		this.resFantome = new Rectangle2D.Double(this.x, this.y + 10, 50, 30);
+		this.origine = new Point(x, y + 25);
+		this.destination = new Point(x + 50, y + 25);
 		this.resistance = 2;
-		pointDeRotation = new Point(x+25, y+25);
-		this.ampoule = OutilsImage.lireImageEtRedimensionner("lightbulb.png", largeur, hauteur);
+		pointDeRotation = new Point(x + 25, y + 25);
 
 	}// fin constructeur
 
@@ -72,17 +71,16 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
+		this.ampoule = OutilsImage.lireImageEtRedimensionner("lightbulb.png", largeur, hauteur);
+
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		mat = new AffineTransform();
 		mat.rotate(theta, pointDeRotation.getX(), pointDeRotation.getY());
 		mat.translate(x, y);
-		mat.scale(largeur/ampoule.getWidth(null), hauteur/ampoule.getHeight(null));
+		mat.scale(largeur / ampoule.getWidth(null), hauteur / ampoule.getHeight(null));
 		g2dPrive.drawImage(ampoule, mat, null);
 
 	}// fin méthode
-
-	
-	
 
 	/**
 	 * Getter pour la coordonnée y de l'ampoule.
@@ -93,7 +91,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 		return y;
 
 	}// fin méthode
-	
+
 	/**
 	 * Modifie la coordonnée y de l'angle supérieur gauche de la résistance.
 	 * 
@@ -102,14 +100,14 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 */
 	public void setY(int y) {
 		this.y = y;
-		pointDeRotation.y = y+hauteur/2;
-		origine.setLocation(x,y+25);
-		destination.setLocation(x+50,y+25);
+		pointDeRotation.y = y + hauteur / 2;
+		origine.setLocation(x, y + 25);
+		destination.setLocation(x + 50, y + 25);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
-	}//Fin méthode
-	
+	}// Fin méthode
+
 	/**
 	 * Modifie la coordonnée x de l'angle supérieur gauche de la résistance.
 	 * 
@@ -118,13 +116,13 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 */
 	public void setX(int x) {
 		this.x = x;
-		pointDeRotation.x = x+largeur/2;
-		origine.setLocation(x,y+25);
-		destination.setLocation(x+50,y+25);
+		pointDeRotation.x = x + largeur / 2;
+		origine.setLocation(x, y + 25);
+		destination.setLocation(x + 50, y + 25);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
-	}//Fin méthode
+	}// Fin méthode
 
 	/**
 	 * Getter pour la largeur de l'ampoule.
@@ -165,7 +163,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 		this.hauteur = hauteur;
 
 	}// fin méthode
-	
+
 	/**
 	 *
 	 * Cette méthode retourne si le fil contient le point (xPix, yPix). Elle prend
@@ -174,7 +172,6 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	@Override
 	public boolean contient(double xPix, double yPix) {
 		return mat.createTransformedShape(resFantome).contains(xPix, yPix);
-	}//Fin méthode
-	
+	}// Fin méthode
 
 }// fin classe

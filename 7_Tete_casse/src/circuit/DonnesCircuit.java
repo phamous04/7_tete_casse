@@ -13,6 +13,25 @@ public class DonnesCircuit implements Serializable {
     
     private ArrayList<Fil> fils = new ArrayList<Fil>();
 
+    private long tempsEcoule = 0;
+    private double temps = 0;
+
+    public double getTemps() {
+        return temps;
+    }
+
+    public void setTemps(double temps) {
+        this.temps = temps;
+    }
+
+    public long getTempsEcoule() {
+        return tempsEcoule;
+    }
+
+    public void setTempsEcoule(long tempsEcoule) {
+        this.tempsEcoule = tempsEcoule;
+    }
+
     public ArrayList<Fil> getFils() {
         return fils;
     }

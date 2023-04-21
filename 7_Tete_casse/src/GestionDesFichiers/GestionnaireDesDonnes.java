@@ -28,6 +28,11 @@ import peche.DonnesPeche;
 public class GestionnaireDesDonnes extends JPanel {
     /** Instance JFileChooser */
     private JFileChooser fileChooser;
+    /** Variable offrant le nom du dossier sur le bureau */
+    private String sousDossierSurBureau = "Tête cassée";
+
+    private File dossier = new File(System.getProperty("user.home"), "Desktop" + "\\" + sousDossierSurBureau);
+    
     /**
      * Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en
      * 1 ou 0
@@ -56,21 +61,17 @@ public class GestionnaireDesDonnes extends JPanel {
     }
 
     /**
-     * Création du constructeur.
-     * 
-     */
-    // Par Liangchen Liu
-    public GestionnaireDesDonnes() {
-
-    }
-
-    /**
      * Méthode pour charger les fichiers binaires
      */
     // Par Liangchen Liu
     public void chargerLesFichiers() {
-
-        fileChooser = new JFileChooser();
+        if (!dossier.mkdir()) {
+            fileChooser = new JFileChooser(dossier);
+            
+        }else{
+            fileChooser = new JFileChooser();
+            
+        }
 
         reponse = fileChooser.showOpenDialog(null);
 
@@ -84,7 +85,6 @@ public class GestionnaireDesDonnes extends JPanel {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
                 sauvegarde = (Sauvegarde) ois.readObject();
                 niveau = sauvegarde.getNiveau();
-                System.out.println("Niveau: " + niveau);
 
                 switch (niveau) {
                     case 1:
@@ -150,9 +150,13 @@ public class GestionnaireDesDonnes extends JPanel {
     public void sauvegarder() {
         File fichierDeTravail;
 
+        if (dossier.mkdir()) {
+            System.out.println("\nLe dossier " + dossier.toString() + " a ete cree car il n'existait pas...");
+        } // fin if
+
         ObjectOutputStream oos = null;
 
-        fileChooser = new JFileChooser();
+        fileChooser = new JFileChooser(dossier);
 
         reponse = fileChooser.showSaveDialog(null);
 
@@ -164,7 +168,6 @@ public class GestionnaireDesDonnes extends JPanel {
                 oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
                 sauvegarde.setNiveau(niveau);
-                System.err.println("niveau: " + niveau);
 
                 switch (niveau) {
                     case 1:

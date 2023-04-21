@@ -1,6 +1,5 @@
 package interfaces;
 import java.awt.Graphics2D;
-import java.awt.geom.AffineTransform;
 
 public interface Dessinable {
 	
