@@ -246,6 +246,8 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(tank);
 						tank.requestFocusInWindow();
 						
+						tank.calculerTempsEcoule(true);
+
 						break;
 				}// fin switch
 			}// fin propertyChange
@@ -324,6 +326,7 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(tank);
 						tank.requestFocusInWindow();
 
+						tank.calculerTempsEcoule(true);
 						break;
 
 				}// fin switch
@@ -408,7 +411,9 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
 
+						tank.calculerTempsEcoule(false);
 						tank.reini();
+
 						break;
 
 				}// fin switch

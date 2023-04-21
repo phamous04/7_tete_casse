@@ -1,6 +1,7 @@
 package circuit;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -274,8 +275,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnAmperemetre.setBounds(822, 514, 120, 186);
 		add(btnAmperemetre);
 
-		lblTimer = new JLabel("00:00:00.000");
-		lblTimer.setBounds(1177, 11, 95, 45);
+		lblTimer = new JLabel();
+		lblTimer.setBounds(1100, 11, 249, 21);
+		lblTimer.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		lblTimer.setText("Temps écoulé : " + tempsEcoule + " s");
 		add(lblTimer);
 
 		tglbtnAmpoule = new JToggleButton("Ampoule");

@@ -42,7 +42,6 @@ public class Temps implements Runnable {
 
         chargerLesDonnees();
 
-
     }
 
     @Override
@@ -104,8 +103,9 @@ public class Temps implements Runnable {
 
                 break;
             case 4:
-                // donnesTank.setTemps(temps);
-                // GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+                donnesTank.setTemps(temps);
+                GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+
                 break;
 
         }
@@ -132,7 +132,7 @@ public class Temps implements Runnable {
             case 4:
                 donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
 
-                // tempsEcouleSauv = donnesTank.getTempsEcoule();
+                tempsEcouleSauv = donnesTank.getTempsEcoule();
                 break;
 
         }

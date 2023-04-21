@@ -43,7 +43,24 @@ public class DonnesTank implements Serializable {
 	private double y4;
 	private double thetaEnnemi;
 
+	private long tempsEcoule = 0;
+    private double temps = 0;
 
+    public double getTemps() {
+        return temps;
+    }
+
+    public void setTemps(double temps) {
+        this.temps = temps;
+    }
+
+    public long getTempsEcoule() {
+        return tempsEcoule;
+    }
+
+    public void setTempsEcoule(long tempsEcoule) {
+        this.tempsEcoule = tempsEcoule;
+    }
 
 	public double getxTankEnnemi() {
 		return xTankEnnemi;
