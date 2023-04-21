@@ -68,7 +68,7 @@ public class ImageTresor {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
-		mat.rotate(Math.toRadians(theta));
+	//	mat.rotate(Math.toRadians(theta));
 		mat.translate(x, y);
 		mat.scale(largeur / image.getWidth(null), hauteur / image.getHeight(null));
 		g2dPrive.drawImage(image, mat, null);
