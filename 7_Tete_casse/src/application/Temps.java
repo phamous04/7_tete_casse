@@ -98,8 +98,8 @@ public class Temps implements Runnable {
 
                 break;
             case 3:
-                // donnesPeche.setTemps(temps);
-                // GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
+                donnesPeche.setTemps(temps);
+                GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
 
                 break;
             case 4:
@@ -127,7 +127,7 @@ public class Temps implements Runnable {
             case 3:
                 donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
 
-                // tempsEcouleSauv = donnesPeche.getTempsEcoule();
+                tempsEcouleSauv = donnesPeche.getTempsEcoule();
                 break;
             case 4:
                 donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();

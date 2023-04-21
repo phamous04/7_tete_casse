@@ -238,6 +238,8 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(peche);
 						peche.requestFocusInWindow();
 
+						peche.calculerTempsEcoule(true);
+
 						break;
 
 					case "tank":
@@ -245,7 +247,7 @@ public class AppPrincipale7 extends JFrame {
 						tank.setVisible(true);
 						setContentPane(tank);
 						tank.requestFocusInWindow();
-						
+
 						tank.calculerTempsEcoule(true);
 
 						break;
@@ -318,6 +320,8 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(peche);
 						peche.requestFocusInWindow();
 
+						peche.calculerTempsEcoule(true);
+
 						break;
 
 					case "tank":
@@ -327,27 +331,6 @@ public class AppPrincipale7 extends JFrame {
 						tank.requestFocusInWindow();
 
 						tank.calculerTempsEcoule(true);
-						break;
-
-				}// fin switch
-			}// fin propertyChange
-		});
-	}// fin méthode
-
-	/**
-	 * Méthode qui permet de changer de panel dans jeu de pêche
-	 */
-	// Par Liangchen Liu
-	private void pechePropChange() {
-		peche.addPropertyChangeListener(new PropertyChangeListener() {
-			public void propertyChange(PropertyChangeEvent evt) {
-				switch (evt.getPropertyName()) {
-					case "selecNiveau":
-						peche.setVisible(false);
-						selecNiveau.setVisible(true);
-						setContentPane(selecNiveau);
-						selecNiveau.requestFocusInWindow();
-
 						break;
 
 				}// fin switch
@@ -389,6 +372,30 @@ public class AppPrincipale7 extends JFrame {
 						menuAccueil.setVisible(true);
 						setContentPane(menuAccueil);
 						menuAccueil.requestFocusInWindow();
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
+		});
+	}// fin méthode
+
+	/**
+	 * Méthode qui permet de changer de panel dans jeu de pêche
+	 */
+	// Par Liangchen Liu
+	private void pechePropChange() {
+		peche.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "selecNiveau":
+						peche.setVisible(false);
+						selecNiveau.setVisible(true);
+						setContentPane(selecNiveau);
+						selecNiveau.requestFocusInWindow();
+
+						peche.calculerTempsEcoule(false);
+						peche.reini();
 
 						break;
 

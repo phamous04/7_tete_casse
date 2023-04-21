@@ -257,7 +257,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private SVector3d forceM;
     private SVector3d forceE;
     private double points;
-    private double temps;
     private double tirsRestants;
 
     private long tempsEcoule;
@@ -1210,23 +1209,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }// fin méthode
 
     /**
-     * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
-     */
-    // Par Liangchen Liu
-    private void infoJoueur() {
-        btnInformations.addMouseListener(new MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                lblInfoEtudiant.setVisible(true);
-            }// fin méthode
-
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                lblInfoEtudiant.setVisible(false);
-            }// fin méthode
-        });// fin listener
-
-    }// fin méthode
-
-    /**
      * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
      * sur le bouton
      */
@@ -1239,6 +1221,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
                 repaint();
                 requestFocusInWindow();
+            }// fin méthode
+        });// fin listener
+
+    }// fin méthode
+
+    /**
+     * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
+     */
+    // Par Liangchen Liu
+    private void infoJoueur() {
+        btnInformations.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(MouseEvent evt) {
+                lblInfoEtudiant.setVisible(true);
+            }
+
+            public void mouseExited(MouseEvent evt) {
+                lblInfoEtudiant.setVisible(false);
             }// fin méthode
         });// fin listener
 
@@ -1569,7 +1568,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
         lblTemps.setBounds(852, 8, 249, 21);
-        lblTemps.setText("Temps écoulé : " + temps + " s");
+        lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
         add(lblTemps);
 
         lblMasseParticule = new JLabel("Masse Particule (kg)");

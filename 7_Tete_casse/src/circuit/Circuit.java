@@ -565,7 +565,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Par Liangchen Liu
 	private void chargerLesDonnees() {
 		fils = donnesCircuit.getFils();
-		tempsEcoule = donnesCircuit.getTempsEcoule();
+		
 	}
 
 	/**
