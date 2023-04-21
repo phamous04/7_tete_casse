@@ -140,7 +140,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 	public void dessinerCourant(Graphics2D g2d) {
 		Graphics2D g2dCopie = g2d;
-		if (courant>=0 && currentRectangles.size()>0) {
+		if (courant>0 && currentRectangles.size()>0) {
 			g2dCopie.setColor(CURRENT_COLOR);
 			for (int i = 0; i < currentRectangles.size()-1; i++) {
 				g2dCopie.fill(currentRectangles.get(i));

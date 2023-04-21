@@ -41,9 +41,8 @@ public class GraphTest {
 		graph.findCyclesForAnalysis();
 		graph.generateAdjacencyMatrixOfCycles();
 		graph.printAdjacencyMatrixOfCycles();
-		SMatrix equations = graph.generateKirchhofEquations();
+		graph.generateKirchhofEquations();
 		System.out.println("Courants");
-		printArrayCurrents(equations.solvingLinearEquationsSystem());
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
 	}

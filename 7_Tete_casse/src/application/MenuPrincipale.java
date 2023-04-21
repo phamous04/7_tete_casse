@@ -171,7 +171,7 @@ public class MenuPrincipale extends JPanel {
 	/**
 	 * Méthode qui lance une nouvelle partie.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void nouvellePartie() {
 		firePropertyChange("nouvellePartie", 0, -1);
 
@@ -181,7 +181,7 @@ public class MenuPrincipale extends JPanel {
 	 * Méthode qui ouvre un menu permettant de selectioner une partie sauvegardée à
 	 * continuer.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void continuerPartie() {
 		chargerLesFichiers.chargerLesFichiers();
 
@@ -215,7 +215,7 @@ public class MenuPrincipale extends JPanel {
 	/**
 	 * Méthode ouvrant un menu qui montre le classement des joueurs.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void classement() {
 		firePropertyChange("classements", 0, 1);
 	}// fin méthode
@@ -223,7 +223,7 @@ public class MenuPrincipale extends JPanel {
 	/**
 	 * Méthode ouvrant un menu montrant les badges amassés par le joueur.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void badges() {
 		firePropertyChange("badges", 0, 1);
 	}// fin méthode
@@ -231,7 +231,7 @@ public class MenuPrincipale extends JPanel {
 	/**
 	 * Méthode ouvrant le menu des paramètres.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void settings() {
 		firePropertyChange("settings", 0, -1);
 

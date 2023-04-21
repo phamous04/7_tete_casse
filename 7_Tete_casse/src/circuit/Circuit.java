@@ -1,6 +1,7 @@
 package circuit;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -24,6 +25,7 @@ import java.util.Stack;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 import javax.swing.JToggleButton;
 import javax.swing.SpinnerNumberModel;
@@ -180,7 +182,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private JButton btnAmperemetre;
 	private JButton btnTestCircuit;
 	private JToggleButton tglbtnAmpoule;
-
+	private boolean circuitValide = false;
 	private Temps classeTemps;
 	private long tempsEcoule;
 
@@ -243,8 +245,14 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			public void actionPerformed(ActionEvent e) {
 				circuitToGraph2();
 				if (circuitFerme) {
-					calculDesValeursScientifiques();
-					demarrer();
+					try {
+						calculDesValeursScientifiques();
+						circuitValide = true;
+						demarrer();
+					} catch (ArrayIndexOutOfBoundsException e1) {
+						JOptionPane.showMessageDialog(null, "Circuit invalide: vous avez probablement créé deux circuits distincts", "Erreur", JOptionPane.ERROR_MESSAGE);
+						circuitValide = false;
+					}
 				}
 				focus();
 			}
@@ -274,8 +282,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnAmperemetre.setBounds(822, 514, 120, 186);
 		add(btnAmperemetre);
 
-		lblTimer = new JLabel("00:00:00.000");
-		lblTimer.setBounds(1177, 11, 95, 45);
+		lblTimer = new JLabel();
+		lblTimer.setBounds(1100, 11, 249, 21);
+		lblTimer.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		lblTimer.setText("Temps écoulé : " + tempsEcoule + " s");
 		add(lblTimer);
 
 		tglbtnAmpoule = new JToggleButton("Ampoule");
@@ -482,16 +492,15 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		if (ampere != null) {
 			ampere.dessiner(g2d);
 		} // Fin si
-		if (true) {
+		if (circuitValide && circuitFerme) {
 			for (int i = 0; i < fils.size(); i++) {
 				fils.get(i).dessinerCourant(g2d);
 			} // Fin pour
-		}
-		if (circuitFerme) {
 			for (Node node : listOfNodes) {
 				node.dessiner(g2d);
 			}
 		}
+		
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
 		g2d.setColor(Color.WHITE);
@@ -515,7 +524,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 * 
 	 * @param panelOuvert booléen qui détermine si le panel est ouvert ou non
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void calculerTempsEcoule(boolean panelOuvert) {
 		if (panelOuvert) {
 			classeTemps.demarrer();
@@ -559,16 +568,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	/**
 	 * Méthode chargeant les données du circuit à partir de la sauvegarde.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void chargerLesDonnees() {
-		fils = donnesCircuit.getFils();
 		tempsEcoule = donnesCircuit.getTempsEcoule();
+		fils = donnesCircuit.getFils();
+		
 	}
 
 	/**
 	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void sauv() {
 		btnSauvegarder.addActionListener(new ActionListener() {
 			@Override
@@ -593,7 +603,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	/**
 	 * Méthode pour faire réinitialiser les données du niveau
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	public void reini() {
 		fils.clear();
 		lesResistors.clear();
@@ -602,28 +612,18 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		circuitFerme = false;
-		repaint();
 		requestFocusInWindow();
+		repaint();
 	}// fin méthode
 
 	/**
 	 * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton.
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void btnReini() {
 		btnReinitialiser.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				fils = new ArrayList<Fil>();
-				lesResistors = new ArrayList<Resistance>();
-
-				donnesCircuit.setFils(fils);
-
-				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
-				circuitFerme = false;
-				repaint();
-				initialisationDesFils();
-				requestFocusInWindow();
 				reini();
 			}// fin méthode
 		});// fin listener
@@ -1112,17 +1112,23 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		graph.findAllPossibleCycles();
 		graph.printListOfEdges();
+		graph.printCycles();
 		if (graph.getCycles().isEmpty()) {
 			System.out.println("Le circuit n'est pas fermé!");
 		}
 	}
 
 	private void circuitToGraph2() {
+
 		resetNodesOfWires();
 		Stack<Node> nodesToVisit = new Stack<Node>();
 		List<Node> visitedNodes = new ArrayList<Node>();
+
 		listOfEdges.clear();
 		listOfNodes.clear();
+		listOfVoltage.clear();
+		listOfResistance.clear();
+
 		Fil currentWire = null;
 		try {
 			currentWire = fils.get(0);
@@ -1196,6 +1202,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		graph.findAllPossibleCycles();
 		graph.printListOfEdges();
+		graph.printCycles();
 		if (graph.getCycles().isEmpty()) {
 			circuitFerme = false;
 			System.out.println("Le circuit n'est pas fermé!");
@@ -1238,6 +1245,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		graph.generateAdjacencyMatrixOfCycles();
 		graph.printAdjacencyMatrixOfCycles();
 		graph.generateKirchhofEquations();
+		graph.solveEquations();
 		graph.printArrayCurrents();
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
@@ -1545,6 +1553,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	public void demarrer() {
 		if (!enAnimation) {
+			System.out.println("Démarrage de l'animation");
 			enAnimation = true;
 			Thread t = new Thread(this);
 			t.start();

@@ -63,7 +63,7 @@ public class GestionnaireDesDonnes extends JPanel {
     /**
      * Méthode pour charger les fichiers binaires
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     public void chargerLesFichiers() {
         if (!dossier.mkdir()) {
             fileChooser = new JFileChooser(dossier);
@@ -101,7 +101,6 @@ public class GestionnaireDesDonnes extends JPanel {
 
                     case 4:
                         donnesTank = sauvegarde.getDonnesTank();
-
                         break;
 
                 }
@@ -146,7 +145,7 @@ public class GestionnaireDesDonnes extends JPanel {
     /**
      * Méthode pour créer une sauvegarde avec des fichiers binaires
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     public void sauvegarder() {
         File fichierDeTravail;
 
@@ -253,7 +252,7 @@ public class GestionnaireDesDonnes extends JPanel {
      * 
      * @return la classe des données du tank
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     public DonnesTank getDonnesTank() {
         return donnesTank;
     }
@@ -263,7 +262,7 @@ public class GestionnaireDesDonnes extends JPanel {
      * 
      * @param donnesTank la classe des données du tank
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     public void setDonnesTank(DonnesTank donnesTank) {
         this.donnesTank = donnesTank;
     }
@@ -273,7 +272,7 @@ public class GestionnaireDesDonnes extends JPanel {
      * 
      * @return la réponse du JFileChooser en int
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     public int getReponse() {
         return reponse;
     }
@@ -283,7 +282,7 @@ public class GestionnaireDesDonnes extends JPanel {
      * 
      * @param reponse la réponse du JFileChooser en int
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     public void setReponse(int reponse) {
         this.reponse = reponse;
     }
