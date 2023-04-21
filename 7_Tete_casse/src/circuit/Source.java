@@ -5,7 +5,6 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 
 import outils.Utils;
@@ -34,16 +33,12 @@ public class Source extends Fil {
 	private Rectangle2D.Double borneSup;
 	private Rectangle2D.Double ligneVertInf;
 	private Rectangle2D.Double borneInf;
-	private Area aireDeDessin;
-
 	private double theta = 0;
 	private Point pointDeRotation;
 	private Rectangle2D.Double ligneVertSupSelec;
 	private Rectangle2D.Double ligneVertInfSelec;
 	private Rectangle2D.Double borneSupSelec;
 	private Rectangle2D.Double borneInfSelec;
-	private Area aireDeSelection;
-
 	private final double pi = Math.PI;
 	private final double piSur2 = pi / 2;
 	private AffineTransform mat = new AffineTransform();
@@ -83,16 +78,6 @@ public class Source extends Fil {
 		ligneVertInfSelec = new Rectangle2D.Double(x + largeur / 2 - 4, y + hauteur / 2 + 2, 8, hauteur / 2 + 2);
 		borneSupSelec = new Rectangle2D.Double(x + largeur / 2 - 17, y + hauteur / 2 - 7, 34, 8);
 		borneInfSelec = new Rectangle2D.Double(x + largeur / 2 - 12, y + hauteur / 2, 24, 8);
-
-		aireDeDessin = new Area(ligneVertSup);
-		aireDeDessin.add(new Area(ligneVertInf));
-		aireDeDessin.add(new Area(borneSup));
-		aireDeDessin.add(new Area(borneInf));
-
-		aireDeSelection = new Area(ligneVertSupSelec);
-		aireDeSelection.add(new Area(ligneVertInfSelec));
-		aireDeSelection.add(new Area(borneSupSelec));
-		aireDeSelection.add(new Area(borneInfSelec));
 	}
 
 	/**
@@ -107,19 +92,32 @@ public class Source extends Fil {
 		mat.rotate(theta, pointDeRotation.x, pointDeRotation.y);
 		if (enPlacement) {
 			g2dPrive.setColor(PLACEMENT_COLOR);
-			g2dPrive.fill(mat.createTransformedShape(aireDeDessin));
+			g2dPrive.fill(mat.createTransformedShape(ligneVertSup));
+			g2dPrive.fill(mat.createTransformedShape(ligneVertInf));
+			g2dPrive.fill(mat.createTransformedShape(borneSup));
+			g2dPrive.fill(mat.createTransformedShape(borneInf));
 
 		} else {
 			if (selectionne) {
 				g2dPrive.setColor(SELECTION_COLOR);
-				g2dPrive.fill(mat.createTransformedShape(aireDeSelection));
+				g2dPrive.fill(mat.createTransformedShape(ligneVertSupSelec));
+				g2dPrive.fill(mat.createTransformedShape(ligneVertInfSelec));
+				g2dPrive.fill(mat.createTransformedShape(borneSupSelec));
+				g2dPrive.fill(mat.createTransformedShape(borneInfSelec));
+
 			}
 			if (survole) {
 				g2dPrive.setColor(HOVER_COLOR);
-				g2dPrive.fill(mat.createTransformedShape(aireDeSelection));
+				g2dPrive.fill(mat.createTransformedShape(ligneVertSupSelec));
+				g2dPrive.fill(mat.createTransformedShape(ligneVertInfSelec));
+				g2dPrive.fill(mat.createTransformedShape(borneSupSelec));
+				g2dPrive.fill(mat.createTransformedShape(borneInfSelec));
 			}
 			g2dPrive.setColor(Color.BLACK);
-			g2dPrive.fill(mat.createTransformedShape(aireDeDessin));
+			g2dPrive.fill(mat.createTransformedShape(ligneVertSup));
+			g2dPrive.fill(mat.createTransformedShape(ligneVertInf));
+			g2dPrive.fill(mat.createTransformedShape(borneSup));
+			g2dPrive.fill(mat.createTransformedShape(borneInf));
 
 		}
 
@@ -225,7 +223,8 @@ public class Source extends Fil {
 	// Ismaïl Boukari
 	@Override
 	public boolean contient(double xPix, double yPix) {
-		return mat.createTransformedShape(aireDeDessin).contains(xPix, yPix);
+		return (mat.createTransformedShape(ligneVertInf).contains(xPix, yPix)|| mat.createTransformedShape(ligneVertSup).contains(xPix, yPix)
+				|| mat.createTransformedShape(borneInf).contains(xPix, yPix) || mat.createTransformedShape(borneSup).contains(xPix, yPix));
 	}
 
 	// Ismaïl Boukari

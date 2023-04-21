@@ -241,8 +241,12 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			public void actionPerformed(ActionEvent e) {
 				circuitToGraph2();
 				if (circuitFerme) {
-					calculDesValeursScientifiques();
-					demarrer();
+					try {
+						calculDesValeursScientifiques();
+					} catch (ArrayIndexOutOfBoundsException e1) {
+						JOptionPane.showMessageDialog(null, "Circuit invalide: vous avez probablement créé deux circuits distincts", "Erreur", JOptionPane.ERROR_MESSAGE);
+					}
+					System.out.println("Début de l'animation");
 				}
 				focus();
 			}
@@ -1043,19 +1047,23 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		
 		graph.findAllPossibleCycles();
 		graph.printListOfEdges();
+		graph.printCycles();
 		if (graph.getCycles().isEmpty()) {
 			System.out.println("Le circuit n'est pas fermé!");
 		}
 	}
 
 	private void circuitToGraph2() {
+
 		resetNodesOfWires();
 		Stack<Node> nodesToVisit = new Stack<Node>();
 		List<Node> visitedNodes = new ArrayList<Node>();
+
 		listOfEdges.clear();
 		listOfNodes.clear();
 		listOfVoltage.clear();
 		listOfResistance.clear();
+
 		Fil currentWire = null;
 		try {
 			currentWire = fils.get(0);
@@ -1128,6 +1136,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		
 		graph.findAllPossibleCycles();
 		graph.printListOfEdges();
+		graph.printCycles();
 		if (graph.getCycles().isEmpty()) {
 			circuitFerme = false;
 			System.out.println("Le circuit n'est pas fermé!");
@@ -1171,6 +1180,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		graph.generateAdjacencyMatrixOfCycles();
 		graph.printAdjacencyMatrixOfCycles();
 		graph.generateKirchhofEquations();
+		graph.solveEquations();
 		graph.printArrayCurrents();
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
@@ -1257,6 +1267,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				}
 			}
 		}
+		demarrer();
 
 	}
 
