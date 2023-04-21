@@ -1310,6 +1310,13 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				donnesTank.setVitesseInit(vitesseInit);
 				donnesTank.setTempsEcoule(tempsEcoule);
 				donnesTank.setNbTour(nbTour);
+				donnesTank.setCarburantBonusEnnemi(carburantBonusEnnemi);
+				donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
+				donnesTank.setCarburantEnnemi(carburantEnnemi);
+				donnesTank.setCarburantJoueur(carburantJoueur);
+				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
 
 				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 				GestionnaireDesDonnes.getInstance().setNiveau(4);
@@ -1356,6 +1363,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
 		donnesTank.setCarburantEnnemi(carburantEnnemi);
 		donnesTank.setCarburantJoueur(carburantJoueur);
+
+		cboTypeTirs.setSelectedIndex(0);
+		donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+		donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+		donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
 
 		etatTire = false;
 		arreter();
