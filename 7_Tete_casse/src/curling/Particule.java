@@ -58,7 +58,7 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      * @param pixelsParMetre Nombre de pixels par mètre
      */
     public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
-            double diametre, double vitesseInit, float masse, double dt, double pixelsParMetre) {
+            double diametre, double vitesseInit, double masse, double dt, double pixelsParMetre) {
 
         super(position, vitesse, acceleration, sommeDesForce, masse);
         this.position = position;

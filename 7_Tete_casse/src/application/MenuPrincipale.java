@@ -186,7 +186,27 @@ public class MenuPrincipale extends JPanel {
 		chargerLesFichiers.chargerLesFichiers();
 
 		if (chargerLesFichiers.getReponse() == JFileChooser.APPROVE_OPTION) {
-			firePropertyChange("nouvellePartie", 0, 1);
+			int niveau = GestionnaireDesDonnes.getInstance().getNiveau();
+
+			switch (niveau) {
+				case 1:
+					firePropertyChange("circuit", 0, 1);
+
+					break;
+				case 2:
+					firePropertyChange("curling", 0, 1);
+
+					break;
+				case 3:
+					firePropertyChange("peche", 0, 1);
+
+					break;
+				case 4:
+					firePropertyChange("tank", 0, 1);
+
+					break;
+
+			}
 
 		} // fin if
 
