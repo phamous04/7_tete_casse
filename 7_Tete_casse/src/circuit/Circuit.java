@@ -182,7 +182,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private JButton btnAmperemetre;
 	private JButton btnTestCircuit;
 	private JToggleButton tglbtnAmpoule;
-
+	private boolean circuitValide = false;
 	private Temps classeTemps;
 	private long tempsEcoule;
 
@@ -247,10 +247,12 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				if (circuitFerme) {
 					try {
 						calculDesValeursScientifiques();
+						circuitValide = true;
+						demarrer();
 					} catch (ArrayIndexOutOfBoundsException e1) {
 						JOptionPane.showMessageDialog(null, "Circuit invalide: vous avez probablement créé deux circuits distincts", "Erreur", JOptionPane.ERROR_MESSAGE);
+						circuitValide = false;
 					}
-					System.out.println("Début de l'animation");
 				}
 				focus();
 			}
@@ -490,16 +492,15 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		if (ampere != null) {
 			ampere.dessiner(g2d);
 		} // Fin si
-		if (true) {
+		if (circuitValide && circuitFerme) {
 			for (int i = 0; i < fils.size(); i++) {
 				fils.get(i).dessinerCourant(g2d);
 			} // Fin pour
-		}
-		if (circuitFerme) {
 			for (Node node : listOfNodes) {
 				node.dessiner(g2d);
 			}
 		}
+		
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
 		g2d.setColor(Color.WHITE);
@@ -1328,7 +1329,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				}
 			}
 		}
-		demarrer();
 
 	}
 
@@ -1552,6 +1552,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	public void demarrer() {
 		if (!enAnimation) {
+			System.out.println("Démarrage de l'animation");
 			enAnimation = true;
 			Thread t = new Thread(this);
 			t.start();
