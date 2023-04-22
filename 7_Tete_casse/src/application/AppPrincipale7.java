@@ -249,7 +249,7 @@ public class AppPrincipale7 extends JFrame {
 						tank.requestFocusInWindow();
 
 						tank.calculerTempsEcoule(true);
-						tank.determinerTypeTerrainApresChargement(true);
+						tank.setConditionCbo(true);
 
 						break;
 				}// fin switch
@@ -332,7 +332,7 @@ public class AppPrincipale7 extends JFrame {
 						tank.requestFocusInWindow();
 
 						tank.calculerTempsEcoule(true);
-						tank.determinerTypeTerrainApresChargement(true);
+						tank.setConditionCbo(true);
 						break;
 
 				}// fin switch
