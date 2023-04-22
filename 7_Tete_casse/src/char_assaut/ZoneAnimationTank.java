@@ -296,6 +296,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private Temps classeTemps;
 	private long tempsEcoule;
 
+	private boolean conditionCbo = false;
+
 	/**
 	 * Création du constructeur.
 	 */
@@ -1116,7 +1118,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * Ajuste la position du tank pour que ce dernier soit collé sur la courbe
 	 */
 	// Ismaïl Boukari
-	public void adjustTankOnCurve() {
+	private void adjustTankOnCurve() {
 		y1 = terrain.evalFonction(x1);
 		y2 = terrain.evalFonction(x2);
 
@@ -1220,19 +1222,20 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		carburantJoueur = donnesTank.getCarburantJoueur();
 		lblCarburantJoueur.setText("Niveau de carburant: " + carburantJoueur);
 
-		tirEparpilleSelectionne = donnesTank.isTirEparpilleSelectionne();
-		tirNormalSelectionne = donnesTank.isTirNormalSelectionne();
-		tirRebondSelectionne = donnesTank.isTirRebondSelectionne();
+		if (conditionCbo) {
+			if (donnesTank.isTirNormalSelectionne()) {
+				cboTypeTirs.setSelectedIndex(0);
+			}
+			if (donnesTank.isTirRebondSelectionne()) {
+				cboTypeTirs.setSelectedIndex(1);
+			}
+			if (donnesTank.isTirEparpilleSelectionne()) {
+				cboTypeTirs.setSelectedIndex(2);
+			}
 
-	}// fin méthode
-
-	public void determinerTypeTerrainApresChargement(boolean panelOuvert) {
-		if (panelOuvert) {
-			System.out.println(donnesTank.getTypePlaneteTerrain());
 			switch (donnesTank.getTypePlaneteTerrain()) {
 				case TERRE:
 					cboTypeTerrain.setSelectedIndex(0);
-
 					break;
 				case MARS:
 					cboTypeTerrain.setSelectedIndex(1);
@@ -1242,15 +1245,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					break;
 				case LUNE:
 					cboTypeTerrain.setSelectedIndex(3);
-					System.out.println(gravite);
 					break;
-			}
-			trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
-					pixelsParMetre);
 
+			}
+
+			conditionCbo = false;
 		}
 
-	}
+	}// fin méthode
 
 	/**
 	 * Méthode pour instancier les étiquettes de données scientifiques
@@ -1343,6 +1345,45 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
 				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
 				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+
+				switch (cboTypeTerrain.getSelectedIndex()) {
+					case 0:
+						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
+						break;
+
+					case 1:
+						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
+
+						break;
+					case 2:
+						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
+
+						break;
+					case 3:
+						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
+
+						break;
+
+				}
+
+				switch (cboTypeTirs.getSelectedIndex()) {
+					case 0:
+						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+						break;
+
+					case 1:
+						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+						break;
+					case 2:
+						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+						break;
+				}
 
 				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 				GestionnaireDesDonnes.getInstance().setNiveau(4);
@@ -1700,6 +1741,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		this.amelioDessine = amelioDessine;
 	}// fin méthode
 
+	public boolean isConditionCbo() {
+		return conditionCbo;
+	}
+
+	public void setConditionCbo(boolean conditionCbo) {
+		this.conditionCbo = conditionCbo;
+	}
+
 	/**
 	 * Méthode qui permet de changer le type de terrain à celui d'une autre planète,
 	 * qui a une gravité associé
@@ -1709,9 +1758,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		switch (cboTypeTerrain.getSelectedIndex()) {
 			case (0):
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
+				terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
 				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
 
-				terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
 				gravite = TypePlaneteTerrain.TERRE.getGravite();
 
 				repaint();
@@ -2432,7 +2481,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				tirNormalSelectionne = true;
 				tirRebondSelectionne = false;
 				tirEparpilleSelectionne = false;
-				System.out.println("Tir normal");
 
 				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
 				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
@@ -2443,7 +2491,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				tirNormalSelectionne = false;
 				tirRebondSelectionne = true;
 				tirEparpilleSelectionne = false;
-				System.out.println("Tir rebondissant");
 
 				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
 				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
@@ -2454,7 +2501,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				tirNormalSelectionne = false;
 				tirRebondSelectionne = false;
 				tirEparpilleSelectionne = true;
-				System.out.println("Tir éparpillé");
 
 				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
 				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
