@@ -547,6 +547,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			});
 
 		} else {
+			classeTemps.reiniTemps();
 			classeTemps.arreter();
 
 		}
@@ -570,7 +571,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Liangchen Liu
 	private void chargerLesDonnees() {
-		tempsEcoule = donnesCircuit.getTempsEcoule();
+		//tempsEcoule = donnesCircuit.getTempsEcoule();
 		fils = donnesCircuit.getFils();
 		
 	}

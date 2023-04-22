@@ -597,6 +597,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			});
 
 		} else {
+			classeTemps.reiniTemps();
 			classeTemps.arreter();
 
 		}

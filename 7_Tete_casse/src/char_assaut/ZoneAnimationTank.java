@@ -32,6 +32,8 @@ import javax.swing.SwingConstants;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import Classements.DonnesClassements;
+import Classements.InformationEssais;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
 import menus.InterfaceGenerale;
@@ -697,6 +699,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			});
 
 		} else {
+			classeTemps.reiniTemps();
 			classeTemps.arreter();
 
 		}
@@ -1205,7 +1208,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Liangchen Liu
 	private void chargerLesDonnees() {
-		tempsEcoule = donnesTank.getTempsEcoule();
 
 		xTank = donnesTank.getXTank();
 		yTank = donnesTank.getYTank();
@@ -2412,6 +2414,18 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	}
 
 	/**
+	 * Méthode qui gère les donnes qui vont dans le classment
+	 */
+	// Liangchen Liu
+	private void ajouterDonnesClassements(){
+		DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
+		ArrayList<InformationEssais> tempTank = donnesClassements.getTankArrayList();
+		tempTank.add(new InformationEssais("Tank", nbTour, Math.round(tempsEcoule / 1000000000.0)));
+		GestionnaireDesDonnes.getInstance().getDonnesClassements().setTankArrayList(tempTank);
+
+	}
+	
+	/**
 	 * Méthode qui gère où les points de dégat iront pour l'ennemi (soient dans le
 	 * bouclier ou la barre de point de vie
 	 */
@@ -2424,6 +2438,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		} else if (nbPointDeVieEnnemi == 0) {
 			System.out.println("Vous avez gagné");
 			nbPointDeVieEnnemi = 0;
+			firePropertyChange("victoire", 0, 1);
+			
+			ajouterDonnesClassements();
 		}
 
 		donnesTank.setNbPointDeVieEnnemi(nbPointDeVieEnnemi);
