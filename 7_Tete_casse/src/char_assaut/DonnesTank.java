@@ -73,7 +73,15 @@ public class DonnesTank implements Serializable {
 	private double xBouclierEnnemi = xTankEnnemi;
 	private double yBouclierEnnemi = yTankEnnemi - espaceEntreTankEtBarre - 5;
 
-	
+	private int randAmelio;
+
+	public int getRandAmelio() {
+		return randAmelio;
+	}
+
+	public void setRandAmelio(int randAmelio) {
+		this.randAmelio = randAmelio;
+	}
 
 	public int getNbPointDeVieEnnemi() {
 		return nbPointDeVieEnnemi;

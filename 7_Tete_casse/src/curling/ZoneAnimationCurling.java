@@ -925,7 +925,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             Thread proc = new Thread(this);
             proc.start();
             enCoursDAnimation = true;
-            // fenetreGraphiques.calculerGraphique(enCoursDAnimation);
 
         } // fin if
 
@@ -961,8 +960,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Liangchen Liu
     private void chargerLesDonnees() {
-        tempsEcoule = donnesCurling.getTempsEcoule();
-        
         xParticule = donnesCurling.getXParticule();
         yParticule = donnesCurling.getYParticule();
         champE = donnesCurling.getChampE();

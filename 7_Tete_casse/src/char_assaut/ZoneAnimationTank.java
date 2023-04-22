@@ -582,7 +582,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			char_ennemi.setPixelsParMetre(pixelsParMetre);
 			bouletCanonEnnemi.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
-			amelioApparition();
 		} // fin si
 
 		chargerLesDonnees();
@@ -1854,11 +1853,15 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		if (!amelioDessine) {
 			randAmelio = new Random().nextInt((5));
+
 			randX = new Random().nextInt((int) xMaxSeparator + 1);
 			randY = new Random().nextInt(maxY + 1);
+
 		}
 
-		if (randAmelio == spawn.indexOf(bouclier)) {
+		if (randAmelio == spawn.indexOf(bouclier))
+
+		{
 			bouclier = new AmelioTank(randX, randY, 45, 45, TypeAmelioration.BOUCLIER, "bouclier.png");
 			bouclier.dessiner(g2d);
 
