@@ -243,17 +243,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnTestCircuit.setBackground(new Color(236, 255, 255));
 		btnTestCircuit.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				circuitToGraph2();
-				if (circuitFerme) {
-					try {
-						calculDesValeursScientifiques();
-						circuitValide = true;
-						demarrer();
-					} catch (ArrayIndexOutOfBoundsException e1) {
-						JOptionPane.showMessageDialog(null, "Circuit invalide: vous avez probablement créé deux circuits distincts", "Erreur", JOptionPane.ERROR_MESSAGE);
-						circuitValide = false;
-					}
-				}
+				simulerLeCircuit();
 				focus();
 			}
 		});
@@ -331,6 +321,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				if (composantSelectionne instanceof Source) {
 					electromotance = (double) spinnerElectromotance.getValue();
 					composantSelectionne.setPotentiel((double) spinnerElectromotance.getValue());
+					if (circuitValide) {
+						simulerLeCircuit();
+					}
 				} else {
 					electromotance = (double) spinnerElectromotance.getValue();
 				}
@@ -348,6 +341,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				if (composantSelectionne instanceof Resistance) {
 					resistance = (double) spinnerResistance.getValue();
 					composantSelectionne.setResistance((double) spinnerResistance.getValue());
+					if (circuitValide) {
+						simulerLeCircuit();
+					}
 				} else {
 					resistance = (double) spinnerResistance.getValue();
 				}
@@ -1133,82 +1129,85 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		Fil currentWire = null;
 		try {
 			currentWire = fils.get(0);
-		} catch (IndexOutOfBoundsException e) {
-			System.out.println("Le circuit est vide. Ajoutez des fils et complétez le circuit!");
-		}
-		currentWire.setOrigineNode(new Node(currentWire.getOrigine(), 0, 0));
-		currentWire.setDestinationNode(new Node(currentWire.getDestination(), 0, 0));
-		listOfNodes.add(currentWire.getOrigineNode());
-		listOfNodes.add(currentWire.getDestinationNode());
-		listOfEdges.add(new Edge(0, 1));
-		currentWire.getDestinationNode().addNeighbour(currentWire.getOrigineNode());
-		nodesToVisit.add(currentWire.getDestinationNode());
-		nodesToVisit.add(currentWire.getOrigineNode());
-		addResistanceOrVoltageSource(currentWire);
-		while (!nodesToVisit.isEmpty()) {
-			Node currentNode = nodesToVisit.pop();
-			Point nodePosition = currentNode.getPosition();
-			visitedNodes.add(currentNode);
-			for (Fil wire : fils) {
-				if (wire.getOrigineNode() == null && wire.getDestinationNode() == null) {
-					if (wire.getOrigine().equals(nodePosition)) {
-						wire.setOrigineNode(currentNode);
-						boolean nodeAlreadyExists = false;
-						for (Node node : listOfNodes) {
-							if (node.getPosition().equals(wire.getDestination())) { // Si le noeud existe déjà
-								wire.setDestinationNode(node);
-								nodeAlreadyExists = true;
-								break;
+		
+			currentWire.setOrigineNode(new Node(currentWire.getOrigine(), 0, 0));
+			currentWire.setDestinationNode(new Node(currentWire.getDestination(), 0, 0));
+			listOfNodes.add(currentWire.getOrigineNode());
+			listOfNodes.add(currentWire.getDestinationNode());
+			listOfEdges.add(new Edge(0, 1));
+			currentWire.getDestinationNode().addNeighbour(currentWire.getOrigineNode());
+			nodesToVisit.add(currentWire.getDestinationNode());
+			nodesToVisit.add(currentWire.getOrigineNode());
+			addResistanceOrVoltageSource(currentWire);
+			while (!nodesToVisit.isEmpty()) {
+				Node currentNode = nodesToVisit.pop();
+				Point nodePosition = currentNode.getPosition();
+				visitedNodes.add(currentNode);
+				for (Fil wire : fils) {
+					if (wire.getOrigineNode() == null && wire.getDestinationNode() == null) {
+						if (wire.getOrigine().equals(nodePosition)) {
+							wire.setOrigineNode(currentNode);
+							boolean nodeAlreadyExists = false;
+							for (Node node : listOfNodes) {
+								if (node.getPosition().equals(wire.getDestination())) { // Si le noeud existe déjà
+									wire.setDestinationNode(node);
+									nodeAlreadyExists = true;
+									break;
+								}
 							}
-						}
-						if (!nodeAlreadyExists) {
-							wire.setDestinationNode(new Node(wire.getDestination(), 0, 0));
-							listOfNodes.add(wire.getDestinationNode());
-							nodesToVisit.add(wire.getDestinationNode());
-						}
-						wire.getOrigineNode().addNeighbour(wire.getDestinationNode());
-						listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()),
-								listOfNodes.indexOf(wire.getDestinationNode())));
-						addResistanceOrVoltageSource(wire);
-					} else if (wire.getDestination().equals(nodePosition)) {
-						wire.setOrigineNode(currentNode);
-						boolean nodeAlreadyExists = false;
-						for (Node node : listOfNodes) {
-							if (node.getPosition().equals(wire.getOrigine())) { // Si le noeud existe déjà
-								wire.setDestinationNode(node);
-								nodeAlreadyExists = true;
-								break;
+							if (!nodeAlreadyExists) {
+								wire.setDestinationNode(new Node(wire.getDestination(), 0, 0));
+								listOfNodes.add(wire.getDestinationNode());
+								nodesToVisit.add(wire.getDestinationNode());
 							}
+							wire.getOrigineNode().addNeighbour(wire.getDestinationNode());
+							listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()),
+									listOfNodes.indexOf(wire.getDestinationNode())));
+							addResistanceOrVoltageSource(wire);
+						} else if (wire.getDestination().equals(nodePosition)) {
+							wire.setOrigineNode(currentNode);
+							boolean nodeAlreadyExists = false;
+							for (Node node : listOfNodes) {
+								if (node.getPosition().equals(wire.getOrigine())) { // Si le noeud existe déjà
+									wire.setDestinationNode(node);
+									nodeAlreadyExists = true;
+									break;
+								}
+							}
+							if (!nodeAlreadyExists) {
+								wire.setDestinationNode(new Node(wire.getOrigine(), 0, 0));
+								listOfNodes.add(wire.getDestinationNode());
+								nodesToVisit.add(wire.getDestinationNode());
+							}
+							wire.getOrigineNode().addNeighbour(wire.getDestinationNode());
+							listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()),
+									listOfNodes.indexOf(wire.getDestinationNode())));
+							addResistanceOrVoltageSource(wire);
 						}
-						if (!nodeAlreadyExists) {
-							wire.setDestinationNode(new Node(wire.getOrigine(), 0, 0));
-							listOfNodes.add(wire.getDestinationNode());
-							nodesToVisit.add(wire.getDestinationNode());
-						}
-						wire.getOrigineNode().addNeighbour(wire.getDestinationNode());
-						listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()),
-								listOfNodes.indexOf(wire.getDestinationNode())));
-						addResistanceOrVoltageSource(wire);
 					}
 				}
 			}
-		}
-		graph = new Graph(listOfEdges, listOfNodes.size());
-		for (double[] potentiel : listOfVoltage) {
-			graph.addVoltage((int) potentiel[0], (int) potentiel[1], potentiel[2]);
-		}
-		for (double[] resistance : listOfResistance) {
-			graph.addResistance((int) resistance[0], (int) resistance[1], resistance[2]);
-		}
+			graph = new Graph(listOfEdges, listOfNodes.size());
+			for (double[] potentiel : listOfVoltage) {
+				graph.addVoltage((int) potentiel[0], (int) potentiel[1], potentiel[2]);
+			}
+			for (double[] resistance : listOfResistance) {
+				graph.addResistance((int) resistance[0], (int) resistance[1], resistance[2]);
+			}
 
-		graph.findAllPossibleCycles();
-		graph.printListOfEdges();
-		graph.printCycles();
-		if (graph.getCycles().isEmpty()) {
-			circuitFerme = false;
-			System.out.println("Le circuit n'est pas fermé!");
-		} else {
-			circuitFerme = true;
+			graph.findAllPossibleCycles();
+			graph.printListOfEdges();
+			graph.printCycles();
+			
+			if (graph.getCycles().isEmpty()) {
+				circuitFerme = false;
+				JOptionPane.showMessageDialog(null, "Le circuit n'est pas fermé!", "Erreur", JOptionPane.ERROR_MESSAGE);
+			} else {
+				circuitFerme = true;
+			}
+		} catch (IndexOutOfBoundsException e) {
+			JOptionPane.showMessageDialog(null, "Le circuit est vide. Ajoutez des fils et complétez le circuit!",
+					"Erreur", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 
@@ -1393,10 +1392,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	public void addResistanceOrVoltageSource(Fil fil) {
 		int node1 = listOfNodes.indexOf(fil.getOrigineNode());
 		int node2 = listOfNodes.indexOf(fil.getDestinationNode());
-		if (Resistance.class.isInstance(fil)) {
-			double[] resistance = { node1, node2, ((Resistance) fil).getResistance() };
-			listOfResistance.add(resistance);
-		} else if (Source.class.isInstance(fil)) {
+		if (Source.class.isInstance(fil)) {
 			double[] voltageSource = new double[3];
 			if (fil.getOrigine().equals(fil.getOrigineNode().getPosition())) {
 				voltageSource[0] = node1; // {0,1,((Source) currentWire).getPotentiel()};
@@ -1408,7 +1404,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				voltageSource[2] = ((Source) fil).getPotentiel();
 			}
 			listOfVoltage.add(voltageSource);
-		}
+		} else {
+			double[] resistance = { node1, node2, fil.getResistance() };
+			listOfResistance.add(resistance);
+		}  
 	}
 
 	// Ismaïl Boukari
@@ -1603,5 +1602,25 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		listOfNodes.clear();
 		listOfResistance.clear();
 		listOfVoltage.clear();
+	}
+
+	public void simulerLeCircuit() {
+		circuitToGraph2();
+				if (circuitFerme) {
+					try {
+						calculDesValeursScientifiques();
+						circuitValide = true;
+						demarrer();
+					} catch (ArrayIndexOutOfBoundsException e1) {
+						JOptionPane.showMessageDialog(null, 
+						"CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts\n" +
+						"ou il y a des fils qui ne sont pas connecté au circuit principal. Enlevez\n" +
+						"les fils/circuits superflus.", "Erreur", JOptionPane.ERROR_MESSAGE);
+						circuitValide = false;
+					}
+				} else {
+					JOptionPane.showMessageDialog(null, "CIRCUIT INVALIDE: Le circuit n'est pas fermé.", "Erreur", JOptionPane.ERROR_MESSAGE);
+					circuitValide = false;
+				}
 	}
 }

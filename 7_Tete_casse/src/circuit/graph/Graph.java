@@ -71,10 +71,13 @@ public class Graph {
 	 */
 	SMatrix kirchhofEquations;
 	/**
-	 * Liste des cycles vides
+	 * Liste des index des cycles vides
 	 */
-	List<double[]> cyclesVides = new ArrayList<double[]>();
 	List<Integer> cyclesVidesIndex = new ArrayList<Integer>();
+	/**
+	 * Liste des index des cycles courts-circuités
+	 */
+	List<Integer> shortCircuitCycles = new ArrayList<Integer>();
 
 	/**
 	 * Contructeur créant une nouveau graphe.
@@ -198,7 +201,7 @@ public class Graph {
 			}
 		});
 		ArrayList<Integer> visitedNodes = new ArrayList<Integer>();
-		for (int i = 0; cyclesForAnalysis.size() < nbCyclesToAnalyze; i++) {
+		for (int i = 0; (cyclesForAnalysis.size() < nbCyclesToAnalyze); i++) {
 			ArrayList<Integer> currentCycle = sortedCycle.get(i);
 			if (!visitedNodes.containsAll(currentCycle)) { // On filtre les cycles qui contiennent des noeuds déjà visités (on veut des cycles indépendants)
 				cyclesForAnalysis.add(currentCycle);
@@ -493,8 +496,7 @@ public class Graph {
 	 * Méthode supprimant les lignes vides de la matrice des équations (branches non nécessaires).
 	 */
 	private void removeEmptyLines() {
-		cyclesVides.clear(); 
-		cyclesVides = new ArrayList<double[]>();
+		cyclesVidesIndex.clear();
 		System.out.println("Equations avant suppression des lignes vides:");
 		printEquationsSystem(equations);
 		for (double[] equation: equations) {
@@ -660,6 +662,28 @@ public class Graph {
 		}
 	}
   }
+
+  private void findShortCircuitCycle() {
+	shortCircuitCycles.clear();
+	boolean isThereAShortCircuit = true;
+	for (double[] e : equations) {
+		if (e[e.length-1] == 0) {
+			isThereAShortCircuit = false;
+			break;
+		}
+		for (int i = 0; i < e.length-1; i++) {
+			if (e[i] != 0) {
+				isThereAShortCircuit = false;
+				break;
+			}
+		}
+		if (isThereAShortCircuit) {
+			shortCircuitCycles.add(equations.indexOf(e));
+		}
+	}
+  }
+
+
 
   /**
    * Méthode qui effectue la multiplication élément par élément de deux matrices.
