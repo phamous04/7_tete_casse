@@ -7,9 +7,14 @@ import java.io.Serializable;
  * 
  * @author Liangchen Liu
  */
+
 public class DonnesTank implements Serializable {
 	/** Version de sérialisation de la classe */
 	private static final long serialVersionUID = 104L;
+
+	private int nbTour = 0;
+	private long tempsEcoule = 0;
+	private double temps = 0;
 
 	private final double largeurDuTank = 40;
 
@@ -29,14 +34,8 @@ public class DonnesTank implements Serializable {
 	/** Angle de rotation lié au déplacement du char d'assaut. */
 	private double theta = 0;
 	private double angleTir = 20;
-	private double nbPVJoueur = 100;
-	private double nbBoucJoueur = 50;
-	private double nbPVEnnemi = 100;
-	private double nbBoucEnnemi = 50;
-	private int nbTour = 0;
 
 	private final double hauteurDuTank = 20;
-
 	private double x3 = 1000;
 	private double x4 = x3 + largeurDuTank;
 	private double y3;
@@ -45,8 +44,212 @@ public class DonnesTank implements Serializable {
 	private double xTankEnnemi = x3 + (hauteurDuTank * Math.sin(thetaEnnemi));
 	private double yTankEnnemi = y3 - (hauteurDuTank * Math.cos(thetaEnnemi));
 
-	private long tempsEcoule = 0;
-	private double temps = 0;
+	private double vitesseInit = 100;
+
+	private int carburantBonusJoueur = 0;
+	private int carburantBonusEnnemi = 0;
+	private int carburantJoueur = 75 + carburantBonusJoueur;
+	private int carburantEnnemi = 75 + carburantBonusEnnemi;
+
+	private boolean tirNormalSelectionne = true;
+	private boolean tirRebondSelectionne = false;
+	private boolean tirEparpilleSelectionne = false;
+
+	private TypePlaneteTerrain typePlaneteTerrain = TypePlaneteTerrain.TERRE;
+
+	private int espaceEntreTankEtBarre = 50;
+
+	private int nbPointDeVieJoueur = 100;
+	private int nbBouclierJoueur = 50;
+	private double xPointDeVieJoueur = xTank;
+	private double yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
+	private double xBouclierJoueur = xTank;
+	private double yBouclierJoueur = yTank - espaceEntreTankEtBarre - 5;
+
+	private int nbPointDeVieEnnemi = 100;
+	private int nbBouclierEnnemi = 50;
+	private double xPointDeVieEnnemi = xTankEnnemi;
+	private double yPointDeVieEnnemi = yTankEnnemi - espaceEntreTankEtBarre;
+	private double xBouclierEnnemi = xTankEnnemi;
+	private double yBouclierEnnemi = yTankEnnemi - espaceEntreTankEtBarre - 5;
+
+	private int randAmelio;
+
+	public int getRandAmelio() {
+		return randAmelio;
+	}
+
+	public void setRandAmelio(int randAmelio) {
+		this.randAmelio = randAmelio;
+	}
+
+	public int getNbPointDeVieEnnemi() {
+		return nbPointDeVieEnnemi;
+	}
+
+	public void setNbPointDeVieEnnemi(int nbPointDeVieEnnemi) {
+		this.nbPointDeVieEnnemi = nbPointDeVieEnnemi;
+	}
+
+	public int getNbBouclierEnnemi() {
+		return nbBouclierEnnemi;
+	}
+
+	public void setNbBouclierEnnemi(int nbBouclierEnnemi) {
+		this.nbBouclierEnnemi = nbBouclierEnnemi;
+	}
+
+	public double getxPointDeVieEnnemi() {
+		return xPointDeVieEnnemi;
+	}
+
+	public void setxPointDeVieEnnemi(double xPointDeVieEnnemi) {
+		this.xPointDeVieEnnemi = xPointDeVieEnnemi;
+	}
+
+	public double getyPointDeVieEnnemi() {
+		return yPointDeVieEnnemi;
+	}
+
+	public void setyPointDeVieEnnemi(double yPointDeVieEnnemi) {
+		this.yPointDeVieEnnemi = yPointDeVieEnnemi;
+	}
+
+	public double getxBouclierEnnemi() {
+		return xBouclierEnnemi;
+	}
+
+	public void setxBouclierEnnemi(double xBouclierEnnemi) {
+		this.xBouclierEnnemi = xBouclierEnnemi;
+	}
+
+	public double getyBouclierEnnemi() {
+		return yBouclierEnnemi;
+	}
+
+	public void setyBouclierEnnemi(double yBouclierEnnemi) {
+		this.yBouclierEnnemi = yBouclierEnnemi;
+	}
+
+	public int getNbPointDeVieJoueur() {
+		return nbPointDeVieJoueur;
+	}
+
+	public void setNbPointDeVieJoueur(int nbPointDeVieJoueur) {
+		this.nbPointDeVieJoueur = nbPointDeVieJoueur;
+	}
+
+	public int getNbBouclierJoueur() {
+		return nbBouclierJoueur;
+	}
+
+	public void setNbBouclierJoueur(int nbBouclierJoueur) {
+		this.nbBouclierJoueur = nbBouclierJoueur;
+	}
+
+	public double getxPointDeVieJoueur() {
+		return xPointDeVieJoueur;
+	}
+
+	public void setxPointDeVieJoueur(double xPointDeVieJoueur) {
+		this.xPointDeVieJoueur = xPointDeVieJoueur;
+	}
+
+	public double getyPointDeVieJoueur() {
+		return yPointDeVieJoueur;
+	}
+
+	public void setyPointDeVieJoueur(double yPointDeVieJoueur) {
+		this.yPointDeVieJoueur = yPointDeVieJoueur;
+	}
+
+	public double getxBouclierJoueur() {
+		return xBouclierJoueur;
+	}
+
+	public void setxBouclierJoueur(double xBouclierJoueur) {
+		this.xBouclierJoueur = xBouclierJoueur;
+	}
+
+	public double getyBouclierJoueur() {
+		return yBouclierJoueur;
+	}
+
+	public void setyBouclierJoueur(double yBouclierJoueur) {
+		this.yBouclierJoueur = yBouclierJoueur;
+	}
+
+	public TypePlaneteTerrain getTypePlaneteTerrain() {
+		return typePlaneteTerrain;
+	}
+
+	public void setTypePlaneteTerrain(TypePlaneteTerrain typePlaneteTerrain) {
+		this.typePlaneteTerrain = typePlaneteTerrain;
+	}
+
+	public boolean isTirNormalSelectionne() {
+		return tirNormalSelectionne;
+	}
+
+	public void setTirNormalSelectionne(boolean tirNormalSelectionne) {
+		this.tirNormalSelectionne = tirNormalSelectionne;
+	}
+
+	public boolean isTirRebondSelectionne() {
+		return tirRebondSelectionne;
+	}
+
+	public void setTirRebondSelectionne(boolean tirRebondSelectionne) {
+		this.tirRebondSelectionne = tirRebondSelectionne;
+	}
+
+	public boolean isTirEparpilleSelectionne() {
+		return tirEparpilleSelectionne;
+	}
+
+	public void setTirEparpilleSelectionne(boolean tirEparpilleSelectionne) {
+		this.tirEparpilleSelectionne = tirEparpilleSelectionne;
+	}
+
+	public int getCarburantBonusJoueur() {
+		return carburantBonusJoueur;
+	}
+
+	public void setCarburantBonusJoueur(int carburantBonusJoueur) {
+		this.carburantBonusJoueur = carburantBonusJoueur;
+	}
+
+	public int getCarburantBonusEnnemi() {
+		return carburantBonusEnnemi;
+	}
+
+	public void setCarburantBonusEnnemi(int carburantBonusEnnemi) {
+		this.carburantBonusEnnemi = carburantBonusEnnemi;
+	}
+
+	public int getCarburantJoueur() {
+		return carburantJoueur;
+	}
+
+	public void setCarburantJoueur(int carburantJoueur) {
+		this.carburantJoueur = carburantJoueur;
+	}
+
+	public int getCarburantEnnemi() {
+		return carburantEnnemi;
+	}
+
+	public void setCarburantEnnemi(int carburantEnnemi) {
+		this.carburantEnnemi = carburantEnnemi;
+	}
+
+	public double getVitesseInit() {
+		return vitesseInit;
+	}
+
+	public void setVitesseInit(double vitesseInt) {
+		this.vitesseInit = vitesseInt;
+	}
 
 	public double getTemps() {
 		return temps;
@@ -182,38 +385,6 @@ public class DonnesTank implements Serializable {
 
 	public void setAngleTir(double angleTir) {
 		this.angleTir = angleTir;
-	}
-
-	public double getNbPVJoueur() {
-		return nbPVJoueur;
-	}
-
-	public void setNbPVJoueur(double nbPVJoueur) {
-		this.nbPVJoueur = nbPVJoueur;
-	}
-
-	public double getNbBoucJoueur() {
-		return nbBoucJoueur;
-	}
-
-	public void setNbBoucJoueur(double nbBoucJoueur) {
-		this.nbBoucJoueur = nbBoucJoueur;
-	}
-
-	public double getNbPVEnnemi() {
-		return nbPVEnnemi;
-	}
-
-	public void setNbPVEnnemi(double nbPVEnnemi) {
-		this.nbPVEnnemi = nbPVEnnemi;
-	}
-
-	public double getNbBoucEnnemi() {
-		return nbBoucEnnemi;
-	}
-
-	public void setNbBoucEnnemi(double nbBoucEnnemi) {
-		this.nbBoucEnnemi = nbBoucEnnemi;
 	}
 
 	public int getNbTour() {

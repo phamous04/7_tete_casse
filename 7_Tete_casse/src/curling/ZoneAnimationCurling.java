@@ -334,7 +334,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Constructeur de la scène
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     public ZoneAnimationCurling() {
         donnesCurling = GestionnaireDesDonnes.getInstance().getDonnesCurling();
         chargerLesDonnees();
@@ -675,7 +675,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode qui permet de dessiner l'image de la direction du champ électrique
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void imageDirectionChampE() {
         imageDirectionChampE = new ImageDirectionChampE(
                 ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
@@ -688,7 +688,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode qui permet de dessiner l'image de la direction du champ magnétique
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void imageDirectionChampM() {
         imageDirectionChampM = new ImageDirectionChampM(
                 ((xPlaqueHorizontale + largeurPlaque / 2) - (dimensionImage / 2)),
@@ -708,7 +708,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode qui permet de dessiner l'image des singes sur les plaques
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void imagesSignesPlaques() {
         imageSingesPlaqueHaut = new ImageSignes(
                 (xPlaqueHorizontale + largeurPlaque / 2) - dimensionImage / 2,
@@ -725,7 +725,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Méthode permettant de calculer la collision avec un but
      * 
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void calculColliBut() {
         aireParticule = new Area(particuleForme);
         aireZoneButExt = new Area(zoneButFormeExt);
@@ -769,7 +769,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode permettant de calculer la collision avec une zone de champ
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void calculColliZoneChamps() {
         Area aireParticule = new Area(particuleForme);
         Area aireZoneChampElectriqueMagnetique = new Area(zoneChampElectriqueForme);
@@ -830,7 +830,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode permettant de calculer la collision avec une plaque
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void calculColliPlaques() {
         Area aireParticule = new Area(particuleForme);
         Area airePlaqueBasForme = new Area(plaqueBasForme);
@@ -897,7 +897,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode qui effectue l'animation du projectile
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     @Override
     public void run() {
         while (enCoursDAnimation) {
@@ -925,7 +925,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             Thread proc = new Thread(this);
             proc.start();
             enCoursDAnimation = true;
-            // fenetreGraphiques.calculerGraphique(enCoursDAnimation);
 
         } // fin if
 
@@ -936,7 +935,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * 
      * @param deltaT L'intervalle de temps
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void calculerUneIterationPhysique(double deltaT) {
         particule.avancerUnPas(deltaT);
 
@@ -959,7 +958,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour charger les données de la classe DonneesTank
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void chargerLesDonnees() {
         xParticule = donnesCurling.getXParticule();
         yParticule = donnesCurling.getYParticule();
@@ -978,7 +977,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour faire apparaitre les instructions pour le professeur
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void instProf() {
         addKeyListener(new KeyAdapter() {
             @Override
@@ -1001,7 +1000,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour faire arrêter l'animation
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void toucheArreter() {
         addKeyListener(new KeyAdapter() {
             @Override
@@ -1018,7 +1017,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void sauv() {
         btnSauvegarder.addActionListener(new ActionListener() {
             @Override
@@ -1057,7 +1056,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour faire réinitialiser le niveau lors du clic sur le bouton
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void btnReini() {
         btnReinitialiser.addActionListener(new ActionListener() {
             @Override
@@ -1124,7 +1123,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour faire réinitialiser les données du niveau
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     public void reini() {
         determinerPositionHauteurBut();
 
@@ -1197,7 +1196,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void aide() {
         btnAide.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
@@ -1215,7 +1214,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
      * sur le bouton
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void exProf() {
         btnExProf.addActionListener(new ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -1232,7 +1231,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void infoJoueur() {
         btnInformations.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent evt) {
@@ -1249,7 +1248,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour passer au prochaine image lors du clic sur le bouton
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void prochImg() {
         btnProchImg.addActionListener(new ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -1315,7 +1314,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Les composants JSwing
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void composantsJSwing() {
         btnProchImg.setBounds(205, 503, 45, 45);
         btnExProf.setBounds(150, 503, 45, 45);
@@ -1792,7 +1791,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode pour dessiner la flèche de la vitesse initialle
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void dessinerFlechVecIni() {
         g2d.setStroke(new BasicStroke(2));
         flecheVit.setCouleurFleche(Color.red);
@@ -1808,7 +1807,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Méthode qui détermine la position de la plaque et de sa hauteur
      */
-    // Par Liangchen Liu
+    // Liangchen Liu
     private void determinerPositionHauteurBut() {
         double rExtremiteSection = (double) (Math.ceil(Math.random() * 2));
         double rExtremiteSection1 = (double) (Math.random() * hauteurExtBut1);

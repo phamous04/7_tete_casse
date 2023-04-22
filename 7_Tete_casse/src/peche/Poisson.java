@@ -62,13 +62,11 @@ public class Poisson {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
-		
+
 		g2dPrive.setColor(Color.white);
 		g2dPrive.draw(mat.createTransformedShape(poisson));
 	}// fin méthode
 
-	
-	
 	/**
 	 * Retourne la valeur de la position en x du poisson
 	 * 
@@ -177,4 +175,8 @@ public class Poisson {
 		this.poisson = poisson;
 	}// fin méthode
 
+	public void deplacement() {
+		this.x += 0.55;
+		creerLaGeometrie();
+	}
 }// fin classe

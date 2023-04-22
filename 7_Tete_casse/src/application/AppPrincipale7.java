@@ -177,7 +177,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans le menu principal
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void menuAccueilPropChange() {
 		menuAccueil.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -249,6 +249,7 @@ public class AppPrincipale7 extends JFrame {
 						tank.requestFocusInWindow();
 
 						tank.calculerTempsEcoule(true);
+						tank.setConditionCbo(true);
 
 						break;
 				}// fin switch
@@ -260,7 +261,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans les paramètres
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void paramsPropChange() {
 		params.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -281,7 +282,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans le selecteur de niveau
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void selecNiveauPropChange() {
 		selecNiveau.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -331,6 +332,7 @@ public class AppPrincipale7 extends JFrame {
 						tank.requestFocusInWindow();
 
 						tank.calculerTempsEcoule(true);
+						tank.setConditionCbo(true);
 						break;
 
 				}// fin switch
@@ -341,7 +343,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans la fenêtre des classements
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void classementsPropChange() {
 		classements.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -362,7 +364,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans la fenêtre des badges
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void badgesPropChange() {
 		badges.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -383,7 +385,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans jeu de pêche
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void pechePropChange() {
 		peche.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -407,7 +409,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans le jeu des chars d'assault
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void tankPropChange() {
 		tank.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -432,7 +434,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans le jeu de curling
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void curlingPropChange() {
 		curling.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -492,7 +494,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans le jeu de curling
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void circuitPropChange() {
 		circuit.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
