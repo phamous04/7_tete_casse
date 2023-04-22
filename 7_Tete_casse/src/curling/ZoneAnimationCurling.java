@@ -40,10 +40,10 @@ import javax.swing.border.TitledBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import Classements.DonnesClassements;
-import Classements.InformationEssais;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
+import classements.DonnesClassements;
+import classements.InformationEssais;
 import curling.gestion_des_images.ImageBut;
 import curling.gestion_des_images.ImageDirectionChampE;
 import curling.gestion_des_images.ImageDirectionChampM;
@@ -1119,8 +1119,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             firePropertyChange("defaite", 0, 1);
         }
 
-        if (points >= 1) {
-            // firePropertyChange("victoire", 0, 1);
+        if (points >= 5) {
+            firePropertyChange("victoire", 0, 1);
 
             DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
             ArrayList<InformationEssais> tempCurling = donnesClassements.getTankArrayList();
@@ -1157,7 +1157,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         chargeQ = CHARGE_Q_INITIALE;
         masse = MASSE_INITIALE;
         points = 0;
-        tirsRestants = 5;
+        tirsRestants = 15;
 
         afficherFlecheVitesse = true;
         afficherFlecheAccel = false;

@@ -194,7 +194,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Angle total */
 	private double angleTotal = 0;
 	/** Nombre de tours fait par l'utilisateur */
-	private double tour = 0;
+	private double tour;
 	/** Maximum de tours */
 	private double maxTours = 1000;
 	/** Regarde si le point rouge tourne */
@@ -215,6 +215,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Création du panneau.
 	 */
 	public Peche() {
+		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
+		chargerLesDonnees();
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
@@ -252,6 +254,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						}
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
+						donnesPeche.setTour(tour);
+
 					} else {
 						tourne = true;
 					}
@@ -295,10 +299,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			}
 
 		});
-
-		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
-
-		chargerLesDonnees();
 
 		instProf();
 
@@ -618,16 +618,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-					case "temps":
-						lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
+						case "temps":
+							lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
 
-						break;
+							break;
 
-					case "tempsEcoule":
+						case "tempsEcoule":
 
-						tempsEcoule = (long) evt.getNewValue();
+							tempsEcoule = (long) evt.getNewValue();
 
-						break;
+							break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -642,6 +642,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}
 
 	private void chargerLesDonnees() {
+		tour = donnesPeche.getTour();
 
 	}// fin méthode
 
@@ -655,6 +656,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 
 				donnesPeche.setTempsEcoule(tempsEcoule);
+				donnesPeche.setTour(tour);
 
 				GestionnaireDesDonnes.getInstance().setNiveau(3);
 				GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
@@ -807,7 +809,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Michel Vuu
 	@Override
 	public void run() {
-
 		while (enCoursDAnimation) {
 
 			mouvementFleche();

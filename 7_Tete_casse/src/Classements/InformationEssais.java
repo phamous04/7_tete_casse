@@ -1,4 +1,4 @@
-package Classements;
+package classements;
 
 public class InformationEssais {
     

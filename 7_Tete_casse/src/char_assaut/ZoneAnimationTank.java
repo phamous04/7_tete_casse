@@ -32,10 +32,10 @@ import javax.swing.SwingConstants;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-import Classements.DonnesClassements;
-import Classements.InformationEssais;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
+import classements.DonnesClassements;
+import classements.InformationEssais;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
 

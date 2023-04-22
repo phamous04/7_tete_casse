@@ -13,9 +13,9 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
-import Classements.DonnesClassements;
 import char_assaut.DonnesTank;
 import circuit.DonnesCircuit;
+import classements.DonnesClassements;
 import curling.DonnesCurling;
 import peche.DonnesPeche;
 

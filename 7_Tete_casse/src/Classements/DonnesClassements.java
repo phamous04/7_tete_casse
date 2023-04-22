@@ -1,12 +1,14 @@
-package Classements;
+package classements;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  * DonnesClassements
+ * 
+ * @author Liangchen Liu
  */
-public class DonnesClassements implements Serializable{
+public class DonnesClassements implements Serializable {
 
     private ArrayList<InformationEssais> circuitArrayList = new ArrayList<InformationEssais>();
     private ArrayList<InformationEssais> curlingArrayList = new ArrayList<InformationEssais>();
@@ -35,6 +37,14 @@ public class DonnesClassements implements Serializable{
 
     public void setTankArrayList(ArrayList<InformationEssais> tankArrayList) {
         this.tankArrayList = tankArrayList;
+    }
+
+    public ArrayList<InformationEssais> getCurlingArrayList() {
+        return curlingArrayList;
+    }
+
+    public void setCurlingArrayList(ArrayList<InformationEssais> curlingArrayList) {
+        this.curlingArrayList = curlingArrayList;
     }
 
 }

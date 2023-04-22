@@ -2,9 +2,9 @@ package GestionDesFichiers;
 
 import java.io.Serializable;
 
-import Classements.DonnesClassements;
 import char_assaut.DonnesTank;
 import circuit.DonnesCircuit;
+import classements.DonnesClassements;
 import curling.DonnesCurling;
 import peche.DonnesPeche;
 

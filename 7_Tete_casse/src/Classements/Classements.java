@@ -1,4 +1,4 @@
-package Classements;
+package classements;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -7,7 +7,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
-import java.util.Collection;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;

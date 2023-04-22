@@ -13,17 +13,17 @@ import javax.swing.border.EmptyBorder;
 
 import com.formdev.flatlaf.FlatLightLaf;
 
-import Classements.Classements;
-import Classements.DonnesClassements;
 import GestionDesFichiers.GestionnaireDesDonnes;
+import badges.Badges;
 import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
 import circuit.Circuit;
 import circuit.DonnesCircuit;
+import classements.Classements;
+import classements.DonnesClassements;
 import curling.DonnesCurling;
 import curling.FenetreGraphiques;
 import curling.ZoneAnimationCurling;
-import menus.Badges;
 import menus.MenuFinJeu;
 import parametres.Parametres;
 import peche.DonnesPeche;

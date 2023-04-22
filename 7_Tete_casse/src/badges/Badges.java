@@ -1,4 +1,4 @@
-package menus;
+package badges;
 
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -18,6 +18,9 @@ import java.awt.Font;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseAdapter;
 import javax.swing.border.TitledBorder;
+
+import GestionDesFichiers.GestionnaireDesDonnes;
+
 import javax.swing.border.EtchedBorder;
 
 /**
@@ -40,6 +43,8 @@ public class Badges extends JPanel {
 	private JPanel panelBordure2;
 	private JLabel lblBadge2;
 
+	private DonnesBadges donnesBadges;
+
 	/** Les instructions lié à la touche "p" du clavier */
 	private final String INSTRUCTIONS = "Survolez le badge \"Premiers pas\" pour voir l'effet et le message quand un badge est déja débloqué \n"
 			+ "Survolez le badge \"Expert du survol \" pour voir l'effet quand un badge n'est pas débloqué \n"
@@ -49,6 +54,8 @@ public class Badges extends JPanel {
 	 * Create the panel.
 	 */
 	public Badges() {
+		// donnesBadges = GestionnaireDesDonnes.getInstance().getDonnesBadges();
+
 		addKeyListener(new KeyAdapter() {
 			@Override
 			public void keyPressed(KeyEvent e) {
