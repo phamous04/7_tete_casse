@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * DonnesClassements
+ * Classe des données des classements
  * 
  * @author Liangchen Liu
  */

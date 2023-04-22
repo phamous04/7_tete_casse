@@ -46,6 +46,7 @@ import java.awt.event.MouseMotionAdapter;
  * 
  * @author Michel Vuu
  * @author Tin Pham
+ * @author Liangchen Liu
  *
  */
 public class Peche extends InterfaceGenerale implements Runnable {
