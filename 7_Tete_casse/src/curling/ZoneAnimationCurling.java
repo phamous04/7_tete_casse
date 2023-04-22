@@ -22,6 +22,7 @@ import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.net.URL;
+import java.util.ArrayList;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
@@ -41,6 +42,8 @@ import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
+import classements.DonnesClassements;
+import classements.InformationEssais;
 import curling.gestion_des_images.ImageBut;
 import curling.gestion_des_images.ImageDirectionChampE;
 import curling.gestion_des_images.ImageDirectionChampM;
@@ -251,8 +254,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Vecteur du champ électrique */
     private SVector3d champE;
 
-    private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 2.0);
-    private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -25.0, 0);
+    private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 40);
+    private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, 4, 0);
 
     private SVector3d forceM;
     private SVector3d forceE;
@@ -330,6 +333,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double xMaxEchelle;
     private double xMinEchelle;
     private double xMilieuEchelle;
+
+    private int nbEssais;
 
     /**
      * Constructeur de la scène
@@ -540,9 +545,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         super.paintComponent(g);
         g2d = (Graphics2D) g;
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-		g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 
         pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
         hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
@@ -654,6 +659,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             });
 
         } else {
+            classeTemps.reiniTemps();
             classeTemps.arreter();
 
         }
@@ -972,6 +978,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         chargeQ = donnesCurling.getChargeQ();
         masse = donnesCurling.getMasse();
 
+        nbEssais = donnesCurling.getNbEssais();
+
     }// fin méthode
 
     /**
@@ -1104,12 +1112,20 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         tirsRestants -= 1;
         donnesCurling.setTirsRestants(tirsRestants);
 
+        nbEssais += 1;
+        donnesCurling.setNbEssais(nbEssais);
+
         if (tirsRestants == 0) {
             firePropertyChange("defaite", 0, 1);
         }
 
         if (points >= 5) {
             firePropertyChange("victoire", 0, 1);
+
+            DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
+            ArrayList<InformationEssais> tempCurling = donnesClassements.getTankArrayList();
+            tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
+            GestionnaireDesDonnes.getInstance().getDonnesClassements().setTankArrayList(tempCurling);
         }
 
         lblTirsRestantsNb.setText(String.valueOf(tirsRestants));
@@ -1141,7 +1157,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         chargeQ = CHARGE_Q_INITIALE;
         masse = MASSE_INITIALE;
         points = 0;
-        tirsRestants = 5;
+        tirsRestants = 15;
 
         afficherFlecheVitesse = true;
         afficherFlecheAccel = false;
