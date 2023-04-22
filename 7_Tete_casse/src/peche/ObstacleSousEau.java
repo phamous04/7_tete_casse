@@ -65,7 +65,6 @@ public class ObstacleSousEau {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
-		g2dPrive.setColor(Color.white);
 		g2dPrive.draw(mat.createTransformedShape(mine));
 	}// fin méthode
 

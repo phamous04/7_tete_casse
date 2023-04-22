@@ -28,6 +28,10 @@ public class Resistance extends Fil implements Selectionnable {
 
 	private final double pi = Math.PI;
 	private final double piSur2 = pi/2;
+	protected Point pointDeRotation;
+	protected Rectangle2D.Double resFantome;
+	protected double theta = 0;
+
 
 	/** La résistance de la résistance */
 	/** La coordonnée x du coin supérieur gauche de la résistance */
@@ -40,16 +44,16 @@ public class Resistance extends Fil implements Selectionnable {
 	private int hauteur;
 	/** L'image du resistor */
 	private Image resistor = null;
-	/** */
-	private Rectangle2D.Double resFantome;
 	private Rectangle2D.Double rectangleDeSelection;
 	private Path2D.Double path = new Path2D.Double();
 	List<Line2D.Double> lines = new ArrayList<>();
 
-	private Point pointDeRotation;
-	private double theta = 0;
 	private AffineTransform mat;
 
+
+	public Resistance() {
+		super(0,0);
+	}
 
 	/**
 	 * Constructeur de la classe Resistance.
@@ -263,7 +267,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @return largeur la largeur de la résistance
 	 */
-	public double getLargeur() {
+	public int getLargeur() {
 		return largeur;
 	}//Fin méthode
 
@@ -281,7 +285,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @return la hauteur de la résistance
 	 */
-	public double getHauteur() {
+	public int getHauteur() {
 		return hauteur;
 	}//Fin méthode
 
@@ -305,10 +309,10 @@ public class Resistance extends Fil implements Selectionnable {
 		return mat.createTransformedShape(resFantome).contains(xPix, yPix);
 	}//Fin méthode
 	
-	@Override
-	public Area getArea() {
-		return new Area(resFantome);
-	}
+	// @Override
+	// public Area getArea() {
+	// 	return new Area(resFantome);
+	// }
 
 	// Ismaïl Boukari
 	@Override

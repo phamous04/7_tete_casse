@@ -1,12 +1,16 @@
 package char_assaut;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Stroke;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
 import java.io.Serializable;
+
+import javax.lang.model.util.ElementScanner14;
 
 /**
  * La classe Terrain représente un terrain, qui peut être dessiné dans une
@@ -99,8 +103,8 @@ public class Terrain implements Serializable {
 	 */
 	public double evalFonction(double x) {
 		double y;
-
-		y = amplitude * Math.cos(x / periode) + 400;
+		
+		y = amplitude/pixelsParMetre * Math.cos(x / (periode/pixelsParMetre)) + 400/pixelsParMetre;
 
 		return (y);
 	}// fin méthode
@@ -115,9 +119,20 @@ public class Terrain implements Serializable {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		mat.translate(-xMin, y);
-		g2dCopie.setColor(Color.GRAY);
-		//g2dCopie.fill(mat.createTransformedShape(ligneBrisee));
-		g2dCopie.fill(ligneBrisee);
+		if(typeDeTerrain==TypePlaneteTerrain.TERRE){
+			g2dCopie.setColor(Color.GREEN);
+		}
+		else if (typeDeTerrain==TypePlaneteTerrain.LUNE){
+			g2dCopie.setColor(Color.LIGHT_GRAY);
+		}
+		else if (typeDeTerrain==TypePlaneteTerrain.MARS){
+			g2dCopie.setColor(Color.RED);
+		}else if (typeDeTerrain==TypePlaneteTerrain.MERCURE){
+			g2dCopie.setColor(Color.DARK_GRAY);
+		}
+		g2dCopie.fill(mat.createTransformedShape(ligneBrisee));
+		//g2dCopie.fill(ligneBrisee);
+		System.out.println("Dessin du terrain:"+ mat.createTransformedShape(ligneBrisee).getBounds2D());
 	}// fin méthode
 
 	/**

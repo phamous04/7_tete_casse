@@ -68,7 +68,7 @@ public class Tresor {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
-		mat.rotate(Math.toRadians(theta));
+		// mat.rotate(Math.toRadians(theta));
 		g2dPrive.draw(mat.createTransformedShape(tresor));
 
 	}// fin méthode

@@ -277,7 +277,7 @@ public class Graphiques extends JPanel {
 	 * @param pixelsParUniteX Nombre de pixels par unité de x
 	 * @param pixelsParUniteY Nombre de pixels par unité de y
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void drawNbReperes(Graphics2D g2d, double pixelsParUniteX, double pixelsParUniteY) {
 		g2d.setColor(Color.GRAY);
 		double posTexteXx;

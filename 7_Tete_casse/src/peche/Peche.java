@@ -5,19 +5,28 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Point;
 import java.awt.RenderingHints;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
-
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Area;
 import java.awt.geom.Path2D;
+import java.beans.PropertyChangeEvent;
+import java.beans.PropertyChangeListener;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import application.Temps;
 import menus.InterfaceGenerale;
 import peche.gestion_des_images.ImageBateau;
 import peche.gestion_des_images.ImageCanneAPeche;
@@ -28,6 +37,8 @@ import peche.gestion_des_images.ImageTresor;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.Timer;
+import java.awt.event.MouseMotionAdapter;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu de pêche.
@@ -54,11 +65,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private boolean premiereFois = true;
 
 	private double xFleche = 205;
-	private double yFleche = 595;
+	private double yFleche = 580 + 45;
 	private double largeurFleche = 15;
 	private double hauteurFleche = 20;
 
-	private double yTresor = 1;
+	private double yTresor = 5.15;
 	private double largeurTresor = 0.6;
 	private double hauteurTresor = 0.6;
 
@@ -131,7 +142,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double randYPoisson;
 	private boolean enCoursDAnimation = false;
 	private double tempsTotal;
-	private long tempsDuSleep = 30;
+	private long tempsDuSleep = 20;
 	private double deltaT = 0.05;
 
 	/** La position maximale en x du séparateur en mètres */
@@ -142,6 +153,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double xMaxEchelle;
 	private double xMinEchelle;
 	private double xMilieuEchelle;
+
+	private double direction = 1;
 
 	private URL lienImagePoisson = getClass().getClassLoader().getResource("poisson.png");
 	private URL lienImageTresor = getClass().getClassLoader().getResource("trésor.png");
@@ -164,25 +177,130 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double maxXMine;
 	private double rangeXMine;
 	private double randXMine;
+	private double xPoisson = -0.7;
 	private Poisson poisson;
+
+	/** */
+	private double centreX = 2;
+	/** */
+	private double centreY = 1.27;
+	/** */
+	private double rayon = 0.12;
+	/** */
+	private double facteurRedim = 500;
+	/** */
+	private double angle = 0;
+	/** Angle total */
+	private double angleTotal = 0;
+	/** Nombre de tours fait par l'utilisateur */
+	private double tour = 0;
+	/** Maximum de tours */
+	private double maxTours = 1000;
+	/** Regarde si le point rouge tourne */
+	private boolean tourne = false;
+
+	private int directionSpinner = 0;
+
+	private JLabel lblTemps;
+
+	private Temps classeTemps;
+	private long tempsEcoule;
 
 	/**
 	 * Création du panneau.
 	 */
 	public Peche() {
 
+		addMouseMotionListener(new MouseMotionAdapter() {
+			@Override
+			public void mouseDragged(MouseEvent e) {
+
+				Point p = e.getPoint();
+				double x = p.x / facteurRedim;
+				double y = p.y / facteurRedim;
+
+				double dx = x - centreX;
+				double dy = y - centreY;
+				double dist = Math.sqrt(dx * dx + dy * dy);
+
+				if (dist < rayon) {
+
+					double nouvelleAngle = Math.atan2(dy, dx);
+					if (tourne) {
+						double deltaAngle = nouvelleAngle - angle;
+
+						if (deltaAngle > Math.PI) {
+							deltaAngle -= Math.PI * 2;
+						} else if (deltaAngle < -Math.PI) {
+							deltaAngle += Math.PI * 2;
+						}
+
+						int nouvelleDirection;
+						if (deltaAngle > 0) {
+							nouvelleDirection = 1;
+						} else {
+							nouvelleDirection = -1;
+						}
+
+						if (directionSpinner != 0 && directionSpinner != nouvelleDirection) {
+							deltaAngle *= -1;
+						}
+						angleTotal += deltaAngle;
+						tour += deltaAngle * rayon;
+					} else {
+						tourne = true;
+					}
+					angle = nouvelleAngle;
+				} else {
+					// Stop tourne
+					tourne = false;
+					directionSpinner = 0;
+				}
+
+				// Repaint the panel
+				repaint();
+			}
+
+		});
+
+		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
+		classeTemps = new Temps(3);
+		chargerLesDonnees();
+
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				gestionClicSourisDemarrerArreter();
 			}
+
+			@Override
+			public void mouseReleased(MouseEvent e) {
+
+				Point p = e.getPoint();
+				double x = p.x / facteurRedim;
+				double y = p.y / facteurRedim;
+
+				double dx = x - centreX;
+				double dy = y - centreY;
+				double dist = Math.sqrt(dx * dx + dy * dy);
+
+				if (dist > rayon) {
+					tourne = false;
+				}
+			}
+
 		});
 
 		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
+
 		chargerLesDonnees();
 
 		instProf();
+
+		sauv();
+
 		aide();
+
 		exProf();
 
 		setBackground(Color.white);
@@ -307,6 +425,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblInfoEtudiant.setBounds(117, 137, 38, 45);
 		add(lblInfoEtudiant);
 
+		lblTemps = new JLabel();
+		lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
+		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
+		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		lblTemps.setBounds(852, 8, 249, 21);
+		add(lblTemps);
+
 		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, pixelsParMetre);
 		obstacleEau = new ObstacleSousEau(xObstacleEau, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 				pixelsParMetre);
@@ -328,13 +453,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		fleche = new FlecheAnimeForce(xFleche, yFleche, hauteurFleche, largeurFleche);
 
-		for (int k = 0; k <= 0; k++) {
-			minXTresor = 2.5;
-			maxXTresor = 9.5;
-			rangeXTresor = maxXTresor - minXTresor + 1;
-			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
-			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
-		}
 	}// fin constructeur
 
 	/**
@@ -345,6 +463,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	public void paintComponent(Graphics g) {
 		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
 		chargerLesDonnees();
+
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
 
@@ -373,6 +492,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, 0.7, 0.5, lienImagePoisson);
 			imagePoisson.setPixelsParMetre(pixelsParMetre);
 			imagePoisson.dessiner(g2d);
+
 		} // fin pour
 
 		for (int j = 0; j < 8; j++) {
@@ -385,7 +505,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imageMine = new ImageObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 					lienImageMine);
 			imageMine.setPixelsParMetre(pixelsParMetre);
-			
+			obstacleEau.setPixelsParMetre(pixelsParMetre);
 			imageMine.dessiner(g2d);
 		} // fin pour
 		for (int k = 0; k <= 0; k++) {
@@ -411,11 +531,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		chargerLesDonnees();
 
-		canne.dessiner(g2d);
-		obstacleEau.dessiner(g2d);
 		barreMagnetique.dessiner(g2d);
-		pecheur.dessiner(g2d);
-		bateau.dessiner(g2d);
 
 		fleche.dessiner(g2d);
 
@@ -429,16 +545,105 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.magenta);
 		g2d.draw(echelle);
 
+		g2d.setColor(Color.BLACK);
+		g2d.drawOval((int) ((centreX - rayon) * facteurRedim), (int) ((centreY - rayon) * facteurRedim),
+				(int) (rayon * 2 * facteurRedim), (int) (rayon * 2 * facteurRedim));
+
+		System.out.println(((int) tour + " / " + (int) maxTours));
+
+		g2d.setColor(Color.RED);
+		Point p = getMousePosition();
+
+		if (p != null) {
+			double x = p.x / facteurRedim;
+			double y = p.y / facteurRedim;
+			double dx = x - centreX;
+			double dy = y - centreY;
+			double dist = Math.sqrt(dx * dx + dy * dy);
+
+			if (dist < rayon) {
+				g2d.fillOval(p.x - 5, p.y - 5, 10, 10);
+			}
+			System.out.println("Angle: " + Math.toDegrees(angle));
+			System.out.println("Angle total: " + Math.toDegrees(angleTotal));
+		}
 	}// fin méthode
+
+	/**
+	 * Méthode qui permet de calculer le temps écoulé
+	 * 
+	 * @param panelOuvert booléen qui détermine si le panel est ouvert ou non
+	 */
+	// Liangchen Liu
+	public void calculerTempsEcoule(boolean panelOuvert) {
+		if (panelOuvert) {
+			classeTemps.demarrer();
+			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
+				public void propertyChange(PropertyChangeEvent evt) {
+					switch (evt.getPropertyName()) {
+					case "temps":
+						lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
+
+						break;
+
+					case "tempsEcoule":
+
+						tempsEcoule = (long) evt.getNewValue();
+
+						break;
+
+					}// fin switch
+				}// fin propertyChange
+			});
+
+		} else {
+			classeTemps.arreter();
+
+		}
+
+	}
 
 	private void chargerLesDonnees() {
 
 	}// fin méthode
 
 	/**
+	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton.
+	 */
+	// Liangchen Liu
+	private void sauv() {
+		btnSauvegarder.addActionListener(new ActionListener() {
+			@Override
+			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+
+				donnesPeche.setTempsEcoule(tempsEcoule);
+
+				GestionnaireDesDonnes.getInstance().setNiveau(3);
+				GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
+				GestionnaireDesDonnes.getInstance().sauvegarder();
+
+				requestFocusInWindow();
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
+	/**
+	 * Méthode pour faire réinitialiser les données du niveau
+	 */
+	// Liangchen Liu
+	public void reini() {
+
+		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
+
+		repaint();
+		requestFocusInWindow();
+	}// fin méthode
+
+	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void aide() {
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -455,7 +660,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void infoJoueur() {
 		btnInformations.addMouseListener(new java.awt.event.MouseAdapter() {
 			public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -487,7 +692,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
 	 * sur le bouton
 	 */
-	// Par Liangchen Liu
+	// Liangchen Liu
 	private void exProf() {
 		btnExProf.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -526,11 +731,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
-	private void mouvementPoisson(ArrayList<Poisson> poissonRandom) {
+	private void mouvementPoisson() {
+		double deplacement = 1;
 
-		for (Poisson poisson : poissonRandom) {
+		for (int i = 0; i < poissonRandom.size(); i++) {
+			poisson = poissonRandom.get(i);
+			xPoisson = poisson.getX();
+			if (xPoisson > xMaxSeparatorMetres) {
+				xPoisson = -0.7;
+			}
+			poisson.setX(xPoisson += deplacement);
 
 		}
+
 	}
 
 	/**
@@ -559,26 +772,15 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Michel Vuu
 	@Override
 	public void run() {
-		// TODO Auto-generated method stub
-
-		
 
 		while (enCoursDAnimation) {
 
-			
-			//mouvementFleche();
-			double deplacement = 0.55;
-			xFleche += deplacement;
-
-
 			mouvementFleche();
 
-			System.out.println("Animation");
+			mouvementPoisson();
 
-			mouvementPoisson(poissonRandom);
-			
 			repaint();
-			
+
 			try {
 				Thread.sleep(tempsDuSleep);
 
@@ -595,10 +797,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		double xTemp = fleche.getX();
 
-		
-		xTemp += deplacement;
-
-		fleche.setX(fleche.getX()+ deplacement);
+		if ((fleche.getX() + largeurFleche / 2) >= (barreMagnetique.getX() + largeurBarreMagnet)) {
+			direction = -1;
+		} else if ((fleche.getX() + largeurFleche / 2) <= barreMagnetique.getX()) {
+			direction = 1;
+		}
+		fleche.setX(xTemp += direction * deplacement);
+		repaint();
 
 	}
 

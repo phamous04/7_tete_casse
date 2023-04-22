@@ -2,10 +2,14 @@ package circuit;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Point;
+import java.awt.geom.AffineTransform;
+import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import interfaces.Dessinable;
 import outils.OutilsImage;
+import outils.Utils;
 
 /**
  * Classe représentant une ampoule électrique dans un circuit électrique. Elle
@@ -14,7 +18,7 @@ import outils.OutilsImage;
  * @author Tin Pham
  *
  */
-public class Ampoule extends Fil implements Dessinable, Serializable {
+public class Ampoule extends Resistance implements Dessinable, Serializable {
 
 	/**  */
 	private static final long serialVersionUID = 1L;
@@ -27,7 +31,8 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	/** Hauteur de l'ampoule */
 	private int hauteur;
 	/** L'image de l'ampoule */
-	private Image ampoule = null;
+	private transient Image ampoule = null;
+	private AffineTransform mat;
 
 	/**
 	 * Constructeur de la classe Ampoule.
@@ -40,16 +45,24 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 * @param potentiel le potentiel de l'ampoule
 	 * @param image     le chemin d'accès à l'image de l'ampoule
 	 */
-	public Ampoule(int x, int y, int largeur, int hauteur, double courant, double potentiel, String image) {
-		super(courant, potentiel);
+	public Ampoule(int x, int y) {
+		super();
 		this.x = x;
 		this.y = y;
-		this.largeur = largeur;
-		this.hauteur = hauteur;
-		
-		this.ampoule = OutilsImage.lireImageEtRedimensionner(image, largeur, hauteur);
+		this.largeur = 50;
+		this.hauteur = 50;
+		this.resFantome = new Rectangle2D.Double(this.x, this.y + 10, 50, 30);
+		this.origine = new Point(x, y + 25);
+		this.destination = new Point(x + 50, y + 25);
+		this.resistance = 2;
+		pointDeRotation = new Point(x + 25, y + 25);
 
 	}// fin constructeur
+
+	@Override
+	public void creerLaGeometrie() {
+
+	}
 
 	/**
 	 * Méthode pour dessiner l'ampoule électrique.
@@ -58,28 +71,14 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
+		this.ampoule = OutilsImage.lireImageEtRedimensionner("lightbulb.png", largeur, hauteur);
+
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		g2dPrive.drawImage(ampoule, x, y, null);
-
-	}// fin méthode
-
-	/**
-	 * Getter pour la coordonnée x de l'ampoule.
-	 * 
-	 * @return la coordonnée x de l'ampoule
-	 */
-	public int getX() {
-		return x;
-
-	}// fin méthode
-
-	/**
-	 * Setter pour la coordonnée x de l'ampoule.
-	 * 
-	 * @param x la nouvelle coordonnée x de l'ampoule
-	 */
-	public void setX(int x) {
-		this.x = x;
+		mat = new AffineTransform();
+		mat.rotate(theta, pointDeRotation.getX(), pointDeRotation.getY());
+		mat.translate(x, y);
+		mat.scale(largeur / ampoule.getWidth(null), hauteur / ampoule.getHeight(null));
+		g2dPrive.drawImage(ampoule, mat, null);
 
 	}// fin méthode
 
@@ -94,14 +93,36 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 	}// fin méthode
 
 	/**
-	 * Setter pour la coordonnée y de l'ampoule.
+	 * Modifie la coordonnée y de l'angle supérieur gauche de la résistance.
 	 * 
-	 * @param y la nouvelle coordonnée y de l'ampoule
+	 * @param y la nouvelle coordonnée y de l'angle supérieur gauche de la
+	 *          résistance
 	 */
 	public void setY(int y) {
 		this.y = y;
+		pointDeRotation.y = y + hauteur / 2;
+		origine.setLocation(x, y + 25);
+		destination.setLocation(x + 50, y + 25);
+		Utils.rotatePoint(origine, pointDeRotation, theta);
+		Utils.rotatePoint(destination, pointDeRotation, theta);
+		creerLaGeometrie();
+	}// Fin méthode
 
-	}// fin méthode
+	/**
+	 * Modifie la coordonnée x de l'angle supérieur gauche de la résistance.
+	 * 
+	 * @param x la nouvelle coordonnée x de l'angle supérieur gauche de la
+	 *          résistance
+	 */
+	public void setX(int x) {
+		this.x = x;
+		pointDeRotation.x = x + largeur / 2;
+		origine.setLocation(x, y + 25);
+		destination.setLocation(x + 50, y + 25);
+		Utils.rotatePoint(origine, pointDeRotation, theta);
+		Utils.rotatePoint(destination, pointDeRotation, theta);
+		creerLaGeometrie();
+	}// Fin méthode
 
 	/**
 	 * Getter pour la largeur de l'ampoule.
@@ -142,7 +163,15 @@ public class Ampoule extends Fil implements Dessinable, Serializable {
 		this.hauteur = hauteur;
 
 	}// fin méthode
-	
-	
+
+	/**
+	 *
+	 * Cette méthode retourne si le fil contient le point (xPix, yPix). Elle prend
+	 * en paramètre les coordonnées du point en pixels.
+	 */
+	@Override
+	public boolean contient(double xPix, double yPix) {
+		return mat.createTransformedShape(resFantome).contains(xPix, yPix);
+	}// Fin méthode
 
 }// fin classe
