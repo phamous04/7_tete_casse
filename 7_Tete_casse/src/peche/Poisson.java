@@ -175,7 +175,8 @@ public class Poisson {
 		this.poisson = poisson;
 	}// fin méthode
 
-	public void mouvementPoisson() {
+	public void deplacement() {
 		this.x += 0.55;
+		creerLaGeometrie();
 	}
 }// fin classe
