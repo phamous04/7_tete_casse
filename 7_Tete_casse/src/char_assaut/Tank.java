@@ -89,8 +89,11 @@ public class Tank implements Dessinable, Serializable {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		aireTank = new Area(tank);
+		//g2dCopie.scale(pixelsParMetre, pixelsParMetre);
 		g2dCopie.rotate(theta, x, y);
 		g2dCopie.fill(tank);
+		//g2dCopie.fill(tank);
+		//System.out.println("position dessin tank="+ tank.getBounds2D());
 
 	}// fin méthode
 

@@ -91,7 +91,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Largeur du composant en mètres */
 	private double largeurDuComposantEnMetres = 100;
 	/** Facteur de mise à l'échelle utilisé lors du dessin. */
-	private double pixelsParMetre=12;
+	private double pixelsParMetre;
 	/** Hauteur du composant en mètres */
 	private double hauteurDuComposantEnMetres;
 	/** Hauteur du char d'assaut */
@@ -119,7 +119,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** État du jeu où on observe le boulet de canon se faire tirer */
 	private boolean etatTire = false;
 	/** Accéleration de la gravité terreste */
-	private double accelG = 9.80665;
+	private double gravite = TypePlaneteTerrain.TERRE.getGravite();
 	/** Masse du boulet de canon */
 	private float masse = 100;
 	/** Diametre du boulet de canon */
@@ -135,7 +135,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Acceleration vectoriel du boulet de canon */
 	private SVector3d acceleration = new SVector3d(0, 0, 0);
 	/** Somme des forces appliqué sur le boulet de canon */
-	private SVector3d sommeDesForces = new SVector3d(0, accelG * masse, 0);
+	private SVector3d sommeDesForces = new SVector3d(0, gravite * masse, 0);
 
 	private boolean afficherFlecheVitesse = true;
 	private boolean afficherFlecheAccel = false;
@@ -198,7 +198,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 	private AmelioTank pointsDeVie;
 	private JComboBox cboTypeTerrain;
-	private double gravite = TypePlaneteTerrain.TERRE.getGravite();
 	private JSpinner spnVitesse;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
 	private JRadioButton rdbtnVecteurForce;
@@ -574,6 +573,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			char_ennemi.setPixelsParMetre(pixelsParMetre);
 			bouletCanonEnnemi.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
+			System.out.println("pixelsParMetre = " + char_assaut.getPixelsParMetre());
 			amelioApparition();
 		} // fin si
 
@@ -628,6 +628,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					tirDuJoueurEparp();
 				else if (tirRebondSelectionne && nbTirRebond>0)
 					tirDuJoueurRebond();
+				System.out.println("sommeDesForces = " + sommeDesForces);
 			}
 			if (!tourJoueur) {
 				tirEnnemi();
@@ -1305,6 +1306,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier(nbPointDeVieEnnemi, nbBouclierEnnemi, xPointDeVieEnnemi,
 				yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier);
 		lblCarburantJoueur.setText("Niveau de carburant: " + carburantJoueur);
+		nbTour = 0;
 		repaint();
 		requestFocusInWindow();
 
@@ -1601,6 +1603,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
 				terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
 				gravite = TypePlaneteTerrain.MARS.getGravite();
+				bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
 				repaint();
 				break;
 			case (2):
@@ -1616,6 +1619,18 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				repaint();
 				break;
 		}// fin switch
+		if (tirNormalSelectionne){
+			bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
+			}
+			else if (tirEparpilleSelectionne){
+				bouletCanonEparpillePetit.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
+				bouletCanonEparpilleMoyen.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
+				bouletCanonEparpilleGrand.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
+			}
+			else if (tirRebondSelectionne){
+				bouletCanonRebond.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
+			}
+			System.out.println("gravite: " + gravite);
 	}
 
 	/**

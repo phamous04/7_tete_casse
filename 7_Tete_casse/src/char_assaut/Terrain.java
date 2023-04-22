@@ -116,6 +116,7 @@ public class Terrain implements Serializable {
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		mat.translate(-xMin, y);
 		g2dCopie.setColor(Color.GRAY);
+		//g2dCopie.fill(mat.createTransformedShape(ligneBrisee));
 		g2dCopie.fill(ligneBrisee);
 	}// fin méthode
 
