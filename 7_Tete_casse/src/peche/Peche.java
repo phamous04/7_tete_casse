@@ -180,15 +180,26 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double xPoisson = -0.7;
 	private Poisson poisson;
 
+	/** */
 	private double centreX = 2;
+	/** */
 	private double centreY = 1.27;
+	/** */
 	private double rayon = 0.12;
+	/** */
 	private double facteurRedim = 500;
+	/** */
 	private double angle = 0;
+	/** Angle total */
 	private double angleTotal = 0;
+	/** Nombre de tours fait par l'utilisateur */
 	private double tour = 0;
+	/** Maximum de tours */
 	private double maxTours = 1000;
+	/** Regarde si le point rouge tourne */
 	private boolean tourne = false;
+
+	private int directionSpinner = 0;
 
 	private JLabel lblTemps;
 
@@ -214,24 +225,36 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 				if (dist < rayon) {
 
-					double newAngle = Math.atan2(dy, dx);
+					double nouvelleAngle = Math.atan2(dy, dx);
 					if (tourne) {
-						double deltaAngle = newAngle - angle;
+						double deltaAngle = nouvelleAngle - angle;
 
 						if (deltaAngle > Math.PI) {
 							deltaAngle -= Math.PI * 2;
 						} else if (deltaAngle < -Math.PI) {
 							deltaAngle += Math.PI * 2;
 						}
+
+						int nouvelleDirection;
+						if (deltaAngle > 0) {
+							nouvelleDirection = 1;
+						} else {
+							nouvelleDirection = -1;
+						}
+
+						if (directionSpinner != 0 && directionSpinner != nouvelleDirection) {
+							deltaAngle *= -1;
+						}
 						angleTotal += deltaAngle;
-						tour += Math.abs(deltaAngle) * rayon;
+						tour += deltaAngle * rayon;
 					} else {
 						tourne = true;
 					}
-					angle = newAngle;
+					angle = nouvelleAngle;
 				} else {
 					// Stop tourne
 					tourne = false;
+					directionSpinner = 0;
 				}
 
 				// Repaint the panel
@@ -542,7 +565,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				g2d.fillOval(p.x - 5, p.y - 5, 10, 10);
 			}
 			System.out.println("Angle: " + Math.toDegrees(angle));
-			System.out.println("Total Angle: " + Math.toDegrees(angleTotal));
+			System.out.println("Angle total: " + Math.toDegrees(angleTotal));
 		}
 	}// fin méthode
 
