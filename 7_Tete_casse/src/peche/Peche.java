@@ -495,8 +495,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			poisson = new Poisson(randXPoisson, randYPoisson, largeurPoisson, hauteurPoisson, pixelsParMetre);
 			boolean collision = false;
-			for (Poisson other : poissonRandom) {
-				if (poisson.getPoisson().intersects(other.getPoisson())) {
+			for (Poisson autre : poissonRandom) {
+				if (poisson.getPoisson().intersects(autre.getPoisson())) {
 
 					collision = true;
 					break;
@@ -506,12 +506,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				poissonRandom.add(poisson);
 				imagePoisson = new ImagePoisson(randXPoisson, randYPoisson, largeurPoisson, hauteurPoisson,
 						lienImagePoisson);
-				imagePoisson.setPixelsParMetre(pixelsParMetre);
-				imagePoisson.dessiner(g2d);
+				// imagePoisson.setPixelsParMetre(pixelsParMetre);
+				// imagePoisson.dessiner(g2d);
 			}
 		} // fin pour
 
-		for (int j = 0; j < 10; j++) {
+		for (int j = 0; j < 8; j++) {
 			minXMine = 2;
 			maxXMine = 9;
 			rangeXMine = maxXMine - minXMine + 1;
@@ -530,8 +530,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				mineRandom.add(mine);
 				imageMine = new ImageObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
 						lienImageMine);
-				imageMine.setPixelsParMetre(pixelsParMetre);
-				imageMine.dessiner(g2d);
+			//	imageMine.setPixelsParMetre(pixelsParMetre);
+			//	imageMine.dessiner(g2d);
 			}
 
 		} // fin pour
@@ -543,17 +543,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
 			imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 			imageTresor.setPixelsParMetre(pixelsParMetre);
-			boolean collision = false;
-			for (ObstacleSousEau autre : mineRandom) {
-				if (tresor.getTresor().intersects(autre.getMine())) {
-					collision = true;
-					break;
-				}
-			}
+			// boolean collision = false;
+			// for (ObstacleSousEau autre : mineRandom) {
+			// if (tresor.getTresor().intersects(autre.getMine())) {
+			// collision = true;
+			// break;
+			// }
+			// }
 
-			if (!collision) {
-				imageTresor.dessiner(g2d);
-			}
+			// if (!collision) {
+			// imageTresor.dessiner(g2d);
+			// }
 
 		} // fin pour
 
@@ -604,6 +604,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			// System.out.println("Angle: " + Math.toDegrees(angle));
 			// System.out.println("Angle total: " + Math.toDegrees(angleTotal));
 		}
+		dessinePoisson();
 	}// fin méthode
 
 	/**
@@ -768,12 +769,27 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
-	private void mouvementPoisson() {
+	private void dessinePoisson() {
+		for (int i = 0; i < poissonRandom.size(); i++) {
+			imagePoisson = new ImagePoisson(poissonRandom.get(i).getX(), poissonRandom.get(i).getY(), largeurPoisson,
+					hauteurPoisson, lienImagePoisson);
+			imagePoisson.setPixelsParMetre(pixelsParMetre);
+			imagePoisson.dessiner(g2d);
+		}
+	}
 
+	private void dessineMine() {
+		for(int i =0; i< mineRandom.size(); i++) {
+			imageMine = new ImageObstacleSousEau(mineRandom.get(i).getX(),mineRandom.get(i).getY(),largeurObstacleEau,hauteurObstacleEau,lienImageMine);
+			imageMine.setPixelsParMetre(pixelsParMetre);
+			imageMine.dessiner(g2d);
+		}
+	}
+	private void mouvementPoisson() {
 		for (Poisson poisson : poissonRandom) {
 			poisson.deplacement();
 
-			if (poisson.getX() > xMaxSeparatorMetres) {
+			if (poisson.getX() + largeurPoisson > xMaxSeparatorMetres) {
 				poisson.setX(-largeurPoisson);
 			}
 		}
@@ -813,7 +829,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			mouvementPoisson();
 
-			// repaint();
+			repaint();
 
 			try {
 				Thread.sleep(tempsDuSleep);
