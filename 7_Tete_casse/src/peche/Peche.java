@@ -254,7 +254,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						}
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
-						donnesPeche.setTour(tour);
 
 					} else {
 						tourne = true;
@@ -642,7 +641,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}
 
 	private void chargerLesDonnees() {
-		tour = donnesPeche.getTour();
+
 
 	}// fin méthode
 
@@ -656,7 +655,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 
 				donnesPeche.setTempsEcoule(tempsEcoule);
-				donnesPeche.setTour(tour);
 
 				GestionnaireDesDonnes.getInstance().setNiveau(3);
 				GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
