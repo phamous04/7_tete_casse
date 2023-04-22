@@ -219,19 +219,24 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				double x = p.x / facteurRedim;
 				double y = p.y / facteurRedim;
 
-				double distance_x = x - centreX;
-				double distance_y = y - centreY;
-				double dist = Math.sqrt(distance_x * distance_x + distance_y * distance_y);
+				double dx = x - centreX;
+				double dy = y - centreY;
+				double dist = Math.sqrt(dx * dx + dy * dy);
 
 				if (dist < rayon) {
 
-					double nouvelleAngle = Math.atan2(distance_y, distance_x);
+					double nouvelleAngle = Math.atan2(dy, dx);
 					if (tourne) {
-						// double deltaAngle = nouvelleAngle - angle;
-						double deltaAngle = 180 - Math.abs(Math.abs(nouvelleAngle - angle) - 180);
-						int nouvelleDirection;
+						double deltaAngle = nouvelleAngle - angle;
 
-						if (nouvelleAngle > angle) {
+						if (deltaAngle > Math.PI) {
+							deltaAngle -= Math.PI * 2;
+						} else if (deltaAngle < -Math.PI) {
+							deltaAngle += Math.PI * 2;
+						}
+
+						int nouvelleDirection;
+						if (deltaAngle > 0) {
 							nouvelleDirection = 1;
 						} else {
 							nouvelleDirection = -1;
@@ -240,18 +245,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						if (directionSpinner != 0 && directionSpinner != nouvelleDirection) {
 							deltaAngle *= -1;
 						}
-						directionSpinner = nouvelleDirection;
 						angleTotal += deltaAngle;
-						tour += deltaAngle * rayon * directionSpinner;
-
+						tour += deltaAngle * rayon;
 					} else {
 						tourne = true;
 					}
 					angle = nouvelleAngle;
 				} else {
+					// Stop tourne
 					tourne = false;
 					directionSpinner = 0;
 				}
+
+				// Repaint the panel
 				repaint();
 			}
 
@@ -283,10 +289,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				}
 			}
 
-			@Override
-			public void mousePressed(MouseEvent e) {
-				tourne = false;
-			}
 		});
 
 		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
@@ -562,8 +564,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			if (dist < rayon) {
 				g2d.fillOval(p.x - 5, p.y - 5, 10, 10);
 			}
-		//	System.out.println("Angle: " + Math.toDegrees(angle));
-		//	System.out.println("Angle total: " + Math.toDegrees(angleTotal));
+			System.out.println("Angle: " + Math.toDegrees(angle));
+			System.out.println("Angle total: " + Math.toDegrees(angleTotal));
 		}
 	}// fin méthode
 
