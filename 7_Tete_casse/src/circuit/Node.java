@@ -1,5 +1,6 @@
 package circuit;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -21,6 +22,9 @@ import interfaces.Selectionnable;
 */
 public class Node implements Serializable,Dessinable,Selectionnable{
 	
+	private final Color COULEUR = new Color(169,169,169);
+	private final Color COULEUR_SELECTION = new Color(200,200,200);
+
 	private double voltage = 0; 
 	private double courant;
 	private Point position;
@@ -76,13 +80,22 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	*/
 	@Override
 	public void dessiner(Graphics2D g2d) {
-		Graphics2D g2dCopie = g2d;
+		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		g2dCopie.setColor(Color.BLUE);
-		g2dCopie.fill(cercle);
+		
 		if (afficherVoltage) {
 			g2dCopie.drawString("V = " + voltage, (int)position.getX()-15, (int)position.getY()-15);
 			g2dCopie.drawString("Nmb = " + number, (int)position.getX()-15, (int)position.getY()-35);
+			g2dCopie.setColor(COULEUR_SELECTION);
+			g2dCopie.fill(cercle);
+		} else {
+			g2dCopie.setColor(COULEUR);
+			g2dCopie.fill(cercle);
+
 		}
+		g2dCopie.setColor(Color.BLACK);
+		g2dCopie.setStroke(new BasicStroke(2));
+		g2dCopie.draw(cercle);
 	}
 
 	

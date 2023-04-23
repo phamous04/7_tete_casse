@@ -1,6 +1,7 @@
 package outils;
 
 import java.awt.Point;
+import java.util.Collection;
 
 /**
  * Classe contenant des méthodes utiles pour l'implémentation de certains algorithmes
@@ -51,5 +52,37 @@ public abstract class Utils {
         }
 
         point.setLocation(nouveauX, nouveauY);
+    }
+
+    /**
+     * Méthode permettant d'ajouter tous les éléments d'une collection à une autre collection sans ajouter les doublons.
+     * @param collection la collection à laquelle on veut ajouter les éléments
+     * @param collectionToAdd la collection dont on veut ajouter les éléments
+     * @return la collection à laquelle on a ajouté les éléments
+     */
+    public static <E> Collection<E> addAllWithoutDuplicates(Collection<E> collection, Collection<E> collectionToAdd) {
+        for (E element : collectionToAdd) {
+            if (!collection.contains(element)) {
+                collection.add(element);
+            }
+        }
+        return collection;
+    }
+
+    /**
+     * Méthode permettant de trouver la valeur maximale d'une matrice
+     * @param matrix la matrice dont on veut trouver la valeur maximale
+     * @return la valeur maximale de la matrice
+     */
+    public static double findHighestValue(double[][] matrix) {
+        double valeurMaximale = 0;
+        for (int i = 0; i < matrix.length; i++) {
+            for (int j = 0; j < matrix[i].length; j++) {
+                if (matrix[i][j] > valeurMaximale) {
+                    valeurMaximale = matrix[i][j];
+                }
+            }
+        }
+        return valeurMaximale;
     }
 }

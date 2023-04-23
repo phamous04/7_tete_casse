@@ -63,7 +63,7 @@ public class Temps implements Runnable {
 
             temps = tempsEcoule / 1000000000.0;
 
-            pcs.firePropertyChange("temps", -1, (Math.round(temps)));
+            pcs.firePropertyChange("temps", -1, formatTime(tempsEcoule/1000000));
             pcs.firePropertyChange("tempsEcoule", -1, (tempsEcoule));
 
             setLesDonnees();
@@ -190,5 +190,18 @@ public class Temps implements Runnable {
     public void setEnCoursDeCalcul(boolean panelOuvert) {
         this.enCoursDeCalcul = panelOuvert;
     }
+
+    /**
+	 * Méthode qui fait la mise en forme du temps
+	 */
+	// Originalement créé par: Carlos Roberto de Paula Junior (sur StackOverflow)
+    // Modifiée par: Tin Pham
+	private String formatTime(long timeInMillis) {
+		int hours = (int) (timeInMillis / 3600000);
+		int minutes = (int) ((timeInMillis - hours * 3600000) / 60000);
+		int seconds = (int) ((timeInMillis - hours * 3600000 - minutes * 60000) / 1000);
+		int millis = (int) (timeInMillis - hours * 3600000 - minutes * 60000 - seconds * 1000);
+		return String.format("%02d:%02d:%02d.%03d", hours, minutes, seconds, millis);
+	}// Fin méthode
 
 }
