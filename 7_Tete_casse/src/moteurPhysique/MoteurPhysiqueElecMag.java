@@ -89,11 +89,13 @@ public class MoteurPhysiqueElecMag {
 	 * @param objet  L'objet qui reçoit la force
 	 * @return La force magnétique sur un objet
 	 */
-	public static double calculForceElectrique(Aimant aimant, ObjetEau objet) {
-		double r = Math.sqrt(Math.pow(objet.getPosition().getX() - aimant.getPosition().getX(), 2)
-				+ Math.pow(objet.getPosition().getY() - aimant.getPosition().getY(), 2));
+	public static SVector3d calculForceElectrique(Aimant aimant, ObjetEau objet) {
+		
+		SVector3d posAimant = aimant.getPosition();
+		SVector3d posObjet = objet.getPosition();
+		
 
-		return (K * (Math.abs(aimant.getCharge() * objet.getCharge()) / Math.pow(r, 2)));
+		return posObjet.substract(posAimant).multiply(Math.pow(posObjet.substract(posAimant).modulus(), -3)).multiply(K * objet.getCharge() * aimant.getCharge());
 	}// fin méthode
 	
 	/**
