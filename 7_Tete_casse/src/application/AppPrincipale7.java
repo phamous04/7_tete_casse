@@ -1,5 +1,6 @@
 package application;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.Rectangle;
@@ -25,6 +26,7 @@ import classements.DonnesClassements;
 import curling.DonnesCurling;
 import curling.FenetreGraphiques;
 import curling.ZoneAnimationCurling;
+import menus.Apropos;
 import menus.MenuFinJeu;
 import parametres.Parametres;
 import peche.DonnesPeche;
@@ -78,6 +80,9 @@ public class AppPrincipale7 extends JFrame {
 
 	private MenuFinJeu victoire;
 
+	private Apropos aPropos;
+
+	private Rectangle dimensions;
 
 	/**
 	 * Lancer l'application.
@@ -128,7 +133,7 @@ public class AppPrincipale7 extends JFrame {
 		GestionnaireDesDonnes.getInstance().setDonnesClassements(donnesClassements);
 		GestionnaireDesDonnes.getInstance().setDonnesBadges(donnesBadges);
 
-		Rectangle dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
+		dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
 				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 750);
 		setBounds(dimensions);
 
@@ -160,6 +165,8 @@ public class AppPrincipale7 extends JFrame {
 
 		victoire = new MenuFinJeu();
 
+		aPropos = new Apropos();
+
 		fenetreGraphiques = new FenetreGraphiques();
 		fenetreGraphiques.setBounds(new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2 + 1300,
 				(int) screenSize.getHeight() / 2 - 700 / 2, 1000, 750));
@@ -180,6 +187,7 @@ public class AppPrincipale7 extends JFrame {
 		selecNiveauPropChange();
 		classementsPropChange();
 		badgesPropChange();
+		aProposPropChange();
 
 		circuitPropChange();
 		tankPropChange();
@@ -233,6 +241,14 @@ public class AppPrincipale7 extends JFrame {
 
 						break;
 
+					case "aPropos":
+						menuAccueil.setVisible(false);
+						aPropos.setVisible(true);
+						aPropos.setBackground(new Color(22, 22, 30));
+						setContentPane(aPropos);
+						aPropos.requestFocusInWindow();
+
+						break;
 
 					case "circuit":
 						selecNiveau.setVisible(false);
@@ -277,6 +293,24 @@ public class AppPrincipale7 extends JFrame {
 		});
 
 	}// fin méthode
+
+	private void aProposPropChange() {
+		aPropos.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "menuAccueil":
+						setBounds(dimensions);
+						aPropos.setVisible(false);
+						menuAccueil.setVisible(true);
+						setContentPane(menuAccueil);
+						menuAccueil.requestFocusInWindow();
+
+						break;
+				}// fin switch
+			}// fin propertyChange
+		});
+
+	}
 
 	/**
 	 * Méthode qui permet de changer de panel dans les paramètres
