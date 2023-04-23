@@ -2,8 +2,10 @@ package GestionDesFichiers;
 
 import java.io.Serializable;
 
+import badges.DonnesBadges;
 import char_assaut.DonnesTank;
 import circuit.DonnesCircuit;
+import classements.DonnesClassements;
 import curling.DonnesCurling;
 import peche.DonnesPeche;
 
@@ -21,16 +23,26 @@ public class Sauvegarde implements Serializable {
     private DonnesTank donnesTank;
     private DonnesCurling donnesCurling;
     private DonnesPeche donnesPeche;
+    private DonnesClassements donnesClassements;
+    private DonnesBadges donnesBadges;
 
-    /**
-     * Creation du constructeur
-     * 
-     */
-    public Sauvegarde() {
+    public DonnesBadges getDonnesBadges() {
+        return donnesBadges;
+    }
 
-    }// fin constructeur
+    public void setDonnesBadges(DonnesBadges donnesBadges) {
+        this.donnesBadges = donnesBadges;
+    }
 
-    
+    public DonnesClassements getDonnesClassements() {
+        return donnesClassements;
+    }
+
+    public void setDonnesClassements(DonnesClassements donnesClassements) {
+        this.donnesClassements = donnesClassements;
+    }
+
+
 
     public int getNiveau() {
         return niveau;

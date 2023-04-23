@@ -15,7 +15,6 @@ import javax.swing.JLabel;
  * Classe représentant l'interface de fin des jeux.
  * 
  * @author Tin Pham
- * 
  *
  */
 public class MenuFinJeu extends JPanel {

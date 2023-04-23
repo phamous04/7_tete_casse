@@ -37,6 +37,16 @@ public class DonnesCurling implements Serializable {
 
     private SVector3d acceleration = new SVector3d(0, 0, 0);
 
+    private int nbEssais = 0;
+
+    public int getNbEssais() {
+        return nbEssais;
+    }
+
+    public void setNbEssais(int nbPoints) {
+        this.nbEssais = nbPoints;
+    }
+
     public SVector3d getVitesse() {
         return vitesse;
     }

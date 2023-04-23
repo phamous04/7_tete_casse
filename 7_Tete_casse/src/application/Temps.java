@@ -37,6 +37,11 @@ public class Temps implements Runnable {
 
     private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
 
+    /**
+     * Constructeur de la classe
+     * 
+     * @param niveau le niveau de jeu
+     */
     public Temps(int niveau) {
         this.niveau = niveau;
 
@@ -44,6 +49,9 @@ public class Temps implements Runnable {
 
     }
 
+    /**
+     * Méthode permettant d'effectuer le calcul du temps écoulé.
+     */
     @Override
     public void run() {
         while (enCoursDeCalcul) {
@@ -72,6 +80,17 @@ public class Temps implements Runnable {
         System.out.println("Le thread est mort...!");
     }
 
+    /**
+     * Méthode permettant de réinitialiser le temps écoulé.
+     */
+    public void reiniTemps(){
+        tempsDebut = System.nanoTime();
+
+    }
+
+    /**
+     * Méthode permettant de démarrer le thread.
+     */
     public void demarrer() {
         System.out.println("Le thread est démarré...! (temps)");
 
@@ -85,6 +104,9 @@ public class Temps implements Runnable {
 
     }
 
+    /**
+     * Méthode permettant de sauvegarder le temps écoulé.
+     */
     private void setLesDonnees() {
         switch (niveau) {
             case 1:
@@ -112,6 +134,9 @@ public class Temps implements Runnable {
 
     }
 
+    /**
+     * Méthode permettant de charger les données.
+     */
     private void chargerLesDonnees() {
         switch (niveau) {
             case 1:
@@ -139,12 +164,20 @@ public class Temps implements Runnable {
 
     }
 
+    /**
+     * Méthode permettant d'arrêter le thread.
+     */
     public void arreter() {
         enCoursDeCalcul = false;
 
         tempsDebut = System.nanoTime();
     }
 
+    /**
+     * Support du PropertyChangeListener
+     * 
+     * @param listener Écouteur
+     */
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         this.pcs.addPropertyChangeListener(listener);
 

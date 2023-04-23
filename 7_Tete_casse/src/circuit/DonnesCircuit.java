@@ -3,8 +3,8 @@ package circuit;
 import java.io.Serializable;
 import java.util.ArrayList;
 /**
- * 
  * Classe représentant les données du jeu de circuit à sauvegarder.
+ * 
  * @author Liangchen Liu
  *
  */
