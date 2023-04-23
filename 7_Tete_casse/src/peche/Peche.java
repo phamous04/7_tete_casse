@@ -32,6 +32,7 @@ import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
 import javafx.scene.transform.Affine;
 import menus.InterfaceGenerale;
+import moteurPhysique.SVector3d;
 import peche.gestion_des_images.ImageBateau;
 import peche.gestion_des_images.ImageCanneAPeche;
 import peche.gestion_des_images.ImageObstacleSousEau;
@@ -213,6 +214,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private double largeurPoisson = 0.7;
 	private double hauteurPoisson = 0.5;
+	private double massePoisson = 0.4;
 	private ObstacleSousEau mine;
 
 	/** Pour la sauvegarde, une donnée à sauvegarder */
@@ -487,7 +489,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
 
-		
 		if (premiereFois) {
 			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
@@ -508,9 +509,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		g2d.setColor(Color.blue);
 		g2d.fill(eau);
-		
+
 		g2d.setColor(Color.black);
-		
+
 		dessinePoisson();
 		dessineMine();
 		dessineTresor();
@@ -563,8 +564,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 		g2d.setColor(Color.white);
 		g2d.fill(max);
-		
-		
+
 	}// fin méthode
 
 	/**
@@ -879,7 +879,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			mouvementFleche();
 
-			mouvementPoisson();
+			// mouvementPoisson();
 
 			repaint();
 
@@ -909,17 +909,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}
 
+	private void calculerUneIterationPhysique(double deltaT) {
+
+	}
+
 	private void gestionClicSourisDemarrerArreter() {
 		if (enCoursDAnimation) {
 			arreter();
 		} else {
 			demarrer();
 		}
-	}
-
-	private void setForceMagnétique() {
-		aimant.setChampMag(null);
-
 	}
 
 	private void tempsPoisson() {
