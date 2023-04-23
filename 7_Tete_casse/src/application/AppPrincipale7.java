@@ -242,6 +242,7 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "aPropos":
+						GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirApropos4(true);
 						menuAccueil.setVisible(false);
 						aPropos.setVisible(true);
 						aPropos.setBackground(new Color(22, 22, 30));

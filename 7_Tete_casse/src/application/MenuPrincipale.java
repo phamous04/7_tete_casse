@@ -18,6 +18,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import menus.FenetreAideInstructions;
 import outils.OutilsImage;
 
 /**
@@ -39,6 +40,7 @@ public class MenuPrincipale extends JPanel {
 	private JButton btnBadges;
 	private JButton btnSettings;
 	private ImageIcon settingsIcon;
+	private FenetreAideInstructions fenetreAideInstructions;
 
 	/** Variable pour la largeur du titre */
 	private int largeurTitreMenuPrincipal = 458;
@@ -62,6 +64,7 @@ public class MenuPrincipale extends JPanel {
 			+ "- Cliquer sur le bonton \"Continuer une partie\" pour ouvrir l'écran de JFileChooser et choisir un fichier de sauvegarde, qui est disponible su le bureau qui se nomme \"Tête cassée\". Si le fichier est bon, l'application emmnènera directement l'utilisateur vers le sélecteur de niveaux\n"
 			+ "- Cliquer sur le bouton image (en haut à droite) pour ouvrir l'écran des paramètres. \n";
 	private JButton btnApropos;
+	private JButton btnAide;
 
 	/**
 	 * Constructeur de la scène
@@ -111,7 +114,7 @@ public class MenuPrincipale extends JPanel {
 			}// fin méthode
 		});// fin listener
 		btnNouvellePartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnNouvellePartie.setBounds(508, posYInitBoutons, largeurBoutons, hauteurBoutons);
+		btnNouvellePartie.setBounds(335, 250, largeurBoutons, hauteurBoutons);
 		add(btnNouvellePartie);
 
 		btnContinuerPartie = new JButton("Continuer une partie");
@@ -123,7 +126,7 @@ public class MenuPrincipale extends JPanel {
 			}// fin méthode
 		});// fin listener
 		btnContinuerPartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnContinuerPartie.setBounds(508, posYInitBoutons + hauteurBoutons + espacementBoutons, largeurBoutons,
+		btnContinuerPartie.setBounds(670, 250, largeurBoutons,
 				hauteurBoutons);
 		add(btnContinuerPartie);
 
@@ -135,7 +138,7 @@ public class MenuPrincipale extends JPanel {
 			}// fin méthode
 		});// fin listener
 		btnClassement.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnClassement.setBounds(508, posYInitBoutons + 2 * hauteurBoutons + 2 * espacementBoutons, largeurBoutons,
+		btnClassement.setBounds(335, 410, largeurBoutons,
 				hauteurBoutons);
 		add(btnClassement);
 
@@ -147,7 +150,7 @@ public class MenuPrincipale extends JPanel {
 			}// fin méthode
 		});// fin listener
 		btnBadges.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnBadges.setBounds(508, posYInitBoutons + 3 * hauteurBoutons + 3 * espacementBoutons, largeurBoutons,
+		btnBadges.setBounds(670, 410, largeurBoutons,
 				hauteurBoutons);
 		add(btnBadges);
 
@@ -175,10 +178,28 @@ public class MenuPrincipale extends JPanel {
 			}
 		});
 		btnApropos.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnApropos.setBounds(508, 600, 300, 75);
+		btnApropos.setBounds(335, 580, 300, 75);
 		add(btnApropos);
 
+		btnAide = new JButton("Aide");
+		btnAide.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				fenetreAideInstructions();
+			}
+		});
+		btnAide.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		btnAide.setBounds(670, 580, 300, 75);
+		add(btnAide);
+
 	}// fin méthode
+
+	/**
+	 * Méthode qui ouvre une fenêtre pour des instructions.
+	 */
+	private void fenetreAideInstructions() {
+		fenetreAideInstructions = new FenetreAideInstructions(new String[]{"return.png"});
+		fenetreAideInstructions.setVisible(true);
+	}
 
 	/**
 	 * Méthode qui ouvre un panel montrant les crédits du jeu.

@@ -48,8 +48,11 @@ import curling.gestion_des_images.ImageBut;
 import curling.gestion_des_images.ImageDirectionChampE;
 import curling.gestion_des_images.ImageDirectionChampM;
 import curling.gestion_des_images.ImageSignes;
+import menus.FenetreAideInstructions;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 
 /**
  * 
@@ -653,7 +656,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 public void propertyChange(PropertyChangeEvent evt) {
                     switch (evt.getPropertyName()) {
                         case "temps":
-                            lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
+                            lblTemps.setText(evt.getNewValue() + "");
 
                             break;
 
@@ -1151,7 +1154,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         }
 
-        if (points >= 5) {
+        if (points >= 1) {
             firePropertyChange("victoire", 0, 1);
 
             DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
@@ -1176,6 +1179,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     // Liangchen Liu
     public void reini() {
         determinerPositionHauteurBut();
+        classeTemps.reiniTemps();
 
         butExtTouche = false;
         butMilieuTouche = false;
@@ -1250,11 +1254,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private void aide() {
         btnAide.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
-                        JOptionPane.INFORMATION_MESSAGE);
+                FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(new String[]{"return.png","general.jpg", "touches.jpg", "aide4.jpg","aide5.jpg", "aide6.jpg", "page6.jpg"});
+                fenetreAideInstructions.setVisible(true);
 
-                repaint();
-                requestFocusInWindow();
             }// fin méthode
         });// fin listener
 
@@ -1629,7 +1631,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
         lblTemps.setBounds(852, 8, 249, 21);
-        lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
+        lblTemps.setText(tempsEcoule + "");
         add(lblTemps);
 
         lblMasseParticule = new JLabel("Masse Particule (kg)");
