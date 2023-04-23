@@ -147,7 +147,12 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
 			
 		} 
-		g2dCopie.setColor(Color.BLACK);
+		if (enPlacement) {
+			g2dCopie.setColor(PLACEMENT_COLOR);
+		}
+		else {
+			g2dCopie.setColor(Color.BLACK);
+		}
 		g2dCopie.fill(fil);
 		if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
 			cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
