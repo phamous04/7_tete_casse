@@ -355,6 +355,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private JTextPane textPaneAccEparpGrand;
 	private JPanel panelBordureForcesEparpGrand;
 	private JTextPane textPaneForcesEparpGrand;
+	private JLabel lblNbRestantTirEparpille;
+	private JLabel lblNbRestantTirRebond;
 
 	/**
 	 * Création du constructeur.
@@ -418,7 +420,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				requestFocusInWindow();
 			}
 		});// fin actionListener
-		cboTypeTerrain.setModel(new DefaultComboBoxModel(new String[] { "Terre", "Mars", "Mercure", "Lune" }));
+		cboTypeTerrain.setModel(new DefaultComboBoxModel(new String[] { "Terre (9.807 m/s^2)", "Mars (3.721 m/s^2)", "Mercure (3.700 m/s^2)", "Lune ( 1.620 m/s^2)" }));
 		cboTypeTerrain.setBounds(4, 601, 174, 22);
 
 		add(cboTypeTerrain);
@@ -508,12 +510,12 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		add(lblAjusterVitesse);
 
 		lblCarburantJoueur = new JLabel("Niveau de carburant: 100 ");
-		lblCarburantJoueur.setBounds(414, 590, 151, 14);
+		lblCarburantJoueur.setBounds(205, 585, 151, 14);
 		add(lblCarburantJoueur);
 
 		lblPointDeVieJoueur = new JLabel("Point de Vie Joueur:100 ");
 		lblPointDeVieJoueur.setHorizontalAlignment(SwingConstants.LEFT);
-		lblPointDeVieJoueur.setBounds(414, 604, 127, 14);
+		lblPointDeVieJoueur.setBounds(205, 605, 151, 14);
 		add(lblPointDeVieJoueur);
 
 		JLabel lblTypeTerrain = new JLabel("Type de terrain :");
@@ -525,16 +527,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		add(lblTypeDeTir);
 
 		lblBouclierJoueur = new JLabel("Point de bouclier Joueur:50");
-		lblBouclierJoueur.setBounds(414, 618, 139, 13);
+		lblBouclierJoueur.setBounds(205, 622, 162, 13);
 		add(lblBouclierJoueur);
 
 		lblPointDeVieEnnemi = new JLabel("Point de Vie ennemi:100 ");
 		lblPointDeVieEnnemi.setHorizontalAlignment(SwingConstants.LEFT);
-		lblPointDeVieEnnemi.setBounds(402, 660, 162, 14);
+		lblPointDeVieEnnemi.setBounds(402, 586, 162, 14);
 		add(lblPointDeVieEnnemi);
 
 		lblBouclierEnnemi = new JLabel("Point de bouclier ennemi:50");
-		lblBouclierEnnemi.setBounds(402, 674, 162, 13);
+		lblBouclierEnnemi.setBounds(402, 606, 162, 13);
 		add(lblBouclierEnnemi);
 
 		lblTemps = new JLabel();
@@ -1257,6 +1259,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		textPaneForcesEparpGrand.setAlignmentX(0.5f);
 		textPaneForcesEparpGrand.setBounds(6, 33, 125, 32);
 		panelBordureForcesEparpGrand.add(textPaneForcesEparpGrand);
+		
+		lblNbRestantTirRebond = new JLabel("Nombre restant de tir rebondissant:");
+		lblNbRestantTirRebond.setBounds(205, 648, 224, 16);
+		add(lblNbRestantTirRebond);
+		
+		lblNbRestantTirEparpille = new JLabel("Nombre restant de tir éparpillé:");
+		lblNbRestantTirEparpille.setBounds(205, 671, 224, 16);
+		add(lblNbRestantTirEparpille);
 
 		terrain = new Terrain(0, largeurDuComposantEnMetres, -getHeight() / largeurDuComposantEnMetres,
 				nbSegmentsPourApproximer,
@@ -2082,6 +2092,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		textPanePositionTankJoueur.setText("<html><font color='black'><center>" + char_assaut.positionToString()+ "</center></font></html>");
 		textPanePositionTankEnnemi.setText("<html><font color='black'><center>" + char_ennemi.positionToString()+ "</center></font></html>");
+		lblNbRestantTirRebond.setText("Nombre restant de tir rebondissant:" + nbTirRebond);
+		lblNbRestantTirEparpille.setText("Nombre restant de tir éparpillé:" + nbTirEparp);
 		
 		if(tirNormalSelectionne){
 		panelDonneTirRebond.setVisible(false);
