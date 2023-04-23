@@ -24,7 +24,6 @@ public class FenetreGraphiques extends JFrame {
 	 * Création de la fenêtre.
 	 */
 	public FenetreGraphiques() {
-
 		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 		setBounds(100, 100, 1000, 750);
 		contentPane = new JPanel();

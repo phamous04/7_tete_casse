@@ -48,7 +48,9 @@ import curling.gestion_des_images.ImageBut;
 import curling.gestion_des_images.ImageDirectionChampE;
 import curling.gestion_des_images.ImageDirectionChampM;
 import curling.gestion_des_images.ImageSignes;
+import menus.FenetreAideInstructions;
 import menus.InterfaceGenerale;
+import menus.MenuFinJeu;
 import moteurPhysique.SVector3d;
 
 /**
@@ -335,6 +337,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double xMilieuEchelle;
 
     private int nbEssais;
+    private MenuFinJeu menuFinJeu;
 
     /**
      * Constructeur de la scène
@@ -514,6 +517,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         composantsJSwing();
 
+        menuFinJeu = new MenuFinJeu();
+        menuFinJeuPropChange();
+
         imageDirectionChampE();
         imageDirectionChampM();
         imagesSignesPlaques();
@@ -653,7 +659,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 public void propertyChange(PropertyChangeEvent evt) {
                     switch (evt.getPropertyName()) {
                         case "temps":
-                            lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
+                            lblTemps.setText(evt.getNewValue() + "");
 
                             break;
 
@@ -1151,8 +1157,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         }
 
-        if (points >= 5) {
-            firePropertyChange("victoire", 0, 1);
+        if (points >= 1) {
+            menuFinJeu.setVisible(true);
+            classeTemps.arreter();
 
             DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
             ArrayList<InformationEssais> tempCurling = donnesClassements.getCurlingArrayList();
@@ -1171,11 +1178,52 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     }
 
     /**
+     * Écouteur pour le menu de fin de jeu
+     */
+    // Liangchen Liu
+    private void menuFinJeuPropChange() {
+        menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
+            public void propertyChange(PropertyChangeEvent evt) {
+                switch (evt.getPropertyName()) {
+                    case "return":
+                        firePropertyChange("selecNiveau", 0, 1);
+                        menuFinJeu.setVisible(false);
+
+                        break;
+
+                    case "recommencer":
+                        reini();
+                        classeTemps.demarrer();
+                        menuFinJeu.setVisible(false);
+                        break;
+
+                    case "suivant":
+                        firePropertyChange("selecNiveau", 0, 1);
+                        menuFinJeu.setVisible(false);
+
+                        break;
+
+                }// fin switch
+            }// fin propertyChange
+        });
+
+        menuFinJeu.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                classeTemps.demarrer();
+
+            }
+        });
+
+    }
+
+    /**
      * Méthode pour faire réinitialiser les données du niveau
      */
     // Liangchen Liu
     public void reini() {
         determinerPositionHauteurBut();
+        classeTemps.reiniTemps();
 
         butExtTouche = false;
         butMilieuTouche = false;
@@ -1250,11 +1298,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private void aide() {
         btnAide.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
-                        JOptionPane.INFORMATION_MESSAGE);
+                FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
+                        new String[] { "return.png", "general.jpg", "touches.jpg", "aide4.jpg", "aide5.jpg",
+                                "aide6.jpg", "page6.jpg" });
+                fenetreAideInstructions.setVisible(true);
 
-                repaint();
-                requestFocusInWindow();
             }// fin méthode
         });// fin listener
 
@@ -1416,7 +1464,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             }// fin méthode
         });// fin listener
-        spinnerChampM.setModel(new SpinnerNumberModel(0.0, -40.0, 40.0, 0.002d));
+        spinnerChampM.setModel(new SpinnerNumberModel(0.0, -40.0, 40.0, 1d));
         add(spinnerChampM);
 
         spinnerChampE = new JSpinner();
@@ -1629,7 +1677,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
         lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
         lblTemps.setBounds(852, 8, 249, 21);
-        lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
+        lblTemps.setText(tempsEcoule + "");
         add(lblTemps);
 
         lblMasseParticule = new JLabel("Masse Particule (kg)");

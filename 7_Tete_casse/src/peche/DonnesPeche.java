@@ -13,6 +13,15 @@ public class DonnesPeche implements Serializable {
     private long tempsEcoule = 0;
     private double temps = 0;
 
+    private int nbTours;
+    
+    public int getNbTours() {
+        return nbTours;
+    }
+
+    public void setNbTours(int nbTours) {
+        this.nbTours = nbTours;
+    }
 
     public double getTemps() {
         return temps;

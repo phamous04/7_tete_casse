@@ -15,22 +15,28 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Pecheur implements Dessinable{
+public class Pecheur implements Dessinable {
+	/** Position en x du pecheur */
 	private double x;
+	/** Position en y du pecheur */
 	private double y;
+	/** Largeur du pecheur */
 	private double largeur;
+	/** Hauteur du pecheur */
 	private double hauteur;
+	/** Pixel par metre */
 	private double pixelsParMetre;
+	/** Rectangle fantome */
 	private Rectangle2D.Double pecheur;
 
 	/**
 	 * Constructeur
 	 * 
-	 * @param x       Position en x du pêcheur
-	 * @param y       Position en y du pêcheur
-	 * @param largeur Largeur du pêcheur
-	 * @param hauteur Hauteur du pêcheur
-	 * @param image   Le chemin d'accès à l'image du pêcheur
+	 * @param x              Position en x du pêcheur
+	 * @param y              Position en y du pêcheur
+	 * @param largeur        Largeur du pêcheur
+	 * @param hauteur        Hauteur du pêcheur
+	 * @param pixelsParMetre Pixel par metre
 	 */
 	public Pecheur(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
@@ -42,6 +48,9 @@ public class Pecheur implements Dessinable{
 		creerLaGeometrie();
 	}
 
+	/**
+	 * Creer le pecheur
+	 */
 	private void creerLaGeometrie() {
 		pecheur = new Rectangle2D.Double(x, y, largeur, hauteur);
 
@@ -138,32 +147,38 @@ public class Pecheur implements Dessinable{
 	}// fin méthode
 
 	/**
+	 * Retourne le pixel par metre
 	 * 
-	 * @return
+	 * @return Le pixel par metre
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Modifie le pixel par metre et recreer le pecheur avec le nouveau pixel par
+	 * metre
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Le pixel par metre
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Retourne le rectangle fantome
 	 * 
-	 * @return
+	 * @return Le rectangle fantome
 	 */
 	public Rectangle2D.Double getPecheur() {
 		return pecheur;
 	}// fin méthode
 
 	/**
+	 * Modifie le rectangle fantome du pecheur et recreer le pecheur avec le nouveau
+	 * rectangle fantome
 	 * 
-	 * @param pecheur
+	 * @param pecheur Le rectangle fantome
 	 */
 	public void setPecheur(Rectangle2D.Double pecheur) {
 		this.pecheur = pecheur;

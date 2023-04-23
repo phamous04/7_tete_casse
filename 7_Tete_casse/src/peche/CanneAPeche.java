@@ -15,7 +15,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class CanneAPeche implements Dessinable{
+public class CanneAPeche implements Dessinable {
 	/** Position de la canne à pêche en x */
 	private double x;
 	/** Position de la canne à pêche en y */
@@ -32,11 +32,11 @@ public class CanneAPeche implements Dessinable{
 	/**
 	 * Constructeur
 	 * 
-	 * @param x       Position de la canne à pêche en x
-	 * @param y       Position de la canne à pêche en y
-	 * @param largeur Largeur de la canne à pêche
-	 * @param hauteur Hauteur de la canne à pêche
-	 * @param image   Le chemin d'accès à l'image de la canne à pêche
+	 * @param x              Position de la canne à pêche en x
+	 * @param y              Position de la canne à pêche en y
+	 * @param largeur        Largeur de la canne à pêche
+	 * @param hauteur        Hauteur de la canne à pêche
+	 * @param pixelsParMetre Pixel par metre
 	 */
 	public CanneAPeche(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
@@ -48,6 +48,9 @@ public class CanneAPeche implements Dessinable{
 		creerLaGeometrie();
 	}// fin constructeur
 
+	/**
+	 * Creer la canne
+	 */
 	private void creerLaGeometrie() {
 		canne = new Rectangle2D.Double(x, y, largeur, hauteur);
 	}
@@ -143,32 +146,38 @@ public class CanneAPeche implements Dessinable{
 	}// fin méthode
 
 	/**
+	 * Retourne le pixel par metre
 	 * 
-	 * @return
+	 * @return Le pixel par metre
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Modifie le pixel par metre et recreer la canne a peche avec le nouveau pixel
+	 * par metre
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Le pixel par metre
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Retourne le rectangle fantome
 	 * 
-	 * @return
+	 * @return Le rectangle fantome
 	 */
 	public Rectangle2D.Double getCanne() {
 		return canne;
 	}// fin méthode
 
 	/**
+	 * Modifie le rectangle fantome et recreer la canne a peche avec le nouveau
+	 * rectangle fantome
 	 * 
-	 * @param canne
+	 * @param canne Le rectangle fantome
 	 */
 	public void setCanne(Rectangle2D.Double canne) {
 		this.canne = canne;

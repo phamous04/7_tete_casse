@@ -15,22 +15,28 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Bateau implements Dessinable{
+public class Bateau implements Dessinable {
+	/** Position en x du bateau */
 	private double x;
+	/** Position en y du bateau */
 	private double y;
+	/** Largeur du bateau */
 	private double largeur;
+	/** Hauteur du bateau */
 	private double hauteur;
+	/** Pixel par metre */
 	private double pixelsParMetre;
+	/** Rectangle fantome */
 	private Rectangle2D.Double bateau;
 
 	/**
 	 * Constructeur
 	 * 
-	 * @param x       Position en x du bateau
-	 * @param y       Position en y du bateau
-	 * @param largeur Largeur du bateau
-	 * @param hauteur Hauteur du bateau
-	 * @param image   Le chemin d'accès à l'image du bateau
+	 * @param x              Position en x du bateau
+	 * @param y              Position en y du bateau
+	 * @param largeur        Largeur du bateau
+	 * @param hauteur        Hauteur du bateau
+	 * @param pixelsParMetre Pixel par metre
 	 */
 	public Bateau(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
@@ -42,6 +48,9 @@ public class Bateau implements Dessinable{
 		creerLaGeometrie();
 	}
 
+	/**
+	 * Creer le bateau
+	 */
 	private void creerLaGeometrie() {
 		bateau = new Rectangle2D.Double(x, y, largeur, hauteur);
 
@@ -137,32 +146,38 @@ public class Bateau implements Dessinable{
 	}// fin méthode
 
 	/**
+	 * Retourne le pixel par metre
 	 * 
-	 * @return
+	 * @return Le pixel par metre
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Modifie le pixel par metre et recreer le bateau avec le nouveau pixel par
+	 * metre;
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Le pixel par metre
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Retourne le rectangle fantome
 	 * 
-	 * @return
+	 * @return Le rectangle fantome
 	 */
 	public Rectangle2D.Double getBateau() {
 		return bateau;
 	}// fin méthode
 
 	/**
+	 * Modifie le rectangle fantome et recreer le bateau avec le nouveau rectangle
+	 * fantome
 	 * 
-	 * @param bateau
+	 * @param bateau Le rectangle fantome
 	 */
 	public void setBateau(Rectangle2D.Double bateau) {
 		this.bateau = bateau;
