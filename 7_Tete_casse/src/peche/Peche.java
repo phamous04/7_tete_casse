@@ -147,7 +147,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double randYPoisson;
 	private boolean enCoursDAnimation = false;
 	private double tempsTotal;
-	private long tempsDuSleep = 50;
+	private long tempsDuSleep = 20;
 	private double deltaT = 0.05;
 
 	/** La position maximale en x du séparateur en mètres */
@@ -226,6 +226,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double randVitesse;
 
 	private Rectangle2D.Double eau;
+
 	/**
 	 * Création du panneau.
 	 */
@@ -486,11 +487,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
 
+		
 		if (premiereFois) {
 			pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 			max = new Rectangle2D.Double(xMaxSeparator, 0, getWidth() - xMaxSeparator, yMaxSeperatorMetres * 100);
-			eau = new Rectangle2D.Double();
+			eau = new Rectangle2D.Double(0, 165, xMaxSeparator, 398);
 			positionPoisson();
 			positionMine();
 			positionTresor();
@@ -504,6 +506,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
+		g2d.setColor(Color.blue);
+		g2d.fill(eau);
+		
+		g2d.setColor(Color.black);
+		
 		dessinePoisson();
 		dessineMine();
 		dessineTresor();
@@ -556,7 +563,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 		g2d.setColor(Color.white);
 		g2d.fill(max);
-
+		
+		
 	}// fin méthode
 
 	/**
@@ -742,10 +750,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			randXPoisson = (Math.random() * rangeXPoisson);
 			randYPoisson = (Math.random() * rangeYPoisson) + minY;
 
-			minVitesse = 0.5;
-			maxVitesse = 2.5;
+			minVitesse = 0.3;
+			maxVitesse = 1.2;
 			rangeVitesse = maxVitesse - minVitesse + 1;
-			randVitesse = (Math.random() * rangeVitesse);
+			randVitesse = (Math.random() * rangeVitesse) + minVitesse;
 
 			poisson = new Poisson(randXPoisson, randYPoisson, largeurPoisson, hauteurPoisson, randVitesse,
 					pixelsParMetre);

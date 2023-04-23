@@ -179,7 +179,7 @@ public class Poisson implements Dessinable {
 	}// fin méthode
 
 	public void deplacement() {
-		this.x += 0.10 * vitesse;
+		this.x += 0.01 * vitesse;
 		creerLaGeometrie();
 	}
 }// fin classe
