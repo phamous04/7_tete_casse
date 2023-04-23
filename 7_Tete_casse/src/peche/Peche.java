@@ -6,7 +6,6 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -32,8 +31,11 @@ import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
+import classements.DonnesClassements;
+import classements.InformationEssais;
 import menus.FenetreAideInstructions;
 import menus.InterfaceGenerale;
+import menus.MenuFinJeu;
 import moteurPhysique.MoteurPhysiqueElecMag;
 import moteurPhysique.SVector3d;
 import peche.gestion_des_images.ImageAimant;
@@ -243,15 +245,20 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double masseMine = 1;
 	private double chargeMine = -1.8;
 
-	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-
 	private double tailleTeteFleche = 0.1;
+
+	private MenuFinJeu menuFinJeu;
+	private int nbTours;
 
 	/**
 	 * Création du panneau.
 	 */
 	// Michel Vuu
 	public Peche() {
+
+		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
+		classeTemps = new Temps(3);
+		chargerLesDonnees();
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
@@ -303,10 +310,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		});
 
-		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
-		classeTemps = new Temps(3);
-		chargerLesDonnees();
-
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
@@ -330,10 +333,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			}
 
 		});
-
-		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
-
-		chargerLesDonnees();
 
 		instProf();
 
@@ -511,6 +510,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		aimant = new Aimant(posAimant, chargeAimant);
 
+		menuFinJeu = new MenuFinJeu();
+		menuFinJeuPropChange();
+
 	}// fin constructeur
 
 	/**
@@ -615,6 +617,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.black);
 		ligneCanne();
 
+
+
 	}
 
 	/**
@@ -629,16 +633,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-					case "temps":
-						lblTemps.setText("" + evt.getNewValue());
+						case "temps":
+							lblTemps.setText("" + evt.getNewValue());
 
-						break;
+							break;
 
-					case "tempsEcoule":
+						case "tempsEcoule":
 
-						tempsEcoule = (long) evt.getNewValue();
+							tempsEcoule = (long) evt.getNewValue();
 
-						break;
+							break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -652,6 +656,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}
 
 	private void chargerLesDonnees() {
+		nbTours = donnesPeche.getNbTours();
 
 	}// fin méthode
 
@@ -1098,6 +1103,108 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		if (!tresorAire.isEmpty()) {
 			gagne = true;
+			victoire();
 		}
+	}
+
+	/**
+	 * Méthode pour faire afficher l'écran de victoire
+	 */
+	// Liangchen Liu
+	private void victoire() {
+		menuFinJeu.setVisible(true);
+		classeTemps.arreter();
+
+		DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
+		ArrayList<InformationEssais> tempPeche = donnesClassements.getPecheArrayList();
+		tempPeche.add(new InformationEssais("Peche", nbTours, Math.round(tempsEcoule / 1000000000.0)));
+		GestionnaireDesDonnes.getInstance().getDonnesClassements().setCurlingArrayList(tempPeche);
+
+		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGpeche7(true);
+
+		if (Math.round(tempsEcoule / 1000000000.0) <= 120) {
+			System.out.println("3 étoiles");
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
+			menuFinJeu.getBtnSuivant().setEnabled(true);
+			menuFinJeu.majEtoilesAffiches(2);
+			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+		} else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(2);
+			menuFinJeu.getBtnSuivant().setEnabled(true);
+			menuFinJeu.majEtoilesAffiches(2);
+			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+		} else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(1);
+			menuFinJeu.getBtnSuivant().setEnabled(true);
+			menuFinJeu.majEtoilesAffiches(2);
+			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+		} else {
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
+			menuFinJeu.getBtnSuivant().setEnabled(false);
+			menuFinJeu.majEtoilesAffiches(2);
+			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+			menuFinJeu.getLblLent().setVisible(true);
+
+		}
+
+	}
+
+	/**
+	 * Méthode pour faire afficher l'écran de défaite
+	 */
+	// Liangchen Liu
+	private void defaite() {
+		menuFinJeu.setVisible(true);
+		menuFinJeu.getBtnSuivant().setEnabled(false);
+
+		menuFinJeu.getLblVictoireOuDefaite().setText("Défaite!");
+		menuFinJeu.getLblLent().setVisible(true);
+		menuFinJeu.getLblLent().setText("Vous n'avez plus assez de tirs!");
+		classeTemps.arreter();
+
+	}
+
+	/**
+	 * Écouteur pour le menu de fin de jeu
+	 */
+	// Liangchen Liu
+	private void menuFinJeuPropChange() {
+		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "return":
+						firePropertyChange("selecNiveau", 0, 1);
+						menuFinJeu.setVisible(false);
+
+						break;
+
+					case "recommencer":
+						reini();
+						classeTemps.demarrer();
+						menuFinJeu.setVisible(false);
+						break;
+
+					case "suivant":
+						firePropertyChange("suivant", 0, 1);
+						menuFinJeu.setVisible(false);
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
+		});
+
+		menuFinJeu.addWindowListener(new java.awt.event.WindowAdapter() {
+			@Override
+			public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+				classeTemps.demarrer();
+				reini();
+
+			}
+		});
+
 	}
 }// fin classe
