@@ -192,16 +192,16 @@ public class SelecteurDeNiveau extends JPanel {
 		});
 		btnPeche.setBounds(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
 		add(btnPeche);
-//		
-//		JButton btnTank = new JButton("Char d'assault");
-//		btnTank.addMouseListener(new MouseAdapter() {
-//			@Override
-//			public void mousePressed(MouseEvent e) {
-//				pcs.firePropertyChange("tank",1,-1);
-//			}
-//		});
-//		btnTank.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
-//		add(btnTank);
+		
+		JButton btnTank = new JButton("Char d'assault");
+		btnTank.addMouseListener(new MouseAdapter() {
+		@Override
+			public void mousePressed(MouseEvent e) {
+				firePropertyChange("tank",1,-1);
+			}
+		});
+		btnTank.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
+		add(btnTank);
 		
 		
 		rectangleCircuit = new RectangleNiveau(largeurDuRectangle, hauteurDuRectangle);

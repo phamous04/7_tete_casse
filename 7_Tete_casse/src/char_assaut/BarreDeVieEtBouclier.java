@@ -3,9 +3,11 @@ package char_assaut;
 import java.awt.Color;
 
 import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
 import interfaces.Dessinable;
+import javafx.geometry.Pos;
 
 /**
  * Classe qui dessine la barre de vie et de bouclier
@@ -30,6 +32,7 @@ public class BarreDeVieEtBouclier implements Dessinable {
 	private Rectangle2D.Double barreBouclier;
 	private Rectangle2D.Double barreDeViePerdue;
 	private Rectangle2D.Double barreBouclierPerdu;
+	private double pixelsParMetre = 1;
 
 	/**
 	 * Créer une barre de vie et une barre de bouclier
@@ -42,7 +45,7 @@ public class BarreDeVieEtBouclier implements Dessinable {
 	 * @param largeur  Largeur des barres
 	 */
 	public BarreDeVieEtBouclier ( int nbPointDeVie,int nbBouclier,double xPointDeVie,
-			double yPointDeVie, double xBouclier, double yBouclier,double largeur ) {
+			double yPointDeVie, double xBouclier, double yBouclier,double largeur,double pixelsParMetre) {
 		this.nbPointDeVie=nbPointDeVie;
 		this.nbBouclier=nbBouclier;
 		this.xPointDeVie=xPointDeVie;
@@ -51,6 +54,7 @@ public class BarreDeVieEtBouclier implements Dessinable {
 		this.yBouclier=yBouclier;
 		this.largeurBarreDeVie=largeur;
 		this.largeurBarreBouclier = largeur;
+		this.pixelsParMetre = pixelsParMetre;
 		creerLaGeometrie();
 	}
 
@@ -58,8 +62,9 @@ public class BarreDeVieEtBouclier implements Dessinable {
 	 * Créer la géométrie des deux barres
 	 */
 	private void creerLaGeometrie() {
-		barreDeVie = new Rectangle2D.Double (xPointDeVie,yPointDeVie,largeurBarreDeVie,hauteurBarreVie);
-		barreBouclier = new Rectangle2D.Double(xBouclier, yBouclier, largeurBarreBouclier,hauteurBarreBouclier);
+		barreDeVie = new Rectangle2D.Double (xPointDeVie,yPointDeVie,largeurBarreDeVie,(hauteurBarreVie/pixelsParMetre));
+		barreBouclier = new Rectangle2D.Double(xBouclier, yBouclier, largeurBarreBouclier,(hauteurBarreBouclier/pixelsParMetre));
+		//gererPerteDeVieEtBouclier();
 	}
 
 	/**
@@ -69,17 +74,24 @@ public class BarreDeVieEtBouclier implements Dessinable {
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = g2d;
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
 		g2dCopie.setColor(Color.green);
-		g2dCopie.fill(barreDeVie);
+		g2dCopie.fill(mat.createTransformedShape(barreDeVie));
 		g2dCopie.setColor(Color.blue);
-		g2dCopie.fill(barreBouclier);
+		g2dCopie.fill(mat.createTransformedShape(barreBouclier));
 		
-		gererPerteDeVieEtBouclier();
+		double largeurBarreDeViePerdue = ((-(nbPointDeVie-NB_POINT_DE_VIE_INIT)*largeurBarreDeVie)/NB_POINT_DE_VIE_INIT);
+		double xBarreDeViePerdue = xPointDeVie+largeurBarreDeVie-largeurBarreDeViePerdue;
+		barreDeViePerdue= new Rectangle2D.Double(xBarreDeViePerdue,yPointDeVie,largeurBarreDeViePerdue,hauteurBarreVie/pixelsParMetre);
+		double largeurBarreBouclierPerdu = ((-(nbBouclier-NB_POINT_BOUCLIER_INIT)*largeurBarreBouclier)/NB_POINT_BOUCLIER_INIT);
+		double xBarreBouclierPerdu = xBouclier+largeurBarreBouclier-largeurBarreBouclierPerdu;
+		barreBouclierPerdu = new Rectangle2D.Double(xBarreBouclierPerdu,yBouclier,largeurBarreBouclierPerdu,hauteurBarreBouclier/pixelsParMetre);
+		System.out.println("nbPointDeBouclierPerdu:"+largeurBarreBouclierPerdu+" nbBouc: "+nbBouclier);
 		g2dCopie.setColor(Color.red);
-		g2dCopie.fill(barreDeViePerdue);
+		g2dCopie.fill(mat.createTransformedShape(barreDeViePerdue));
 		g2dCopie.setColor(Color.LIGHT_GRAY);
-		g2dCopie.fill(barreBouclierPerdu);
-		
+		g2dCopie.fill(mat.createTransformedShape(barreBouclierPerdu));
 	}
 	/**
 	 * Méthode qui gère les pertes de vie et de bouclier et change les barres avec d'autre rectangle pour signifier une perte
@@ -87,11 +99,12 @@ public class BarreDeVieEtBouclier implements Dessinable {
 	private void gererPerteDeVieEtBouclier() {
 		double largeurBarreDeViePerdue = ((-(nbPointDeVie-NB_POINT_DE_VIE_INIT)*largeurBarreDeVie)/NB_POINT_DE_VIE_INIT);
 		double xBarreDeViePerdue = xPointDeVie+largeurBarreDeVie-largeurBarreDeViePerdue;
-		barreDeViePerdue= new Rectangle2D.Double(xBarreDeViePerdue,yPointDeVie,largeurBarreDeViePerdue,hauteurBarreVie);
+		barreDeViePerdue= new Rectangle2D.Double(xBarreDeViePerdue,yPointDeVie,largeurBarreDeViePerdue,hauteurBarreVie/pixelsParMetre);
 		double largeurBarreBouclierPerdu = ((-(nbBouclier-NB_POINT_BOUCLIER_INIT)*largeurBarreBouclier)/NB_POINT_BOUCLIER_INIT);
 		double xBarreBouclierPerdu = xBouclier+largeurBarreBouclier-largeurBarreBouclierPerdu;
-		barreBouclierPerdu = new Rectangle2D.Double(xBarreBouclierPerdu,yBouclier,largeurBarreBouclierPerdu,hauteurBarreBouclier);
-	
+		barreBouclierPerdu = new Rectangle2D.Double(xBarreBouclierPerdu,yBouclier,largeurBarreBouclierPerdu,hauteurBarreBouclier/pixelsParMetre);
+		System.out.println("nbPointDeBouclierPerdu:"+largeurBarreBouclierPerdu+" nbBouc: "+nbBouclier);
+		
 	}
 	
 	public double getNbPointDeVie() {
@@ -105,6 +118,7 @@ public class BarreDeVieEtBouclier implements Dessinable {
 	}
 	public void setNbBouclier(int nbBouclier) {
 		this.nbBouclier = nbBouclier;
+
 	}
 	public double getxPointDeVie() {
 		return xPointDeVie;
@@ -159,6 +173,10 @@ public class BarreDeVieEtBouclier implements Dessinable {
 		this.largeurBarreBouclier = largeurBarreBouclier;
 	}
 
-
-
+    public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
+    }
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
 }
