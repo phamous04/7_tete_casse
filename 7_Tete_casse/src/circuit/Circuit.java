@@ -36,6 +36,7 @@ import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
 import circuit.graph.Edge;
 import circuit.graph.Graph;
+import outils.Utils;
 
 /**
  * 
@@ -492,28 +493,15 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			for (int i = 0; i < fils.size(); i++) {
 				fils.get(i).dessinerCourant(g2d);
 			} // Fin pour
-			for (Node node : listOfNodes) {
-				node.dessiner(g2d);
-			}
 		}
-		
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
+		for (Node node : listOfNodes) {
+			node.dessiner(g2d);
+		}
 		g2d.setColor(Color.WHITE);
 		g2d.fillRect(0, yMaxSeperator + 1, getWidth(), getHeight() - yMaxSeperator + 1);
 	} // Fin méthode
-
-	/**
-	 * Méthode qui fait la mise en forme du temps
-	 */
-	// Tin Pham
-	private String formatTime(long timeInMillis) {
-		int hours = (int) (timeInMillis / 3600000);
-		int minutes = (int) ((timeInMillis - hours * 3600000) / 60000);
-		int seconds = (int) ((timeInMillis - hours * 3600000 - minutes * 60000) / 1000);
-		int millis = (int) (timeInMillis - hours * 3600000 - minutes * 60000 - seconds * 1000);
-		return String.format("%02d:%02d:%02d.%03d", hours, minutes, seconds, millis);
-	}// Fin méthode
 
 	/**
 	 * Méthode qui permet de calculer le temps écoulé
@@ -528,7 +516,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
 						case "temps":
-							lblTimer.setText("Temps écoulé : " + evt.getNewValue() + " s");
+							lblTimer.setText(""+evt.getNewValue());
 
 							break;
 
@@ -744,6 +732,18 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Ismaïl Boukari
 	private void creationFilAuPointDeSelection() {
+
+		for (Fil fil : fils) {
+			if (fil.isPointInside(pointDeSelectionPrecedent)) {
+				errorMessage("Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout!");
+				if (clicks > 1) {
+					cancelWireCreation();
+				}
+				clicks = 0;
+				return;
+			}
+		}
+
 		if (clicks == 1) {
 			fils.add(new Fil((int) selection.getX() - 2, (int) selection.getY() - 2, 4, 4, 0, 0));
 			selectionPrecedente = new Point(selection);
@@ -765,7 +765,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-					// getLastCreatedWire().generatePoints();
+					getLastCreatedWire().generatePositionPoints();
+					getLastCreatedWire().setEnPlacement(false);
 					// getLastCreatedWire().generateCurrentRectangles();
 					// System.out.println("Liste de points:");
 					// for (Point p : getLastCreatedWire().getPoints()) {
@@ -782,7 +783,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-					// getLastCreatedWire().generatePoints();
+					getLastCreatedWire().generatePositionPoints();
+					getLastCreatedWire().setEnPlacement(false);
+
 					// getLastCreatedWire().generateCurrentRectangles();
 					// System.out.println("Liste de points:");
 					// for (Point p : getLastCreatedWire().getPoints()) {
@@ -803,7 +806,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-					// getLastCreatedWire().generatePoints();
+					getLastCreatedWire().generatePositionPoints();
+					getLastCreatedWire().setEnPlacement(false);
 					// getLastCreatedWire().generateCurrentRectangles();
 					// System.out.println("Liste de points:");
 					// for (Point p : getLastCreatedWire().getPoints()) {
@@ -820,7 +824,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-					// getLastCreatedWire().generatePoints();
+					getLastCreatedWire().generatePositionPoints();
+					getLastCreatedWire().setEnPlacement(false);
 					// getLastCreatedWire().generateCurrentRectangles();
 					// System.out.println("Liste de points:");
 					// for (Point p : getLastCreatedWire().getPoints()) {
@@ -885,137 +890,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		repaint();
 	}
 
-	/**
-	 * Méthode initialisant les fils par défauts.
-	 */
-	// Ismaïl Boukari
-	private void initialisationDesFils() {
-		// filSourceInferieur = new Fil(225 - 2, 250 - 2, 4, 129, 0, 0);
-		// filSourceInferieur.setOrigine(new Point(225, 375));
-		// filSourceInferieur.setDestination(new Point(225, 250));
-		// filSourceInferieur.setOrigineNode(new Node(filSourceInferieur.getOrigine(),
-		// 0, 0));
-		// filSourceInferieur.setDestinationNode(new
-		// Node(filSourceInferieur.getDestination(), 0, 0));
-		// filSourceInferieur.getOrigineNode().setNext(filSourceInferieur.getDestinationNode());
-		//
-		// filSourceSuperieur = new Fil(225 - 2, 75 - 2, 4, 129, 0, 10);
-		// filSourceSuperieur.setOrigine(new Point(225, 75 + 125));
-		// filSourceSuperieur.setDestination(new Point(225, 75));
-		// filSourceSuperieur.setOrigineNode(new Node(filSourceSuperieur.getOrigine(),
-		// 10, 0));
-		// filSourceSuperieur.setDestinationNode(new
-		// Node(filSourceSuperieur.getDestination(), 10, 0));
-		// filSourceSuperieur.getOrigineNode().setNext(filSourceSuperieur.getDestinationNode());
-		//
-		// filSourceInferieur.getDestinationNode().setNext(filSourceSuperieur.getOrigineNode());
-		//
-		// //
-		// filSourceInferieur.getOrigineNode().setNext(filSourceInferieur.getDestinationNode());
-		// //
-		// filSourceInferieur.getDestinationNode().setNext(filSourceSuperieur.getOrigineNode());
-		// //
-		// filSourceSuperieur.getOrigineNode().setNext(filSourceSuperieur.getDestinationNode());
-		//
-		// filAmpoule = new Fil(1050 - 2, 75 - 2, 4, 304, 0, 0);
-		// filAmpoule.setOrigine(new Point(1050, 75));
-		// filAmpoule.setDestination(new Point(1050, 375));
-		// filAmpoule.setResistanceType(TypeResistance.RES_AMPOULE);
-		//
-		// fils.add(filSourceInferieur);
-		// fils.add(filSourceSuperieur);
-		// fils.add(filAmpoule);
-	}
-
-	// /**
-	// * Méthodes connectant les fils. Plus précisément, cette méthode connecte les
-	// * extrémités des fils qui sont représentées par des noeuds.
-	// */
-	// // Ismaïl Boukari
-	// private void connectionDesNoeuds() {
-	// resetNodesOfWires();
-	// Node currentNode = filSourceSuperieur.getDestinationNode();
-	// // System.out.println("Initial node Position: " +
-	// // currentNode.getPosition().toString());
-	// while ((currentNode.next() != null) &&
-	// !currentNode.equals(filSourceSuperieur.getOrigineNode())) {
-	// currentNode = currentNode.next();
-	// // System.out.println("Node Position: " +
-	// currentNode.getPosition().toString());
-	// // System.out.println("Next " + j);
-	// }
-
-	// Point currentNodePosition = currentNode.getPosition();
-	// System.out.println("__________________________________________________");
-	// System.out.println("Current Node: " + currentNode.getPosition().toString());
-	// System.out.println("__________________________________________________");
-	// boolean filTrouve = false;
-	// do {
-	// for (int i = 0; i < fils.size(); i++) {
-	// Fil fil = fils.get(i);
-	// if (fil.getOrigineNode() == null && fil.getDestinationNode() == null) {
-	// if (fil.getOrigine().equals(currentNodePosition)) {
-	// // if (!fil.getOrigineNode().equals(currentNode) &&
-	// // !fil.getDestinationNode().equals(currentNode)) {
-	// fil.setOrigineNode(currentNode);
-	// fil.setDestinationNode(new Node(fil.getDestination(), 0, 0));
-	// fil.getOrigineNode().setNext(fil.getDestinationNode());
-	// System.out.println("__________________________________________________");
-	// System.out.println("CONNECTION (TYPE 1) ENTRE");
-	// System.out.println("Node 1 position: " +
-	// currentNode.getPosition().toString());
-	// System.out.println("Node 2 position: " +
-	// currentNode.next().getPosition().toString());
-	// System.out.println();
-	// System.out.println("Fil origine: " + fil.getOrigine().toString());
-	// System.out.println("Fil destination: " + fil.getDestination().toString());
-	// System.out.println("__________________________________________________");
-	// currentNode = currentNode.next();
-	// currentNodePosition = currentNode.getPosition();
-	// filTrouve = true;
-	// break;
-
-	// } else if (fil.getDestination().equals(currentNodePosition)) {
-	// // !fil.getOrigineNode().equals(currentNode) &&
-	// // !fil.getDestinationNode().equals(currentNode)
-	// fil.setOrigineNode(currentNode);
-	// fil.setDestinationNode(new Node(fil.getOrigine(), 0, 0));
-	// fil.getOrigineNode().setNext(fil.getDestinationNode());
-	// System.out.println("__________________________________________________");
-	// System.out.println("CONNECTION (TYPE 2) ENTRE");
-	// System.out.println("Node 1 position: " +
-	// currentNode.getPosition().toString());
-	// System.out.println("Node 2 position: " +
-	// currentNode.next().getPosition().toString());
-	// System.out.println();
-	// System.out.println("Fil origine: " + fil.getOrigine().toString());
-	// System.out.println("Fil destination: " + fil.getDestination().toString());
-	// System.out.println("__________________________________________________");
-	// currentNode = currentNode.next();
-	// currentNodePosition = currentNode.getPosition();
-	// filTrouve = true;
-	// break;
-	// }
-	// } else if (fil.equals(filSourceInferieur) &&
-	// fil.getOrigine().equals(currentNodePosition)) {
-	// fil.setOrigineNode(currentNode);
-	// currentNode.setNext(filSourceInferieur.getDestinationNode());
-	// System.out.println("__________________________________________________");
-	// System.out.println("CONNECTION (TYPE 3) ENTRE");
-	// System.out.println("Node 1 position: " +
-	// currentNode.getPosition().toString());
-	// System.out.println("Node 2 position: " +
-	// currentNode.next().getPosition().toString());
-	// System.out.println();
-	// System.out.println("Fil origine: " + fil.getOrigine().toString());
-	// System.out.println("Fil destination: " + fil.getDestination().toString());
-	// System.out.println("__________________________________________________");
-	// }
-	// filTrouve = false;
-
-	// }
-	// } while (filTrouve);
-	// }
 
 	/**
 	 * Méthode convertissant le circuit en graphe.
@@ -1249,12 +1123,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		graph.printArrayCurrents();
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
-
+		double maxCourrant = Utils.findHighestValue(graph.getCurrentMatrix());
+		System.out.println("Max courrant : " + maxCourrant);
 		for (Fil wire : fils) {
 			int node1 = listOfNodes.indexOf(wire.getOrigineNode());
 			int node2 = listOfNodes.indexOf(wire.getDestinationNode());
 			double courant = graph.getCurrent(node1, node2);
-			if (courant < 0) {
+			if ((Math.abs(courant)/maxCourrant) < 0.00000001) { // Si le courant est négligeable (court-circuit)
+				System.out.println("Courant négligeable");
+				courant = 0;
+			}
+			else if (courant < 0) {
 				Node origine = wire.getOrigineNode();
 				wire.setOrigineNode(wire.getDestinationNode());
 				wire.setDestinationNode(origine);
@@ -1444,6 +1323,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	public void placementComposant() {
 		if (composantEnAjout != null) {
 			composantEnAjout.setEnPlacement(false);
+			composantEnAjout.generatePositionPoints();
 			unselectAllTglButtons();
 			System.out.println("Source placée! - Origine: " + composantEnAjout.getOrigine() + ", Destination: "
 					+ composantEnAjout.getDestination());
@@ -1526,7 +1406,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			repaint();
 		}
 	}
-
+		
+	// Ismaïl Boukari
 	public void deleteSelected() {
 		if (composantSelectionne != null) {
 			fils.remove(composantSelectionne);
@@ -1535,6 +1416,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	// Ismaïl Boukari
 	@Override
 	public void run() {
 		while (enAnimation) {
@@ -1543,14 +1425,16 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					fil.currentAnimationStep();
 				}
 				repaint();
-				Thread.sleep(20);
+				Thread.sleep(10);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
 			repaint();
 		}
+		System.out.println("Fin de l'animation");
 	}
 
+	// Ismaïl Boukari
 	public void demarrer() {
 		if (!enAnimation) {
 			System.out.println("Démarrage de l'animation");
@@ -1560,15 +1444,18 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	// Ismaïl Boukari
 	public void arreter() {
 		enAnimation = false;
 	}
 
+	// Ismaïl Boukari
 	public void genPointsAndCurrentRectangles(Fil fil) {
 		fil.generatePoints();
 		fil.generateCurrentRectangles();
 	}
 
+	// Ismaïl Boukari
 	public void unselectAllTglButtons() {
 		tglbtnSource.setSelected(false);
 		tglbtnRes1.setSelected(false);
@@ -1576,6 +1463,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		tglbtnAmpoule.setSelected(false);
 	}
 
+	// Ismaïl Boukari
 	public void disableAllButtons() {
 		tglbtnSource.setEnabled(false);
 		tglbtnRes1.setEnabled(false);
@@ -1586,6 +1474,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnTestCircuit.setEnabled(false);
 	}
 
+	// Ismaïl Boukari
 	public void enableAllButtons() {
 		tglbtnSource.setEnabled(true);
 		tglbtnRes1.setEnabled(true);
@@ -1596,6 +1485,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnTestCircuit.setEnabled(true);
 	}
 
+	// Ismaïl Boukari
 	public void clearAllLists() {
 		fils.clear();
 		listOfEdges.clear();
@@ -1604,23 +1494,31 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		listOfVoltage.clear();
 	}
 
+	// Ismaïl Boukari
 	public void simulerLeCircuit() {
 		circuitToGraph2();
 				if (circuitFerme) {
 					try {
 						calculDesValeursScientifiques();
 						circuitValide = true;
+						if (enAnimation) {
+							arreter();
+						}
 						demarrer();
-					} catch (ArrayIndexOutOfBoundsException e1) {
-						JOptionPane.showMessageDialog(null, 
-						"CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts\n" +
+					} catch (ArrayIndexOutOfBoundsException e1) {	
+						errorMessage("CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts\n" +
 						"ou il y a des fils qui ne sont pas connecté au circuit principal. Enlevez\n" +
-						"les fils/circuits superflus.", "Erreur", JOptionPane.ERROR_MESSAGE);
+						"les fils/circuits superflus.");
 						circuitValide = false;
 					}
 				} else {
 					JOptionPane.showMessageDialog(null, "CIRCUIT INVALIDE: Le circuit n'est pas fermé.", "Erreur", JOptionPane.ERROR_MESSAGE);
 					circuitValide = false;
 				}
+	}
+
+	// Ismaïl Boukari
+	public void errorMessage(String message) {
+		JOptionPane.showMessageDialog(this, message, "Erreur", JOptionPane.ERROR_MESSAGE);
 	}
 }

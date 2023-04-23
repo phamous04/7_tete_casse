@@ -36,7 +36,7 @@ public class Poisson extends ObjetEau implements Dessinable {
 
 	private Rectangle2D.Double poisson;
 
-	private double vitesse;
+	private SVector3d vitesse;
 
 	/**
 	 * Constructeur
@@ -55,6 +55,7 @@ public class Poisson extends ObjetEau implements Dessinable {
 		super(position, vitesse, masse, charge);
 		this.position = position;
 		this.vitesseInit = vitesse;
+		this.vitesse = vitesse;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
 		this.masse = masse;
@@ -202,7 +203,7 @@ public class Poisson extends ObjetEau implements Dessinable {
 
 	public void deplacement() {
 		x = position.getX();
-		this.x += 0.01 * vitesse;
+		this.x += 0.01 * vitesse.getX();
 		System.out.println(vitesse);
 		position = new SVector3d(x, position.getY(), 0);
 	}

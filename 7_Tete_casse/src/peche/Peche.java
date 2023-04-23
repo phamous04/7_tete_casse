@@ -507,65 +507,65 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		for (int i = 0; i < 10; i++) {
-			g2d.setColor(Color.blue);
-			g2d.fill(eau);
+		g2d.setColor(new Color(95, 160, 245));
+		g2d.fill(eau);
 
-			g2d.setColor(Color.black);
+		g2d.setColor(Color.black);
 
-			dessinePoisson();
-			dessineMine();
-			dessineTresor();
+		dessinePoisson();
+		dessineMine();
+		dessineTresor();
 
-			barreMagnetique.setPixelsParMetre(pixelsParMetre);
-			bateau.setPixelsParMetre(pixelsParMetre);
-			pecheur.setPixelsParMetre(pixelsParMetre);
-			obstacleEau.setPixelsParMetre(pixelsParMetre);
-			canne.setPixelsParMetre(pixelsParMetre);
-			imageBateau.setPixelsParMetre(pixelsParMetre);
-			imageCanne.setPixelsParMetre(pixelsParMetre);
-			imagePecheur.setPixelsParMetre(pixelsParMetre);
+		barreMagnetique.setPixelsParMetre(pixelsParMetre);
+		bateau.setPixelsParMetre(pixelsParMetre);
+		pecheur.setPixelsParMetre(pixelsParMetre);
+		obstacleEau.setPixelsParMetre(pixelsParMetre);
+		canne.setPixelsParMetre(pixelsParMetre);
+		imageBateau.setPixelsParMetre(pixelsParMetre);
+		imageCanne.setPixelsParMetre(pixelsParMetre);
+		imagePecheur.setPixelsParMetre(pixelsParMetre);
 
-			chargerLesDonnees();
+		chargerLesDonnees();
 
-			barreMagnetique.dessiner(g2d);
+		barreMagnetique.dessiner(g2d);
 
-			fleche.dessiner(g2d);
+		fleche.dessiner(g2d);
 
-			imageCanne.dessiner(g2d);
-			imageTresor.dessiner(g2d);
-			imageBateau.dessiner(g2d);
-			imagePecheur.dessiner(g2d);
+		imageCanne.dessiner(g2d);
+		imageTresor.dessiner(g2d);
+		imageBateau.dessiner(g2d);
+		imagePecheur.dessiner(g2d);
 
-			Path2D.Double echelle = creerEchelle();
-			g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
-			g2d.setColor(Color.magenta);
-			g2d.draw(echelle);
+		Path2D.Double echelle = creerEchelle();
+		g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
+		g2d.setColor(Color.magenta);
+		g2d.draw(echelle);
 
-			g2d.setColor(Color.BLACK);
-			g2d.drawOval((int) ((centreX - rayon) * facteurRedim), (int) ((centreY - rayon) * facteurRedim),
-					(int) (rayon * 2 * facteurRedim), (int) (rayon * 2 * facteurRedim));
+		g2d.setColor(Color.BLACK);
+		g2d.drawOval((int) ((centreX - rayon) * facteurRedim), (int) ((centreY - rayon) * facteurRedim),
+				(int) (rayon * 2 * facteurRedim), (int) (rayon * 2 * facteurRedim));
 
-			System.out.println(((int) tour + " / " + (int) maxTours));
+		System.out.println(((int) tour + " / " + (int) maxTours));
 
-			g2d.setColor(Color.RED);
-			Point p = getMousePosition();
+		g2d.setColor(Color.RED);
+		Point p = getMousePosition();
 
-			if (p != null) {
-				double x = p.x / facteurRedim;
-				double y = p.y / facteurRedim;
-				double dx = x - centreX;
-				double dy = y - centreY;
-				double dist = Math.sqrt(dx * dx + dy * dy);
+		if (p != null) {
+			double x = p.x / facteurRedim;
+			double y = p.y / facteurRedim;
+			double dx = x - centreX;
+			double dy = y - centreY;
+			double dist = Math.sqrt(dx * dx + dy * dy);
 
-				if (dist < rayon) {
-					g2d.fillOval(p.x - 5, p.y - 5, 10, 10);
-				}
-				// System.out.println("Angle: " + Math.toDegrees(angle));
-				// System.out.println("Angle total: " + Math.toDegrees(angleTotal));
+			if (dist < rayon) {
+				g2d.fillOval(p.x - 5, p.y - 5, 10, 10);
 			}
+			// System.out.println("Angle: " + Math.toDegrees(angle));
+			// System.out.println("Angle total: " + Math.toDegrees(angleTotal));
 		}
-	}// fin méthode
+		g2d.setColor(Color.white);
+		g2d.fill(max);
+	}
 
 	/**
 	 * Méthode qui permet de calculer le temps écoulé
@@ -580,7 +580,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
 					case "temps":
-						lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
+						lblTemps.setText("" + evt.getNewValue());
 
 						break;
 
