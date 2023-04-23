@@ -54,7 +54,6 @@ import peche.gestion_des_images.ImageTresor;
  *
  */
 public class Peche extends InterfaceGenerale implements Runnable {
-
 	/** Le contexte graphique */
 	private Graphics2D g2d;
 	/** Le trésor */
@@ -78,231 +77,240 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	/** Premiere fois */
 	private boolean premiereFois = true;
-	/** */
+	/** Position en x de la fleche de selection */
 	private double xFleche = 205;
-	/** */
+	/** Position en y de la fleche de selection */
 	private double yFleche = 580 + 45;
-	/** */
+	/** Largeur de la fleche */
 	private double largeurFleche = 15;
-	/** */
+	/** Hauteur de la fleche */
 	private double hauteurFleche = 20;
 
-	/** */
+	/** Position en y du tresor */
 	private double yTresor = 5.15;
-	/** */
+	/** Largeur du tresor */
 	private double largeurTresor = 0.6;
-	/** */
+	/** Hauteur du tresor */
 	private double hauteurTresor = 0.6;
 
-	/** */
+	/** Position en x de la canne */
 	private double xCanne = 4.2;
-	/** */
+	/** Position en y de la canne */
 	private double yCanne = 0.415;
-	/** */
+	/** Largeur de la canne */
 	private double largeurCanne = 0.7;
-	/** */
+	/** Hauteur de la canne */
 	private double hauteurCanne = 0.7;
 
-	/** */
+	/** Position en y de la mine */
 	private double yObstacleEau = 4.8;
-	/** */
+	/** Largeur de la mine */
 	private double largeurObstacleEau = 1;
-	/** */
+	/** Hauteur de la mien */
 	private double hauteurObstacleEau = 1;
 
-	/** */
-	private double xBarreMagnet = 50;
-	/** */
-	private double yBarreMagnet = 580;
-	/** */
-	private double largeurBarreMagnet = 325;
-	/** */
-	private double hauteurBarreMagnet = 45;
+	/** Position en x de la barre */
+	private double xBarreElec = 50;
+	/** Position en y de la barre */
+	private double yBarreElec = 580;
+	/** Largeur de la barre */
+	private double largeurBarreElec = 325;
+	/** Hauteur de la barre */
+	private double hauteurBarreElec = 45;
 
-	/** */
+	/** Position en x du pecheur */
 	private double xPecheur = 3.7;
-	/** */
+	/** Position en y du pecheur */
 	private double yPecheur = 0.5;
-	/** */
+	/** Largeur du pecheur */
 	private double largeurPecheur = 1;
-	/** */
+	/** Hauteur du pecheur */
 	private double hauteurPecheur = 1;
 
-	/** */
+	/** Position en x du bateau */
 	private double xBateau = 1.0;
-	/** */
+	/** Position en y du bateau */
 	private double yBateau = 0.50;
-	/** */
+	/** Largeur du bateau */
 	private double largeurBateau = 3.5;
-	/** */
+	/** Hauteur du bateau */
 	private double hauteurBateau = 1.3;
 
-	/** */
+	/** Position de l'aimant */
 	private SVector3d posAimant = new SVector3d(xCanne, yCanne, 0);
-	/** */
+	/** Charge de l'aimant */
 	private double chargeAimant = 3;
-	/** */
+	/** Largeur de l'aimant */
 	private double largeurAimant = 0.2;
-	/** */
+	/** Hauteur de l'aimant */
 	private double hauteurAimant = 0.3;
-	/** */
+	/** Position initial en x de l'aimant */
 	private double xInitial = xCanne + largeurCanne - largeurAimant;
-	/** */
+	/** Position initial en y de l'aimant */
 	private double yInitial = yCanne;
 
-	/** */
+	/** Position initial en x du bout de la ligne de la canne */
 	private double xInitCorde = xCanne + largeurCanne - largeurAimant + 0.07;
-	/** */
+	/** Position initial en y du bout de la ligne de la canne */
 	private double yInitCorde = yCanne + 0.05;
 
-	/** */
-	private String instructions = "Voici les éléments qui seront présents pour le jeu de pêche. Rien n'est fonctionnel pour l'instant.";
-	/** */
+	/** Instructions */
+	private String instructions = "- L'objectif du jeu: Pêcher le trésor afin de gagner le jeu.\n "
+			+ "- Cliquer une fois afin de démarrer l'animation qui bascule la ligne de la canne à pêche.\n"
+			+ "- Cliquer une seconde fois pour faire arrêter l'animation qui bascule la ligne de la canne à pêche\n"
+			+ "- Dans le cercle en bas à droite, tourner dans le sens horaire afin de faire descendre la ligne de pêche\n "
+			+ "- Ensuite, choissisez la force électrique que l'hameçon possède\n Rouge = Force électrique grande \n Jaune = Force électrique moyen\n Vert = Force électrique faible\n"
+			+ "- Dépendant de la force électrique sélectionné, l'hameçon attira des objets se trouvant dans l'eau (poissons,mines,trésor)\n "
+			+ "- Puis, dans le cercle en bas à droite, tourner dans le sens antihoraire afin de faire remonter la ligne de pêche\n"
+			+ "- Si vous pêchez le trésor, vous gagnez le jeu!\n"
+			+ "- Si vous rentrez en contact avec une mine, vous perdrez le jeu :(\n"
+			+ "- Si vous pêchez un poisson, vous aurez 5 secondes d'enlevé au temps écoulé total qui se situe en haut à droite";
+	/** Largeur du composant en metre */
 	private double largeurDuComposantEnMetres = 13.00;
-	/** */
+	/** Hauteur du composant en metre */
 	private double hauteurDuComposantEnMetres;
-	/** */
+	/** Pixel par metre */
 	private double pixelsParMetre;
-	/** */
+	/** Donnees qui sont sauvegarde */
 	private DonnesPeche donnesPeche;
-	/** */
-	private JLabel lblChampMagnetiqueX;
-	/** */
-	private JLabel lblChampMagnetiqueY;
-	/** */
-	private JLabel lblValeurChampMY;
-	/** */
-	private JLabel lblValeurChampMX;
-	/** */
-	private JLabel lblForceMagnetiqueMineY;
-	/** */
-	private JLabel lblForceMagnetiqueMineX;
-	/** */
-	private JLabel lblValeurForceMMineX;
-	/** */
-	private JLabel lblValeurForceMMineY;
-	/** */
-	private JLabel lblForceMagnetiqueTresorX;
-	/** */
-	private JLabel lblForceMagnetiqueTresorY;
-	/** */
-	private JLabel lblValeurForceMTresorX;
-	/** */
-	private JLabel lblValeurForceMTresorY;
-	/** */
+	/** Etiquette pour le champ electrique en x */
+	private JLabel lblChampElectriqueX;
+	/** Etiquette pour le champ electrique en y */
+	private JLabel lblChampElectriqueY;
+	/** Etiquette pour la valeur du champ electrique en y */
+	private JLabel lblValeurChampEY;
+	/** Etiquette pour la valeur du champ electrique en x */
+	private JLabel lblValeurChampEX;
+	/** Etiquette pour la force electrique de la mine en y */
+	private JLabel lblForceElectriqueMineY;
+	/** Etiquette pour le force electrique de la mine en x */
+	private JLabel lblForceElectriqueMineX;
+	/** Etiquette pour la valeur de la force electrique en x */
+	private JLabel lblValeurForceEMineX;
+	/** Etiquette pour la valeur de la force electrique en x */
+	private JLabel lblValeurForceEMineY;
+	/** Etiquette pour la force electrique du tresor en x */
+	private JLabel lblForceElectriqueTresorX;
+	/** Etiquette pour la force electrique du tresor en y */
+	private JLabel lblForceElectriqueTresorY;
+	/** Etiquette pour la valeur de la force electrique en x */
+	private JLabel lblValeurForceETresorX;
+	/** Etiquette pour la valeur de la force electrique en y */
+	private JLabel lblValeurForceETresorY;
+	/** Etiquette pour la masse d'une mine */
 	private JLabel lblMasseMine;
-	/** */
+	/** Etiquette pour la valeur de la masse d'une mine */
 	private JLabel lblValeurMasseMine;
-	/** */
+	/** Etiquette pour la masse du tresor */
 	private JLabel lblMasseTresor;
-	/** */
+	/** Etiquette pour la valeur de la masse du tresor */
 	private JLabel lblValeurMasseTresor;
-	/** */
+	/** Etiquette pour la tension en x */
 	private JLabel lblTensionCordeX;
-	/** */
+	/** Etiquette pour la valeur de la tension en x */
 	private JLabel lblValeurTensionCordeX;
-	/** */
+	/** Etiquette pour la tension en y */
 	private JLabel lblTensionCordeY;
-	/** */
+	/** Etiquette pour la valeur de la tension en y */
 	private JLabel lblValeurTensionCordeY;
-	/** */
+	/** Etiquette pour la force gravitationnelle en x */
 	private JLabel lblForceGravitationnelleX;
-	/** */
+	/** Etiquette pour la valeur de la force gravitationnelle en x */
 	private JLabel lblValeurForceGravX;
-	/** */
+	/** Etiquette pour la force gravitationnelle en y */
 	private JLabel lblForceGravitationnelleY;
-	/** */
+	/** Etiquette pour la valeur de la force gravitationnelle en y */
 	private JLabel lblValeurForceGravY;
-	/** */
+	/** Etiquette qui dit l'objectif du jeu */
 	private JLabel lblInfoEtudiant;
-	/** */
+	/** Position du séparateur en x en pixels */
 	private double xMaxSeparator = 1125;
 
-	/** */
+	/** Intervalle des valeurs de x du poisson */
 	private double rangeXPoisson;
-	/** */
+	/** Valeur minimum de y du poisson */
 	private double minY;
-	/** */
+	/** Valeur maximum de y du poisson */
 	private double maxY;
-	/** */
+	/** Intervalle des valeurs de y du poisson */
 	private double rangeYPoisson;
-	/** */
+	/** Valeur de la position en x aléatoire */
 	private double randXPoisson;
-	/** */
+	/** Valeur de la position en y aléatoire */
 	private double randYPoisson;
-	/** */
+	/** Regarde si c'est en cours d'animation ou non */
 	private boolean enCoursDAnimation = false;
-	/** */
+	/** Le temps total */
 	private double tempsTotal;
-	/** */
+	/** Le temps de repos de l'animation */
 	private long tempsDuSleep = 20;
-	/** */
+	/** Le delta t */
 	private double deltaT = 0.05;
 
 	/** La position maximale en x du séparateur en mètres */
 	private double xMaxSeparatorMetres = 11.25;
 
-	/** */
+	/** La position maximale en y du séparateur en mètres */
 	private double yMaxSeperatorMetres = 5.6;
 
-	/** */
+	/** Fin de l'echelle */
 	private double xMaxEchelle;
-	/** */
+	/** Debut de l'echelle */
 	private double xMinEchelle;
-	/** */
+	/** Milieu de l'echelle */
 	private double xMilieuEchelle;
 
-	/** */
+	/** Direction de la fleche pour la selection de la force electrique */
 	private double direction = 1;
 
-	/** */
+	/** Lien vers l'image du poisson */
 	private URL lienImagePoisson = getClass().getClassLoader().getResource("poisson.png");
-	/** */
+	/** Lien vers l'image du tresor */
 	private URL lienImageTresor = getClass().getClassLoader().getResource("trésor.png");
-	/** */
+	/** Lien vers l'image de la canne */
 	private URL lienImageCanne = getClass().getClassLoader().getResource("canne_a_peche.png");
-	/** */
+	/** Lien vers l'image de la mine */
 	private URL lienImageMine = getClass().getClassLoader().getResource("obstacle_sous_eau.png");
-	/** */
+	/** Lien vers l'image du pecheur */
 	private URL lienImagePecheur = getClass().getClassLoader().getResource("pecheur.png");
-	/** */
+	/** Lien vers l'image du bateau */
 	private URL lienImageBateau = getClass().getClassLoader().getResource("bateau.png");
-	/** */
+	/** Lien vers l'image de l'aimant */
 	private URL lienImageAimant = getClass().getClassLoader().getResource("crochet.png");
 
-	/** */
+	/** Image du bateau */
 	private ImageBateau imageBateau;
-	/** */
+	/** Image de la canne */
 	private ImageCanneAPeche imageCanne;
-	/** */
+	/** Image de la mine */
 	private ImageObstacleSousEau imageMine;
-	/** */
+	/** Image du pecheur */
 	private ImagePecheur imagePecheur;
-	/** */
+	/** Image du tresor */
 	private ImageTresor imageTresor;
-	/** */
+	/** Image du poisson */
 	private ImagePoisson imagePoisson;
-	/** */
+	/** Image de l'aimant */
 	private ImageAimant imageAimant;
-	/** */
+	/** Valeur minimum de x du tresor */
 	private double minXTresor;
-	/** */
+	/** Valeur maximum de x du tresor */
 	private double maxXTresor;
-	/** */
+	/** Intervalle des x du tresor */
 	private double rangeXTresor;
-	/** */
+	/** Valeur du x du tresor aleatoire */
 	private double randXTresor;
-	/** */
+	/** Valeur minimum de x */
 	private double minXMine;
-	/** */
+	/** Valeur maximum de x */
 	private double maxXMine;
-	/** */
+	/** Intervalle des valeurs de x */
 	private double rangeXMine;
-	/** */
+	/** Valeur du x de la mine aléatoire */
 	private double randXMine;
-	/** */
+	/** Le x du poisson quand il depasse le x du separateur */
 	private double xPoisson = -0.7;
-	/** */
+	/** Poisson */
 	private Poisson poisson;
 	/** Centre en x du spinner */
 	private double centreX = 2;
@@ -326,7 +334,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private int directionSpinner = 0;
 	/** Etiquette pour le temps */
 	private JLabel lblTemps;
-	/** */
+	/** Classe temps */
 	private Temps classeTemps;
 	/** Temps */
 	private long tempsEcoule;
@@ -374,6 +382,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	/** Taille de la tete de fleche pour le vecteur vitesse des poissons */
 	private double tailleTeteFleche = 0.1;
+
+	private Line2D.Double ligne;
+
+	private double clicks;
 
 	private MenuFinJeu menuFinJeu;
 	private int nbTours;
@@ -427,6 +439,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						}
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
+
+						deplacementFilEtAimant(deltaAngle);
+						System.out.println("Delta angle : " + deltaAngle);
+						// System.out.println("Position : " + aimant.getX() + " , " + aimant.getY());
+
 					} else {
 						tourne = true;
 					}
@@ -444,7 +461,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
+
 				gestionClicSourisDemarrerArreter();
+
+				clicks++;
+
+				if (clicks > 4) {
+					clicks = 0;
+				}
 			}
 
 			@Override
@@ -478,53 +502,53 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
 
-		lblChampMagnetiqueX = new JLabel("Champ magnétique (x) :");
-		lblChampMagnetiqueX.setBounds(1131, 51, 138, 14);
-		add(lblChampMagnetiqueX);
+		lblChampElectriqueX = new JLabel("Champ électrique (x) :");
+		lblChampElectriqueX.setBounds(1131, 51, 138, 14);
+		add(lblChampElectriqueX);
 
-		lblChampMagnetiqueY = new JLabel("Champ magnétique (y) :");
-		lblChampMagnetiqueY.setBounds(1131, 92, 138, 14);
-		add(lblChampMagnetiqueY);
+		lblChampElectriqueY = new JLabel("Champ électrique (y) :");
+		lblChampElectriqueY.setBounds(1131, 92, 138, 14);
+		add(lblChampElectriqueY);
 
-		lblValeurChampMX = new JLabel("0 N");
-		lblValeurChampMX.setBounds(1131, 76, 34, 14);
-		add(lblValeurChampMX);
+		lblValeurChampEX = new JLabel("0 N");
+		lblValeurChampEX.setBounds(1131, 76, 34, 14);
+		add(lblValeurChampEX);
 
-		lblValeurChampMY = new JLabel("0 N");
-		lblValeurChampMY.setBounds(1131, 112, 34, 14);
-		add(lblValeurChampMY);
+		lblValeurChampEY = new JLabel("0 N");
+		lblValeurChampEY.setBounds(1131, 112, 34, 14);
+		add(lblValeurChampEY);
 
-		lblForceMagnetiqueMineX = new JLabel("Force magnétique des mines:");
-		lblForceMagnetiqueMineX.setBounds(1131, 134, 202, 14);
-		add(lblForceMagnetiqueMineX);
+		lblForceElectriqueMineX = new JLabel("Force électrique des mines:");
+		lblForceElectriqueMineX.setBounds(1131, 134, 202, 14);
+		add(lblForceElectriqueMineX);
 
-		lblForceMagnetiqueMineY = new JLabel("Force magnétique des mines:");
-		lblForceMagnetiqueMineY.setBounds(1131, 180, 202, 14);
-		add(lblForceMagnetiqueMineY);
+		lblForceElectriqueMineY = new JLabel("Force électrique des mines:");
+		lblForceElectriqueMineY.setBounds(1131, 180, 202, 14);
+		add(lblForceElectriqueMineY);
 
-		lblValeurForceMMineX = new JLabel("0 N");
-		lblValeurForceMMineX.setBounds(1176, 205, 34, 14);
-		add(lblValeurForceMMineX);
+		lblValeurForceEMineX = new JLabel("0 N");
+		lblValeurForceEMineX.setBounds(1176, 205, 34, 14);
+		add(lblValeurForceEMineX);
 
-		lblValeurForceMMineY = new JLabel("0 N");
-		lblValeurForceMMineY.setBounds(1176, 155, 34, 14);
-		add(lblValeurForceMMineY);
+		lblValeurForceEMineY = new JLabel("0 N");
+		lblValeurForceEMineY.setBounds(1176, 155, 34, 14);
+		add(lblValeurForceEMineY);
 
-		lblForceMagnetiqueTresorY = new JLabel("Force magnétique du trésor:");
-		lblForceMagnetiqueTresorY.setBounds(1131, 280, 169, 14);
-		add(lblForceMagnetiqueTresorY);
+		lblForceElectriqueTresorY = new JLabel("Force électrique du trésor:");
+		lblForceElectriqueTresorY.setBounds(1131, 280, 169, 14);
+		add(lblForceElectriqueTresorY);
 
-		lblForceMagnetiqueTresorX = new JLabel("Force magnétique du trésor:");
-		lblForceMagnetiqueTresorX.setBounds(1131, 235, 202, 14);
-		add(lblForceMagnetiqueTresorX);
+		lblForceElectriqueTresorX = new JLabel("Force électrique du trésor:");
+		lblForceElectriqueTresorX.setBounds(1131, 235, 202, 14);
+		add(lblForceElectriqueTresorX);
 
-		lblValeurForceMTresorX = new JLabel("0 N");
-		lblValeurForceMTresorX.setBounds(1176, 260, 34, 14);
-		add(lblValeurForceMTresorX);
+		lblValeurForceETresorX = new JLabel("0 N");
+		lblValeurForceETresorX.setBounds(1176, 260, 34, 14);
+		add(lblValeurForceETresorX);
 
-		lblValeurForceMTresorY = new JLabel("0 N");
-		lblValeurForceMTresorY.setBounds(1176, 297, 34, 14);
-		add(lblValeurForceMTresorY);
+		lblValeurForceETresorY = new JLabel("0 N");
+		lblValeurForceETresorY.setBounds(1176, 297, 34, 14);
+		add(lblValeurForceETresorY);
 
 		lblMasseMine = new JLabel("Masse des mines:");
 		lblMasseMine.setBounds(1131, 322, 97, 14);
@@ -616,7 +640,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, pixelsParMetre);
 
-		barreElectrique = new BarreElectrique(xBarreMagnet, yBarreMagnet, largeurBarreMagnet, hauteurBarreMagnet,
+		barreElectrique = new BarreElectrique(xBarreElec, yBarreElec, largeurBarreElec, hauteurBarreElec,
 				pixelsParMetre);
 
 		pecheur = new Pecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, pixelsParMetre);
@@ -710,7 +734,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.drawOval((int) ((centreX - rayon) * facteurRedim), (int) ((centreY - rayon) * facteurRedim),
 				(int) (rayon * 2 * facteurRedim), (int) (rayon * 2 * facteurRedim));
 
-		System.out.println(((int) tour + " / " + (int) maxTours));
+		// System.out.println(((int) tour + " / " + (int) maxTours));
 
 		g2d.setColor(Color.RED);
 		Point p = getMousePosition();
@@ -740,6 +764,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.black);
 		ligneCanne();
 
+		if (clicks < 2) {
+			deplacerAimantSurArc();
+		}
+
+		if (clicks > 2 && clicks < 4) {
+			mouvementFleche();
+		}
 	}
 
 	/**
@@ -754,16 +785,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-						case "temps":
-							lblTemps.setText("" + evt.getNewValue());
+					case "temps":
+						lblTemps.setText("" + evt.getNewValue());
 
-							break;
+						break;
 
-						case "tempsEcoule":
+					case "tempsEcoule":
 
-							tempsEcoule = (long) evt.getNewValue();
+						tempsEcoule = (long) evt.getNewValue();
 
-							break;
+						break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -941,8 +972,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void ligneCanne() {
-		Line2D.Double ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2,
-				posAimant.getY());
+		ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2, posAimant.getY());
 
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
@@ -1133,9 +1163,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		while (enCoursDAnimation) {
 
-			mouvementFleche();
+			// mouvementFleche();
 
 			mouvementPoisson();
+
+			deplacerAimantSurArc();
 
 			// repaint();
 
@@ -1155,7 +1187,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		double vitesse = 20;
 		double xTemp = fleche.getX();
 
-		if ((fleche.getX() + largeurFleche / 2) >= (barreElectrique.getX() + largeurBarreMagnet)) {
+		if ((fleche.getX() + largeurFleche / 2) >= (barreElectrique.getX() + largeurBarreElec)) {
 			direction = -1;
 		} else if ((fleche.getX() + largeurFleche / 2) <= barreElectrique.getX()) {
 			direction = 1;
@@ -1184,6 +1216,45 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			mine.setPosition(pos);
 
 		}
+
+	}
+
+	private void deplacerAimantSurArc() {
+		double angleInit = Math.toRadians(270);
+
+		double xDebut = xInitial;
+		double yDebut = yInitial;
+
+		double rayon = ligne.getY2() - ligne.getY1();
+		double deplacement = rayon * Math.toRadians(90);
+
+		double tempsEntreImages = deltaT / deplacement;
+
+		double angle = angleInit;
+		boolean monte = true;
+
+		if (monte) {
+			angle += tempsEntreImages;
+			if (angle >= angleInit + Math.toRadians(90)) {
+				monte = false;
+			} else {
+				angle -= tempsEntreImages;
+				if (angle <= angleInit) {
+					monte = true;
+				}
+			}
+		}
+
+		double xFin = aimant.getPosition().getX() + rayon * Math.cos(angle);
+		double yFin = aimant.getPosition().getX() + rayon * Math.sin(angle);
+
+		SVector3d positionFin = new SVector3d(xFin, yFin, 0);
+
+		// System.out.println("Debut : " + xDebut +" , " +yDebut);
+		// System.out.println("Fin : " + xFin + " , " + yFin);
+
+		aimant.setPosition(positionFin);
+		repaint();
 
 	}
 
@@ -1231,6 +1302,28 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui regarde si l'hameçon est en contact avec le trésor, si il y a
+	 * contact le jeu de peche est gagné
+	 */
+	// Michel Vuu
+
+	private void deplacementFilEtAimant(double dAngle) {
+
+		double deplacement;
+
+		if (dAngle < -1) {
+			deplacement = 0.05;
+		} else {
+			deplacement = -0.05;
+		}
+		aimant.deplacement(deplacement);
+
+		System.out.println("Position y : " + aimant.getY());
+
+		repaint();
+	}
+
 	private void win() {
 		Area tresorAire = new Area(tresor.getTresor());
 		Area hook = new Area(aimant.getAimant());
@@ -1244,6 +1337,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui regarde si l'hameçon est en contact avec une mine, si il y a
+	 * contact le jeu de pêche est perdu
+	 */
+	// Michel Vuu
 	private void lose() {
 		Area mineAire = new Area(mine.getMine());
 		Area hook = new Area(aimant.getAimant());
@@ -1326,23 +1424,23 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "return":
-						firePropertyChange("selecNiveau", 0, 1);
-						menuFinJeu.setVisible(false);
+				case "return":
+					firePropertyChange("selecNiveau", 0, 1);
+					menuFinJeu.setVisible(false);
 
-						break;
+					break;
 
-					case "recommencer":
-						reini();
-						classeTemps.demarrer();
-						menuFinJeu.setVisible(false);
-						break;
+				case "recommencer":
+					reini();
+					classeTemps.demarrer();
+					menuFinJeu.setVisible(false);
+					break;
 
-					case "suivant":
-						firePropertyChange("suivant", 0, 1);
-						menuFinJeu.setVisible(false);
+				case "suivant":
+					firePropertyChange("suivant", 0, 1);
+					menuFinJeu.setVisible(false);
 
-						break;
+					break;
 
 				}// fin switch
 			}// fin propertyChange
