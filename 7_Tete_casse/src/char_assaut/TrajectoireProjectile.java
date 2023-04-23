@@ -45,7 +45,7 @@ public class TrajectoireProjectile {
 			double gravite,double vitesse,double pixelsParMetre) {
 		this.x = x;
 		this.y=y;
-		this.xInit=x+5
+		this.xInit=x
 				;
 		this.yInit=y;
 		this.gravite = gravite;
@@ -65,7 +65,7 @@ public class TrajectoireProjectile {
 		ligneBrisee = new Path2D.Double();
 		x = 0; // on commence a l'extreme gauche
 		y = evalFonction(x);
-		xMax=300;
+		xMax=100;
 		ligneBrisee.moveTo(x, y);
 
 		for (int k = 1; k < nbSegmentsPourApproximer + 1; k++) {
@@ -102,9 +102,11 @@ public class TrajectoireProjectile {
 		
 		for(int i =0;i<10;i++){
 			//if(estDehors) {
-				Ellipse2D.Double cerclePredict = new Ellipse2D.Double(x,y,5,5);
+				Ellipse2D.Double cerclePredict = new Ellipse2D.Double(x,y,0.5,0.5);
+				AffineTransform mat= new AffineTransform();
+				mat.scale(pixelsParMetre, pixelsParMetre);
 				g2dCopie.setColor(Color.black);
-				g2dCopie.fill(cerclePredict);
+				g2dCopie.fill(mat.createTransformedShape(cerclePredict));
 				temps +=0.1;
 				x=xInit+ vitesseX*temps;
 				y= evalFonction(temps);
@@ -124,6 +126,12 @@ public class TrajectoireProjectile {
 	}
 	public void setAireTest(Area aireTest) {
 		this.aireTest = aireTest;
+	}
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
 	}
 
 }

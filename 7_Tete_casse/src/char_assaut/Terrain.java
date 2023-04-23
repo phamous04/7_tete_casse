@@ -132,7 +132,6 @@ public class Terrain implements Serializable {
 		}
 		g2dCopie.fill(mat.createTransformedShape(ligneBrisee));
 		aireTerrain = new Area (mat.createTransformedShape(ligneBrisee));
-		System.out.println(mat.createTransformedShape(ligneBrisee).getBounds2D());
 		//g2dCopie.fill(ligneBrisee);
 	}// fin méthode
 
