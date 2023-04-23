@@ -9,6 +9,7 @@ import java.awt.geom.Rectangle2D;
 
 import org.w3c.dom.css.Rect;
 
+import interfaces.Dessinable;
 import outils.OutilsImage;
 
 /**
@@ -17,7 +18,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Tresor {
+public class Tresor implements Dessinable{
 	/** Position du trésor en x */
 	private double x;
 	/** Position du trésor en y */

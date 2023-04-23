@@ -6,6 +6,7 @@ import java.awt.Image;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
+import interfaces.Dessinable;
 import outils.OutilsImage;
 
 /**
@@ -14,7 +15,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Pecheur {
+public class Pecheur implements Dessinable{
 	private double x;
 	private double y;
 	private double largeur;

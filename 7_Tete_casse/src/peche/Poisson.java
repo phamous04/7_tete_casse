@@ -16,7 +16,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Poisson implements Dessinable{
+public class Poisson implements Dessinable {
 	/** Position du poisson en x */
 	private double x;
 	/** Position du poisson en y */
@@ -29,7 +29,8 @@ public class Poisson implements Dessinable{
 	private double pixelsParMetre;
 
 	private Rectangle2D.Double poisson;
-
+	
+	private double vitesse;
 	/**
 	 * Constructeur
 	 * 
@@ -39,11 +40,12 @@ public class Poisson implements Dessinable{
 	 * @param hauteur Hauteur du poisson
 	 * @param image   Le chemin d'accès à l'image du poisson
 	 */
-	public Poisson(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
+	public Poisson(double x, double y, double largeur, double hauteur, double vitesse, double pixelsParMetre) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
+		this.vitesse = vitesse;
 		this.pixelsParMetre = pixelsParMetre;
 
 		creerLaGeometrie();
@@ -177,7 +179,7 @@ public class Poisson implements Dessinable{
 	}// fin méthode
 
 	public void deplacement() {
-		this.x += 0.55;
+		this.x += 0.10 * vitesse;
 		creerLaGeometrie();
 	}
 }// fin classe
