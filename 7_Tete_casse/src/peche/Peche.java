@@ -468,6 +468,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		lblTemps.setBounds(852, 8, 249, 21);
 		add(lblTemps);
+		
+		JLabel lblForceMag = new JLabel("Force magnétique");
+		lblForceMag.setBounds(0, 562, 130, 14);
+		add(lblForceMag);
+		
+		JLabel lblWidget = new JLabel("Tourner pour faire remonter");
+		lblWidget.setBounds(759, 580, 169, 14);
+		add(lblWidget);
 
 		posAimant = new SVector3d(xCanne, yCanne, 0);
 
