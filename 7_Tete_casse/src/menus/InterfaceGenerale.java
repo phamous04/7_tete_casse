@@ -90,7 +90,6 @@ public class InterfaceGenerale extends JPanel {
 		add(btnInformations);
 
 		btnAide = new JButton("");
-
 		btnAide.setBounds(40, 503, 45, 45);
 		btnAide.setBorder(null);
 		iconeAide = new ImageIcon(OutilsImage.lireImageEtRedimensionner("aide.png", 46, 46));

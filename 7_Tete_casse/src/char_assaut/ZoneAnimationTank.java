@@ -36,6 +36,7 @@ import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
 import classements.DonnesClassements;
 import classements.InformationEssais;
+import menus.FenetreAideInstructions;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
 
@@ -503,7 +504,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblTemps.setBounds(852, 20, 249, 21);
-		lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
+		lblTemps.setText("" + tempsEcoule);
 		add(lblTemps);
 
 		terrain = new Terrain(0, largeurDuComposantEnMetres, -getHeight()/largeurDuComposantEnMetres, nbSegmentsPourApproximer,
@@ -698,7 +699,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
 						case "temps":
-							lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
+							lblTemps.setText("" + evt.getNewValue());
 
 							break;
 
@@ -1446,6 +1447,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Liangchen Liu
 	public void reini() {
+		classeTemps.reiniTemps();
 		xTank = POSITION_INI_TANK_X;
 		yTank = POSITION_INI_TANK_Y;
 		x1 = X1;
@@ -1561,14 +1563,13 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Liangchen Liu
 	private void aide() {
 		btnAide.addActionListener(new ActionListener() {
-			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
-						JOptionPane.INFORMATION_MESSAGE);
+            public void actionPerformed(ActionEvent arg0) {
+                FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(new String[]{"return.png","general.jpg", "touches.jpg", "aide4.jpg","aide5.jpg", "aide6.jpg", "page6.jpg"});
+                fenetreAideInstructions.setVisible(true);
 
-				repaint();
-				requestFocusInWindow();
-			}// fin méthode
-		});// fin listener
+            }// fin méthode
+        });// fin listener
+
 
 	}// fin méthode
 

@@ -34,6 +34,10 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	private int hauteur;
 	/** L'image de l'ampoule */
 	private transient Image ampoule = null;
+	private transient Image ampoulePlacing = null;
+	private transient Image ampouleHover = null;
+	private transient Image ampouleSelec = null;
+	private transient Image ampouleAlume = null;
 	private AffineTransform mat;
 
 	/**
@@ -73,26 +77,45 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
+		
 		this.ampoule = OutilsImage.lireImageEtRedimensionner("lightbulb.png", largeur, hauteur);
-
+		this.ampoulePlacing = OutilsImage.lireImageEtRedimensionner("lightbulbPlacing.png", largeur, hauteur);
+		this.ampouleHover = OutilsImage.lireImageEtRedimensionner("lightbulbHover.png", largeur, hauteur);
+		this.ampouleSelec = OutilsImage.lireImageEtRedimensionner("lightbulbSelect.png", largeur, hauteur);
+		this.ampouleAlume = OutilsImage.lireImageEtRedimensionner("lightbulbon.png", largeur, hauteur);
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		mat = new AffineTransform();
-		mat.rotate(theta, pointDeRotation.getX(), pointDeRotation.getY());
+		mat.rotate(theta, pointDeRotation.x, pointDeRotation.y);
 		mat.translate(x, y);
-		mat.scale(largeur / ampoule.getWidth(null), hauteur / ampoule.getHeight(null));
-		g2dPrive.drawImage(ampoule, mat, null);
-
-		if (origine != null && destination != null && survole && !enPlacement) { // Je veux que les cercles apparaissent au dessus du fil.
-			cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
-			cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
-			g2dPrive.setColor(COULEUR_CERCLE);
-			g2dPrive.fill(cercleOriginine);
-			g2dPrive.fill(cercleDestination);
-			g2dPrive.setStroke(new BasicStroke(2));
-			g2dPrive.setColor(Color.BLACK);
-			g2dPrive.draw(cercleOriginine);
-			g2dPrive.draw(cercleDestination);
+		if (enPlacement) {
+			g2dPrive.drawImage(ampoulePlacing, mat, null);
 		}
+		else {
+			if (courant > 0) {
+				g2dPrive.drawImage(ampouleAlume, mat, null);
+			}
+			else if (selectionne) {
+				g2dPrive.drawImage(ampouleSelec, mat, null);
+			}
+			else if (survole) {
+				g2dPrive.drawImage(ampouleHover, mat, null);
+			}
+			else {
+				g2dPrive.drawImage(ampoule, mat, null);
+			}
+			if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
+				cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
+				cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
+				g2dPrive.setColor(COULEUR_CERCLE);
+				g2dPrive.fill(cercleOriginine);
+				g2dPrive.fill(cercleDestination);
+				g2dPrive.setStroke(new BasicStroke(2));
+				g2dPrive.setColor(Color.BLACK);
+				g2dPrive.draw(cercleOriginine);
+				g2dPrive.draw(cercleDestination);
+			}
+		}
+		
 	}// fin méthode
 
 	/**
@@ -119,7 +142,15 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}// Fin méthode
+	
+	@Override
+	public int getX() {
+		return x;
+	}
 
 	/**
 	 * Modifie la coordonnée x de l'angle supérieur gauche de la résistance.
@@ -135,6 +166,10 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
+
 	}// Fin méthode
 
 	/**
@@ -184,7 +219,9 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 */
 	@Override
 	public boolean contient(double xPix, double yPix) {
-		return mat.createTransformedShape(resFantome).contains(xPix, yPix);
+		AffineTransform matContient = new AffineTransform();
+		matContient.rotate(theta, pointDeRotation.x, pointDeRotation.y);
+		return matContient.createTransformedShape(resFantome).contains(xPix, yPix);
 	}// Fin méthode
 
 }// fin classe

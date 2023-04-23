@@ -85,7 +85,6 @@ public class Temps implements Runnable {
      */
     public void reiniTemps(){
         tempsDebut = System.nanoTime();
-
     }
 
     /**
@@ -194,7 +193,8 @@ public class Temps implements Runnable {
     /**
 	 * Méthode qui fait la mise en forme du temps
 	 */
-	// Tin Pham
+	// Originalement créé par: Carlos Roberto de Paula Junior (sur StackOverflow)
+    // Modifiée par: Tin Pham
 	private String formatTime(long timeInMillis) {
 		int hours = (int) (timeInMillis / 3600000);
 		int minutes = (int) ((timeInMillis - hours * 3600000) / 60000);
