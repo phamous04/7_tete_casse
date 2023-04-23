@@ -149,7 +149,7 @@ public class AppPrincipale7 extends JFrame {
 		circuit.setBounds(dimensions);
 
 		peche = new Peche();
-		peche.setBounds(dimensions);
+		peche.setBounds(100,100, 1400, 750);
 
 		menuAccueil = new MenuPrincipale();
 		menuAccueil.setBounds(dimensions);
