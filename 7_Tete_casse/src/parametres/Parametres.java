@@ -20,16 +20,24 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 /**
  * Classe qui affiche et effectue les méthodes liées au volume des différents
  * sons et le mode triche
  * 
  * @author Jason Yin
+ * @author Liangchen Liu
  *
  */
 
 public class Parametres extends JPanel {
+
+	/** Les instructions lié à la touche "p" du clavier */
+	private String instructions = "- Cliquer sur les 3 boutons de musique pour jouer 3 clip audio différent en simultanée (possède des bugs) \n"
+			+ "- Les trois sons fonctionnent lorsque l'utilisateur n'est pas dans le menu paramètres";
+
 	private static final long serialVersionUID = 1L;
 	private JSlider sldMaitre;
 	private JSlider sldAmbient;
@@ -61,15 +69,15 @@ public class Parametres extends JPanel {
 	private File objetFichier = null;
 	private double volumeEntre0Et1 = 1.0;
 
-	/** Les instructions lié à la touche "p" du clavier */
-	private String instructions = "- Cliquer sur les 3 boutons de musique pour jouer 3 clip audio différent en simultanée (possède des bugs) \n"
-		+ "- Les trois sons fonctionnent lorsque l'utilisateur n'est pas dans le menu paramètres";
-
+	private File fichierSon;
+	private JButton btnMusiqueTest;
+	private JToggleButton tglbtnMusiqueTest;
+	private JToggleButton tglbtnAmbientTest;
+	private JToggleButton tglbtnProjectileTest;
 
 	/**
 	 * Crée le panneau des paramètres
 	 */
-
 	public Parametres() {
 		instProf();
 
@@ -80,6 +88,7 @@ public class Parametres extends JPanel {
 		sldMaitre.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				lblNiveauMaitre.setText(sldMaitre.getValue() + "");
+				volumeSldMaitre();
 			}
 		});
 		sldMaitre.setBounds(130, 100, 900, 60);
@@ -89,6 +98,7 @@ public class Parametres extends JPanel {
 		sldAmbient.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				lblNiveauAmbient.setText(sldAmbient.getValue() + "");
+				volumeSldAmbient();
 			}
 		});
 		sldAmbient.setBounds(130, 300, 900, 60);
@@ -98,6 +108,8 @@ public class Parametres extends JPanel {
 		sldProjectile.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				lblNiveauProjectile.setText(sldProjectile.getValue() + "");
+				volumeSldProjectile();
+
 			}
 		});
 		sldProjectile.setBounds(130, 200, 900, 60);
@@ -107,8 +119,8 @@ public class Parametres extends JPanel {
 		sldMusique.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				lblNiveauMusique.setText(sldMusique.getValue() + "");
-				// if(sldMusique.getValue()==0) modifierVolume(0);
-				// modifierVolume((sldMusique.getValue()/100)+0.15);
+				volumeSldMusique();
+
 			}
 		});
 		sldMusique.setBounds(130, 400, 900, 60);
@@ -160,7 +172,7 @@ public class Parametres extends JPanel {
 		btnRetour.setBounds(35, 37, 85, 21);
 		add(btnRetour);
 
-		JButton btnMusiqueTest = new JButton("MusiqueTest");
+		btnMusiqueTest = new JButton("MusiqueTest");
 		btnMusiqueTest.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (leClipMusique != null)
@@ -172,7 +184,7 @@ public class Parametres extends JPanel {
 		btnMusiqueTest.setBounds(836, 561, 135, 54);
 		add(btnMusiqueTest);
 
-		JToggleButton tglbtnAmbientTest = new JToggleButton("Ambient Test");
+		tglbtnAmbientTest = new JToggleButton("Ambient Test");
 		tglbtnAmbientTest.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (leClipAmbient != null)
@@ -186,7 +198,7 @@ public class Parametres extends JPanel {
 		tglbtnAmbientTest.setBounds(981, 564, 115, 21);
 		add(tglbtnAmbientTest);
 
-		JToggleButton tglbtnProjectileTest = new JToggleButton("Projectile Test");
+		tglbtnProjectileTest = new JToggleButton("Projectile Test");
 		tglbtnProjectileTest.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (leClipProjectile != null)
@@ -200,7 +212,7 @@ public class Parametres extends JPanel {
 		tglbtnProjectileTest.setBounds(981, 595, 115, 21);
 		add(tglbtnProjectileTest);
 
-		JToggleButton tglbtnMusiqueTest = new JToggleButton("Musique Test");
+		tglbtnMusiqueTest = new JToggleButton("Musique Test");
 		tglbtnMusiqueTest.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (leClipMusique != null)
@@ -217,6 +229,50 @@ public class Parametres extends JPanel {
 		this.setVisible(false);
 
 	}// fin constructeur
+
+	private void volumeSldMusique() {
+		float valeurEntre0Et1 = (float) sldMusique.getValue() / 100;
+		modifierVolume(valeurEntre0Et1, leClipMusique);
+
+	}
+
+	private void volumeSldAmbient() {
+		float valeurEntre0Et1 = (float) sldAmbient.getValue() / 100;
+		modifierVolume(valeurEntre0Et1, leClipAmbient);
+
+	}
+
+	private void volumeSldProjectile() {
+		float valeurEntre0Et1 = (float) sldProjectile.getValue() / 100;
+		modifierVolume(valeurEntre0Et1, leClipProjectile);
+
+	}
+
+	private void volumeSldMaitre(){
+		float valeurEntre0Et1P = (float) sldProjectile.getValue() / 100;
+		float valeurEntre0Et1A = (float) sldAmbient.getValue() / 100;
+		float valeurEntre0Et1M = (float) sldMusique.getValue() / 100;
+
+		modifierVolume(valeurEntre0Et1P, leClipProjectile);
+		modifierVolume(valeurEntre0Et1M, leClipMusique);
+		modifierVolume(valeurEntre0Et1A, leClipAmbient);
+
+	}
+
+	/**
+	 * Pour la gestion du volume si d�sire
+	 * 
+	 * @param valeurEntre0Et1 valeur du volume, 1=volume original du son 0=aucun
+	 *                        volume
+	 */
+	private void modifierVolume(double valeurEntre0Et1, Clip leClip) {
+		this.volumeEntre0Et1 = valeurEntre0Et1;
+		if (leClip != null && leClip.isRunning()) {
+			FloatControl volume = (FloatControl) leClip.getControl(FloatControl.Type.MASTER_GAIN);
+			volume.setValue(20f * (float) Math.log10((float) valeurEntre0Et1));
+
+		}
+	}
 
 	/**
 	 * Méthode pour faire apparaitre les instructions pour le professeur
@@ -337,4 +393,5 @@ public class Parametres extends JPanel {
 		} // fin try/catch
 
 	}// fin méthode
+
 }// fin classe
