@@ -51,6 +51,7 @@ import peche.gestion_des_images.ImageTresor;
  * 
  * @author Michel Vuu
  * @author Tin Pham
+ * @author Liangchen Liu
  *
  */
 public class Peche extends InterfaceGenerale implements Runnable {
@@ -777,9 +778,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}
 
 	/**
-	 * 
+	 * Méthode qui permet de charger les données du niveau
 	 */
-	// Michel Vuu
+	// Liangchen Liu
 	private void chargerLesDonnees() {
 		// tour = donnesPeche.getNbTours();
 
@@ -858,6 +859,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}// fin méthode
 
+	/**
+	 * Méthode pour ouvrir le menu d'instructions au professeur avec la touche P
+	 */
+	// Liangchen Liu
 	private void instProf() {
 		addKeyListener(new KeyAdapter() {
 			@Override

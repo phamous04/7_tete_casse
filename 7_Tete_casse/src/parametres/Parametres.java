@@ -83,6 +83,7 @@ public class Parametres extends JPanel {
 	/**
 	 * Crée le panneau des paramètres
 	 */
+	// Jason Yin
 	public Parametres() {
 		instProf();
 
@@ -254,24 +255,40 @@ public class Parametres extends JPanel {
 
 	}// fin constructeur
 
+	/**
+	 * Modifie le volume de la musique
+	 */
+	// Liangchen Liu
 	private void volumeSldMusique() {
 		float valeurEntre0Et1 = (float) sldMusique.getValue() / 100;
 		modifierVolume(valeurEntre0Et1, leClipMusique);
 
 	}
 
+	/**
+	 * Modifie le volume des sons ambients
+	 */
+	// Liangchen Liu
 	private void volumeSldAmbient() {
 		float valeurEntre0Et1 = (float) sldAmbient.getValue() / 100;
 		modifierVolume(valeurEntre0Et1, leClipAmbient);
 
 	}
 
+	/**
+	 * Modifie le volume des projectiles
+	 */
+	// Liangchen Liu
 	private void volumeSldProjectile() {
 		float valeurEntre0Et1 = (float) sldProjectile.getValue() / 100;
 		modifierVolume(valeurEntre0Et1, leClipProjectile);
 
 	}
 
+	/**
+	 * Modifie le volume de tous les sons
+	 */
+	// Liangchen Liu
 	private void volumeSldMaitre() {
 		float valeurEntre0Et1P = (float) sldProjectile.getValue() / 100;
 		float valeurEntre0Et1A = (float) sldAmbient.getValue() / 100;
@@ -289,6 +306,7 @@ public class Parametres extends JPanel {
 	 * @param valeurEntre0Et1 valeur du volume, 1=volume original du son 0=aucun
 	 *                        volume
 	 */
+	// Caroline Houle
 	private void modifierVolume(double valeurEntre0Et1, Clip leClip) {
 		this.volumeEntre0Et1 = valeurEntre0Et1;
 		if (leClip != null && leClip.isRunning()) {
@@ -301,6 +319,7 @@ public class Parametres extends JPanel {
 	/**
 	 * Méthode pour faire apparaitre les instructions pour le professeur
 	 */
+	// Liangchen Liu
 	private void instProf() {
 		addKeyListener(new KeyAdapter() {
 			@Override
@@ -318,6 +337,7 @@ public class Parametres extends JPanel {
 	/**
 	 * Méthode qui charge la musique(à complété)
 	 */
+	// Jason Yin
 	private void chargerMusique() {
 
 		try {
@@ -352,6 +372,7 @@ public class Parametres extends JPanel {
 	/**
 	 * Méthode qui charge les sons ambients (à complété)
 	 */
+	// Jason Yin
 	private void chargerAmbient() {
 
 		try {
@@ -386,6 +407,7 @@ public class Parametres extends JPanel {
 	/**
 	 * Méthode qui charge le son des projectiles(à complété)
 	 */
+	// Jason Yin
 	private void chargerProjectile() {
 
 		try {
