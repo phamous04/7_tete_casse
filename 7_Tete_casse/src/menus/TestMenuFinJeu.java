@@ -1,6 +1,7 @@
 package menus;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
@@ -18,7 +19,7 @@ public class TestMenuFinJeu extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					TestMenuFinJeu frame = new TestMenuFinJeu();
+					TestMenuFinJeu frame = new TestMenuFinJeu(200,200);
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -30,12 +31,15 @@ public class TestMenuFinJeu extends JFrame {
 	/**
 	 * Create the frame.
 	 */
-	public TestMenuFinJeu() {
+	public TestMenuFinJeu(int x, int y) {
+		setAlwaysOnTop(true);
+		setUndecorated(true);
+		setForeground(new Color(0,0,0,0));
+		setBackground(new Color(0,0,0,0));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 450, 300);
-		contentPane = new JPanel();
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		contentPane.setLayout(new BorderLayout(0, 0));
+		setBounds(x, y, 875, 500);
+		contentPane = new VictoireJPanel(2);
+		
 		setContentPane(contentPane);
 	}
 

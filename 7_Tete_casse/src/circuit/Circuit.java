@@ -1571,7 +1571,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		for (Fil fil : fils) {
 			if ((fil instanceof Ampoule) && fil.getCourant() > 0) {
 				firePropertyChange("victoire", 0, 1);
-				System.out.println("Victoire!");
 				victoireClassementBadge();
 			}
 		}
@@ -1584,6 +1583,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private void victoireClassementBadge() {
 		menuFinJeu.setVisible(true);
 		classeTemps.arreter();
+		int nbCycles = graph.getCyclesForAnalysis().size();
 
 		DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
 		ArrayList<InformationEssais> tempCircuit = donnesClassements.getCircuitArrayList();
@@ -1591,36 +1591,25 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		GestionnaireDesDonnes.getInstance().getDonnesClassements().setCircuitArrayList(tempCircuit);
 
 		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGciruit5(true);
-
-		if (Math.round(tempsEcoule / 1000000000.0) <= 120) {
+		
+		if (nbCycles >= 3) {
             System.out.println("3 étoiles");
             GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
             menuFinJeu.getBtnSuivant().setEnabled(true);
             menuFinJeu.majEtoilesAffiches(1);
-            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
 
 
-        } else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
+        } else if (nbCycles == 2) {
             GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(2);
             menuFinJeu.getBtnSuivant().setEnabled(true);
             menuFinJeu.majEtoilesAffiches(1);
-            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
-
-
-        } else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(1);
-            menuFinJeu.getBtnSuivant().setEnabled(true);
-            menuFinJeu.majEtoilesAffiches(1);
-            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
 
 
         } else {
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(0);
-            menuFinJeu.getBtnSuivant().setEnabled(false);
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(1);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
             menuFinJeu.majEtoilesAffiches(1);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
-            menuFinJeu.getLblLent().setVisible(true);
-        }
+        } 
 
 	}
 

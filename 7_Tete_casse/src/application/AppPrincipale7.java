@@ -126,7 +126,6 @@ public class AppPrincipale7 extends JFrame {
 		donnesClassements = new DonnesClassements();
 		donnesBadges = new DonnesBadges();
 		donnesEtoiles = new DonnesEtoiles();
-
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
