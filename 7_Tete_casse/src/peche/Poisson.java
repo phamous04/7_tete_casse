@@ -7,12 +7,9 @@ import java.awt.Image;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
-<<<<<<< HEAD
 import moteurPhysique.MoteurPhysiqueElecMag;
 import moteurPhysique.SVector3d;
-=======
 import interfaces.Dessinable;
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 import outils.OutilsImage;
 
 /**
@@ -21,16 +18,12 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-<<<<<<< HEAD
-public class Poisson extends ObjetEau {
+public class Poisson extends ObjetEau implements Dessinable {
 
-=======
-public class Poisson implements Dessinable {
 	/** Position du poisson en x */
 	private double x;
 	/** Position du poisson en y */
 	private double y;
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 	/** Largeur du poisson */
 	private double largeur;
 	/** Hauteur du poisson */
@@ -54,24 +47,15 @@ public class Poisson implements Dessinable {
 	 * @param charge   Charge du poisson
 	 * @param image    Le chemin d'accès à l'image du poisson
 	 */
-<<<<<<< HEAD
+
 	public Poisson(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse, double charge,
 			double pixelsParMetre) {
 		super(position, vitesse, masse, charge);
 		this.position = position;
 		this.vitesseInit = vitesse;
-=======
-	public Poisson(double x, double y, double largeur, double hauteur, double vitesse, double pixelsParMetre) {
-		this.x = x;
-		this.y = y;
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 		this.largeur = largeur;
 		this.hauteur = hauteur;
-<<<<<<< HEAD
 		this.masse = masse;
-=======
-		this.vitesse = vitesse;
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
 		this.pixelsParMetre = pixelsParMetre;
 
 		creerLaGeometrie();
@@ -190,14 +174,10 @@ public class Poisson implements Dessinable {
 		this.poisson = poisson;
 	}// fin méthode
 
-<<<<<<< HEAD
 	/*
 	 * public void deplacement() { this.x += 0.55; creerLaGeometrie(); }
-	 */
-=======
-	public void deplacement() {
-		this.x += 0.10 * vitesse;
+	 
 		creerLaGeometrie();
-	}
->>>>>>> branch 'master' of https://gitlab.com/MVuu/7_tete_casse.git
+	}*/
+	
 }// fin classe
