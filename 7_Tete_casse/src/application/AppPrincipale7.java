@@ -284,6 +284,7 @@ public class AppPrincipale7 extends JFrame {
 						peche.requestFocusInWindow();
 
 						peche.calculerTempsEcoule(true);
+						peche.demarrer();
 
 						break;
 
@@ -395,6 +396,7 @@ public class AppPrincipale7 extends JFrame {
 						peche.requestFocusInWindow();
 
 						peche.calculerTempsEcoule(true);
+						peche.demarrer();
 
 						break;
 
@@ -472,10 +474,15 @@ public class AppPrincipale7 extends JFrame {
 
 						peche.calculerTempsEcoule(false);
 						peche.reini();
+						peche.arreter();
 
 						break;
 
 					case "suivant":
+						peche.calculerTempsEcoule(false);
+						peche.reini();
+						peche.arreter();
+
 						peche.setVisible(false);
 						tank.setVisible(true);
 						setContentPane(tank);
@@ -541,6 +548,9 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "suivant":
+						curling.reini();
+						curling.calculerTempsEcoule(false);
+
 						curling.setVisible(false);
 						peche.setVisible(true);
 						setContentPane(peche);
@@ -576,6 +586,9 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "suivant":
+						circuit.calculerTempsEcoule(false);
+						circuit.reini();
+
 						circuit.setVisible(false);
 						curling.setVisible(true);
 						setContentPane(curling);
