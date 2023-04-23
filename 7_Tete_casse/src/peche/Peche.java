@@ -829,8 +829,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				btnAide.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent arg0) {
 						FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-								new String[] { "return.png", "general.jpg", "touches.jpg", "aide4.jpg", "aide5.jpg",
-										"aide6.jpg", "page6.jpg" });
+								new String[] { "Instructions/Peche/peche.png"});
+
 						fenetreAideInstructions.setVisible(true);
 
 					}// fin méthode
