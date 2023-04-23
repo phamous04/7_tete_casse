@@ -18,6 +18,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import GestionDesFichiers.GestionnaireDesDonnes;
 import outils.OutilsImage;
 /**
  * 
@@ -33,7 +34,7 @@ public class SelecteurDeNiveau extends JPanel {
 	/**
 	 * Nombre d'étoiles
 	 */
-	private int nbEtoiles = 0;
+	private int nbEtoiles;
 	/**
 	 * 
 	 */
@@ -124,11 +125,15 @@ public class SelecteurDeNiveau extends JPanel {
 	 */
 	private Image imageLevelLockedSelected;
 	
+	private DonnesEtoiles donneesEtoiles;
 
 	/**
 	 * Creation du panneau.
 	 */
 	public SelecteurDeNiveau() {
+		donneesEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles();
+		nbEtoiles = donneesEtoiles.getNbEtoiles();
+
 		setLayout(null);
 		
 		lblNbEtoiles = new JLabel(nbEtoiles+"/12");
@@ -247,22 +252,17 @@ public class SelecteurDeNiveau extends JPanel {
 	    
 	}//fin paintComponent
 	
-	/**
-	 * Méthode retournant le nombre d'étoiles
-	 * @return nombre d'étoiles
-	 */
-	public int getNbEtoiles() {
-		return nbEtoiles;
-	}//fin methode
 
 	/**
-	 * Méthode modifant le nombre d'étoiles
-	 * @param nbEtoiles nouveau nombre d'étoiles
+	 * Méthode permettant de faire la mise à jour du nombre d'étoiles
 	 */
-	public void setNbEtoiles(int nbEtoiles) {
-		this.nbEtoiles = nbEtoiles;
-		this.lblNbEtoiles.setText(this.nbEtoiles + "/12");
+	public void majNbEtoiles() {
+		nbEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles().getNbEtoiles();
+		
+		lblNbEtoiles.setText(nbEtoiles + "/12");
+
 	}//fin methode
+
 	/**
 	 * Méthode initialisant les images
 	 */

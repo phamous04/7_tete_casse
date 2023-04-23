@@ -19,6 +19,7 @@ import circuit.DonnesCircuit;
 import classements.DonnesClassements;
 import curling.DonnesCurling;
 import peche.DonnesPeche;
+import selecteur_niveau.DonnesEtoiles;
 
 /**
  * Classe offrant une méthode pour charge les données d'un fichier binaire et
@@ -48,9 +49,10 @@ public class GestionnaireDesDonnes extends JPanel {
     private DonnesCircuit donnesCircuit;
     private DonnesCurling donnesCurling;
     private DonnesPeche donnesPeche;
-    private DonnesBadges donnesBadges;
 
+    private DonnesBadges donnesBadges;
     private DonnesClassements donnesClassements;
+    private DonnesEtoiles donnesEtoiles;
 
     private static GestionnaireDesDonnes instance = null;
 
@@ -93,6 +95,7 @@ public class GestionnaireDesDonnes extends JPanel {
 
                 donnesClassements = sauvegarde.getDonnesClassements();
                 donnesBadges = sauvegarde.getDonnesBadges();
+                donnesEtoiles = sauvegarde.getDonnesEtoiles();
 
                 switch (niveau) {
                     case 1:
@@ -201,6 +204,7 @@ public class GestionnaireDesDonnes extends JPanel {
 
                 sauvegarde.setDonnesClassements(donnesClassements);
                 sauvegarde.setDonnesBadges(donnesBadges);
+                sauvegarde.setDonnesEtoiles(donnesEtoiles);
                 oos.writeObject(sauvegarde);
 
                 System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
@@ -225,6 +229,15 @@ public class GestionnaireDesDonnes extends JPanel {
 
     }// fin de la méthode
 
+    
+
+    public DonnesEtoiles getDonnesEtoiles() {
+        return donnesEtoiles;
+    }
+
+    public void setDonnesEtoiles(DonnesEtoiles donnesEtoiles) {
+        this.donnesEtoiles = donnesEtoiles;
+    }
 
     public DonnesBadges getDonnesBadges() {
         return donnesBadges;

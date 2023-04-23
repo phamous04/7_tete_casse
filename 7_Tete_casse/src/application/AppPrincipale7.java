@@ -31,6 +31,7 @@ import menus.MenuFinJeu;
 import parametres.Parametres;
 import peche.DonnesPeche;
 import peche.Peche;
+import selecteur_niveau.DonnesEtoiles;
 import selecteur_niveau.SelecteurDeNiveau;
 
 /**
@@ -73,17 +74,16 @@ public class AppPrincipale7 extends JFrame {
 
 	private DonnesBadges donnesBadges;
 
+	private DonnesEtoiles donnesEtoiles;
+
 	/** Instance de la taille de l'écran */
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
 	private FenetreGraphiques fenetreGraphiques;
 
-	private MenuFinJeu victoire;
-
 	private Apropos aPropos;
 
 	private Rectangle dimensions;
-
 
 	/**
 	 * Lancer l'application.
@@ -125,6 +125,7 @@ public class AppPrincipale7 extends JFrame {
 		donnesPeche = new DonnesPeche();
 		donnesClassements = new DonnesClassements();
 		donnesBadges = new DonnesBadges();
+		donnesEtoiles = new DonnesEtoiles();
 
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
@@ -133,6 +134,7 @@ public class AppPrincipale7 extends JFrame {
 
 		GestionnaireDesDonnes.getInstance().setDonnesClassements(donnesClassements);
 		GestionnaireDesDonnes.getInstance().setDonnesBadges(donnesBadges);
+		GestionnaireDesDonnes.getInstance().setDonnesEtoiles(donnesEtoiles);
 
 		dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
 				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 750);
@@ -163,8 +165,6 @@ public class AppPrincipale7 extends JFrame {
 
 		selecNiveau = new SelecteurDeNiveau();
 		selecNiveau.setBounds(dimensions);
-
-		victoire = new MenuFinJeu();
 
 		aPropos = new Apropos();
 
@@ -206,6 +206,8 @@ public class AppPrincipale7 extends JFrame {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
 					case "nouvellePartie":
+						selecNiveau.majNbEtoiles();
+
 						menuAccueil.setVisible(false);
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
@@ -253,6 +255,8 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "circuit":
+						selecNiveau.majNbEtoiles();
+
 						selecNiveau.setVisible(false);
 						setContentPane(circuit);
 						circuit.setVisible(true);
@@ -262,6 +266,8 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "curling":
+						selecNiveau.majNbEtoiles();
+
 						selecNiveau.setVisible(false);
 						curling.setVisible(true);
 						setContentPane(curling);
@@ -271,6 +277,8 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "peche":
+						selecNiveau.majNbEtoiles();
+
 						selecNiveau.setVisible(false);
 						peche.setVisible(true);
 						setContentPane(peche);
@@ -281,6 +289,8 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "tank":
+						selecNiveau.majNbEtoiles();
+
 						selecNiveau.setVisible(false);
 						tank.setVisible(true);
 						setContentPane(tank);
@@ -451,6 +461,7 @@ public class AppPrincipale7 extends JFrame {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
 					case "selecNiveau":
+						selecNiveau.majNbEtoiles();
 						peche.setVisible(false);
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
@@ -459,6 +470,15 @@ public class AppPrincipale7 extends JFrame {
 						peche.calculerTempsEcoule(false);
 						peche.reini();
 
+						break;
+
+					case "suivant":
+						peche.setVisible(false);
+						tank.setVisible(true);
+						setContentPane(tank);
+						tank.requestFocusInWindow();
+
+						tank.calculerTempsEcoule(true);
 						break;
 
 				}// fin switch
@@ -475,6 +495,7 @@ public class AppPrincipale7 extends JFrame {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
 					case "selecNiveau":
+						selecNiveau.majNbEtoiles();
 						tank.setVisible(false);
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
@@ -482,31 +503,6 @@ public class AppPrincipale7 extends JFrame {
 
 						tank.calculerTempsEcoule(false);
 						tank.reini();
-
-						break;
-
-					case "defaite":
-						// tank.setVisible(false);
-						// defaite.setVisible(true);
-						// setContentPane(defaite);
-						// defaite.requestFocusInWindow();
-
-						// tank.setPanelOuvert(false);
-
-						// if (tank.getFenetreGraphiques() != null) {
-						// tank.getFenetreGraphiques().setVisible(false);
-
-						// }
-
-						break;
-
-					case "victoire":
-						tank.setVisible(false);
-						victoire.setVisible(true);
-						setContentPane(victoire);
-						victoire.requestFocusInWindow();
-
-						tank.calculerTempsEcoule(false);
 
 						break;
 
@@ -525,6 +521,7 @@ public class AppPrincipale7 extends JFrame {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
 					case "selecNiveau":
+						selecNiveau.majNbEtoiles();
 						curling.setVisible(false);
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
@@ -538,6 +535,15 @@ public class AppPrincipale7 extends JFrame {
 
 						}
 
+						break;
+
+					case "suivant":
+						curling.setVisible(false);
+						peche.setVisible(true);
+						setContentPane(peche);
+						peche.requestFocusInWindow();
+
+						peche.calculerTempsEcoule(true);
 						break;
 
 				}// fin switch
@@ -555,6 +561,7 @@ public class AppPrincipale7 extends JFrame {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
 					case "selecNiveau":
+						selecNiveau.majNbEtoiles();
 						circuit.setVisible(false);
 						selecNiveau.setVisible(true);
 						setContentPane(selecNiveau);
@@ -565,10 +572,18 @@ public class AppPrincipale7 extends JFrame {
 						circuit.reini();
 						break;
 
+					case "suivant":
+						circuit.setVisible(false);
+						curling.setVisible(true);
+						setContentPane(curling);
+						curling.requestFocusInWindow();
+
+						curling.calculerTempsEcoule(true);
+						break;
 				}// fin switch
 			}// fin propertyChange
 		});
 
 	}// fin méthode
-	
+
 }// fin classe

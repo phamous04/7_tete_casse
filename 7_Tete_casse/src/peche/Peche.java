@@ -469,6 +469,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblTemps.setBounds(852, 8, 249, 21);
 		add(lblTemps);
 
+		posAimant = new SVector3d(xCanne, yCanne, 0);
+
 		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, pixelsParMetre);
 
 		barreMagnetique = new BarreMagnetique(xBarreMagnet, yBarreMagnet, largeurBarreMagnet, hauteurBarreMagnet,

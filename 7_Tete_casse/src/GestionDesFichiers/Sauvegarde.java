@@ -8,6 +8,7 @@ import circuit.DonnesCircuit;
 import classements.DonnesClassements;
 import curling.DonnesCurling;
 import peche.DonnesPeche;
+import selecteur_niveau.DonnesEtoiles;
 
 /**
  * Classe avec les données des jeux
@@ -25,6 +26,15 @@ public class Sauvegarde implements Serializable {
     private DonnesPeche donnesPeche;
     private DonnesClassements donnesClassements;
     private DonnesBadges donnesBadges;
+    private DonnesEtoiles donnesEtoiles;
+
+    public DonnesEtoiles getDonnesEtoiles() {
+        return donnesEtoiles;
+    }
+
+    public void setDonnesEtoiles(DonnesEtoiles donnesEtoiles) {
+        this.donnesEtoiles = donnesEtoiles;
+    }
 
     public DonnesBadges getDonnesBadges() {
         return donnesBadges;

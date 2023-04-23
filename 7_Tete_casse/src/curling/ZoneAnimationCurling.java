@@ -1153,20 +1153,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling.setNbEssais(nbEssais);
 
         if (tirsRestants == 0) {
-            firePropertyChange("defaite", 0, 1);
+            defaite();
 
         }
 
         if (points >= 1) {
-            menuFinJeu.setVisible(true);
-            classeTemps.arreter();
-
-            DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
-            ArrayList<InformationEssais> tempCurling = donnesClassements.getCurlingArrayList();
-            tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
-            GestionnaireDesDonnes.getInstance().getDonnesClassements().setTankArrayList(tempCurling);
-
-            GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGcurling6(true);
+            victoire();
         }
 
         lblTirsRestantsNb.setText(String.valueOf(tirsRestants));
@@ -1175,6 +1167,66 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         requestFocusInWindow();
         repaint();
+    }
+
+    /**
+     * Méthode pour faire afficher l'écran de victoire
+     */
+    // Liangchen Liu
+    private void victoire() {
+        menuFinJeu.setVisible(true);
+        classeTemps.arreter();
+
+        DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
+        ArrayList<InformationEssais> tempCurling = donnesClassements.getCircuitArrayList();
+        tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
+        GestionnaireDesDonnes.getInstance().getDonnesClassements().setCurlingArrayList(tempCurling);
+
+        GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGcurling6(true);
+
+        if (Math.round(tempsEcoule / 1000000000.0) <= 120) {
+            System.out.println("3 étoiles");
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(2);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+        } else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(2);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(2);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+        } else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(1);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(2);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+        } else {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
+            menuFinJeu.getBtnSuivant().setEnabled(false);
+            menuFinJeu.majEtoilesAffiches(2);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+            menuFinJeu.getLblLent().setVisible(true);
+
+        }
+
+    }
+
+    /**
+     * Méthode pour faire afficher l'écran de défaite
+     */
+    // Liangchen Liu
+    private void defaite() {
+        menuFinJeu.setVisible(true);
+        menuFinJeu.getBtnSuivant().setEnabled(false);
+
+        menuFinJeu.getLblVictoireOuDefaite().setText("Défaite!");
+        menuFinJeu.getLblLent().setVisible(true);
+        menuFinJeu.getLblLent().setText("Vous n'avez plus assez de tirs!");
+        classeTemps.arreter();
+
     }
 
     /**
@@ -1198,7 +1250,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         break;
 
                     case "suivant":
-                        firePropertyChange("selecNiveau", 0, 1);
+                        firePropertyChange("suivant", 0, 1);
                         menuFinJeu.setVisible(false);
 
                         break;
@@ -1211,6 +1263,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             @Override
             public void windowClosing(java.awt.event.WindowEvent windowEvent) {
                 classeTemps.demarrer();
+                reini();
 
             }
         });

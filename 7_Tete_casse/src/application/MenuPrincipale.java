@@ -105,7 +105,7 @@ public class MenuPrincipale extends JPanel {
 				largeurTitreMenuPrincipal, hauteurTitreMenuPrincipal);
 		add(titreMenuPrincipal);
 
-		btnNouvellePartie = new JButton("Nouvelle partie");
+		btnNouvellePartie = new JButton("Jouer");
 		btnNouvellePartie.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
@@ -117,7 +117,7 @@ public class MenuPrincipale extends JPanel {
 		btnNouvellePartie.setBounds(335, 250, largeurBoutons, hauteurBoutons);
 		add(btnNouvellePartie);
 
-		btnContinuerPartie = new JButton("Continuer une partie");
+		btnContinuerPartie = new JButton("Charger une sauvegarde");
 		btnContinuerPartie.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
