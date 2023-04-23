@@ -20,11 +20,11 @@ public class Aimant {
 	private double y;
 	/** Charge électrique */
 	private double charge;
-
+	/** Rectangle fantome*/
 	private Rectangle2D.Double aimant;
-
+	/** Largeur de l'aimant*/
 	private double largeur;
-
+	/** Hauteur de l'aimant*/
 	private double hauteur;
 
 	/**

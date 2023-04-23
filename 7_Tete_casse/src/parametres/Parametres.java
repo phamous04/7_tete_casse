@@ -18,6 +18,9 @@ import javax.swing.JSlider;
 import javax.swing.JToggleButton;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+
+import GestionDesFichiers.GestionnaireDesDonnes;
+
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
@@ -56,6 +59,7 @@ public class Parametres extends JPanel {
 	private Clip leClipMusique = null;
 	private Clip leClipAmbient = null;
 	private Clip leClipProjectile = null;
+	private Clip leClipHogRider = null;
 
 	private final String NOM_FICHIER_MUSIQUE = "musique.wav";
 	private final String NOM_FICHIER_AMBIENT = "ambient.wav";
@@ -63,6 +67,7 @@ public class Parametres extends JPanel {
 	private AudioInputStream audioStrMus;
 	private AudioInputStream audioStrAmb;
 	private AudioInputStream audioStrPro;
+	private AudioInputStream audioStrHogRider;
 	private String pathDeFichierMusique = null;
 	private String pathDeFichierAmbient = null;
 	private String pathDeFichierProjectile = null;
@@ -127,6 +132,25 @@ public class Parametres extends JPanel {
 		add(sldMusique);
 
 		chckbxModeTriche = new JCheckBox("Activer le mode triche (professeur)");
+		chckbxModeTriche.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (chckbxModeTriche.isSelected()) {
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(3);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(3);
+					GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(true);
+
+				} else {
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(0);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(0);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
+					GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(false);
+					
+				}
+			}
+		});
 		chckbxModeTriche.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		chckbxModeTriche.setBounds(450, 550, 340, 40);
 		add(chckbxModeTriche);
@@ -248,7 +272,7 @@ public class Parametres extends JPanel {
 
 	}
 
-	private void volumeSldMaitre(){
+	private void volumeSldMaitre() {
 		float valeurEntre0Et1P = (float) sldProjectile.getValue() / 100;
 		float valeurEntre0Et1A = (float) sldAmbient.getValue() / 100;
 		float valeurEntre0Et1M = (float) sldMusique.getValue() / 100;
@@ -393,5 +417,47 @@ public class Parametres extends JPanel {
 		} // fin try/catch
 
 	}// fin méthode
+
+	// public void chargerSon(String nomFichierSon) {
+
+	// 	try {
+	// 		// si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque
+	// 		// (consomme du temps)
+	// 		if (audioStrHogRider == null) {
+	// 			pathDeFichierProjectile = getClass().getClassLoader().getResource(nomFichierSon).getFile();
+	// 			objetFichier = new File(pathDeFichierProjectile);
+
+	// 		}
+	// 	} catch (Exception e) {
+	// 		JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
+	// 		e.printStackTrace();
+	// 		return;
+	// 	} // fin try/catch
+	// 	try {
+	// 		audioStrHogRider = AudioSystem.getAudioInputStream(objetFichier);
+	// 		leClipProjectile = AudioSystem.getClip();
+	// 		leClipProjectile.open(audioStrHogRider);
+
+	// 		// ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
+	// 		FloatControl volume = (FloatControl) leClipProjectile.getControl(FloatControl.Type.MASTER_GAIN);
+	// 		volume.setValue(20f * (float) Math.log10((float) volumeEntre0Et1));
+
+	// 	} catch (Exception e) {
+	// 		JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + nomFichierSon);
+	// 		e.printStackTrace();
+	// 		return;
+	// 	} // fin try/catch
+
+	// }
+
+	// public void jouerSon() {
+	// 	if (leClipProjectile != null)
+	// 		leClipProjectile.close();
+	// 	chargerProjectile();
+	// 	leClipProjectile.start();
+	// 	if (leClipProjectile != null && !tglbtnProjectileTest.isSelected())
+	// 		leClipProjectile.stop();
+
+	// }
 
 }// fin classe

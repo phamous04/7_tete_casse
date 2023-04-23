@@ -144,4 +144,17 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		this.pixelsParMetre = pixelsParMetre;
 	}	
 	
+	public String positionToString() {
+		return String.format("[%.2f",position.getX())+" , "+String.format("%.2f]",position.getY());
+	}
+	public String vitesseToString() {
+		return String.format("[%.2f",vitesse.getX())+" , "+String.format("%.2f]",-vitesse.getY());
+	}
+	public String accelToString() {
+		return String.format("[%.2f",acceleration.getX())+" , "+String.format("%.2f]",-acceleration.getY());
+	}
+	public String sommeForcesToString() {
+		return String.format("[%.2f",sommeDesForces.getX())+" , "+String.format("%.2f]",sommeDesForces.getY());
+	}
+	
 }//fin classe

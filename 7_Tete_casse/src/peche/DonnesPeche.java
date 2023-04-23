@@ -8,36 +8,36 @@ import java.io.Serializable;
  * @author Michel Vuu
  */
 public class DonnesPeche implements Serializable {
-    private static final long serialVersionUID = 103L;
+	private static final long serialVersionUID = 103L;
 
-    private long tempsEcoule = 0;
-    private double temps = 0;
+	private long tempsEcoule = 0;
 
-    private int nbTours;
-    
-    public int getNbTours() {
-        return nbTours;
-    }
+	private double temps = 0;
 
-    public void setNbTours(int nbTours) {
-        this.nbTours = nbTours;
-    }
+	private int nbTours;
 
-    public double getTemps() {
-        return temps;
-    }
+	public int getNbTours() {
+		return nbTours;
+	}// fin méthode
 
-    public void setTemps(double temps) {
-        this.temps = temps;
-    }
+	public void setNbTours(int nbTours) {
+		this.nbTours = nbTours;
+	}// fin méthode
 
-    public long getTempsEcoule() {
-        return tempsEcoule;
-    }
+	public double getTemps() {
+		return temps;
+	}// fin méthode
 
-    public void setTempsEcoule(long tempsEcoule) {
-        this.tempsEcoule = tempsEcoule;
-    }
-    
+	public void setTemps(double temps) {
+		this.temps = temps;
+	}// fin méthode
 
-}
+	public long getTempsEcoule() {
+		return tempsEcoule;
+	}// fin méthode
+
+	public void setTempsEcoule(long tempsEcoule) {
+		this.tempsEcoule = tempsEcoule;
+	}// fin méthode
+
+}// fin classe

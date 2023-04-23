@@ -41,7 +41,7 @@ public class Tresor implements Dessinable {
 	 * @param hauteur        Hauteur du trésor
 	 * @param pixelsParMetre Pixel par metre
 	 */
-	public Tresor(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
+	public Tresor(double x, double y, double largeur, double hauteur, double masse, double charge, double pixelsParMetre) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;

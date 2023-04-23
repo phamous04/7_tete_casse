@@ -27,7 +27,6 @@ import curling.DonnesCurling;
 import curling.FenetreGraphiques;
 import curling.ZoneAnimationCurling;
 import menus.Apropos;
-import menus.MenuFinJeu;
 import parametres.Parametres;
 import peche.DonnesPeche;
 import peche.Peche;
@@ -149,7 +148,7 @@ public class AppPrincipale7 extends JFrame {
 		circuit.setBounds(dimensions);
 
 		peche = new Peche();
-		peche.setBounds(100,100, 1400, 750);
+		peche.setBounds(100, 100, 1400, 750);
 
 		menuAccueil = new MenuPrincipale();
 		menuAccueil.setBounds(dimensions);
@@ -373,6 +372,9 @@ public class AppPrincipale7 extends JFrame {
 
 						circuit.calculerTempsEcoule(true);
 
+						// params.chargerSon("clash-royale-hog-rider.wav");
+						// params.jouerSon();
+
 						break;
 
 					case "curling":
@@ -585,5 +587,5 @@ public class AppPrincipale7 extends JFrame {
 		});
 
 	}// fin méthode
-	
+
 }// fin classe

@@ -339,6 +339,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private int nbEssais;
     private MenuFinJeu menuFinJeu;
 
+    private boolean modeTriche;
+
+    private int conditionVictoire;
+
     /**
      * Constructeur de la scène
      */
@@ -999,19 +1003,41 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      */
     // Liangchen Liu
     private void chargerLesDonnees() {
-        xParticule = donnesCurling.getXParticule();
-        yParticule = donnesCurling.getYParticule();
-        champE = donnesCurling.getChampE();
-        champM = donnesCurling.getChampM();
+        modeTriche = donnesCurling.isModeTriche();
 
-        points = donnesCurling.getPoints();
+        if (!modeTriche) {
+            xParticule = donnesCurling.getXParticule();
+            yParticule = donnesCurling.getYParticule();
+            champE = donnesCurling.getChampE();
+            champM = donnesCurling.getChampM();
 
-        tirsRestants = donnesCurling.getTirsRestants();
+            points = donnesCurling.getPoints();
 
-        chargeQ = donnesCurling.getChargeQ();
-        masse = donnesCurling.getMasse();
+            tirsRestants = donnesCurling.getTirsRestants();
 
-        nbEssais = donnesCurling.getNbEssais();
+            chargeQ = donnesCurling.getChargeQ();
+            masse = donnesCurling.getMasse();
+
+            nbEssais = donnesCurling.getNbEssais();
+
+            conditionVictoire = donnesCurling.getConditionVictoire();
+        } else {
+            xParticule = donnesCurling.getXParticule();
+            yParticule = donnesCurling.getYParticule();
+            champE = donnesCurling.getChampE();
+            champM = donnesCurling.getChampM();
+
+            points = donnesCurling.getPoints();
+
+            chargeQ = donnesCurling.getChargeQ();
+
+            nbEssais = donnesCurling.getNbEssais();
+
+            masse = donnesCurling.getMasseT();
+            tirsRestants = donnesCurling.getTirsRestantsT();
+
+            conditionVictoire = donnesCurling.getConditionVictoireT();
+        }
 
     }// fin méthode
 
@@ -1157,7 +1183,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         }
 
-        if (points >= 1) {
+        if (points >= conditionVictoire) {
             victoire();
         }
 
@@ -1352,8 +1378,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnAide.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-                        new String[] { "return.png", "general.jpg", "touches.jpg", "aide4.jpg", "aide5.jpg",
-                                "aide6.jpg", "page6.jpg" });
+                        new String[] { "Instructions/Curling/page1.jpeg", "Instructions/Curling/page2.jpeg",
+                                "Instructions/Curling/page3.jpeg", "Instructions/Curling/page4.jpeg",
+                                "Instructions/Curling/page5.jpeg" });
                 fenetreAideInstructions.setVisible(true);
 
             }// fin méthode

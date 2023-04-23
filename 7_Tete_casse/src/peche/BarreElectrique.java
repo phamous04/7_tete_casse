@@ -11,12 +11,18 @@ import java.awt.geom.Rectangle2D;
  * @author Michel Vuu
  *
  */
-public class BarreMagnetique {
+public class BarreElectrique {
+	/** Position en x de la barre magnétique */
 	private double x;
+	/** Position en y de la barre magnétique */
 	private double y;
+	/** Largeur de la barre magnétique */
 	private double largeur;
+	/** Hauteur de la barre magnetique */
 	private double hauteur;
+	/** Rectangle fantome */
 	private Rectangle2D.Double rect;
+	/** Pixel par metre */
 	private double pixelsParMetre;
 
 	/**
@@ -28,7 +34,7 @@ public class BarreMagnetique {
 	 * @param hauteur        Hauteur de la barre magnétique
 	 * @param pixelsParMetre Pixel par metre
 	 */
-	public BarreMagnetique(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
+	public BarreElectrique(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
