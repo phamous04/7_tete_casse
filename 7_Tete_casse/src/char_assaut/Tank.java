@@ -291,5 +291,8 @@ public class Tank implements Dessinable, Serializable {
 	public void setAireTank(Area aireTank) {
 		this.aireTank = aireTank;
 	}
+	public String positionToString() {
+		return String.format("[%.2f",x)+" , "+String.format("%.2f]",y);
+	}
 
 }// fin classe

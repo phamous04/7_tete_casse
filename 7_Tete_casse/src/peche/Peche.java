@@ -383,6 +383,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Taille de la tete de fleche pour le vecteur vitesse des poissons */
 	private double tailleTeteFleche = 0.1;
 
+	private Line2D.Double ligne;
+
+	private double clicks;
+
 	private MenuFinJeu menuFinJeu;
 	private int nbTours;
 
@@ -435,6 +439,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						}
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
+
+						deplacementFilEtAimant(deltaAngle);
+						System.out.println("Delta angle : " + deltaAngle);
+						// System.out.println("Position : " + aimant.getX() + " , " + aimant.getY());
+
 					} else {
 						tourne = true;
 					}
@@ -452,7 +461,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
+
 				gestionClicSourisDemarrerArreter();
+
+				clicks++;
+
+				if (clicks > 4) {
+					clicks = 0;
+				}
 			}
 
 			@Override
@@ -718,7 +734,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.drawOval((int) ((centreX - rayon) * facteurRedim), (int) ((centreY - rayon) * facteurRedim),
 				(int) (rayon * 2 * facteurRedim), (int) (rayon * 2 * facteurRedim));
 
-		System.out.println(((int) tour + " / " + (int) maxTours));
+		// System.out.println(((int) tour + " / " + (int) maxTours));
 
 		g2d.setColor(Color.RED);
 		Point p = getMousePosition();
@@ -748,6 +764,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.black);
 		ligneCanne();
 
+		if (clicks < 2) {
+			deplacerAimantSurArc();
+		}
+
+		if (clicks > 2 && clicks < 4) {
+			mouvementFleche();
+		}
 	}
 
 	/**
@@ -837,8 +860,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				btnAide.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent arg0) {
 						FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-								new String[] { "return.png", "general.jpg", "touches.jpg", "aide4.jpg", "aide5.jpg",
-										"aide6.jpg", "page6.jpg" });
+								new String[] { "Instructions/Peche/page1.png", "Instructions/Peche/page1.png" });
+
 						fenetreAideInstructions.setVisible(true);
 
 					}// fin méthode
@@ -949,8 +972,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void ligneCanne() {
-		Line2D.Double ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2,
-				posAimant.getY());
+		ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2, posAimant.getY());
 
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
@@ -1141,9 +1163,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		while (enCoursDAnimation) {
 
-			mouvementFleche();
+			// mouvementFleche();
 
 			mouvementPoisson();
+
+			deplacerAimantSurArc();
 
 			// repaint();
 
@@ -1192,6 +1216,45 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			mine.setPosition(pos);
 
 		}
+
+	}
+
+	private void deplacerAimantSurArc() {
+		double angleInit = Math.toRadians(270);
+
+		double xDebut = xInitial;
+		double yDebut = yInitial;
+
+		double rayon = ligne.getY2() - ligne.getY1();
+		double deplacement = rayon * Math.toRadians(90);
+
+		double tempsEntreImages = deltaT / deplacement;
+
+		double angle = angleInit;
+		boolean monte = true;
+
+		if (monte) {
+			angle += tempsEntreImages;
+			if (angle >= angleInit + Math.toRadians(90)) {
+				monte = false;
+			} else {
+				angle -= tempsEntreImages;
+				if (angle <= angleInit) {
+					monte = true;
+				}
+			}
+		}
+
+		double xFin = aimant.getPosition().getX() + rayon * Math.cos(angle);
+		double yFin = aimant.getPosition().getX() + rayon * Math.sin(angle);
+
+		SVector3d positionFin = new SVector3d(xFin, yFin, 0);
+
+		// System.out.println("Debut : " + xDebut +" , " +yDebut);
+		// System.out.println("Fin : " + xFin + " , " + yFin);
+
+		aimant.setPosition(positionFin);
+		repaint();
 
 	}
 
@@ -1244,6 +1307,23 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * contact le jeu de peche est gagné
 	 */
 	// Michel Vuu
+
+	private void deplacementFilEtAimant(double dAngle) {
+
+		double deplacement;
+
+		if (dAngle < -1) {
+			deplacement = 0.05;
+		} else {
+			deplacement = -0.05;
+		}
+		aimant.deplacement(deplacement);
+
+		System.out.println("Position y : " + aimant.getY());
+
+		repaint();
+	}
+
 	private void win() {
 		Area tresorAire = new Area(tresor.getTresor());
 		Area hook = new Area(aimant.getAimant());

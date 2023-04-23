@@ -40,6 +40,10 @@ import menus.FenetreAideInstructions;
 import menus.InterfaceGenerale;
 import menus.MenuFinJeu;
 import moteurPhysique.SVector3d;
+import javax.swing.JPanel;
+import javax.swing.border.TitledBorder;
+import javax.swing.border.EtchedBorder;
+import javax.swing.JTextPane;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu char d'assaut.
@@ -51,20 +55,6 @@ import moteurPhysique.SVector3d;
  *
  */
 public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
-	/** Étiquette pour la position en x du char d'assaut */
-	private JLabel lblXTank;
-	/** Étiquette pour la position en y du char d'assaut */
-	private JLabel lblYTank;
-	/** Étiquette pour la position en x du premier coin du char d'assaut */
-	private JLabel lblX1;
-	/** Étiquette pour la position en x du deuxième coin du char d'assaut */
-	private JLabel lblX2;
-	/** Étiquette pour la position en y du premier coin du char d'assaut */
-	private JLabel lblY1;
-	/** Étiquette pour la position en y du deuxième coin du char d'assaut */
-	private JLabel lblY2;
-	/** Étiquette pour l'angle de rotation lié au déplacement du char d'assaut */
-	private JLabel lblTheta;
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
 	/** Numéro du niveau. */
@@ -121,8 +111,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private boolean etatTire = false;
 	/** Accéleration de la gravité terreste */
 	private double gravite = TypePlaneteTerrain.TERRE.getGravite();
-	/** Masse du boulet de canon */
-	private float masse = 6;
+	/** masseJoueur du boulet de canon */
+	private final double MASSE_INIT=6;
+	private double masseJoueur = MASSE_INIT;
+	private double masseEnnemi=MASSE_INIT;
 	/** Diametre du boulet de canon */
 	private double diametre = 0.77;
 	/** Angle de tir du boulet de canon */
@@ -137,7 +129,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Acceleration vectoriel du boulet de canon */
 	private SVector3d acceleration = new SVector3d(0, 0, 0);
 	/** Somme des forces appliqué sur le boulet de canon */
-	private SVector3d sommeDesForces = new SVector3d(0, gravite * masse, 0);
+	private SVector3d sommeDesForces = new SVector3d(0, gravite * masseJoueur, 0);
 
 	private boolean afficherFlecheVitesse = true;
 	private boolean afficherFlecheAccel = false;
@@ -173,10 +165,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private double xMaxSeparator = 1125;
 	/** Temps total écoulé depuis le début de la simulation */
 	private double tempsTotal = 0;
-	/** Zone de texte pour la position */
-	private JTextArea textAreaPositionBoulet;
-	/** Zone de texte pour la vitesse */
-	private JTextArea textAreaVitesseBoulet;
 	/** Étiquette d'indice */
 	private JLabel lblInfoEtudiant;
 	/** Bouton qui arrête l'état de tir */
@@ -203,7 +191,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private AmelioTank pointsDeVie;
 	private JComboBox cboTypeTerrain;
 	private JSpinner spnVitesse;
-	private final ButtonGroup buttonGroup = new ButtonGroup();
+	private final ButtonGroup buttonGroupVecteur = new ButtonGroup();
 	private JRadioButton rdbtnVecteurForce;
 	private JRadioButton rdbtnVecteurAccel;
 	private JRadioButton rdbtnVecteurVitesse;
@@ -222,6 +210,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private boolean tirEparpilleSelectionne;
 	private int nbTirEparp = 5;
 	private int nbTirRebond = 5;
+	private boolean voirDonnePetitBoulet=true;
+	private boolean voirDonneMoyenBoulet=false;
+	private boolean voirDonneGrandBoulet=false;
 
 	private BouletCanonNormal bouletCanonRebond;
 	private int nbRebond = 0;
@@ -287,6 +278,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private JLabel lblAjusterVitesse;
 	private boolean amelioDessine = false;
 
+	private boolean modeTriche=false;
+
 	private double petitAjustementCanonEnnemi = 0.05;
 	private BouletCanonNormal bouletCanonEnnemi;
 	private int petitAjustementBouletEnnemi = 5;
@@ -305,9 +298,63 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private long tempsEcoule;
 
 	private boolean conditionCbo = false;
-	private JSpinner spnMasse;
+	private JSpinner spnmasseJoueur;
 
 	private MenuFinJeu menuFinJeu;
+	private JPanel panelBordurePositionTankJoueur;
+	private JTextPane textPanePositionTankJoueur;
+	private JPanel panelBordurePositionTankEnnemi;
+	private JTextPane textPanePositionTankEnnemi;
+	private JPanel panelBordurePosNormal;
+	private JTextPane textPanePosNormal;
+	private JLabel lblTitreTank;
+	private JTextPane textPaneVitNormal;
+	private JTextPane textPaneAccNormal;
+	private JTextPane textPaneForcesNormal;
+	private JPanel panelBordurePosRebond;
+	private JTextPane textPanePosRebond;
+	private JPanel panelBordureVitRebond;
+	private JTextPane textPaneVitRebond;
+	private JPanel panelBordureAccNormal;
+	private JPanel panelBordureForcesNormal;
+	private JTextPane textPaneAccRebond;
+	private JPanel panelBordureAccRebond;
+	private JPanel panelBordureForcesRebond;
+	private JTextPane textPaneForcesRebond;
+	private JPanel panelBordureVitNormal;
+	private JRadioButton rdbtnDonneMoyenBoulet;
+	private JRadioButton rdbtnDonneGrosBoulet;
+	private final ButtonGroup buttonGroupDonneEparp = new ButtonGroup();
+	private JPanel panelDonneTirNormal;
+	private JPanel panelDonneTirRebond;
+	private JPanel panelDonneTirEparpPetit;
+	private JPanel panelBordurePosEparpPetit;
+	private JPanel panelBordureVitEparpPetit;
+	private JPanel panelBordureAccEparpPetit;
+	private JPanel panelBordureForcesEparpPetit;
+	private JTextPane textPanePosEparpPetit;
+	private JTextPane textPaneVitEparpPetit;
+	private JTextPane textPaneAccEparpPetit;
+	private JTextPane textPaneForcesEparpPetit;
+	private JRadioButton rdbtnDonnePetitBoulet;
+	private JPanel panelDonneTirEparpMoyen;
+	private JPanel panelBordurePosEparpMoyen;
+	private JTextPane textPanePosEparpMoyen;
+	private JPanel panelBordureVitEparpMoyen;
+	private JTextPane textPaneVitEparpMoyen;
+	private JPanel panelBordureAccEparpMoyen;
+	private JTextPane textPaneAccEparpMoyen;
+	private JPanel panelBordureForcesEparpMoyen;
+	private JTextPane textPaneForcesEparpMoyen;
+	private JPanel panelDonneTirEparpGrand;
+	private JPanel panelBordurePosEparpGrand;
+	private JTextPane textPanePosEparpGrand;
+	private JPanel panelBordureVitEparpGrand;
+	private JTextPane textPaneVitEparpGrand;
+	private JPanel panelBordureAccEparpGrand;
+	private JTextPane textPaneAccEparpGrand;
+	private JPanel panelBordureForcesEparpGrand;
+	private JTextPane textPaneForcesEparpGrand;
 
 	/**
 	 * Création du constructeur.
@@ -331,22 +378,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
-
-		textAreaPositionBoulet = new JTextArea();
-		textAreaPositionBoulet.setBackground(new Color(0, 0, 0, 0));
-		textAreaPositionBoulet.setOpaque(false);
-		textAreaPositionBoulet.setBounds(1136, 348, 121, 69);
-		textAreaPositionBoulet.setEditable(false);
-		textAreaPositionBoulet.getCaret().deinstall(textAreaPositionBoulet);
-		add(textAreaPositionBoulet);
-		textAreaVitesseBoulet = new JTextArea();
-		textAreaVitesseBoulet.setEditable(false);
-		textAreaVitesseBoulet.setBackground(new Color(0, 0, 0, 0));
-		textAreaVitesseBoulet.setOpaque(false);
-		textAreaVitesseBoulet.setBounds(1136, 430, 121, 69);
-		textAreaVitesseBoulet.setEditable(false);
-		textAreaVitesseBoulet.getCaret().deinstall(textAreaVitesseBoulet);
-		add(textAreaVitesseBoulet);
 
 		btnTire = new JButton("TIRE!!!");
 		btnTire.addActionListener(new ActionListener() {
@@ -413,7 +444,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				requestFocusInWindow();
 			}
 		});// fin actionListener
-		spnVitesse.setBounds(802, 602, 72, 39);
+		spnVitesse.setBounds(802, 602, 72, 21);
 		add(spnVitesse);
 
 		rdbtnVecteurVitesse = new JRadioButton("Vecteur Vitesse");
@@ -425,9 +456,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				requestFocusInWindow();
 			}
 		});
-		buttonGroup.add(rdbtnVecteurVitesse);
+		buttonGroupVecteur.add(rdbtnVecteurVitesse);
 		rdbtnVecteurVitesse.setSelected(true);
-		rdbtnVecteurVitesse.setBounds(1136, 554, 127, 21);
+		rdbtnVecteurVitesse.setBounds(599, 586, 127, 21);
 		add(rdbtnVecteurVitesse);
 
 		rdbtnVecteurAccel = new JRadioButton("Vecteur Accélération");
@@ -439,8 +470,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				requestFocusInWindow();
 			}
 		});// fin actionListener
-		buttonGroup.add(rdbtnVecteurAccel);
-		rdbtnVecteurAccel.setBounds(1136, 586, 127, 21);
+		buttonGroupVecteur.add(rdbtnVecteurAccel);
+		rdbtnVecteurAccel.setBounds(599, 618, 127, 21);
 		add(rdbtnVecteurAccel);
 
 		rdbtnVecteurForce = new JRadioButton("Vecteur Forces");
@@ -452,8 +483,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				requestFocusInWindow();
 			}
 		});// fin actionListener
-		buttonGroup.add(rdbtnVecteurForce);
-		rdbtnVecteurForce.setBounds(1136, 620, 127, 21);
+		buttonGroupVecteur.add(rdbtnVecteurForce);
+		rdbtnVecteurForce.setBounds(599, 652, 127, 21);
 		add(rdbtnVecteurForce);
 		cboTypeTirs = new JComboBox();
 		cboTypeTirs.addActionListener(new ActionListener() {
@@ -468,7 +499,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			}
 		});
 		cboTypeTirs
-				.setModel(new DefaultComboBoxModel(new String[] { "Tir normal", "Tir rebondissant", "Tir éparpillé" }));
+		.setModel(new DefaultComboBoxModel(new String[] { "Tir normal", "Tir rebondissant", "Tir éparpillé" }));
 		cboTypeTirs.setBounds(4, 648, 174, 22);
 		add(cboTypeTirs);
 
@@ -512,32 +543,720 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		lblTemps.setBounds(852, 20, 249, 21);
 		lblTemps.setText("" + tempsEcoule);
 		add(lblTemps);
-		
-		spnMasse = new JSpinner();
-		spnMasse.addChangeListener(new ChangeListener() {
+
+		spnmasseJoueur = new JSpinner();
+		spnmasseJoueur.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
-				masse= (float)spnMasse.getValue();
+				masseJoueur= (int)spnmasseJoueur.getValue();
 				if(tirNormalSelectionne){
-					bouletCanonNormal.setMasse(masse);
+					bouletCanonNormal.setMasse(masseJoueur);
+					bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite*masseJoueur, 0));
 				}
 				else if(tirRebondSelectionne){
-					bouletCanonRebond.setMasse(masse);
+					bouletCanonRebond.setMasse(masseJoueur);
+					bouletCanonRebond.setSommeDesForce(new SVector3d(0, gravite*masseJoueur, 0));
 				}
 				else if(tirEparpilleSelectionne){
-					bouletCanonEparpilleGrand.setMasse(masse);
-					bouletCanonEparpillePetit.setMasse(masse);
-					bouletCanonEparpilleMoyen.setMasse(masse);
+					bouletCanonEparpilleGrand.setMasse(masseJoueur);
+					bouletCanonEparpillePetit.setMasse(masseJoueur);
+					bouletCanonEparpilleMoyen.setMasse(masseJoueur);
+					bouletCanonEparpilleGrand.setSommeDesForce(new SVector3d(0, gravite*masseJoueur, 0));
+					bouletCanonEparpillePetit.setSommeDesForce(new SVector3d(0, gravite*masseJoueur, 0));
+					bouletCanonEparpilleMoyen.setSommeDesForce(new SVector3d(0, gravite*masseJoueur, 0));
 				}
 				requestFocusInWindow();
 			}
 		});
-		spnMasse.setModel(new SpinnerNumberModel(6, 3, 12, 1));
-		spnMasse.setBounds(673, 602, 72, 39);
-		add(spnMasse);
+		spnmasseJoueur.setModel(new SpinnerNumberModel(6, 3, 12, 1));
+		spnmasseJoueur.setBounds(802, 648, 72, 22);
+		add(spnmasseJoueur);
+
+		JLabel lblAjustermasseJoueur = new JLabel("Masse de votre boulet (kg):");
+		lblAjustermasseJoueur.setBounds(734, 628, 174, 25);
+		add(lblAjustermasseJoueur);
+
+		panelBordurePositionTankJoueur = new JPanel();
+		panelBordurePositionTankJoueur.setLayout(null);
+		panelBordurePositionTankJoueur.setBorder(new TitledBorder(
+
+				new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+				"<html><font size = '2'><center>" + "Position du Joueur(m)"
+
+		                                + "</center></font></html>",
+
+		                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordurePositionTankJoueur.setBounds(1136, 50, 137, 67);
+		add(panelBordurePositionTankJoueur);
+
+		textPanePositionTankJoueur = new JTextPane();
+		textPanePositionTankJoueur.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPanePositionTankJoueur.setEditable(false);
+		textPanePositionTankJoueur.setContentType("text/html");
+		textPanePositionTankJoueur.setAlignmentX(0.5f);
+		textPanePositionTankJoueur.setBounds(6, 16, 125, 38);
+		panelBordurePositionTankJoueur.add(textPanePositionTankJoueur);
+
+		panelBordurePositionTankEnnemi = new JPanel();
+		panelBordurePositionTankEnnemi.setLayout(null);
+		panelBordurePositionTankEnnemi.setBorder(new TitledBorder(
+
+				new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+				"<html><font size = '2'><center>" + "Position de l'ennemi (m)"
+				                                + "</center></font></html>",
+
+				                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordurePositionTankEnnemi.setBounds(1136, 115, 137, 67);
+		add(panelBordurePositionTankEnnemi);
+
+		textPanePositionTankEnnemi = new JTextPane();
+		textPanePositionTankEnnemi.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPanePositionTankEnnemi.setEditable(false);
+		textPanePositionTankEnnemi.setContentType("text/html");
+		textPanePositionTankEnnemi.setAlignmentX(0.5f);
+		textPanePositionTankEnnemi.setBounds(6, 16, 125, 38);
+		panelBordurePositionTankEnnemi.add(textPanePositionTankEnnemi);
 		
-		JLabel lblAjusterMasse = new JLabel("Masse du boulet (kg):");
-		lblAjusterMasse.setBounds(641, 580, 133, 25);
-		add(lblAjusterMasse);
+		panelDonneTirNormal = new JPanel();
+		panelDonneTirNormal.setBorder(new TitledBorder(null, "Donnés du tir Normal", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+		panelDonneTirNormal.setBounds(1130, 203, 149, 340);
+		add(panelDonneTirNormal);
+		panelDonneTirNormal.setLayout(null);
+
+		panelBordurePosNormal = new JPanel();
+		panelBordurePosNormal.setBounds(6, 18, 137, 78);
+		panelDonneTirNormal.add(panelBordurePosNormal);
+		panelBordurePosNormal.setLayout(null);
+		panelBordurePosNormal.setBorder(new TitledBorder(
+
+				new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+				"<html><font size = '2'><center><dynamic>" + "Position du moyen boulet éparpillé \n(m)"
+						                          + "</center></font></html>",
+
+						                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+
+		textPanePosNormal = new JTextPane();
+		textPanePosNormal.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPanePosNormal.setEditable(false);
+		textPanePosNormal.setContentType("text/html");
+		textPanePosNormal.setAlignmentX(0.5f);
+		textPanePosNormal.setBounds(6, 32, 125, 33);
+		panelBordurePosNormal.add(textPanePosNormal);
+
+		panelBordureVitNormal = new JPanel();
+		panelBordureVitNormal.setBounds(6, 98, 137, 78);
+		panelDonneTirNormal.add(panelBordureVitNormal);
+		panelBordureVitNormal.setLayout(null);
+		panelBordureVitNormal.setBorder(new TitledBorder(
+
+				new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+				"<html><font size = '2'><center>" + "Vitesse du moyen boulet éparpillé \n(m/s)"
+								                                + "</center></font></html>",
+								                                
+								                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+
+		textPaneVitNormal = new JTextPane();
+		textPaneVitNormal.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneVitNormal.setEditable(false);
+		textPaneVitNormal.setContentType("text/html");
+		textPaneVitNormal.setAlignmentX(0.5f);
+		textPaneVitNormal.setBounds(6, 30, 125, 35);
+		panelBordureVitNormal.add(textPaneVitNormal);
+
+		panelBordureAccNormal = new JPanel();
+		panelBordureAccNormal.setBounds(6, 176, 137, 78);
+		panelDonneTirNormal.add(panelBordureAccNormal);
+		panelBordureAccNormal.setLayout(null);
+		panelBordureAccNormal.setBorder(new TitledBorder(
+
+				new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+				"<html><font size = '2'><center>" + "Accelération du moyen boulet éparpillé \n(m/s^2)"
+										                                + "</center></font></html>",
+
+										                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+
+		textPaneAccNormal = new JTextPane();
+		textPaneAccNormal.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneAccNormal.setEditable(false);
+		textPaneAccNormal.setContentType("text/html");
+		textPaneAccNormal.setAlignmentX(0.5f);
+		textPaneAccNormal.setBounds(6, 31, 125, 34);
+		panelBordureAccNormal.add(textPaneAccNormal);
+
+		panelBordureForcesNormal = new JPanel();
+		panelBordureForcesNormal.setBounds(6, 256, 137, 78);
+		panelDonneTirNormal.add(panelBordureForcesNormal);
+		panelBordureForcesNormal.setLayout(null);
+		panelBordureForcesNormal.setBorder(new TitledBorder(
+
+				new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+				"<html><font size = '2'><center>" + "Forces appliqués sur le boulet normal \n(N)"
+												                                + "</center></font></html>",
+
+												                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+
+		textPaneForcesNormal = new JTextPane();
+		textPaneForcesNormal.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneForcesNormal.setEditable(false);
+		textPaneForcesNormal.setContentType("text/html");
+		textPaneForcesNormal.setAlignmentX(0.5f);
+		textPaneForcesNormal.setBounds(6, 33, 125, 32);
+		panelBordureForcesNormal.add(textPaneForcesNormal);
+
+		lblTitreTank = new JLabel("Données sur les tanks");
+		lblTitreTank.setBounds(1136, 21, 137, 16);
+		add(lblTitreTank);
+		
+		panelDonneTirRebond = new JPanel();
+		panelDonneTirRebond.setBorder(new TitledBorder(null, "Donnés du tir rebondissant", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+		panelDonneTirRebond.setBounds(1130, 203, 149, 340);
+		add(panelDonneTirRebond);
+		panelDonneTirRebond.setLayout(null);
+		
+		panelBordurePosRebond = new JPanel();
+		panelBordurePosRebond.setBounds(6, 18, 137, 78);
+		panelDonneTirRebond.add(panelBordurePosRebond);
+		panelBordurePosRebond.setLayout(null);
+		panelBordurePosRebond.setBorder(new TitledBorder(
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center><dynamic>" + "Position du boulet rebondissant \n(m)"
+
+								                          + "</center></font></html>",
+
+		
+
+								                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		
+		textPanePosRebond = new JTextPane();
+		textPanePosRebond.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPanePosRebond.setEditable(false);
+		textPanePosRebond.setContentType("text/html");
+		textPanePosRebond.setAlignmentX(0.5f);
+		textPanePosRebond.setBounds(6, 32, 125, 33);
+		panelBordurePosRebond.add(textPanePosRebond);
+		
+		panelBordureVitRebond = new JPanel();
+		panelBordureVitRebond.setBounds(6, 98, 137, 78);
+		panelDonneTirRebond.add(panelBordureVitRebond);
+		panelBordureVitRebond.setLayout(null);
+		panelBordureVitRebond.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Vitesse du boulet rebondissant \n(m/s)"
+
+										                                + "</center></font></html>",
+
+										                                
+
+										                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		
+		textPaneVitRebond = new JTextPane();
+		textPaneVitRebond.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneVitRebond.setEditable(false);
+		textPaneVitRebond.setContentType("text/html");
+		textPaneVitRebond.setAlignmentX(0.5f);
+		textPaneVitRebond.setBounds(6, 30, 125, 35);
+		panelBordureVitRebond.add(textPaneVitRebond);
+		
+		panelBordureAccRebond = new JPanel();
+		panelBordureAccRebond.setBounds(6, 176, 137, 78);
+		panelDonneTirRebond.add(panelBordureAccRebond);
+		panelBordureAccRebond.setLayout(null);
+		panelBordureAccRebond.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Accelération du boulet rebondissant \n(m/s^2)"
+
+												                                + "</center></font></html>",
+
+		
+
+												                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		
+		textPaneAccRebond = new JTextPane();
+		textPaneAccRebond.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneAccRebond.setEditable(false);
+		textPaneAccRebond.setContentType("text/html");
+		textPaneAccRebond.setAlignmentX(0.5f);
+		textPaneAccRebond.setBounds(6, 31, 125, 34);
+		panelBordureAccRebond.add(textPaneAccRebond);
+		
+		panelBordureForcesRebond = new JPanel();
+		panelBordureForcesRebond.setBounds(6, 256, 137, 78);
+		panelDonneTirRebond.add(panelBordureForcesRebond);
+		panelBordureForcesRebond.setLayout(null);
+		panelBordureForcesRebond.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Forces appliqués sur le boulet rebondissant \n(N)"
+
+														                                + "</center></font></html>",
+
+		
+
+														                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		
+		textPaneForcesRebond = new JTextPane();
+		textPaneForcesRebond.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneForcesRebond.setEditable(false);
+		textPaneForcesRebond.setContentType("text/html");
+		textPaneForcesRebond.setAlignmentX(0.5f);
+		textPaneForcesRebond.setBounds(6, 33, 125, 32);
+		panelBordureForcesRebond.add(textPaneForcesRebond);
+		
+		rdbtnDonnePetitBoulet = new JRadioButton("Petit Boulet");
+		rdbtnDonnePetitBoulet.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				voirDonnePetitBoulet=rdbtnDonnePetitBoulet.isSelected();
+				voirDonneMoyenBoulet=rdbtnDonneMoyenBoulet.isSelected();
+				voirDonneGrandBoulet=rdbtnDonneGrosBoulet.isSelected();
+				requestFocusInWindow();
+			}
+		});
+		buttonGroupDonneEparp.add(rdbtnDonnePetitBoulet);
+		rdbtnDonnePetitBoulet.setSelected(true);
+		rdbtnDonnePetitBoulet.setBounds(1136, 579, 139, 25);
+		add(rdbtnDonnePetitBoulet);
+		
+		rdbtnDonneMoyenBoulet = new JRadioButton("Moyen Boulet");
+		rdbtnDonneMoyenBoulet.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				voirDonnePetitBoulet=rdbtnDonnePetitBoulet.isSelected();
+				voirDonneMoyenBoulet=rdbtnDonneMoyenBoulet.isSelected();
+				voirDonneGrandBoulet=rdbtnDonneGrosBoulet.isSelected();
+				requestFocusInWindow();
+			}
+		});
+		buttonGroupDonneEparp.add(rdbtnDonneMoyenBoulet);
+		rdbtnDonneMoyenBoulet.setBounds(1136, 616, 139, 25);
+		add(rdbtnDonneMoyenBoulet);
+		
+		rdbtnDonneGrosBoulet = new JRadioButton("Gros Boulet");
+		rdbtnDonneGrosBoulet.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				voirDonnePetitBoulet=rdbtnDonnePetitBoulet.isSelected();
+				voirDonneMoyenBoulet=rdbtnDonneMoyenBoulet.isSelected();
+				voirDonneGrandBoulet=rdbtnDonneGrosBoulet.isSelected();
+				requestFocusInWindow();
+			}
+		});
+		buttonGroupDonneEparp.add(rdbtnDonneGrosBoulet);
+		rdbtnDonneGrosBoulet.setBounds(1136, 650, 139, 25);
+		add(rdbtnDonneGrosBoulet);
+		
+		panelDonneTirEparpPetit = new JPanel();
+		panelDonneTirEparpPetit.setBorder(new TitledBorder(null, "Donnés dupanelDonneTirNormal.setVisible(false);\r\n"
+				+ "				panelDonneTirRebond.setVisible(false);\r\n"
+				+ "				panelDonneTirEparpPetit.setVisible(true);\r\n"
+				+ "				panelDonneTirEparpMoyen.setVisible(false);\r\n"
+				+ "				\r\n"
+				+ "				textPanePosEparpPetit.setText(\"<html><font color='black'><center>\" + bouletCanonEparpillePetit.positionToString()+ \"</center></font></html>\");\r\n"
+				+ "				textPaneVitEparpPetit.setText(\"<html><font color='black'><center>\" + bouletCanonEparpillePetit.vitesseToString()+ \"</center></font></html>\");\r\n"
+				+ "				textPaneAccEparpPetit.setText(\"<html><font color='black'><center>\" + bouletCanonEparpillePetit.accelToString()+ \"</center></font></html>\");\r\n"
+				+ "				textPaneForcesEparpPetit.setText(\"<html><font color='black'><center>\" + bouletCanonEparpillePetit.sommeForcesToString()+ \"</center></font></html>\"); le tir éparpillé(petit boulet)", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+		panelDonneTirEparpPetit.setBounds(1130, 203, 149, 340);
+		add(panelDonneTirEparpPetit);
+		panelDonneTirEparpPetit.setLayout(null);
+		
+		panelBordurePosEparpPetit = new JPanel();
+		panelBordurePosEparpPetit.setBounds(6, 18, 137, 78);
+		panelDonneTirEparpPetit.add(panelBordurePosEparpPetit);
+		panelBordurePosEparpPetit.setLayout(null);
+		panelBordurePosEparpPetit.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center><dynamic>" + "Position du petit boulet éparpillé \n(m)"
+
+								                          + "</center></font></html>",
+
+		
+
+								                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		
+		textPanePosEparpPetit = new JTextPane();
+		textPanePosEparpPetit.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPanePosEparpPetit.setEditable(false);
+		textPanePosEparpPetit.setContentType("text/html");
+		textPanePosEparpPetit.setAlignmentX(0.5f);
+		textPanePosEparpPetit.setBounds(6, 32, 125, 33);
+		panelBordurePosEparpPetit.add(textPanePosEparpPetit);
+		
+		panelBordureVitEparpPetit = new JPanel();
+		panelBordureVitEparpPetit.setBounds(6, 98, 137, 78);
+		panelDonneTirEparpPetit.add(panelBordureVitEparpPetit);
+		panelBordureVitEparpPetit.setLayout(null);
+		panelBordureVitEparpPetit.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Vitesse du petit boulet éparpillé \n(m/s)"
+
+										                                + "</center></font></html>",
+
+										                                
+
+										                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		
+		textPaneVitEparpPetit = new JTextPane();
+		textPaneVitEparpPetit.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneVitEparpPetit.setEditable(false);
+		textPaneVitEparpPetit.setContentType("text/html");
+		textPaneVitEparpPetit.setAlignmentX(0.5f);
+		textPaneVitEparpPetit.setBounds(6, 30, 125, 35);
+		panelBordureVitEparpPetit.add(textPaneVitEparpPetit);
+		
+		panelBordureAccEparpPetit = new JPanel();
+		panelBordureAccEparpPetit.setBounds(6, 176, 137, 78);
+		panelDonneTirEparpPetit.add(panelBordureAccEparpPetit);
+		panelBordureAccEparpPetit.setLayout(null);
+		panelBordureAccEparpPetit.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Accelération du boulet petit éparpillé \n(m/s^2)"
+
+												                                + "</center></font></html>",
+
+		
+
+												                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		
+		textPaneAccEparpPetit = new JTextPane();
+		textPaneAccEparpPetit.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneAccEparpPetit.setEditable(false);
+		textPaneAccEparpPetit.setContentType("text/html");
+		textPaneAccEparpPetit.setAlignmentX(0.5f);
+		textPaneAccEparpPetit.setBounds(6, 31, 125, 34);
+		panelBordureAccEparpPetit.add(textPaneAccEparpPetit);
+		
+		panelBordureForcesEparpPetit = new JPanel();
+		panelBordureForcesEparpPetit.setBounds(6, 256, 137, 78);
+		panelDonneTirEparpPetit.add(panelBordureForcesEparpPetit);
+		panelBordureForcesEparpPetit.setLayout(null);
+		panelBordureForcesEparpPetit.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Forces appliqués sur le petit boulet éparpillé \n(N)"
+
+														                                + "</center></font></html>",
+
+		
+
+														                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		
+		textPaneForcesEparpPetit = new JTextPane();
+		textPaneForcesEparpPetit.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneForcesEparpPetit.setEditable(false);
+		textPaneForcesEparpPetit.setContentType("text/html");
+		textPaneForcesEparpPetit.setAlignmentX(0.5f);
+		textPaneForcesEparpPetit.setBounds(6, 33, 125, 32);
+		panelBordureForcesEparpPetit.add(textPaneForcesEparpPetit);
+		
+		panelDonneTirEparpMoyen = new JPanel();
+		panelDonneTirEparpMoyen.setLayout(null);
+		panelDonneTirEparpMoyen.setBorder(new TitledBorder(null, "Donnés du tir éparpillé (boulet moyen)", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+		panelDonneTirEparpMoyen.setBounds(1130, 203, 149, 340);
+		add(panelDonneTirEparpMoyen);
+		
+		panelBordurePosEparpMoyen = new JPanel();
+		panelBordurePosEparpMoyen.setLayout(null);
+		panelBordurePosEparpMoyen.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center><dynamic>" + "Position du moyen boulet éparpillé \n(m)"
+
+								                          + "</center></font></html>",
+
+		
+
+								                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordurePosEparpMoyen.setBounds(6, 18, 137, 78);
+		panelDonneTirEparpMoyen.add(panelBordurePosEparpMoyen);
+		
+		textPanePosEparpMoyen = new JTextPane();
+		textPanePosEparpMoyen.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPanePosEparpMoyen.setEditable(false);
+		textPanePosEparpMoyen.setContentType("text/html");
+		textPanePosEparpMoyen.setAlignmentX(0.5f);
+		textPanePosEparpMoyen.setBounds(6, 32, 125, 33);
+		panelBordurePosEparpMoyen.add(textPanePosEparpMoyen);
+		
+		panelBordureVitEparpMoyen = new JPanel();
+		panelBordureVitEparpMoyen.setLayout(null);
+		panelBordureVitEparpMoyen.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Vitesse du moyen boulet éparpillé \n(m/s)"
+
+										                                + "</center></font></html>",
+
+										                                
+
+										                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordureVitEparpMoyen.setBounds(6, 98, 137, 78);
+		panelDonneTirEparpMoyen.add(panelBordureVitEparpMoyen);
+		
+		textPaneVitEparpMoyen = new JTextPane();
+		textPaneVitEparpMoyen.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneVitEparpMoyen.setEditable(false);
+		textPaneVitEparpMoyen.setContentType("text/html");
+		textPaneVitEparpMoyen.setAlignmentX(0.5f);
+		textPaneVitEparpMoyen.setBounds(6, 30, 125, 35);
+		panelBordureVitEparpMoyen.add(textPaneVitEparpMoyen);
+		
+		panelBordureAccEparpMoyen = new JPanel();
+		panelBordureAccEparpMoyen.setLayout(null);
+		panelBordureAccEparpMoyen.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Accelération du moyen boulet éparpillé \n(m/s^2)"
+
+												                                + "</center></font></html>",
+
+		
+
+												                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordureAccEparpMoyen.setBounds(6, 176, 137, 78);
+		panelDonneTirEparpMoyen.add(panelBordureAccEparpMoyen);
+		
+		textPaneAccEparpMoyen = new JTextPane();
+		textPaneAccEparpMoyen.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneAccEparpMoyen.setEditable(false);
+		textPaneAccEparpMoyen.setContentType("text/html");
+		textPaneAccEparpMoyen.setAlignmentX(0.5f);
+		textPaneAccEparpMoyen.setBounds(6, 31, 125, 34);
+		panelBordureAccEparpMoyen.add(textPaneAccEparpMoyen);
+		
+		panelBordureForcesEparpMoyen = new JPanel();
+		panelBordureForcesEparpMoyen.setLayout(null);
+		panelBordureForcesEparpMoyen.setBorder(new TitledBorder(
+
+		
+
+						new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+		
+
+						"<html><font size = '2'><center>" + "Forces appliqués sur le moyen boulet éparpillé \n(N)"
+
+														                                + "</center></font></html>",
+
+		
+
+														                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordureForcesEparpMoyen.setBounds(6, 256, 137, 78);
+		panelDonneTirEparpMoyen.add(panelBordureForcesEparpMoyen);
+		
+		textPaneForcesEparpMoyen = new JTextPane();
+		textPaneForcesEparpMoyen.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneForcesEparpMoyen.setEditable(false);
+		textPaneForcesEparpMoyen.setContentType("text/html");
+		textPaneForcesEparpMoyen.setAlignmentX(0.5f);
+		textPaneForcesEparpMoyen.setBounds(6, 33, 125, 32);
+		panelBordureForcesEparpMoyen.add(textPaneForcesEparpMoyen);
+		
+		panelDonneTirEparpGrand = new JPanel();
+		panelDonneTirEparpGrand.setLayout(null);
+		panelDonneTirEparpGrand.setBorder(new TitledBorder(null, "Donnés du tir éparpillé (gros)", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+		panelDonneTirEparpGrand.setBounds(1130, 203, 149, 340);
+		add(panelDonneTirEparpGrand);
+		
+		panelBordurePosEparpGrand = new JPanel();
+		panelBordurePosEparpGrand.setLayout(null);
+		panelBordurePosEparpGrand.setBorder(new TitledBorder(
+
+
+				
+
+
+								new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+
+				
+
+
+								"<html><font size = '2'><center><dynamic>" + "Position du gros boulet éparpillé \n(m)"
+
+
+										                          + "</center></font></html>",
+
+
+				
+
+
+										                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordurePosEparpGrand.setBounds(6, 18, 137, 78);
+		panelDonneTirEparpGrand.add(panelBordurePosEparpGrand);
+		
+		textPanePosEparpGrand = new JTextPane();
+		textPanePosEparpGrand.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPanePosEparpGrand.setEditable(false);
+		textPanePosEparpGrand.setContentType("text/html");
+		textPanePosEparpGrand.setAlignmentX(0.5f);
+		textPanePosEparpGrand.setBounds(6, 32, 125, 33);
+		panelBordurePosEparpGrand.add(textPanePosEparpGrand);
+		
+		panelBordureVitEparpGrand = new JPanel();
+		panelBordureVitEparpGrand.setLayout(null);
+		panelBordureVitEparpGrand.setBorder(new TitledBorder(
+
+
+				
+
+
+								new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+
+				
+
+
+								"<html><font size = '2'><center>" + "Vitesse du gros boulet éparpillé \n(m/s)"
+
+
+												                                + "</center></font></html>",
+
+
+												                                
+
+
+												                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordureVitEparpGrand.setBounds(6, 98, 137, 78);
+		panelDonneTirEparpGrand.add(panelBordureVitEparpGrand);
+		
+		textPaneVitEparpGrand = new JTextPane();
+		textPaneVitEparpGrand.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneVitEparpGrand.setEditable(false);
+		textPaneVitEparpGrand.setContentType("text/html");
+		textPaneVitEparpGrand.setAlignmentX(0.5f);
+		textPaneVitEparpGrand.setBounds(6, 30, 125, 35);
+		panelBordureVitEparpGrand.add(textPaneVitEparpGrand);
+		
+		panelBordureAccEparpGrand = new JPanel();
+		panelBordureAccEparpGrand.setLayout(null);
+		panelBordureAccEparpGrand.setBorder(new TitledBorder(
+
+
+				
+
+
+								new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+
+				
+
+
+								"<html><font size = '2'><center>" + "Accelération du gros boulet éparpillé \n(m/s^2)"
+
+
+														                                + "</center></font></html>",
+
+
+				
+
+
+														                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordureAccEparpGrand.setBounds(6, 176, 137, 78);
+		panelDonneTirEparpGrand.add(panelBordureAccEparpGrand);
+		
+		textPaneAccEparpGrand = new JTextPane();
+		textPaneAccEparpGrand.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneAccEparpGrand.setEditable(false);
+		textPaneAccEparpGrand.setContentType("text/html");
+		textPaneAccEparpGrand.setAlignmentX(0.5f);
+		textPaneAccEparpGrand.setBounds(6, 31, 125, 34);
+		panelBordureAccEparpGrand.add(textPaneAccEparpGrand);
+		
+		panelBordureForcesEparpGrand = new JPanel();
+		panelBordureForcesEparpGrand.setLayout(null);
+		panelBordureForcesEparpGrand.setBorder(new TitledBorder(
+
+
+				
+
+
+								new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)),
+
+
+				
+
+
+								"<html><font size = '2'><center>" + "Forces appliqués sur le gros boulet éparpillé \n(N)"
+
+
+																                                + "</center></font></html>",
+
+
+				
+
+
+																                                TitledBorder.CENTER, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panelBordureForcesEparpGrand.setBounds(6, 256, 137, 78);
+		panelDonneTirEparpGrand.add(panelBordureForcesEparpGrand);
+		
+		textPaneForcesEparpGrand = new JTextPane();
+		textPaneForcesEparpGrand.setText("<html><font color='red'><center><dynamic></center></font></html>");
+		textPaneForcesEparpGrand.setEditable(false);
+		textPaneForcesEparpGrand.setContentType("text/html");
+		textPaneForcesEparpGrand.setAlignmentX(0.5f);
+		textPaneForcesEparpGrand.setBounds(6, 33, 125, 32);
+		panelBordureForcesEparpGrand.add(textPaneForcesEparpGrand);
 
 		terrain = new Terrain(0, largeurDuComposantEnMetres, -getHeight() / largeurDuComposantEnMetres,
 				nbSegmentsPourApproximer,
@@ -557,7 +1276,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
 
-		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
+		bouletCanonNormal = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masseJoueur, deltaT,
 				diametre, angleTir, vitesseInit, pixelsParMetre);
 
 		canon = new Canon(xCanon, yCanon, largeurCanon, longueurCanon, angleTir, pixelsParMetre);
@@ -566,7 +1285,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				pixelsParMetre);
 		vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * vitesseInit),
 				((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInit * -1), 0);
-		bouletCanonEnnemi = new BouletCanonNormal(posTankEnnemi, vitesseEnnemi, acceleration, sommeDesForces, masse,
+		bouletCanonEnnemi = new BouletCanonNormal(posTankEnnemi, vitesseEnnemi, acceleration, sommeDesForces, masseEnnemi,
 				deltaT, diametre, angleTir, vitesseInit, pixelsParMetre);
 		adjustTankOnCurve();
 		carburantJoueur = char_assaut.getCarburant();
@@ -577,14 +1296,14 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier(nbPointDeVieEnnemi, nbBouclierEnnemi, xPointDeVieEnnemi,
 				yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier,pixelsParMetre);
 
-		bouletCanonEparpilleGrand = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse + 2,
+		bouletCanonEparpilleGrand = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masseJoueur + 2,
 				deltaT, diametre + 0.1, angleTir, vitesseInit, pixelsParMetre);
-		bouletCanonEparpillePetit = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse - 2,
+		bouletCanonEparpillePetit = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masseJoueur - 2,
 				deltaT, diametre - 0.1, angleTir, vitesseInit, pixelsParMetre);
-		bouletCanonEparpilleMoyen = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
+		bouletCanonEparpilleMoyen = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masseJoueur, deltaT,
 				diametre, angleTir, vitesseInit, pixelsParMetre);
 
-		bouletCanonRebond = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masse, deltaT,
+		bouletCanonRebond = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masseJoueur, deltaT,
 				diametre, angleTir, vitesseInit, pixelsParMetre);
 
 		menuFinJeuPropChange();
@@ -635,9 +1354,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			amelioApparition();
 			reini();
 		} // fin si
-
 		chargerLesDonnees();
-
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
@@ -719,20 +1436,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		echelle.lineTo(xMaxSeparator - (30+4*pixelsParMetre), 545);
 		echelle.lineTo(xMaxSeparator -(30+4*pixelsParMetre), 538);
 		echelle.lineTo(xMaxSeparator - (30+4*pixelsParMetre), 545);
-
-		/*echelle.lineTo(xMaxSeparator - 42, 545);
-		echelle.lineTo(xMaxSeparator - 42, 538);
-		echelle.lineTo(xMaxSeparator - 42, 545);
-		echelle.lineTo(xMaxSeparator - 54, 545);
-		echelle.lineTo(xMaxSeparator - 54, 538);
-		echelle.lineTo(xMaxSeparator - 54, 545);
-		echelle.lineTo(xMaxSeparator - 66, 545);
-		echelle.lineTo(xMaxSeparator - 66, 538);
-		echelle.lineTo(xMaxSeparator - 66, 545);
-		echelle.lineTo(xMaxSeparator - 78, 545);
-		echelle.lineTo(xMaxSeparator - 78, 538);
-		echelle.lineTo(xMaxSeparator - 78, 545);
-		*/
 		return echelle;
 	}// fin méthode
 
@@ -748,16 +1451,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-						case "temps":
-							lblTemps.setText("" + evt.getNewValue());
+					case "temps":
+						lblTemps.setText("" + evt.getNewValue());
 
-							break;
+						break;
 
-						case "tempsEcoule":
+					case "tempsEcoule":
 
-							tempsEcoule = (long) evt.getNewValue();
+						tempsEcoule = (long) evt.getNewValue();
 
-							break;
+						break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -781,80 +1484,80 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
-			case KeyEvent.VK_RIGHT:
+		case KeyEvent.VK_RIGHT:
 
-				if ((x2 + deplacement) < largeurDuComposantEnMetres && carburantJoueur > 0) {
-					x1 += deplacement;
-					x2 += deplacement;
-					trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
-							pixelsParMetre);
+			if ((x2 + deplacement) < largeurDuComposantEnMetres && carburantJoueur > 0) {
+				x1 += deplacement;
+				x2 += deplacement;
+				trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
+						pixelsParMetre);
 
-					xPointDeVieJoueur = xTank;
-					yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
-					xBouclierJoueur = xTank;
-					yBouclierJoueur = yTank - espaceEntreTankEtBarre ;
-					barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
-							xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur,
-							largeurBarreVieBouclier,pixelsParMetre);
-					donnesTank.setX1(x1);
-					donnesTank.setX2(x2);
-					donnesTank.setxPointDeVieJoueur(xPointDeVieJoueur);
-					donnesTank.setyPointDeVieJoueur(yPointDeVieJoueur);
-					donnesTank.setxBouclierJoueur(xBouclierJoueur);
-					donnesTank.setyBouclierJoueur(yBouclierJoueur);
+				xPointDeVieJoueur = xTank;
+				yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
+				xBouclierJoueur = xTank;
+				yBouclierJoueur = yTank - espaceEntreTankEtBarre ;
+				barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
+						xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur,
+						largeurBarreVieBouclier,pixelsParMetre);
+				donnesTank.setX1(x1);
+				donnesTank.setX2(x2);
+				donnesTank.setxPointDeVieJoueur(xPointDeVieJoueur);
+				donnesTank.setyPointDeVieJoueur(yPointDeVieJoueur);
+				donnesTank.setxBouclierJoueur(xBouclierJoueur);
+				donnesTank.setyBouclierJoueur(yBouclierJoueur);
 
-					firePropertyChange("x1", null, x1);
-					firePropertyChange("x2", null, x2);
-					gereurCarburant();
-					amelioTouche();
-				} // fin si
-				break;
-			case KeyEvent.VK_LEFT:
+				firePropertyChange("x1", null, x1);
+				firePropertyChange("x2", null, x2);
+				gereurCarburant();
+				amelioTouche();
+			} // fin si
+			break;
+		case KeyEvent.VK_LEFT:
 
-				if ((x1 - deplacement) > 0 && carburantJoueur > 0) {
-					x1 -= deplacement;
-					x2 -= deplacement;
+			if ((x1 - deplacement) > 0 && carburantJoueur > 0) {
+				x1 -= deplacement;
+				x2 -= deplacement;
 
-					trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
-							pixelsParMetre);
-					xPointDeVieJoueur = xTank;
-					yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
-					xBouclierJoueur = xTank;
-					yBouclierJoueur = yTank - espaceEntreTankEtBarre ;
-					barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
-							xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur,
-							largeurBarreVieBouclier,pixelsParMetre);
-					donnesTank.setX1(x1);
-					donnesTank.setX2(x2);
-					donnesTank.setX1(x1);
-					donnesTank.setX2(x2);
-					donnesTank.setxPointDeVieJoueur(xPointDeVieJoueur);
-					donnesTank.setyPointDeVieJoueur(yPointDeVieJoueur);
-					donnesTank.setxBouclierJoueur(xBouclierJoueur);
-					donnesTank.setyBouclierJoueur(yBouclierJoueur);
+				trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
+						pixelsParMetre);
+				xPointDeVieJoueur = xTank;
+				yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
+				xBouclierJoueur = xTank;
+				yBouclierJoueur = yTank - espaceEntreTankEtBarre ;
+				barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
+						xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur,
+						largeurBarreVieBouclier,pixelsParMetre);
+				donnesTank.setX1(x1);
+				donnesTank.setX2(x2);
+				donnesTank.setX1(x1);
+				donnesTank.setX2(x2);
+				donnesTank.setxPointDeVieJoueur(xPointDeVieJoueur);
+				donnesTank.setyPointDeVieJoueur(yPointDeVieJoueur);
+				donnesTank.setxBouclierJoueur(xBouclierJoueur);
+				donnesTank.setyBouclierJoueur(yBouclierJoueur);
 
-					firePropertyChange("x1", null, x1);
-					firePropertyChange("x2", null, x2);
+				firePropertyChange("x1", null, x1);
+				firePropertyChange("x2", null, x2);
 
-					gereurCarburant();
-					amelioTouche();
+				gereurCarburant();
+				amelioTouche();
 
-				} // fin si
-				break;
-			case KeyEvent.VK_UP:
+			} // fin si
+			break;
+		case KeyEvent.VK_UP:
 
-				changerAngleTirHaut();
-				break;
-			case KeyEvent.VK_DOWN:
-				changerAngleTirBas();
-				break;
-			case KeyEvent.VK_SPACE:
-				if (tourJoueur || (tirEparpilleSelectionne && nbTirEparp != 0)
-						|| (tirRebondSelectionne && nbTirRebond != 0)) {
-					etatTire = true;
-					spnVitesse.setEnabled(false);
-					demarrer();
-				} // fin si
+			changerAngleTirHaut();
+			break;
+		case KeyEvent.VK_DOWN:
+			changerAngleTirBas();
+			break;
+		case KeyEvent.VK_SPACE:
+			if (tourJoueur || (tirEparpilleSelectionne && nbTirEparp != 0)
+					|| (tirRebondSelectionne && nbTirRebond != 0)) {
+				etatTire = true;
+				spnVitesse.setEnabled(false);
+				demarrer();
+			} // fin si
 
 		}// fin switch
 	}// fin méthode
@@ -956,8 +1659,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		// TODO Auto-generated method stub
 		while (enCoursDAnimation) {
 			calculerUneIterationPhysique(deltaT);
-			textAreaPositionBoulet.setText("postion boulet: " + "\n" + bouletCanonNormal.getPosition().toString());
-			textAreaVitesseBoulet.setText("vitesse boulet" + "\n" + bouletCanonNormal.getVitesse().toString());
+
 
 			try {
 				Thread.sleep(tempsDuSleep);
@@ -992,6 +1694,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		tempsTotal += deltaT;
 		if (tourJoueur && tirNormalSelectionne) {
 			bouletCanonNormal.avancerUnPas(deltaT);
+			System.out.println("sommesDesForces: " + bouletCanonNormal.getSommeDesForce ());
 		}
 		if (tourJoueur && tirEparpilleSelectionne) {
 			if (!arretTirEparpGrand)
@@ -1242,8 +1945,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if (tirRebondSelectionne) {
 				bouletCanonRebond.setPosition(posTank);
 			}
-			textAreaPositionBoulet.setText("postion boulet: " + "\n" + bouletCanonNormal.getPosition().toString());
-			textAreaVitesseBoulet.setText("vitesse boulet" + "\n" + bouletCanonNormal.getVitesse().toString());
+
 		} // fin si
 
 		y3 = terrain.evalFonction(x3);
@@ -1324,18 +2026,18 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			}
 
 			switch (donnesTank.getTypePlaneteTerrain()) {
-				case TERRE:
-					cboTypeTerrain.setSelectedIndex(0);
-					break;
-				case MARS:
-					cboTypeTerrain.setSelectedIndex(1);
-					break;
-				case MERCURE:
-					cboTypeTerrain.setSelectedIndex(2);
-					break;
-				case LUNE:
-					cboTypeTerrain.setSelectedIndex(3);
-					break;
+			case TERRE:
+				cboTypeTerrain.setSelectedIndex(0);
+				break;
+			case MARS:
+				cboTypeTerrain.setSelectedIndex(1);
+				break;
+			case MERCURE:
+				cboTypeTerrain.setSelectedIndex(2);
+				break;
+			case LUNE:
+				cboTypeTerrain.setSelectedIndex(3);
+				break;
 
 			}
 
@@ -1369,49 +2071,91 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Liangchen Liu
 	private void etiquettesDonnesSciences() {
-		lblXTank = new JLabel("New label");
-		lblXTank.setBounds(1163, 46, 100, 13);
-		add(lblXTank);
-
-		lblYTank = new JLabel("New label");
-		lblYTank.setBounds(1163, 81, 100, 13);
-		add(lblYTank);
-
-		lblX1 = new JLabel("New label");
-		lblX1.setBounds(1163, 121, 100, 13);
-		add(lblX1);
-
-		lblX2 = new JLabel("New label");
-		lblX2.setBounds(1163, 169, 100, 13);
-		add(lblX2);
-
-		lblY1 = new JLabel("New label");
-		lblY1.setBounds(1163, 218, 100, 13);
-		add(lblY1);
-
-		lblY2 = new JLabel("New label");
-		lblY2.setBounds(1163, 259, 100, 13);
-		add(lblY2);
-
-		lblTheta = new JLabel("New label");
-		lblTheta.setBounds(1163, 300, 100, 13);
-		add(lblTheta);
 
 	}// fin méthode
 
 	/**
 	 * Méthode pour mettre à jour les étiquettes de données scientifiques
 	 */
-	// Liangchen Liu
+	// Jason Yin
 	private void actuEtiquettes() {
-		lblXTank.setText(String.format("xTank = %.2f", char_assaut.getX()));
-		lblYTank.setText(String.format("yTank =  %.2f", yTank));
-		lblX1.setText(String.format("x1 = %.2f", x1));
-		lblX2.setText(String.format("x2 = %.2f", x2));
-		lblY1.setText(String.format("y1 = %.2f", y1));
-		lblY2.setText(String.format("y2 = %.2f", y2));
-		lblTheta.setText(String.format("theta = %.2f", theta));
 
+		textPanePositionTankJoueur.setText("<html><font color='black'><center>" + char_assaut.positionToString()+ "</center></font></html>");
+		textPanePositionTankEnnemi.setText("<html><font color='black'><center>" + char_ennemi.positionToString()+ "</center></font></html>");
+		
+		if(tirNormalSelectionne){
+		panelDonneTirRebond.setVisible(false);
+		panelDonneTirNormal.setVisible(true);
+		panelDonneTirEparpPetit.setVisible(false);
+		panelDonneTirEparpMoyen.setVisible(false);
+		panelDonneTirEparpGrand.setVisible(false);
+		rdbtnDonnePetitBoulet.setVisible(false);
+		rdbtnDonneMoyenBoulet.setVisible(false);
+		rdbtnDonneGrosBoulet.setVisible(false);
+		
+		textPanePosNormal.setText("<html><font color='black'><center>" + bouletCanonNormal.positionToString()+ "</center></font></html>");
+		textPaneVitNormal.setText("<html><font color='black'><center>" + bouletCanonNormal.vitesseToString()+ "</center></font></html>");
+		textPaneAccNormal.setText("<html><font color='black'><center>" + bouletCanonNormal.accelToString()+ "</center></font></html>");
+		textPaneForcesNormal.setText("<html><font color='black'><center>" + bouletCanonNormal.sommeForcesToString()+ "</center></font></html>");
+		}
+		if(tirRebondSelectionne){
+		
+		panelDonneTirNormal.setVisible(false);
+		panelDonneTirRebond.setVisible(true);
+		panelDonneTirEparpPetit.setVisible(false);
+		panelDonneTirEparpMoyen.setVisible(false);
+		panelDonneTirEparpGrand.setVisible(false);
+		rdbtnDonnePetitBoulet.setVisible(false);
+		rdbtnDonneMoyenBoulet.setVisible(false);
+		rdbtnDonneGrosBoulet.setVisible(false);
+		
+		textPanePosRebond.setText("<html><font color='black'><center>" + bouletCanonRebond.positionToString()+ "</center></font></html>");
+		textPaneVitRebond.setText("<html><font color='black'><center>" + bouletCanonRebond.vitesseToString()+ "</center></font></html>");
+		textPaneAccRebond.setText("<html><font color='black'><center>" + bouletCanonRebond.accelToString()+ "</center></font></html>");
+		textPaneForcesRebond.setText("<html><font color='black'><center>" + bouletCanonRebond.sommeForcesToString()+ "</center></font></html>");
+		}
+		if(tirEparpilleSelectionne){
+			rdbtnDonnePetitBoulet.setVisible(true);
+			rdbtnDonneMoyenBoulet.setVisible(true);
+			rdbtnDonneGrosBoulet.setVisible(true);
+			if(voirDonnePetitBoulet){
+				panelDonneTirNormal.setVisible(false);
+				panelDonneTirRebond.setVisible(false);
+				panelDonneTirEparpPetit.setVisible(true);
+				panelDonneTirEparpMoyen.setVisible(false);
+				panelDonneTirEparpGrand.setVisible(false);
+				
+				textPanePosEparpPetit.setText("<html><font color='black'><center>" + bouletCanonEparpillePetit.positionToString()+ "</center></font></html>");
+				textPaneVitEparpPetit.setText("<html><font color='black'><center>" + bouletCanonEparpillePetit.vitesseToString()+ "</center></font></html>");
+				textPaneAccEparpPetit.setText("<html><font color='black'><center>" + bouletCanonEparpillePetit.accelToString()+ "</center></font></html>");
+				textPaneForcesEparpPetit.setText("<html><font color='black'><center>" + bouletCanonEparpillePetit.sommeForcesToString()+ "</center></font></html>");
+			}else if (voirDonneMoyenBoulet) {
+				panelDonneTirNormal.setVisible(false);
+				panelDonneTirRebond.setVisible(false);
+				panelDonneTirEparpPetit.setVisible(false);
+				panelDonneTirEparpMoyen.setVisible(true);
+				panelDonneTirEparpGrand.setVisible(false);
+				
+				textPanePosEparpMoyen.setText("<html><font color='black'><center>" + bouletCanonEparpilleMoyen.positionToString()+ "</center></font></html>");
+				textPaneVitEparpMoyen.setText("<html><font color='black'><center>" + bouletCanonEparpilleMoyen.vitesseToString()+ "</center></font></html>");
+				textPaneAccEparpMoyen.setText("<html><font color='black'><center>" + bouletCanonEparpilleMoyen.accelToString()+ "</center></font></html>");
+				textPaneForcesEparpMoyen.setText("<html><font color='black'><center>" + bouletCanonEparpilleMoyen.sommeForcesToString()+ "</center></font></html>");
+				
+			}else if (voirDonneGrandBoulet) {
+				panelDonneTirNormal.setVisible(false);
+				panelDonneTirRebond.setVisible(false);
+				panelDonneTirEparpPetit.setVisible(false);
+				panelDonneTirEparpMoyen.setVisible(false);
+				panelDonneTirEparpGrand.setVisible(true);
+				
+				textPanePosEparpGrand.setText("<html><font color='black'><center>" + bouletCanonEparpilleGrand.positionToString()+ "</center></font></html>");
+				textPaneVitEparpGrand.setText("<html><font color='black'><center>" + bouletCanonEparpilleGrand.vitesseToString()+ "</center></font></html>");
+				textPaneAccEparpGrand.setText("<html><font color='black'><center>" + bouletCanonEparpilleGrand.accelToString()+ "</center></font></html>");
+				textPaneForcesEparpGrand.setText("<html><font color='black'><center>" + bouletCanonEparpilleGrand.sommeForcesToString()+ "</center></font></html>");
+				
+				
+			}
+		}
 	}// fin méthode
 
 	/**
@@ -1457,42 +2201,42 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
 
 				switch (cboTypeTerrain.getSelectedIndex()) {
-					case 0:
-						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
-						break;
+				case 0:
+					donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
+					break;
 
-					case 1:
-						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
+				case 1:
+					donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
 
-						break;
-					case 2:
-						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
+					break;
+				case 2:
+					donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
 
-						break;
-					case 3:
-						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
+					break;
+				case 3:
+					donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
 
-						break;
+					break;
 
 				}
 
 				switch (cboTypeTirs.getSelectedIndex()) {
-					case 0:
-						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
-						break;
+				case 0:
+					donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+					donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+					donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+					break;
 
-					case 1:
-						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
-						break;
-					case 2:
-						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
-						break;
+				case 1:
+					donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+					donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+					donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+					break;
+				case 2:
+					donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+					donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+					donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+					break;
 				}
 
 				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
@@ -1894,50 +2638,50 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Par Michel Vuu
 	private void typeTerrainSelectionne() {
 		switch (cboTypeTerrain.getSelectedIndex()) {
-			case (0):
-				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
-				terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
-				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
+		case (0):
+			terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
+		terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
+		donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
 
-				gravite = TypePlaneteTerrain.TERRE.getGravite();
+		gravite = TypePlaneteTerrain.TERRE.getGravite();
 
-				repaint();
-				break;
+		repaint();
+		break;
 
-			case (1):
-				terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
-				terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
-				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
+		case (1):
+			terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
+		terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
+		donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
 
-				gravite = TypePlaneteTerrain.MARS.getGravite();
-				bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
-				repaint();
-				break;
-			case (2):
-				terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
-				terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
-				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
+		gravite = TypePlaneteTerrain.MARS.getGravite();
+		bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
+		repaint();
+		break;
+		case (2):
+			terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
+		terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
+		donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
 
-				gravite = TypePlaneteTerrain.MERCURE.getGravite();
-				repaint();
-				break;
-			case (3):
-				terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
-				terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
-				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
+		gravite = TypePlaneteTerrain.MERCURE.getGravite();
+		repaint();
+		break;
+		case (3):
+			terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
+		terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
+		donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
 
-				gravite = TypePlaneteTerrain.LUNE.getGravite();
-				repaint();
-				break;
+		gravite = TypePlaneteTerrain.LUNE.getGravite();
+		repaint();
+		break;
 		}// fin switch
 		if (tirNormalSelectionne) {
-			bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
+			bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
 		} else if (tirEparpilleSelectionne) {
-			bouletCanonEparpillePetit.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
-			bouletCanonEparpilleMoyen.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
-			bouletCanonEparpilleGrand.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
+			bouletCanonEparpillePetit.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
+			bouletCanonEparpilleMoyen.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
+			bouletCanonEparpilleGrand.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
 		} else if (tirRebondSelectionne) {
-			bouletCanonRebond.setSommeDesForce(new SVector3d(0, gravite * masse, 0));
+			bouletCanonRebond.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
 		}
 	}
 
@@ -1996,6 +2740,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui s'occupe de l'interaction entre le tank et les tir et les améliorations
+	 */
+	//Jason Yin
 	private void amelioTouche() {
 		Area aireBouletAmelio = bouletCanonNormal.getAireBoulet();
 		Area aireTank = char_assaut.getAireTank();
@@ -2182,7 +2930,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	}
 
 	/**
-	 * Méthode qui gère les collisons du tir du joueur
+	 * Méthode qui gère les collisons du tir normal du joueur
 	 */
 	// Jason Yin
 	private void tirDuJoueurNormal() {
@@ -2240,8 +2988,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		}
 	}
 
-	/*
-	 * Méthode qui gère les collisions du tir du joueur
+	/**
+	 * Méthode qui gère les collisions du tir éparpillé du joueur
 	 */
 	// Jason Yin
 	private void tirDuJoueurEparp() {
@@ -2265,7 +3013,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		Area aireTankEnnemiEparpGrand = new Area(aireEnnemi);
 
 		boolean ennemiTouche=false;
-		
+
 		bouletCanonEparpillePetit.setPosition(
 				new SVector3d(bouletCanonEparpillePetit.getPosition().getX(),
 						bouletCanonEparpillePetit.getPosition().getY(), 0));
@@ -2383,9 +3131,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		gereurTour();
 	}
 
-	/*
-	 * Methode qui gere le tir du joueur rebond
+	/**
+	 * Methode qui gere les collisons du tir rebondissant
 	 */
+	//Jason Yin
 	private void tirDuJoueurRebond() {
 		Area aireBoulet = bouletCanonRebond.getAireBoulet();
 		Area aireTerrain = terrain.getAireTerrain();
@@ -2465,6 +3214,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Methode qui calcul les rebonds du boulet
+	 */
+	 //Jason Yin
 	private SVector3d calculRebond() {
 		double x1Boulet = bouletCanonRebond.getPosition().getX() - (diametre / 2);
 		double x2Boulet = bouletCanonRebond.getPosition().getX() + (diametre / 2);
@@ -2670,23 +3423,23 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "return":
-						firePropertyChange("selecNiveau", 0, 1);
-						menuFinJeu.setVisible(false);
+				case "return":
+					firePropertyChange("selecNiveau", 0, 1);
+					menuFinJeu.setVisible(false);
 
-						break;
+					break;
 
-					case "recommencer":
-						reini();
-						classeTemps.demarrer();
-						menuFinJeu.setVisible(false);
-						break;
+				case "recommencer":
+					reini();
+					classeTemps.demarrer();
+					menuFinJeu.setVisible(false);
+					break;
 
-					case "suivant":
-						firePropertyChange("selecNiveau", 0, 1);
-						menuFinJeu.setVisible(false);
+				case "suivant":
+					firePropertyChange("selecNiveau", 0, 1);
+					menuFinJeu.setVisible(false);
 
-						break;
+					break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -2760,7 +3513,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				nbBouclierEnnemi+=0;
 				barreDeVieEtBouclierEnnemi.setNbBouclier(nbBouclierEnnemi);
 				barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier(nbPointDeVieEnnemi, nbBouclierEnnemi, xPointDeVieEnnemi,
-				yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier,pixelsParMetre);
+						yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier,pixelsParMetre);
 				System.out.println("bouclier ennemi: "+nbBouclierEnnemi);
 				lblBouclierEnnemi.setText("Point de bouclier Ennemi:" + nbBouclierEnnemi);
 				repaint();
@@ -2784,49 +3537,53 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Par Michel Vuu
 	private void typeDeTirSelectionne() {
 		switch (cboTypeTirs.getSelectedIndex()) {
-			case (0):
-				tirNormalSelectionne = true;
-				tirRebondSelectionne = false;
-				tirEparpilleSelectionne = false;
-				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-				bouletCanonNormal.setVitesse(vitesse);
+		case (0):
+			tirNormalSelectionne = true;
+		tirRebondSelectionne = false;
+		tirEparpilleSelectionne = false;
+		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+		bouletCanonNormal.setVitesse(vitesse);
 
-				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+		donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+		donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+		donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
 
-				break;
-			case (1):
-				tirNormalSelectionne = false;
-				tirRebondSelectionne = true;
-				tirEparpilleSelectionne = false;
-				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-				bouletCanonNormal.setVitesse(vitesse);
+		break;
+		case (1):
+			tirNormalSelectionne = false;
+		tirRebondSelectionne = true;
+		tirEparpilleSelectionne = false;
+		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+		bouletCanonNormal.setVitesse(vitesse);
 
-				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+		donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+		donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+		donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
 
-				break;
-			case (2):
-				tirNormalSelectionne = false;
-				tirRebondSelectionne = false;
-				tirEparpilleSelectionne = true;
-				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-				bouletCanonNormal.setVitesse(vitesse);
+		break;
+		case (2):
+			tirNormalSelectionne = false;
+		tirRebondSelectionne = false;
+		tirEparpilleSelectionne = true;
+		vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+				((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+		bouletCanonNormal.setVitesse(vitesse);
 
-				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+		donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+		donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+		donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
 
-				break;
+		break;
 		}
 		// fin switch
 	}// fin méthode
 
+	/**
+	 * Méthode qui gère le déplacement de l'ennemi
+	 */
+	//Jason Yin
 	public void deplacementEnnemi() {
 		Random random = new Random();
 		boolean gaucheOuDroite = random.nextBoolean();
@@ -2859,6 +3616,10 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		repaint();
 	}
 
+	/**
+	 * Méthode qui gère les actions durant tour de l'ennemi
+	 */
+	//Jason Yin
 	public void actionTourEnnemi() {
 		Random rand = new Random();
 
@@ -2877,6 +3638,22 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonEnnemi.setVitesse(vitesseEnnemi);
 			bouletCanonEnnemi.setPosition(new SVector3d(char_ennemi.getX(), char_ennemi.getY(), 0));
 			bouletCanonEnnemi.dessiner(g2d);
+		}
+	}
+
+	/**
+	 * Active le mode triche avec plusieurs bébéfices
+	 */
+	//Jason Yin
+	public void modeTricheEnCours(){
+		if (modeTriche){
+			nbTirEparp=100;
+			nbTirRebond=100;
+			carburantJoueur=1000;
+			nbPointDeVieEnnemi=1;
+			nbBouclierEnnemi=0;
+			barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier(nbPointDeVieEnnemi, nbBouclierEnnemi, xPointDeVieEnnemi,
+				yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier,pixelsParMetre);
 		}
 	}
 }// fin Classe

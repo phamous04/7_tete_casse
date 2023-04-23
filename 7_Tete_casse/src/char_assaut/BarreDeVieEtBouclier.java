@@ -86,9 +86,7 @@ public class BarreDeVieEtBouclier implements Dessinable {
 		barreDeViePerdue= new Rectangle2D.Double(xBarreDeViePerdue,yPointDeVie,largeurBarreDeViePerdue,hauteurBarreVie/pixelsParMetre);
 		double largeurBarreBouclierPerdu = ((-(nbBouclier-NB_POINT_BOUCLIER_INIT)*largeurBarreBouclier)/NB_POINT_BOUCLIER_INIT);
 		double xBarreBouclierPerdu = xBouclier+largeurBarreBouclier-largeurBarreBouclierPerdu;
-		barreBouclierPerdu = new Rectangle2D.Double(xBarreBouclierPerdu,yBouclier,largeurBarreBouclierPerdu,hauteurBarreBouclier/pixelsParMetre);
-		System.out.println("nbPointDeBouclierPerdu:"+largeurBarreBouclierPerdu+" nbBouc: "+nbBouclier);
-		g2dCopie.setColor(Color.red);
+		barreBouclierPerdu = new Rectangle2D.Double(xBarreBouclierPerdu,yBouclier,largeurBarreBouclierPerdu,hauteurBarreBouclier/pixelsParMetre);		g2dCopie.setColor(Color.red);
 		g2dCopie.fill(mat.createTransformedShape(barreDeViePerdue));
 		g2dCopie.setColor(Color.LIGHT_GRAY);
 		g2dCopie.fill(mat.createTransformedShape(barreBouclierPerdu));
