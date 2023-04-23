@@ -31,13 +31,61 @@ public class DonnesCurling implements Serializable {
 
     private long tempsEcoule = 0;
 
-    private double tirsRestants = 1000000;
+    private double tirsRestants = 15;
 
     private SVector3d vitesse = new SVector3d(0, 0, 0);
 
     private SVector3d acceleration = new SVector3d(0, 0, 0);
 
     private int nbEssais = 0;
+
+    private boolean modeTriche= false;
+
+    private double masseT = 100000000000.0;
+    private double tirsRestantsT = 100000000000.0;
+
+    private int conditionVictoire = 5;
+    private int conditionVictoireT = 1;
+    
+    public int getConditionVictoireT() {
+        return conditionVictoireT;
+    }
+
+    public void setConditionVictoireT(int conditionVictoireT) {
+        this.conditionVictoireT = conditionVictoireT;
+    }
+
+    public int getConditionVictoire() {
+        return conditionVictoire;
+    }
+
+    public void setConditionVictoire(int conditionVictoire) {
+        this.conditionVictoire = conditionVictoire;
+    }
+
+    public double getMasseT() {
+        return masseT;
+    }
+
+    public void setMasseT(double masseT) {
+        this.masseT = masseT;
+    }
+
+    public double getTirsRestantsT() {
+        return tirsRestantsT;
+    }
+
+    public void setTirsRestantsT(double tirsRestantsT) {
+        this.tirsRestantsT = tirsRestantsT;
+    }
+
+    public boolean isModeTriche() {
+        return modeTriche;
+    }
+
+    public void setModeTriche(boolean modeTriche) {
+        this.modeTriche = modeTriche;
+    }
 
     public int getNbEssais() {
         return nbEssais;
