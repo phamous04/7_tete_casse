@@ -142,6 +142,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private boolean afficherFlecheVitesse = true;
 	private boolean afficherFlecheAccel = false;
 	private boolean afficherFlecheForce = false;
+	private double facteurRedim = 0.5;
+	private double tailleTeteFleche=0.4;
 
 	private TrajectoireProjectile trajectoireProjectile;
 
@@ -356,7 +358,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			}// fin methode
 		});// fin actionListener
 		btnTire.setEnabled(true);
-		btnTire.setBounds(1018, 618, 97, 25);
+		btnTire.setBounds(1018, 586, 97, 84);
 		add(btnTire);
 
 		btnArret = new JButton("Arret");
@@ -366,7 +368,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				requestFocusInWindow();
 			}// fin methode
 		});// fin actionListener
-		btnArret.setBounds(885, 618, 121, 25);
+		btnArret.setBounds(909, 586, 97, 84);
 		add(btnArret);
 
 		lblInfoEtudiant = new JLabel("Allo");
@@ -384,7 +386,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			}
 		});// fin actionListener
 		cboTypeTerrain.setModel(new DefaultComboBoxModel(new String[] { "Terre", "Mars", "Mercure", "Lune" }));
-		cboTypeTerrain.setBounds(10, 600, 151, 22);
+		cboTypeTerrain.setBounds(4, 601, 174, 22);
 
 		add(cboTypeTerrain);
 
@@ -408,8 +410,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				requestFocusInWindow();
 			}
 		});// fin actionListener
-		spnVitesse.setModel(new SpinnerNumberModel(VITESSE_INITIALE, 10, 40, 1));
-		spnVitesse.setBounds(1023, 588, 72, 20);
+		spnVitesse.setModel(new SpinnerNumberModel(VITESSE_INITIALE, 10, 40,1));
+		spnVitesse.setBounds(802, 602, 72, 39);
 		add(spnVitesse);
 
 		rdbtnVecteurVitesse = new JRadioButton("Vecteur Vitesse");
@@ -465,11 +467,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		});
 		cboTypeTirs
 				.setModel(new DefaultComboBoxModel(new String[] { "Tir normal", "Tir rebondissant", "Tir éparpillé" }));
-		cboTypeTirs.setBounds(207, 600, 174, 22);
+		cboTypeTirs.setBounds(4, 648, 174, 22);
 		add(cboTypeTirs);
 
-		lblAjusterVitesse = new JLabel("Vitesse Initiale:");
-		lblAjusterVitesse.setBounds(1030, 566, 100, 25);
+		lblAjusterVitesse = new JLabel("Vitesse Initiale (m/s):");
+		lblAjusterVitesse.setBounds(775, 580, 144, 25);
 		add(lblAjusterVitesse);
 
 		lblCarburantJoueur = new JLabel("Niveau de carburant: 100 ");
@@ -482,11 +484,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		add(lblPointDeVieJoueur);
 
 		JLabel lblTypeTerrain = new JLabel("Type de terrain :");
-		lblTypeTerrain.setBounds(10, 567, 130, 23);
+		lblTypeTerrain.setBounds(4, 581, 130, 23);
 		add(lblTypeTerrain);
 
 		JLabel lblTypeDeTir = new JLabel("Type de tir :");
-		lblTypeDeTir.setBounds(205, 567, 176, 22);
+		lblTypeDeTir.setBounds(4, 629, 176, 22);
 		add(lblTypeDeTir);
 
 		lblBouclierJoueur = new JLabel("Point de bouclier Joueur:50");
@@ -598,6 +600,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			char_ennemi.setPixelsParMetre(pixelsParMetre);
 			bouletCanonEnnemi.setPixelsParMetre(pixelsParMetre);
 			canonEnnemi.setPixelsParMetre(pixelsParMetre);
+			trajectoireProjectile.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
 			amelioApparition();
 			reini();
@@ -739,6 +742,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				if ((x2 + deplacement) < largeurDuComposantEnMetres && carburantJoueur > 0) {
 					x1 += deplacement;
 					x2 += deplacement;
+					trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
+							pixelsParMetre);
 
 					xPointDeVieJoueur = xTank;
 					yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
@@ -766,7 +771,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					x1 -= deplacement;
 					x2 -= deplacement;
 
-					trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
+					trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
 							pixelsParMetre);
 					xPointDeVieJoueur = xTank;
 					yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
@@ -967,39 +972,39 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Jason Yin
 	private void dessinerFlecheVecJoueur() {
-		FlecheVectorielle flecheVitBouletTotal = new FlecheVectorielle(bouletCanonNormal.getPosition().getX(),
-				bouletCanonNormal.getPosition().getY(), bouletCanonNormal.getVitesse());
+		FlecheVectorielle flecheVitBouletTotal = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+diametre/2 ,
+				bouletCanonNormal.getPosition().getY()+diametre/2 , bouletCanonNormal.getVitesse());
 		g2d.setStroke(new BasicStroke(2));
 		flecheVitBouletTotal.setCouleurFleche(Color.red);
-		flecheVitBouletTotal.redimensionneCorps(1);
+		flecheVitBouletTotal.redimensionneCorps(facteurRedim);
 		flecheVitBouletTotal.setAngleTete(90);
-		flecheVitBouletTotal.setLongueurTraitDeTete(5);
+		flecheVitBouletTotal.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheVitBouletTotal.setPixelsParMetre(pixelsParMetre);
 
-		FlecheVectorielle flecheVitBouletX = new FlecheVectorielle(bouletCanonNormal.getPosition().getX(),
-				bouletCanonNormal.getPosition().getY(), new SVector3d(bouletCanonNormal.getVitesse().getX(), 0, 0));
+		FlecheVectorielle flecheVitBouletX = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+diametre/2,
+				bouletCanonNormal.getPosition().getY()+diametre/2 , new SVector3d(bouletCanonNormal.getVitesse().getX(), 0, 0));
 
 		flecheVitBouletX.setCouleurFleche(Color.BLUE);
-		flecheVitBouletX.redimensionneCorps(1);
+		flecheVitBouletX.redimensionneCorps(facteurRedim);
 		flecheVitBouletX.setAngleTete(90);
-		flecheVitBouletX.setLongueurTraitDeTete(5);
+		flecheVitBouletX.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheVitBouletX.setPixelsParMetre(pixelsParMetre);
 
-		FlecheVectorielle flecheVitBouletY = new FlecheVectorielle(bouletCanonNormal.getPosition().getX(),
-				bouletCanonNormal.getPosition().getY(), new SVector3d(0, bouletCanonNormal.getVitesse().getY(), 0));
+		FlecheVectorielle flecheVitBouletY = new FlecheVectorielle(bouletCanonNormal.getPosition().getX()+diametre/2 ,
+				bouletCanonNormal.getPosition().getY()+diametre/2 , new SVector3d(0, bouletCanonNormal.getVitesse().getY(), 0));
 		flecheVitBouletY.setCouleurFleche(Color.GREEN);
-		flecheVitBouletY.redimensionneCorps(1);
+		flecheVitBouletY.redimensionneCorps(facteurRedim);
 		flecheVitBouletY.setAngleTete(90);
-		flecheVitBouletY.setLongueurTraitDeTete(5);
+		flecheVitBouletY.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheVitBouletY.setPixelsParMetre(pixelsParMetre);
 
 		FlecheVectorielle flecheAccBouletTotal = new FlecheVectorielle(bouletCanonNormal.getPosition().getX() + 5,
 				bouletCanonNormal.getPosition().getY() + 5, bouletCanonNormal.getAcceleration());
 
 		flecheAccBouletTotal.setCouleurFleche(Color.BLACK);
-		flecheAccBouletTotal.redimensionneCorps(1);
+		flecheAccBouletTotal.redimensionneCorps(facteurRedim);
 		flecheAccBouletTotal.setAngleTete(90);
-		flecheAccBouletTotal.setLongueurTraitDeTete(5);
+		flecheAccBouletTotal.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheAccBouletTotal.setPixelsParMetre(pixelsParMetre);
 
 		FlecheVectorielle flecheAccBouletY = new FlecheVectorielle(bouletCanonNormal.getPosition().getX() + 5,
@@ -1007,9 +1012,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				new SVector3d(0, bouletCanonNormal.getAcceleration().getY(), 0));
 
 		flecheAccBouletY.setCouleurFleche(Color.BLACK);
-		flecheAccBouletY.redimensionneCorps(1);
+		flecheAccBouletY.redimensionneCorps(facteurRedim);
 		flecheAccBouletY.setAngleTete(90);
-		flecheAccBouletY.setLongueurTraitDeTete(5);
+		flecheAccBouletY.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheAccBouletY.setPixelsParMetre(pixelsParMetre);
 
 		FlecheVectorielle flecheAccBouletX = new FlecheVectorielle(bouletCanonNormal.getPosition().getX() + 5,
@@ -1017,9 +1022,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				new SVector3d(bouletCanonNormal.getAcceleration().getX(), 0, 0));
 
 		flecheAccBouletX.setCouleurFleche(Color.BLACK);
-		flecheAccBouletX.redimensionneCorps(1);
+		flecheAccBouletX.redimensionneCorps(facteurRedim);
 		flecheAccBouletX.setAngleTete(90);
-		flecheAccBouletX.setLongueurTraitDeTete(5);
+		flecheAccBouletX.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheAccBouletX.setPixelsParMetre(pixelsParMetre);
 
 		FlecheVectorielle flecheForce = new FlecheVectorielle(bouletCanonNormal.getPosition().getX() + 5,
@@ -1027,7 +1032,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		flecheForce.setCouleurFleche(Color.BLACK);
 		flecheForce.redimensionneCorps(0.1);
 		flecheForce.setAngleTete(90);
-		flecheForce.setLongueurTraitDeTete(5);
+		flecheForce.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheForce.setPixelsParMetre(pixelsParMetre);
 
 		if (afficherFlecheVitesse) {
@@ -1049,67 +1054,67 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Jason Yin
 	private void dessinerFlecheVecEnnemi() {
-		FlecheVectorielle flecheVitBouletTotal = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + 5,
-				bouletCanonEnnemi.getPosition().getY() + 5, bouletCanonEnnemi.getVitesse());
+		FlecheVectorielle flecheVitBouletTotal = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + diametre / 2,
+				bouletCanonEnnemi.getPosition().getY() + diametre / 2, bouletCanonEnnemi.getVitesse());
 		g2d.setStroke(new BasicStroke(2));
 		flecheVitBouletTotal.setCouleurFleche(Color.red);
-		flecheVitBouletTotal.redimensionneCorps(1);
+		flecheVitBouletTotal.redimensionneCorps(facteurRedim);
 		flecheVitBouletTotal.setAngleTete(90);
-		flecheVitBouletTotal.setLongueurTraitDeTete(5);
+		flecheVitBouletTotal.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheVitBouletTotal.setPixelsParMetre(pixelsParMetre);
 
-		FlecheVectorielle flecheVitBouletX = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + 5,
-				bouletCanonEnnemi.getPosition().getY() + 5, new SVector3d(bouletCanonEnnemi.getVitesse().getX(), 0, 0));
+		FlecheVectorielle flecheVitBouletX = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + diametre / 2,
+				bouletCanonEnnemi.getPosition().getY() + diametre / 2, new SVector3d(bouletCanonEnnemi.getVitesse().getX(), 0, 0));
 
 		flecheVitBouletX.setCouleurFleche(Color.BLUE);
-		flecheVitBouletX.redimensionneCorps(1);
+		flecheVitBouletX.redimensionneCorps(facteurRedim);
 		flecheVitBouletX.setAngleTete(90);
-		flecheVitBouletX.setLongueurTraitDeTete(5);
+		flecheVitBouletX.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheVitBouletX.setPixelsParMetre(pixelsParMetre);
 
-		FlecheVectorielle flecheVitBouletY = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + 5,
-				bouletCanonEnnemi.getPosition().getY() + 5, new SVector3d(0, bouletCanonEnnemi.getVitesse().getY(), 0));
+		FlecheVectorielle flecheVitBouletY = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + diametre / 2,
+				bouletCanonEnnemi.getPosition().getY() + diametre / 2, new SVector3d(0, bouletCanonEnnemi.getVitesse().getY(), 0));
 		flecheVitBouletY.setCouleurFleche(Color.GREEN);
-		flecheVitBouletY.redimensionneCorps(1);
+		flecheVitBouletY.redimensionneCorps(facteurRedim);
 		flecheVitBouletY.setAngleTete(90);
-		flecheVitBouletY.setLongueurTraitDeTete(5);
+		flecheVitBouletY.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheVitBouletY.setPixelsParMetre(pixelsParMetre);
 
-		FlecheVectorielle flecheAccBouletTotal = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + 5,
-				bouletCanonEnnemi.getPosition().getY() + 5, bouletCanonEnnemi.getAcceleration());
+		FlecheVectorielle flecheAccBouletTotal = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + diametre / 2,
+				bouletCanonEnnemi.getPosition().getY() + diametre / 2, bouletCanonEnnemi.getAcceleration());
 
 		flecheAccBouletTotal.setCouleurFleche(Color.BLACK);
-		flecheAccBouletTotal.redimensionneCorps(1);
+		flecheAccBouletTotal.redimensionneCorps(facteurRedim);
 		flecheAccBouletTotal.setAngleTete(90);
-		flecheAccBouletTotal.setLongueurTraitDeTete(5);
+		flecheAccBouletTotal.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheAccBouletTotal.setPixelsParMetre(pixelsParMetre);
 
-		FlecheVectorielle flecheAccBouletY = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + 5,
-				bouletCanonEnnemi.getPosition().getY() + 5,
+		FlecheVectorielle flecheAccBouletY = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + diametre / 2,
+				bouletCanonEnnemi.getPosition().getY() + diametre / 2,
 				new SVector3d(0, bouletCanonEnnemi.getAcceleration().getY(), 0));
 
 		flecheAccBouletY.setCouleurFleche(Color.BLACK);
-		flecheAccBouletY.redimensionneCorps(1);
+		flecheAccBouletY.redimensionneCorps(facteurRedim);
 		flecheAccBouletY.setAngleTete(90);
-		flecheAccBouletY.setLongueurTraitDeTete(5);
+		flecheAccBouletY.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheAccBouletY.setPixelsParMetre(pixelsParMetre);
 
-		FlecheVectorielle flecheAccBouletX = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + 5,
-				bouletCanonEnnemi.getPosition().getY() + 5,
+		FlecheVectorielle flecheAccBouletX = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + diametre / 2,
+				bouletCanonEnnemi.getPosition().getY() + diametre / 2,
 				new SVector3d(bouletCanonEnnemi.getAcceleration().getX(), 0, 0));
 
 		flecheAccBouletX.setCouleurFleche(Color.BLACK);
-		flecheAccBouletX.redimensionneCorps(1);
+		flecheAccBouletX.redimensionneCorps(facteurRedim);
 		flecheAccBouletX.setAngleTete(90);
-		flecheAccBouletX.setLongueurTraitDeTete(5);
+		flecheAccBouletX.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheAccBouletX.setPixelsParMetre(pixelsParMetre);
 
-		FlecheVectorielle flecheForce = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + 5,
-				bouletCanonEnnemi.getPosition().getY() + 5, bouletCanonEnnemi.getSommeDesForces());
+		FlecheVectorielle flecheForce = new FlecheVectorielle(bouletCanonEnnemi.getPosition().getX() + diametre / 2,
+				bouletCanonEnnemi.getPosition().getY() + diametre / 2, bouletCanonEnnemi.getSommeDesForces());
 		flecheForce.setCouleurFleche(Color.BLACK);
 		flecheForce.redimensionneCorps(0.1);
 		flecheForce.setAngleTete(90);
-		flecheForce.setLongueurTraitDeTete(5);
+		flecheForce.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheForce.setPixelsParMetre(pixelsParMetre);
 
 		if (afficherFlecheVitesse) {
@@ -1617,6 +1622,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void prochImg() {
 		btnProchImg.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
+				if(enCoursDAnimation){
+					arreter();
+				}
 				calculerUneIterationPhysique(deltaT);
 				repaint();
 				requestFocusInWindow();
@@ -2739,7 +2747,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				listeAngle.add(i);
 			}
 			angleTirEnnemi = listeAngle.get((rand.nextInt(listeAngle.size() - 1)));
-			vitesseInitEnnemi = rand.nextInt(199) + 51;
+			vitesseInitEnnemi = rand.nextInt(14) + 5;
 			vitesseEnnemi = new SVector3d(((Math.cos(angleTirEnnemi * Math.PI / 180)) * vitesseInitEnnemi),
 					((Math.sin(angleTirEnnemi * Math.PI / 180)) * vitesseInitEnnemi * -1), 0);
 			bouletCanonEnnemi.setVitesse(vitesseEnnemi);

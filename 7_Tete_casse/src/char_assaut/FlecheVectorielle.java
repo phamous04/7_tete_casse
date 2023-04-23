@@ -38,7 +38,7 @@ public class FlecheVectorielle implements Dessinable {
 	// Angle initiale entre les deux droites formant la pointe de la fl�che
 	private double angleTete = 30; // en degres, angle par defaut entre les deux segments formant la tete de fleche
 	// Longeur des traits servants � faire la pointe de la fl�che
-	private double longueurTraitDeTete = 1; // longueur par defaut des segments formant la tete
+	private double longueurTraitDeTete = 0.01; // longueur par defaut des segments formant la tete
 	// Convertion de pixels en m�tres
 	private double pixelsParMetre = 1;
 	
@@ -117,10 +117,9 @@ public class FlecheVectorielle implements Dessinable {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		g2dCopie.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		//mat.scale(pixelsParMetre, pixelsParMetre);
+		mat.scale(pixelsParMetre, pixelsParMetre);
 		g2dCopie.setColor(couleurFleche);
 		g2dCopie.draw(mat.createTransformedShape(corps)); // corps de la fleche
-
 		mat.rotate(Math.toRadians(angleTete / 2), x2, y2);
 		g2dCopie.draw(mat.createTransformedShape(traitDeTete)); // un des deux traits qui formeront la tete de la fleche
 		mat.rotate(Math.toRadians(-(angleTete)), x2, y2);

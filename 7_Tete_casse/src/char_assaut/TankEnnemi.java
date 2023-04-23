@@ -1,5 +1,10 @@
 package char_assaut;
 
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
+import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 
 /**
@@ -36,6 +41,27 @@ public class TankEnnemi extends Tank{
 		tank = new Rectangle2D.Double(x, y, largeur, hauteur);
 	}// fin méthode
 
+	/**
+	 * Permet de dessiner le char d'assaut, sur le contexte graphique passe en
+	 * parametre.
+	 *
+	 * @param g2d Le contexte graphique
+	 */
+	@Override
+	public void dessiner(Graphics2D g2d) {
+		Graphics2D g2dCopie = (Graphics2D) g2d.create();
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
+		mat.rotate(theta, x, y);
+		aireTank = new Area(mat.createTransformedShape(tank));
+		g2dCopie.setColor(Color.BLACK);
+		g2dCopie.fill(mat.createTransformedShape(tank));
+		g2dCopie.setColor(Color.red);
+		g2dCopie.setStroke(new BasicStroke(3));
+		g2dCopie.draw(mat.createTransformedShape(tank));
+
+	}// fin méthode
+	
 	/**
 	 * Retourne le nombre de points de vie que le char d'assaut possède
 	 * 
