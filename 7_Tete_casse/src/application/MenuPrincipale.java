@@ -61,6 +61,7 @@ public class MenuPrincipale extends JPanel {
 	private String instructions = "- Cliquer sur le bouton \"Nouvelle partie\" pour commencer une nouvelle partie où l'utilisateur va être redirigé vers de sélecteur de niveaux. \n"
 			+ "- Cliquer sur le bonton \"Continuer une partie\" pour ouvrir l'écran de JFileChooser et choisir un fichier de sauvegarde, qui est disponible su le bureau qui se nomme \"Tête cassée\". Si le fichier est bon, l'application emmnènera directement l'utilisateur vers le sélecteur de niveaux\n"
 			+ "- Cliquer sur le bouton image (en haut à droite) pour ouvrir l'écran des paramètres. \n";
+	private JButton btnApropos;
 
 	/**
 	 * Constructeur de la scène
@@ -166,7 +167,53 @@ public class MenuPrincipale extends JPanel {
 		});// fin listener
 		add(btnSettings);
 
+		btnApropos = new JButton("À propos");
+		btnApropos.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				aPropos();
+				requestFocusInWindow();
+			}
+		});
+		btnApropos.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		btnApropos.setBounds(508, 600, 300, 75);
+		add(btnApropos);
+
 	}// fin méthode
+
+	/**
+	 * Méthode qui ouvre un panel montrant les crédits du jeu.
+	 */
+	// Liangchen Liu
+	private void aPropos() {
+		String message = " - Ce jeu a été créé par Ismaïl Boukari, Liangchen Liu, Tin Pham, Michel Vuu et Jason Yin\n"
+				+ " - 420-SCD-MA INTÉGRATION DES APPRENTISSAGES EN SCIENCES INFOS ET MATHS.\n"
+				+ " - 2023\n"
+				+ "\nSOURCES POUR LE CODE:\n"
+				+ "https://www.scaler.com/topics/selection-sort-java/\n"
+				+ "\nSOURCES POUR LES IMAGES:\n"
+				+ "https://thenounproject.com/icon/teacher-1050477/\n"
+				+ "https://thenounproject.com/icon/arrow-2732431/ \n"
+				+ "https://thenounproject.com/icon/back-5153388/\n"
+				+ "https://thenounproject.com/icon/fishing-reel-5048314/\n"
+				+ "https://thenounproject.com/icon/mine-37069/\n"
+				+ "https://thenounproject.com/icon/star-1043734/\n"
+				+ "https://thenounproject.com/icon/treasure-2410498/\n"
+				+ "https://thenounproject.com/icon/save-1050704/\n"
+				+ "https://thenounproject.com/icon/info-5544689/\n"
+				+ "https://thenounproject.com/icon/help-4871854/\n"
+				+ "https://thenounproject.com/icon/restart-1921262/\n"
+				+ "https://thenounproject.com/icon/trash-1371974/\n"
+				+ "https://thenounproject.com/icon/arrow-double-2881688/\n"
+				+ "https://thenounproject.com/icon/cancel-861785/\n"
+				+ "https://thenounproject.com/icon/plus-2310784/\n"
+				+ "https://thenounproject.com/icon/minus-1756297/\n"
+				+ "https://thenounproject.com/icon/circle-2486900/\n"
+				+ "https://thenounproject.com/icon/points-3187865/\n";
+
+		JOptionPane.showMessageDialog(null, message, "Fonctionnalités présentes",
+				JOptionPane.INFORMATION_MESSAGE);
+
+	}
 
 	/**
 	 * Méthode qui lance une nouvelle partie.
@@ -236,5 +283,4 @@ public class MenuPrincipale extends JPanel {
 		firePropertyChange("settings", 0, -1);
 
 	}// fin méthode
-
 }// fin classe

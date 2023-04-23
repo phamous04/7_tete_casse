@@ -11,20 +11,22 @@ import moteurPhysique.SVector3d;
 public class Aimant {
 	/** Vecteur position */
 	private SVector3d position;
-	/** Vecteur champ magnétique */
-	private SVector3d champMag;
+	/** Charge électrique */
+	private double charge;
+
 
 	/**
 	 * Constructeur
 	 * 
 	 * @param position Vecteur position de l'aimant
-	 * @param champMag Vecteur champ magnétique de l'aimant
+	 * @param charge Charge électrique de l'aimant
 	 */
-	public Aimant(SVector3d position, SVector3d champMag) {
+	public Aimant(SVector3d position, double charge) {
 		this.position = position;
-		this.champMag = champMag;
+		this.charge = charge;
 
 	}// fin constructeur
+	
 
 	/**
 	 * Retourne le vecteur position de l'aimant
@@ -47,18 +49,18 @@ public class Aimant {
 	/**
 	 * Retourne le vecteur champ magnétique de l'aimant
 	 * 
-	 * @return Vecteur champ magnétique de l'aimant
+	 * @return Charge électrique de l'aimant
 	 */
-	public SVector3d getChampMag() {
-		return champMag;
+	public double getCharge() {
+		return charge;
 	}// fin méthode
 
 	/**
-	 * Modifie la valeur du vecteur champ magnétique de l'aimant
+	 * Modifie la valeur de la charge de l'aimant
 	 * 
-	 * @param champMag Vecteur champ magnétique
+	 * @param charge Charge de l'aimant
 	 */
-	public void setChampMag(SVector3d champMag) {
-		this.champMag = champMag;
+	public void setCharge(double charge) {
+		this.charge = charge;
 	}// fin méthode
 }// fin classe

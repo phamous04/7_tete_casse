@@ -6,6 +6,11 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
+/**
+ * Fenêtre des graphiques
+ * 
+ * @author Liangchen
+ */
 public class FenetreGraphiques extends JFrame {
 
 	private JPanel contentPane;
@@ -16,7 +21,7 @@ public class FenetreGraphiques extends JFrame {
 	private Graphiques graphiquesAccY;
 
 	/**
-	 * Create the frame.
+	 * Création de la fenêtre.
 	 */
 	public FenetreGraphiques() {
 
@@ -47,31 +52,40 @@ public class FenetreGraphiques extends JFrame {
 		graphiquesAccY.setGraphiqueNum(4);
 		contentPane.add(graphiquesAccY);
 
-		JLabel lblVitX = new JLabel("<html><font size = '4'><center>" + "Vitesse X (m/s)"
+		JLabel lblVitX = new JLabel("<html><font size = '4'><center>" + "Vitesse X (m/s) selon le temps (s)"
 		+ "</center></font></html>");
 		lblVitX.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVitX.setBounds(10, 11, 464, 28);
 		contentPane.add(lblVitX);
 
-		JLabel lblVitY = new JLabel("<html><font size = '4'><center>" + "Vitesse Y (m/s)"
+		JLabel lblVitY = new JLabel("<html><font size = '4'><center>" + "Vitesse Y (m/s) selon le temps (s)"
 		+ "</center></font></html>");
 		lblVitY.setHorizontalAlignment(SwingConstants.CENTER);
 		lblVitY.setBounds(510, 11, 464, 28);
 		contentPane.add(lblVitY);
 
-		JLabel lblAccX = new JLabel("<html><font size = '4'><center>" + "Accélération X (m/s²)"
+		JLabel lblAccX = new JLabel("<html><font size = '4'><center>" + "Accélération X (m/s²) selon le temps (s)"
 				+ "</center></font></html>");
 		lblAccX.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAccX.setBounds(10, 361, 464, 28);
 		contentPane.add(lblAccX);
 
-		JLabel lblAccY = new JLabel("<html><font size = '4'><center>" + "Accélération Y (m/s²)"
+		JLabel lblAccY = new JLabel("<html><font size = '4'><center>" + "Accélération Y (m/s²) selon le temps (s)"
 				+ "</center></font></html>");
 		lblAccY.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAccY.setBounds(510, 361, 464, 28);
 		contentPane.add(lblAccY);
 	}
 
+	/**
+	 * Mise à jour des données des graphiques
+	 * 
+	 * @param temps le temps en secondes
+	 * @param vitesseX la vitesse en X en m/s
+	 * @param vitesseY la vitesse en Y en m/s
+	 * @param accelerationX l'accélération en X en m/s²
+	 * @param accelerationY l'accélération en Y en m/s²
+	 */
 	public void setDonnes(double temps, double vitesseX, double vitesseY, double accelerationX, double accelerationY) {
 		graphiqueVitX.setPosY(vitesseX);
 		graphiqueVitX.setTemps(temps);

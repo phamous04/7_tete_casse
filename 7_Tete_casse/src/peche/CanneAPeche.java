@@ -6,6 +6,7 @@ import java.awt.Image;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
+import interfaces.Dessinable;
 import outils.OutilsImage;
 
 /**
@@ -14,7 +15,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class CanneAPeche {
+public class CanneAPeche implements Dessinable{
 	/** Position de la canne à pêche en x */
 	private double x;
 	/** Position de la canne à pêche en y */

@@ -6,6 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import circuit.kirchhof.SMatrix;
+import outils.Utils;
 
 /**
  * Classe représentant l'implémentation de la théorie des graphes (pour les circuit électriques).
@@ -191,23 +192,43 @@ public class Graph {
 		int nbEdges = this.edges.size();
 		int nbNodes = this.V;
 		int nbCyclesToAnalyze = nbEdges-nbNodes+1;
-		// System.out.println("Nombre d'arrêts : " + nbEdges);
-		// System.out.println("Nombre de noeuds : " + nbNodes);
-		// System.out.println("Nombre de cycles à analyser : " + nbCyclesToAnalyze);
+		System.out.println("Nombre d'arrêts : " + nbEdges);
+		System.out.println("Nombre de noeuds : " + nbNodes);
+		System.out.println("Nombre de cycles à analyser : " + nbCyclesToAnalyze);
 		List<ArrayList<Integer>> sortedCycle = new ArrayList<ArrayList<Integer>>(cycles);
 		Collections.sort(sortedCycle, new Comparator<ArrayList<Integer>>(){
 			public int compare(ArrayList<Integer> a1, ArrayList<Integer> a2) {
 				return a1.size() - a2.size(); 
 			}
 		});
-		ArrayList<Integer> visitedNodes = new ArrayList<Integer>();
-		for (int i = 0; (cyclesForAnalysis.size() < nbCyclesToAnalyze); i++) {
+		System.out.println("Sorted cycles :");
+		printArrayListOfArrayList(sortedCycle);
+		List<Edge> visitedEdges = new ArrayList<Edge>();
+		int sortedCycleSize = sortedCycle.size();
+		for (int i = 0; (cyclesForAnalysis.size() < nbCyclesToAnalyze) && (i<sortedCycleSize); i++) {
 			ArrayList<Integer> currentCycle = sortedCycle.get(i);
-			if (!visitedNodes.containsAll(currentCycle)) { // On filtre les cycles qui contiennent des noeuds déjà visités (on veut des cycles indépendants)
+			List<Edge> listOfEdgesOfCycle = getEdgesFromCycle(currentCycle);
+			System.out.println("Edges of cycle :" + i + " : ");
+			printListOfEdges(listOfEdgesOfCycle);
+			if (!listOfEdgesContainsAll(visitedEdges,listOfEdgesOfCycle)) { // On filtre les cycles qui contiennent des arrêtes déjà visités (on veut des cycles indépendants)
 				cyclesForAnalysis.add(currentCycle);
-				visitedNodes.addAll(currentCycle);
+				visitedEdges = (List<Edge>) Utils.addAllWithoutDuplicates(visitedEdges, listOfEdgesOfCycle);
+				System.out.println("Visited edges : ");
+				printListOfEdges(visitedEdges);
+				System.out.println("Cycles for analysis : ");
+				printCyclesForAnalysis();
 			}
 		}
+		// int lastItemSize = cyclesForAnalysis.get(cyclesForAnalysis.size()-1).size();
+		// if (cyclesForAnalysis.size() < nbCyclesToAnalyze) {
+		// 	cyclesForAnalysis.add(sortedCycle.get(5));
+		// }
+		// for (int i = 0; cyclesForAnalysis.size() < nbCyclesToAnalyze; i++) { 
+		// 	ArrayList<Integer> currentCycle = sortedCycle.get(i);
+		// 	if (!cyclesForAnalysis.contains(currentCycle)) {
+		// 		cyclesForAnalysis.add(currentCycle);
+		// 	}
+		// }
 		printCyclesForAnalysis();
 	}
 
@@ -342,6 +363,16 @@ public class Graph {
 		System.out.println();
 	}
 
+	/**
+	 * Méthode affichant la liste d'arrêts du graphe.
+	 */
+	public void printListOfEdges(List<Edge> edges) {
+		System.out.print("Liste d'arrêts (C) : ");
+		for (Edge edge : edges) {
+			System.out.print("[" + edge.getOrigine() + ", " + edge.getDestination() + "],");
+		}
+		System.out.println();
+	}
 	/**
 	 * Méthode générant les matrices d'adjacence des cycles.
 	 */
@@ -663,26 +694,6 @@ public class Graph {
 	}
   }
 
-  private void findShortCircuitCycle() {
-	shortCircuitCycles.clear();
-	boolean isThereAShortCircuit = true;
-	for (double[] e : equations) {
-		if (e[e.length-1] == 0) {
-			isThereAShortCircuit = false;
-			break;
-		}
-		for (int i = 0; i < e.length-1; i++) {
-			if (e[i] != 0) {
-				isThereAShortCircuit = false;
-				break;
-			}
-		}
-		if (isThereAShortCircuit) {
-			shortCircuitCycles.add(equations.indexOf(e));
-		}
-	}
-  }
-
 
 
   /**
@@ -765,6 +776,32 @@ public class Graph {
 		for (int i = 0; i < currents.length; i++) {
 			System.out.println("I" + (i+1) + " = " + currents[i]);
 		}
+	}
+
+	public List<Edge> getEdgesFromCycle(ArrayList<Integer> cycle) {
+		List<Edge> edges = new ArrayList<Edge>();
+		for (int i = 0; i < cycle.size(); i++) {
+			if (i == cycle.size()-1) {
+				edges.add(new Edge(cycle.get(i), cycle.get(0)));
+			}
+			else {
+				edges.add(new Edge(cycle.get(i), cycle.get(i+1)));
+			}
+		}
+		return edges;
+	}
+
+	public boolean listOfEdgesContainsAll(List<Edge> edges1, List<Edge> edges2) {
+		for (Edge e2 : edges2) {
+			if (!edges1.contains(e2)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public double[][] getCurrentMatrix() {
+		return currentMatrix;
 	}
 }
 

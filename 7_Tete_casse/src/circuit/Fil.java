@@ -1,9 +1,11 @@
 package circuit;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.Rectangle2D.Double;
@@ -30,14 +32,19 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	final protected Color SELECTION_COLOR = new Color(127,255,212); 
 	final protected Color HOVER_COLOR = new Color(108,180,238,180);
 	final protected Color CURRENT_COLOR = new Color(255,255,0);
+	final protected Color COULEUR_CERCLE = new Color(169,169,169);
 
+	protected Ellipse2D.Double cercleOriginine;
+	protected Ellipse2D.Double cercleDestination;
 	protected Point origine;
 	protected Point destination;
 	protected Node origineNode;
 	protected Node destinationNode;
+	protected final double rayon = 10;
 	protected boolean enPlacement = true;
 	protected boolean survole = false;
 	protected boolean selectionne = false;
+
 	/** Le courant traversant le fil */
 	protected double courant = 0;
 	/** Le potentiel électrique du fil */
@@ -45,15 +52,16 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	protected double resistance = 0.000000001;
 	protected List<Rectangle2D.Double> currentRectangles = new ArrayList<Rectangle2D.Double>();
 	protected List<Point> points = new ArrayList<Point>();
+	protected List<Point> pointsPosition = new ArrayList<Point>();
 	/** La géométrie du fil */
 	private Rectangle2D.Double fil = null;
 	/** Les coordonnées x et y de l'extrémité de départ du fil */
 	private int x, width;
 	/** Les coordonnées x et y de l'extrémité d'arrivée du fil */
 	private int y, height;
-	// private Point origineReference = new Point();
-	// private Point destinationReference = new Point();
 	private Rectangle2D.Double rectangleDeSelection;
+
+
 
 
 	/**
@@ -67,6 +75,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	public Fil(double courant, double potentiel) {
 		this.courant = courant;
 		this.potentiel = potentiel;
+		cercleOriginine = new Ellipse2D.Double();
+		cercleDestination = new Ellipse2D.Double();
 	} //Fin constructeur
 
 	/**
@@ -86,7 +96,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.height = height;
 		this.courant = courant;
 		this.potentiel = potentiel;
-
+		cercleOriginine = new Ellipse2D.Double();
+		cercleDestination = new Ellipse2D.Double();
 		creerLaGeometrie();
 	} //Fin constructeur
 	
@@ -104,7 +115,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.potentiel = fil.getPotentiel();
 		this.origine = fil.getOrigine();
 		this.destination = fil.getDestination();
-		
+		cercleOriginine = new Ellipse2D.Double();
+		cercleDestination = new Ellipse2D.Double();
 		creerLaGeometrie();
 	}//Fin méthode
 	
@@ -123,7 +135,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	@Override
 	// Tin Pham
 	public void dessiner(Graphics2D g2d) {
-		Graphics2D g2dCopie = g2d;
+		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		if (selectionne) {
 			g2dCopie.setColor(SELECTION_COLOR);
 			g2dCopie.fill(rectangleDeSelection);
@@ -133,9 +145,21 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 			g2dCopie.setColor(Color.RED);
 			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+width/2-15), (int)(y+height/2-15));
 			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
+			
 		} 
 		g2dCopie.setColor(Color.BLACK);
 		g2dCopie.fill(fil);
+		if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
+			cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
+			cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
+			g2dCopie.setColor(COULEUR_CERCLE);
+			g2dCopie.fill(cercleOriginine);
+			g2dCopie.fill(cercleDestination);
+			g2dCopie.setStroke(new BasicStroke(2));
+			g2dCopie.setColor(Color.BLACK);
+			g2dCopie.draw(cercleOriginine);
+			g2dCopie.draw(cercleDestination);
+		}
 	}//Fin méthode
 
 	public void dessinerCourant(Graphics2D g2d) {
@@ -328,10 +352,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.survole = filSurvole;
 	}
 	
-	// // Ismaïl Boukari
-	// public Area getArea() {
-	// 	return new Area(fil);
-	// }
 
 	// Ismaïl Boukari
 	public void rotate90Deg() {
@@ -351,6 +371,44 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	// Ismaïl Boukari
 	public void setEnPlacement(boolean enPlacement) {
 		this.enPlacement = enPlacement;
+	}
+
+	// Ismaïl Boukari
+	public void generatePositionPoints() {
+		pointsPosition.clear();
+		int dx = (int) (destination.getX() - origine.getX());
+		int dy = (int) (destination.getY() - origine.getY());
+
+		System.out.println(" (GENERATION DE POINTS POSITION) dx: " + dx + ", dy: " + dy);
+		pointsPosition.add(origine);
+		
+		if (dx>25) {
+			for (int i = 1; i <= dx/25-1; i++) {
+				Point p = new Point((int) (origine.getX() + i*25), (int) (origine.getY()));
+				pointsPosition.add(p);
+			}
+		}
+		else if (dx < -25) {
+			for (int i = 1; i <= (dx/-25)-1; i++) {
+				Point p = new Point((int) (origine.getX() - i*25), (int) (origine.getY()));
+				pointsPosition.add(p);
+			}
+		}
+		else if (dy > 25) {
+			for (int i = 1; i <= dy/25-1; i++) {
+				Point p = new Point((int) (origine.getX()), (int) (origine.getY() + i*25));
+				pointsPosition.add(p);
+			}
+		}
+		else if (dy < -25) {
+			for (int i = 1; i <= dy/-25-1; i++) {
+				Point p = new Point((int) (origine.getX()), (int) (origine.getY() - i*25));
+				pointsPosition.add(p);
+			}
+		}
+
+		pointsPosition.add(destination);
+		
 	}
 
 	// Ismaïl Boukari
@@ -422,12 +480,12 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 			double stepX;
 			double stepY;
 			if (courant > 100) {
-				stepX = (dx*0.08*100);
-				stepY = (dy*0.08*100);
+				stepX = (dx*0.03*100);
+				stepY = (dy*0.03*100);
 			}
 			else {
-				stepX = (dx*0.08*courant);
-				stepY = (dy*0.08*courant);
+				stepX = (dx*0.03*courant);
+				stepY = (dy*0.03*courant);
 			}
 
 			if (courant > 0.0001) {
@@ -468,6 +526,15 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 				}
 			}
 		}
+	}
+
+	public boolean isPointInside(Point p) {
+		for (int i = 1; i < pointsPosition.size()-1; i++) {
+			if (p.equals(pointsPosition.get(i))) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public List<Point> getPoints() {

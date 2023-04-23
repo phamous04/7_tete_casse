@@ -26,6 +26,8 @@ import outils.OutilsImage;
  * 
  * @author Liangchen Liu
  *
+ * Le code permettant d'organiser les données dans les tableaux est inspiré de https://www.scaler.com/topics/selection-sort-java/
+ * 
  */
 public class Classements extends JPanel {
 
@@ -253,6 +255,9 @@ public class Classements extends JPanel {
 
 	}// Fin constructeur
 
+	/**
+	 * Méthode qui permet d'organiser en ordre crossant les valeurs dans les tableaux et de les placer dans les trableaux
+	 */
 	public void organiserLesValeurs() {
 		donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
 		circuitArrayList = donnesClassements.getCircuitArrayList();

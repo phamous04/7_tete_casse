@@ -2457,14 +2457,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 * Méthode qui gère les donnes qui vont dans le classment
 	 */
 	// Liangchen Liu
-	private void ajouterDonnesClassements(){
+	private void ajouterDonnesClassementsEtBadges() {
 		DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
 		ArrayList<InformationEssais> tempTank = donnesClassements.getTankArrayList();
 		tempTank.add(new InformationEssais("Tank", nbTour, Math.round(tempsEcoule / 1000000000.0)));
 		GestionnaireDesDonnes.getInstance().getDonnesClassements().setTankArrayList(tempTank);
 
+		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGtank8(true);
+
 	}
-	
+
 	/**
 	 * Méthode qui gère où les points de dégat iront pour l'ennemi (soient dans le
 	 * bouclier ou la barre de point de vie
@@ -2479,8 +2481,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			System.out.println("Vous avez gagné");
 			nbPointDeVieEnnemi = 0;
 			firePropertyChange("victoire", 0, 1);
-			
-			ajouterDonnesClassements();
+
+			ajouterDonnesClassementsEtBadges();
 		}
 
 		donnesTank.setNbPointDeVieEnnemi(nbPointDeVieEnnemi);
