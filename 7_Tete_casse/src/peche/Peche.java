@@ -225,9 +225,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double minVitesse;
 	private double maxVitesse;
 	private double rangeVitesse;
-	private double randVitesse;
+	private double randXVitesse;
 
 	private Rectangle2D.Double eau;
+	private SVector3d posPoisson;
+	private SVector3d vitesse;
+	private double chargePoisson = -0.9;
 
 	/**
 	 * Création du panneau.
@@ -278,12 +281,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 					}
 					angle = nouvelleAngle;
 				} else {
-					// Stop tourne
 					tourne = false;
 					directionSpinner = 0;
 				}
 
-				// Repaint the panel
 				repaint();
 			}
 
@@ -753,9 +754,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			minVitesse = 0.3;
 			maxVitesse = 1.2;
 			rangeVitesse = maxVitesse - minVitesse + 1;
-			randVitesse = (Math.random() * rangeVitesse) + minVitesse;
+			randXVitesse = (Math.random() * rangeVitesse) + minVitesse;
+			vitesse = new SVector3d(randXVitesse, 0, 0);
 
-			poisson = new Poisson(randXPoisson, randYPoisson, largeurPoisson, hauteurPoisson, randVitesse,
+			posPoisson = new SVector3d(randXPoisson, randYPoisson, 0);
+
+			poisson = new Poisson(posPoisson, vitesse, largeurPoisson, hauteurPoisson, massePoisson, chargePoisson,
 					pixelsParMetre);
 			boolean collision = false;
 			for (Poisson autre : poissonRandom) {
@@ -879,7 +883,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			mouvementFleche();
 
-			// mouvementPoisson();
+			mouvementPoisson();
 
 			repaint();
 
