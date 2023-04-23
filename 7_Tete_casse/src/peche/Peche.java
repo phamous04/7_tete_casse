@@ -508,7 +508,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		g2d.setColor(Color.blue);
+		g2d.setColor(new Color(95, 160, 245));
 		g2d.fill(eau);
 
 		g2d.setColor(Color.black);
