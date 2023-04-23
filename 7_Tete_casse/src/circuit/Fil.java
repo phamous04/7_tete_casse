@@ -167,6 +167,11 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		}
 	}//Fin méthode
 
+	/**
+	 * Cette méthode dessine le courant dans le fil.
+	 * @param g2d Contexte graphique
+	 */
+	// Ismaïl Boukari
 	public void dessinerCourant(Graphics2D g2d) {
 		Graphics2D g2dCopie = g2d;
 		if (courant>0 && currentRectangles.size()>0) {
@@ -384,6 +389,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.enPlacement = enPlacement;
 	}
 
+	/**
+	 * Cette méthode génère les points de position du fil. 
+	 */
 	// Ismaïl Boukari
 	public void generatePositionPoints() {
 		pointsPosition.clear();
@@ -425,6 +433,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		}
 	}
 
+	/**
+	 * Cette méthode génère les points du fil. 
+	 */
 	// Ismaïl Boukari
 	public void generatePoints() {
 		points.clear();
@@ -462,6 +473,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 	}
 
+	/**
+	 * Cette méthode génère les rectangles (courant) du fil.
+	 */
 	// Ismaïl Boukari
 	public void generateCurrentRectangles() {
 		currentRectangles.clear();
@@ -471,6 +485,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		}
 	}
 
+	/**
+	 * Cette effectue une étape de l'animation du courant du fil.
+	 */
 	// wow :o
 	// Ismaïl Boukari
 	public void currentAnimationStep() {
@@ -542,6 +559,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		}
 	}
 
+	/**
+	 * Cette méthode permet de savoir si un point est dans le fil.
+	 */
 	public boolean isPointInside(Point p) {
 		for (int i = 1; i < pointsPosition.size()-1; i++) {
 			if (p.equals(pointsPosition.get(i))) {

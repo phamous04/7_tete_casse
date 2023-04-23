@@ -46,10 +46,4 @@ public class GraphTest {
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
 	}
-	
-	public static void printArrayCurrents(double[] array) {
-		for (int i = 0; i < array.length; i++) {
-			System.out.println("I" + (i+1) + " = " + array[i]);
-		}
-	}
 }

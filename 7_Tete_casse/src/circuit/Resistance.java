@@ -22,6 +22,7 @@ import outils.Utils;
  * de la classe Fil et implémentel'interface Selectionnable.
  * 
  * @author Tin Pham
+ * @author Ismaïl Boukari
  *
  */
 public class Resistance extends Fil implements Selectionnable {
@@ -50,7 +51,7 @@ public class Resistance extends Fil implements Selectionnable {
 
 	private AffineTransform mat;
 
-
+	// Tin Pham
 	public Resistance() {
 		super(0,0);
 	}
@@ -80,7 +81,8 @@ public class Resistance extends Fil implements Selectionnable {
 		pointDeRotation = new Point(x+25, y+25);
 		creerLaGeometrie();
 	} //Fin constructeur
-	
+		
+	// Tin Pham
 	public void creerLaGeometrie() {
 		double x = this.x;
 		double y = this.y+25;
@@ -172,6 +174,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * Cette méthode dessine la résistance. Elle prend en paramètre un objet "Graphics2D".
 	 */
 	@Override
+	// Ismail Boukari
 	public void dessiner(Graphics2D g2d) {
 		
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
@@ -228,6 +231,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 *
 	 * @return la coordonnée x du coin supérieur gauche de la résistance
 	 */
+	// Tin Pham
 	public int getX() {
 		return x;
 	}//Fin méthode
@@ -238,6 +242,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * @param x la nouvelle coordonnée x de l'angle supérieur gauche de la
 	 *          résistance
 	 */
+	// Tin Pham
 	public void setX(int x) {
 		this.x = x;
 		pointDeRotation.x = x+largeur/2;
@@ -256,6 +261,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @return la coordonnée y de l'angle supérieur gauche de la résistance
 	 */
+	// Tin Pham
 	public int getY() {
 		return y;
 	}//Fin méthode
@@ -266,6 +272,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * @param y la nouvelle coordonnée y de l'angle supérieur gauche de la
 	 *          résistance
 	 */
+	// Tin Pham
 	public void setY(int y) {
 		this.y = y;
 		pointDeRotation.y = y+hauteur/2;
@@ -284,6 +291,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @return largeur la largeur de la résistance
 	 */
+	// Tin Pham
 	public int getLargeur() {
 		return largeur;
 	}//Fin méthode
@@ -293,6 +301,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @param largeur la nouvelle largeur de la résistance
 	 */
+	// Tin Pham
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
 	}//Fin méthode
@@ -302,6 +311,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @return la hauteur de la résistance
 	 */
+	// Ismaïl Boukari
 	public int getHauteur() {
 		return hauteur;
 	}//Fin méthode
@@ -311,6 +321,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * 
 	 * @param hauteur la nouvelle hauteur de la résistance
 	 */
+	// Ismaïl Boukari
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
 	}//Fin méthode
@@ -322,6 +333,7 @@ public class Resistance extends Fil implements Selectionnable {
 	 * en paramètre les coordonnées du point en pixels.
 	 */
 	@Override
+	// Ismaïl Boukari
 	public boolean contient(double xPix, double yPix) {
 		AffineTransform matContient = new AffineTransform();
 		matContient.rotate(theta, pointDeRotation.x, pointDeRotation.y);

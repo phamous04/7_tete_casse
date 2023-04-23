@@ -1,3 +1,4 @@
+/* Inspiré de https://www.programiz.com/java-programming/examples/graph-implementation */
 package circuit.graph;
 /**
  * Classe représentant une arrête (edge) d'un graphe.
@@ -56,6 +57,10 @@ public class Edge {
 		this.destination = destination;
 	}
 
+    /**
+     * Méthode qui retourne une une valeur booléenne indiquant si l'objet passé en paramètre est égal à l'arrête.
+     * @param obj objet à comparer
+     */
     @Override
     public boolean equals(Object obj) {
         if (obj == this) {   // Si on parle du même objet

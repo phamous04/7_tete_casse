@@ -35,31 +35,6 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	private List<Node> neighboursVisited = new ArrayList<Node>();
 	int number = 0;
 
-	public Ellipse2D.Double getCercle() {
-		return this.cercle;
-	}
-
-	public void setCercle(Ellipse2D.Double cercle) {
-		this.cercle = cercle;
-	}
-
-	public double getRayon() {
-		return this.rayon;
-	}
-
-
-	public boolean getAfficherVoltage() {
-		return this.afficherVoltage;
-	}
-
-
-	public int getNumber() {
-		return this.number;
-	}
-
-	public void setNumber(int number) {
-		this.number = number;
-	}
 	
 	/**
 	*	Construit un nouveau nœud avec la position, la tension et le courant spécifiés.
@@ -191,5 +166,29 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		this.position = position;
 	}
 
-	
+	public Ellipse2D.Double getCercle() {
+		return this.cercle;
+	}
+
+	public void setCercle(Ellipse2D.Double cercle) {
+		this.cercle = cercle;
+	}
+
+	public double getRayon() {
+		return this.rayon;
+	}
+
+
+	public boolean getAfficherVoltage() {
+		return this.afficherVoltage;
+	}
+
+
+	public int getNumber() {
+		return this.number;
+	}
+
+	public void setNumber(int number) {
+		this.number = number;
+	}
 }
