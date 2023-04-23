@@ -516,7 +516,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
 						case "temps":
-							lblTimer.setText(""+evt.getNewValue());
+							lblTimer.setText("" + evt.getNewValue());
 
 							break;
 
@@ -555,10 +555,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Liangchen Liu
 	private void chargerLesDonnees() {
-		//tempsEcoule = donnesCircuit.getTempsEcoule();
+		// tempsEcoule = donnesCircuit.getTempsEcoule();
 		fils = donnesCircuit.getFils();
-		
+
 	}
+	
 
 	/**
 	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton.
@@ -593,8 +594,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		fils.clear();
 		lesResistors.clear();
 		clicks = 0;
+		classeTemps.reiniTemps();
 		donnesCircuit.setFils(fils);
-
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		circuitFerme = false;
 		requestFocusInWindow();
@@ -735,7 +736,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		for (Fil fil : fils) {
 			if (fil.isPointInside(pointDeSelectionPrecedent)) {
-				errorMessage("Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout!");
+				errorMessage(
+						"Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout!");
 				if (clicks > 1) {
 					cancelWireCreation();
 				}
@@ -890,7 +892,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		repaint();
 	}
 
-
 	/**
 	 * Méthode convertissant le circuit en graphe.
 	 */
@@ -1003,7 +1004,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		Fil currentWire = null;
 		try {
 			currentWire = fils.get(0);
-		
+
 			currentWire.setOrigineNode(new Node(currentWire.getOrigine(), 0, 0));
 			currentWire.setDestinationNode(new Node(currentWire.getDestination(), 0, 0));
 			listOfNodes.add(currentWire.getOrigineNode());
@@ -1072,7 +1073,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			graph.findAllPossibleCycles();
 			graph.printListOfEdges();
 			graph.printCycles();
-			
+
 			if (graph.getCycles().isEmpty()) {
 				circuitFerme = false;
 				JOptionPane.showMessageDialog(null, "Le circuit n'est pas fermé!", "Erreur", JOptionPane.ERROR_MESSAGE);
@@ -1129,11 +1130,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			int node1 = listOfNodes.indexOf(wire.getOrigineNode());
 			int node2 = listOfNodes.indexOf(wire.getDestinationNode());
 			double courant = graph.getCurrent(node1, node2);
-			if ((Math.abs(courant)/maxCourrant) < 0.00000001) { // Si le courant est négligeable (court-circuit)
+			if ((Math.abs(courant) / maxCourrant) < 0.00000001) { // Si le courant est négligeable (court-circuit)
 				System.out.println("Courant négligeable");
 				courant = 0;
-			}
-			else if (courant < 0) {
+			} else if (courant < 0) {
 				Node origine = wire.getOrigineNode();
 				wire.setOrigineNode(wire.getDestinationNode());
 				wire.setDestinationNode(origine);
@@ -1286,7 +1286,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		} else {
 			double[] resistance = { node1, node2, fil.getResistance() };
 			listOfResistance.add(resistance);
-		}  
+		}
 	}
 
 	// Ismaïl Boukari
@@ -1406,7 +1406,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			repaint();
 		}
 	}
-		
+
 	// Ismaïl Boukari
 	public void deleteSelected() {
 		if (composantSelectionne != null) {
@@ -1497,24 +1497,25 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Ismaïl Boukari
 	public void simulerLeCircuit() {
 		circuitToGraph2();
-				if (circuitFerme) {
-					try {
-						calculDesValeursScientifiques();
-						circuitValide = true;
-						if (enAnimation) {
-							arreter();
-						}
-						demarrer();
-					} catch (ArrayIndexOutOfBoundsException e1) {	
-						errorMessage("CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts\n" +
+		if (circuitFerme) {
+			try {
+				calculDesValeursScientifiques();
+				circuitValide = true;
+				if (enAnimation) {
+					arreter();
+				}
+				demarrer();
+			} catch (ArrayIndexOutOfBoundsException e1) {
+				errorMessage("CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts\n" +
 						"ou il y a des fils qui ne sont pas connecté au circuit principal. Enlevez\n" +
 						"les fils/circuits superflus.");
-						circuitValide = false;
-					}
-				} else {
-					JOptionPane.showMessageDialog(null, "CIRCUIT INVALIDE: Le circuit n'est pas fermé.", "Erreur", JOptionPane.ERROR_MESSAGE);
-					circuitValide = false;
-				}
+				circuitValide = false;
+			}
+		} else {
+			JOptionPane.showMessageDialog(null, "CIRCUIT INVALIDE: Le circuit n'est pas fermé.", "Erreur",
+					JOptionPane.ERROR_MESSAGE);
+			circuitValide = false;
+		}
 	}
 
 	// Ismaïl Boukari

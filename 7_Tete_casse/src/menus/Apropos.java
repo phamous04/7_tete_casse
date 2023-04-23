@@ -39,7 +39,7 @@ public class Apropos extends JPanel {
 			}// fin méthode
 
 		});// fin actionListener
-		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46, 46));
+		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("return.png", 46, 46));
 		setLayout(null);
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setOpaque(false);

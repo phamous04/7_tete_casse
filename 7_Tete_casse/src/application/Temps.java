@@ -85,7 +85,6 @@ public class Temps implements Runnable {
      */
     public void reiniTemps(){
         tempsDebut = System.nanoTime();
-
     }
 
     /**

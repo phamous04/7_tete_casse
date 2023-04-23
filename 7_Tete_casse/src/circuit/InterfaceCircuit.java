@@ -13,6 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
 
+import menus.FenetreAideInstructions;
 import outils.OutilsImage;
 
 /**
@@ -20,7 +21,7 @@ import outils.OutilsImage;
  * 
  * @author Liangchen Liu
  */
-public class InterfaceCircuit extends JPanel{
+public class InterfaceCircuit extends JPanel {
 
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
@@ -54,7 +55,6 @@ public class InterfaceCircuit extends JPanel{
 			+ "faire afficher le courant et la tension d'un noeud \n"
 			+ "en bougeant la souris sur celui-ci. Amusez-vous bien! \n";
 
-	
 	/**
 	 * Constructeur de la scène
 	 */
@@ -66,7 +66,7 @@ public class InterfaceCircuit extends JPanel{
 				if (e.getKeyCode() == KeyEvent.VK_P) {
 					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
 							JOptionPane.INFORMATION_MESSAGE);
-				}// fin if
+				} // fin if
 			}// fin méthode
 		});// fin listener
 		setLayout(null);
@@ -153,5 +153,25 @@ public class InterfaceCircuit extends JPanel{
 		btnSuppComp.setBounds(205, 444, 45, 45);
 		add(btnSuppComp);
 
+		aide();
+
 	}// fin constructeur
+
+	/**
+	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
+	 */
+	// Liangchen Liu
+	private void aide() {
+		btnAide.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
+						new String[] { "return.png", "general.jpg", "touches.jpg", "aide4.jpg", "aide5.jpg",
+								"aide6.jpg", "page6.jpg" });
+				fenetreAideInstructions.setVisible(true);
+
+			}// fin méthode
+		});// fin listener
+
+	}// fin méthode
+
 }// fin classe
