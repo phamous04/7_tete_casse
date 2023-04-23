@@ -62,7 +62,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** La canne à peche */
 	private CanneAPeche canne;
 	/** La barre magnétique */
-	private BarreMagnetique barreMagnetique;
+	private BarreElectrique barreElectrique;
 	/** Le pecheur */
 	private Pecheur pecheur;
 	/** Le bateau */
@@ -616,7 +616,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, pixelsParMetre);
 
-		barreMagnetique = new BarreMagnetique(xBarreMagnet, yBarreMagnet, largeurBarreMagnet, hauteurBarreMagnet,
+		barreElectrique = new BarreElectrique(xBarreMagnet, yBarreMagnet, largeurBarreMagnet, hauteurBarreMagnet,
 				pixelsParMetre);
 
 		pecheur = new Pecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, pixelsParMetre);
@@ -682,7 +682,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		dessineMine();
 		dessineTresor();
 
-		barreMagnetique.setPixelsParMetre(pixelsParMetre);
+		barreElectrique.setPixelsParMetre(pixelsParMetre);
 		bateau.setPixelsParMetre(pixelsParMetre);
 		pecheur.setPixelsParMetre(pixelsParMetre);
 		canne.setPixelsParMetre(pixelsParMetre);
@@ -692,7 +692,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		chargerLesDonnees();
 
-		barreMagnetique.dessiner(g2d);
+		barreElectrique.dessiner(g2d);
 
 		fleche.dessiner(g2d);
 
@@ -1155,9 +1155,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		double vitesse = 20;
 		double xTemp = fleche.getX();
 
-		if ((fleche.getX() + largeurFleche / 2) >= (barreMagnetique.getX() + largeurBarreMagnet)) {
+		if ((fleche.getX() + largeurFleche / 2) >= (barreElectrique.getX() + largeurBarreMagnet)) {
 			direction = -1;
-		} else if ((fleche.getX() + largeurFleche / 2) <= barreMagnetique.getX()) {
+		} else if ((fleche.getX() + largeurFleche / 2) <= barreElectrique.getX()) {
 			direction = 1;
 		}
 		fleche.setX(xTemp += direction * deplacement * vitesse);
