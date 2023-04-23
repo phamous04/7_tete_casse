@@ -53,10 +53,10 @@ public class MenuPrincipale extends JPanel {
 	private int largeurBoutons = 300;
 	/** Variable pour la hauteur des boutons */
 	private int hauteurBoutons = 75;
-	/** Variable pour la postion y des boutons */
-	private int posYInitBoutons = 220;
-	/** Variable pour l'espacement entre les boutons */
-	private int espacementBoutons = 20;
+	// /** Variable pour la postion y des boutons */
+	// private int posYInitBoutons = 220;
+	// /** Variable pour l'espacement entre les boutons */
+	// private int espacementBoutons = 20;
 	/** Variable pour la largeur du bouton des paramètres */
 	private int largeurBoutonSettings = 80;
 	/** Les instructions lié à la touche "p" du clavier */
