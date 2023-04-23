@@ -140,7 +140,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** */
 	private SVector3d posAimant = new SVector3d(xCanne, yCanne, 0);
 	/** */
-	private double chargeAimant = 0.9;
+	private double chargeAimant = 3;
 	/** */
 	private double largeurAimant = 0.2;
 	/** */
@@ -213,10 +213,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private JLabel lblForceGravitationnelleY;
 	/** */
 	private JLabel lblValeurForceGravY;
-	/** */
-	private JLabel lblNbEssai;
-	/** */
-	private JLabel lblValeurNbEssai;
 	/** */
 	private JLabel lblInfoEtudiant;
 	/** */
@@ -339,12 +335,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Hauteur du poisson */
 	private double hauteurPoisson = 0.5;
 	/** Masse du poisson */
-	private double massePoisson = 0.4;
+	private double massePoisson = 4;
 	/** Mine */
 	private ObstacleSousEau mine;
 
-	/** Pour la sauvegarde, une donnée à sauvegarder */
-	private int nbEssai;
 	/** Nombre de poissons */
 	private int nbPoisson = 7;
 	/** Nombre de mines */
@@ -372,7 +366,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Vitesse d'une mine */
 	private SVector3d vitesseMine;
 	/** Masse d'une mine */
-	private double masseMine = 1;
+	private double masseMine = 12;
 	/** Charge d'une mine */
 	private double chargeMine = -1.8;
 
@@ -383,6 +377,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private MenuFinJeu menuFinJeu;
 	private int nbTours;
+
+	private double masseTresor = 34;
+	private double chargeTresor = -2;
 
 	/**
 	 * Création du panneau.
@@ -506,11 +503,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		add(lblForceMagnetiqueMineY);
 
 		lblValeurForceMMineX = new JLabel("0 N");
-		lblValeurForceMMineX.setBounds(1194, 205, 34, 14);
+		lblValeurForceMMineX.setBounds(1176, 205, 34, 14);
 		add(lblValeurForceMMineX);
 
 		lblValeurForceMMineY = new JLabel("0 N");
-		lblValeurForceMMineY.setBounds(1194, 155, 34, 14);
+		lblValeurForceMMineY.setBounds(1176, 155, 34, 14);
 		add(lblValeurForceMMineY);
 
 		lblForceMagnetiqueTresorY = new JLabel("Force magnétique du trésor:");
@@ -522,18 +519,18 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		add(lblForceMagnetiqueTresorX);
 
 		lblValeurForceMTresorX = new JLabel("0 N");
-		lblValeurForceMTresorX.setBounds(1194, 260, 34, 14);
+		lblValeurForceMTresorX.setBounds(1176, 260, 34, 14);
 		add(lblValeurForceMTresorX);
 
 		lblValeurForceMTresorY = new JLabel("0 N");
-		lblValeurForceMTresorY.setBounds(1194, 297, 34, 14);
+		lblValeurForceMTresorY.setBounds(1176, 297, 34, 14);
 		add(lblValeurForceMTresorY);
 
 		lblMasseMine = new JLabel("Masse des mines:");
 		lblMasseMine.setBounds(1131, 322, 97, 14);
 		add(lblMasseMine);
 
-		lblValeurMasseMine = new JLabel("20 kg");
+		lblValeurMasseMine = new JLabel((int) masseMine + " kg");
 		lblValeurMasseMine.setBounds(1235, 319, 34, 21);
 		add(lblValeurMasseMine);
 
@@ -541,7 +538,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblMasseTresor.setBounds(1131, 347, 97, 14);
 		add(lblMasseTresor);
 
-		lblValeurMasseTresor = new JLabel("35 kg");
+		lblValeurMasseTresor = new JLabel((int) masseTresor + " kg");
 		lblValeurMasseTresor.setBounds(1235, 344, 34, 21);
 		add(lblValeurMasseTresor);
 
@@ -577,14 +574,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblValeurForceGravY.setBounds(1131, 537, 34, 14);
 		add(lblValeurForceGravY);
 
-		lblNbEssai = new JLabel("Nombre d'essaies :");
-		lblNbEssai.setBounds(1131, 562, 104, 14);
-		add(lblNbEssai);
-
-		lblValeurNbEssai = new JLabel("1");
-		lblValeurNbEssai.setBounds(1245, 562, 34, 14);
-		add(lblValeurNbEssai);
-
 		lblInfoEtudiant = new JLabel("Pêche le trésor afin de gagner le jeu");
 		lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		lblInfoEtudiant.setEnabled(true);
@@ -599,7 +588,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblTemps.setBounds(852, 8, 249, 21);
 		add(lblTemps);
 
-		JLabel lblForceMag = new JLabel("Force magnétique");
+		JLabel lblForceMag = new JLabel("Force électrique");
 		lblForceMag.setBounds(0, 562, 130, 14);
 		add(lblForceMag);
 
@@ -792,7 +781,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Michel Vuu
 	private void chargerLesDonnees() {
-		tour = donnesPeche.getNbTours();
+		// tour = donnesPeche.getNbTours();
 
 		nbTours = donnesPeche.getNbTours();
 	}// fin méthode
@@ -1072,7 +1061,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			maxXTresor = 7.5;
 			rangeXTresor = maxXTresor - minXTresor + 1;
 			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
-			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, pixelsParMetre);
+			tresor = new Tresor(randXTresor, yTresor, largeurTresor, hauteurTresor, masseTresor, chargeTresor,
+					pixelsParMetre);
 
 			boolean collision = false;
 			for (ObstacleSousEau autre : mineRandom) {
@@ -1246,12 +1236,26 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		Area hook = new Area(aimant.getAimant());
 		boolean gagne = false;
 
-		hook.intersect(tresorAire);
+		tresorAire.intersect(hook);
 
 		if (!tresorAire.isEmpty()) {
 			gagne = true;
 			victoire();
 		}
+	}
+
+	private void lose() {
+		Area mineAire = new Area(mine.getMine());
+		Area hook = new Area(aimant.getAimant());
+		boolean perdre = false;
+
+		mineAire.intersect(hook);
+
+		if (!mineAire.isEmpty()) {
+			perdre = true;
+			defaite();
+		}
+
 	}
 
 	/**
