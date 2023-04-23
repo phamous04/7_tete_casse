@@ -245,7 +245,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
-	
+	private double tailleTeteFleche = 0.1;
+
 	/**
 	 * Création du panneau.
 	 */
@@ -341,6 +342,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		aide();
 
 		exProf();
+
+		infoJoueur();
 
 		setBackground(Color.white);
 		setPreferredSize(new Dimension(1300, 700));
@@ -445,15 +448,15 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblNbEssai.setBounds(1131, 562, 104, 14);
 		add(lblNbEssai);
 
-		lblValeurNbEssai = new JLabel("10");
+		lblValeurNbEssai = new JLabel("1");
 		lblValeurNbEssai.setBounds(1245, 562, 34, 14);
 		add(lblValeurNbEssai);
 
-		lblInfoEtudiant = new JLabel("Allo");
+		lblInfoEtudiant = new JLabel("Pêche le trésor afin de gagner le jeu");
 		lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
 		lblInfoEtudiant.setEnabled(true);
 		lblInfoEtudiant.setVisible(false);
-		lblInfoEtudiant.setBounds(117, 137, 38, 45);
+		lblInfoEtudiant.setBounds(50, 188, 317, 45);
 		add(lblInfoEtudiant);
 
 		lblTemps = new JLabel();
@@ -508,7 +511,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		aimant = new Aimant(posAimant, chargeAimant);
 
-
 	}// fin constructeur
 
 	/**
@@ -534,11 +536,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionTresor();
 			positionAimant();
 			premiereFois = false;
-			
+
 		} // fin si
 
 		dessineAimant();
-		
+
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -555,8 +557,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		dessineMine();
 		dessineTresor();
 
-		flecheVecPoisson();
-		
 		barreMagnetique.setPixelsParMetre(pixelsParMetre);
 		bateau.setPixelsParMetre(pixelsParMetre);
 		pecheur.setPixelsParMetre(pixelsParMetre);
@@ -603,6 +603,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			// System.out.println("Angle: " + Math.toDegrees(angle));
 			// System.out.println("Angle total: " + Math.toDegrees(angleTotal));
 		}
+
+		flecheVecVitPoisson();
+
 		g2d.setColor(Color.white);
 		g2d.fill(max);
 
@@ -1005,7 +1008,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
-
+		double vitesse = 20;
 		double xTemp = fleche.getX();
 
 		if ((fleche.getX() + largeurFleche / 2) >= (barreMagnetique.getX() + largeurBarreMagnet)) {
@@ -1013,7 +1016,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		} else if ((fleche.getX() + largeurFleche / 2) <= barreMagnetique.getX()) {
 			direction = 1;
 		}
-		fleche.setX(xTemp += direction * deplacement);
+		fleche.setX(xTemp += direction * deplacement * vitesse);
 		repaint();
 
 	}
@@ -1069,13 +1072,32 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			}
 		}
 	}
-	
-	private void flecheVecPoisson() {
-		FlecheVectorielle vecVitesse;
-		while(poissonRandom.size() < nbPoisson) {
-			vecVitesse = new FlecheVectorielle(posPoisson.getX() + (largeurPoisson/2), posPoisson.getY() + (hauteurPoisson/2), vitesse);
+
+	private void flecheVecVitPoisson() {
+		for (Poisson autre : poissonRandom) {
+			FlecheVectorielle vecVitesse;
+			vecVitesse = new FlecheVectorielle(autre.getX() + (largeurPoisson / 2), autre.getY() + (hauteurPoisson / 2),
+					vitesse);
+			vecVitesse.setCouleurFleche(Color.red);
+			vecVitesse.redimensionneCorps(0.3);
+			vecVitesse.setAngleTete(90);
+			vecVitesse.setLongueurTraitDeTete(tailleTeteFleche);
 			vecVitesse.setPixelsParMetre(pixelsParMetre);
 			vecVitesse.dessiner(g2d);
+		}
+	}
+
+	private void win() {
+		Area tresorAire = new Area(tresor.getTresor());
+
+		Area hook = new Area(aimant.getAimant());
+
+		hook.intersect(tresorAire);
+
+		boolean gagne = false;
+
+		if (!tresorAire.isEmpty()) {
+			gagne = true;
 		}
 	}
 }// fin classe
