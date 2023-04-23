@@ -143,16 +143,31 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}	
-	
+	/**
+	 * Permet de retourner la position du boulet de canon sous forme de String
+	 * @return  la position du boulet de canon
+	 */
 	public String positionToString() {
 		return String.format("[%.2f",position.getX())+" , "+String.format("%.2f]",position.getY());
 	}
+	/**
+	 * Permet de retourner la vitesse du boulet de canon sous forme de String
+	 * @return  la vitesse du boulet de canon
+	 */
 	public String vitesseToString() {
 		return String.format("[%.2f",vitesse.getX())+" , "+String.format("%.2f]",-vitesse.getY());
 	}
+	/**
+	 * Permet de retourner l'accélération du boulet de canon sous forme de String
+	 * @return  l'accélération du boulet de canon
+	 */
 	public String accelToString() {
 		return String.format("[%.2f",acceleration.getX())+" , "+String.format("%.2f]",-acceleration.getY());
 	}
+	/**
+	 * Permet de retourner la somme des forces du boulet de canon sous forme de String
+	 * @return  la somme des forces du boulet de canon
+	 */
 	public String sommeForcesToString() {
 		return String.format("[%.2f",sommeDesForces.getX())+" , "+String.format("%.2f]",sommeDesForces.getY());
 	}
