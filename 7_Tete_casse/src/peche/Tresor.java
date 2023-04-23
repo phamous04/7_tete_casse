@@ -18,7 +18,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Tresor implements Dessinable{
+public class Tresor implements Dessinable {
 	/** Position du trésor en x */
 	private double x;
 	/** Position du trésor en y */
@@ -27,20 +27,19 @@ public class Tresor implements Dessinable{
 	private double largeur;
 	/** Hauteur du trésor */
 	private double hauteur;
-
-	private double theta = 35;
-
+	/** Facteur redimensionnement */
 	private double pixelsParMetre;
-
+	/** Rectangle fantome */
 	private Rectangle2D.Double tresor;
 
 	/**
 	 * Constructeur
 	 * 
-	 * @param x       Position du trésor en x
-	 * @param y       Position du trésor en y
-	 * @param largeur Largeur du trésor
-	 * @param hauteur Hauteur du trésor
+	 * @param x              Position du trésor en x
+	 * @param y              Position du trésor en y
+	 * @param largeur        Largeur du trésor
+	 * @param hauteur        Hauteur du trésor
+	 * @param pixelsParMetre Pixel par metre
 	 */
 	public Tresor(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
@@ -69,7 +68,6 @@ public class Tresor implements Dessinable{
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
-		// mat.rotate(Math.toRadians(theta));
 		g2dPrive.draw(mat.createTransformedShape(tresor));
 
 	}// fin méthode
@@ -151,14 +149,17 @@ public class Tresor implements Dessinable{
 	}// fin méthode
 
 	/**
+	 * Retourne le pixel par metre
 	 * 
-	 * @return
+	 * @return Le pixel par metre
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Modifie le pixel par metre et recreer le tresor avec le nouveau pixel par
+	 * metre
 	 * 
 	 * @param pixelsParMetre
 	 */
@@ -167,16 +168,19 @@ public class Tresor implements Dessinable{
 	}// fin méthode
 
 	/**
+	 * Retourne le rectangle fantome
 	 * 
-	 * @return
+	 * @return Le rectangle fantome
 	 */
 	public Rectangle2D.Double getTresor() {
 		return tresor;
 	}// fin méthode
 
 	/**
+	 * Modifie le rectangle fantome du tresor et recreer le tresor avec le nouveau
+	 * rectangle fantome
 	 * 
-	 * @param tresor
+	 * @param tresor Le rectangle fantome
 	 */
 	public void setTresor(Rectangle2D.Double tresor) {
 		this.tresor = tresor;

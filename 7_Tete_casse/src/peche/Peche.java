@@ -66,7 +66,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private boolean premiereFois = true;
 
-
 	private double xFleche = 205;
 	private double yFleche = 580 + 45;
 	private double largeurFleche = 15;
@@ -106,9 +105,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double hauteurAimant = 0.3;
 	private double xInitial = xCanne + largeurCanne - largeurAimant;
 	private double yInitial = yCanne;
-	
+
 	private double xInitCorde = xCanne + largeurCanne - largeurAimant + 0.07;
-	private double yInitCorde = yCanne +0.05;
+	private double yInitCorde = yCanne + 0.05;
 
 	private String instructions = "Voici les éléments qui seront présents pour le jeu de pêche. Rien n'est fonctionnel pour l'instant.";
 	private double largeurDuComposantEnMetres = 13.00;
@@ -227,8 +226,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	/** Pour la sauvegarde, une donnée à sauvegarder */
 	private int nbEssai;
-	private int nbPoisson = 10;
-	private int nbMine = 5;
+	private int nbPoisson = 7;
+	private int nbMine = 4;
 	private Rectangle2D.Double max;
 	private double minVitesse;
 	private double maxVitesse;
@@ -248,6 +247,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Création du panneau.
 	 */
+	// Michel Vuu
 	public Peche() {
 
 		addMouseMotionListener(new MouseMotionAdapter() {
@@ -495,6 +495,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @param g Le contexte graphique
 	 */
+	// Michel Vuu
 	public void paintComponent(Graphics g) {
 		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
 		chargerLesDonnees();
@@ -512,7 +513,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionTresor();
 			premiereFois = false;
 		} // fin si
-
 
 		positionAimant();
 		dessineAimant();
@@ -602,16 +602,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-						case "temps":
-							lblTemps.setText("" + evt.getNewValue());
+					case "temps":
+						lblTemps.setText("" + evt.getNewValue());
 
-							break;
+						break;
 
-						case "tempsEcoule":
+					case "tempsEcoule":
 
-							tempsEcoule = (long) evt.getNewValue();
+						tempsEcoule = (long) evt.getNewValue();
 
-							break;
+						break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -766,18 +766,23 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}
 
 	private void positionAimant() {
-		posAimant = new SVector3d(xInitial, yInitial+ 0.5, 0);
+		posAimant = new SVector3d(xInitial, yInitial + 0.5, 0);
 	}
 
 	private void ligneCanne() {
-		Line2D.Double ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX()+largeurAimant/2, posAimant.getY());
-		
+		Line2D.Double ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2,
+				posAimant.getY());
+
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
 		g2d.draw(mat.createTransformedShape(ligne));
 	}
 
+	/**
+	 * Méthode qui s'occupe à dessiner les poissons
+	 */
+	// Michel Vuu
 	private void dessinePoisson() {
 		for (Poisson autre : poissonRandom) {
 			imagePoisson = new ImagePoisson(autre.getX(), autre.getY(), largeurPoisson, hauteurPoisson,
@@ -788,6 +793,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui s'occupe de placer les poissons
+	 */
+	// Michel Vuu
 	private void positionPoisson() {
 		while (poissonRandom.size() < nbPoisson) {
 
@@ -821,6 +830,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui s'occupe de dessiner les mines
+	 */
+	// Michel Vuu
 	private void dessineMine() {
 		for (ObstacleSousEau autre : mineRandom) {
 			imageMine = new ImageObstacleSousEau(autre.getX(), autre.getY(), largeurObstacleEau, hauteurObstacleEau,
@@ -831,6 +844,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui s'occupe de placer les mines
+	 */
+	// Michel Vuu
 	private void positionMine() {
 		while (mineRandom.size() < nbMine) {
 			minXMine = 2;
@@ -842,7 +859,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			vitesseMine = new SVector3d(0, 0, 0);
 
-			mine = new ObstacleSousEau(posMine, vitesseMine, largeurObstacleEau, hauteurObstacleEau, masseMine,chargeMine, pixelsParMetre);
+			mine = new ObstacleSousEau(posMine, vitesseMine, largeurObstacleEau, hauteurObstacleEau, masseMine,
+					chargeMine, pixelsParMetre);
 			boolean collision = false;
 			Area mineAire = new Area(mine.getMine());
 			for (ObstacleSousEau autre : mineRandom) {
@@ -860,6 +878,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}
 
+	/**
+	 * Méthode qui s'occupe de placer le trésor
+	 */
+	// Michel Vuu
 	private void positionTresor() {
 
 		boolean estValide = false;
@@ -884,12 +906,20 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui s'occupe de dessiner le trésor
+	 */
+	// Michel Vuu
 	private void dessineTresor() {
 		imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 		imageTresor.setPixelsParMetre(pixelsParMetre);
 		imageTresor.dessiner(g2d);
 	}
 
+	/**
+	 * Méthode qui se charge du déplacement des poissons
+	 */
+	// Michel Vuu
 	private void mouvementPoisson() {
 
 		for (Poisson poisson : poissonRandom) {
@@ -973,7 +1003,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			poisson.setPosition(pos);
 		}
 		for (ObstacleSousEau mine : mineRandom) {
-			
+
 		}
 
 	}
@@ -986,6 +1016,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui s'occupe d'enlever du 5 secondes au temps total quand
+	 * l'utilisateur attrape un poisson
+	 */
+	// Michel Vuu
 	private void tempsPoisson() {
 		Area hook = new Area();
 

@@ -41,13 +41,13 @@ public class Poisson extends ObjetEau implements Dessinable {
 	/**
 	 * Constructeur
 	 * 
-	 * @param position Position du poisson
-	 * @param vitesse  Vitesse du poisson
-	 * @param largeur  Largeur du poisson
-	 * @param hauteur  Hauteur du poisson
-	 * @param masse    Masse du poisson
-	 * @param charge   Charge du poisson
-	 * @param image    Le chemin d'accès à l'image du poisson
+	 * @param position       Position du poisson
+	 * @param vitesse        Vitesse du poisson
+	 * @param largeur        Largeur du poisson
+	 * @param hauteur        Hauteur du poisson
+	 * @param masse          Masse du poisson
+	 * @param charge         Charge du poisson
+	 * @param pixelsParMetre Pixel par metre
 	 */
 
 	public Poisson(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse, double charge,
@@ -65,7 +65,7 @@ public class Poisson extends ObjetEau implements Dessinable {
 	}// fin constructeur
 
 	/**
-	 * 
+	 * Creer le poisson
 	 */
 	private void creerLaGeometrie() {
 		poisson = new Rectangle2D.Double(position.getX(), position.getY(), largeur, hauteur);
@@ -86,31 +86,64 @@ public class Poisson extends ObjetEau implements Dessinable {
 		g2dPrive.draw(mat.createTransformedShape(poisson));
 	}// fin méthode
 
+	/**
+	 * Retourne la position du poisson
+	 * 
+	 * @return La position du poisson
+	 */
 	public SVector3d getPosition() {
 		return position;
-	}
+	}// fin methode
 
+	/**
+	 * Modifie la position du poisson et recreer le poisson avec la nouvelle
+	 * position
+	 * 
+	 * @param position La position du poisson
+	 */
 	public void setPosition(SVector3d position) {
 		this.position = position;
-	}
+	}// fin methode
 
+	/**
+	 * Retourne le x du poisson
+	 * 
+	 * @return Le x du poisson
+	 */
 	public double getX() {
 		return position.getX();
-	}
+	}// fin methode
 
+	/**
+	 * Modifie la valeur de x du poisson et recreer le poisson avec la nouvelle
+	 * valeur de x
+	 * 
+	 * @param x Le x du poisson
+	 */
 	public void setX(double x) {
 		this.x = x;
 		this.position = new SVector3d(x, position.getY(), 0);
-	}
+	}// fin methode
 
+	/**
+	 * Retourne le y du poisson
+	 * 
+	 * @return Le y du poisson
+	 */
 	public double getY() {
 		return position.getY();
-	}
+	}// fin methode
 
+	/**
+	 * Modifie la valeur de y du poisson et recreer le poisson avec la nouvelle
+	 * valeur de y
+	 * 
+	 * @param y Le y du poisson
+	 */
 	public void setY(double y) {
 		this.y = y;
 		this.position = new SVector3d(position.getX(), y, 0);
-	}
+	}// fin methode
 
 	/**
 	 * Retourne la largeur du poisson
@@ -170,32 +203,37 @@ public class Poisson extends ObjetEau implements Dessinable {
 	}
 
 	/**
+	 * Retourne le pixel par metre
 	 * 
-	 * @return
+	 * @return Le pixel par metre
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Modifie la valeur du pixel par metre et recreer le poisson avec le nouveau
+	 * pixel par metre
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Le pixel par metre
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Retourne le rectangle fantome du poisson
 	 * 
-	 * @return
+	 * @return Le rectangle fantome
 	 */
 	public Rectangle2D.Double getPoisson() {
 		return poisson;
 	}// fin méthode
 
 	/**
+	 * Modifie le rectangle fantome et recreer le rectangle fantome
 	 * 
-	 * @param poisson
+	 * @param poisson Le rectangle fantome
 	 */
 	public void setPoisson(Rectangle2D.Double poisson) {
 		this.poisson = poisson;
@@ -204,7 +242,6 @@ public class Poisson extends ObjetEau implements Dessinable {
 	public void deplacement() {
 		x = position.getX();
 		this.x += 0.01 * vitesse.getX();
-		System.out.println(vitesse);
 		position = new SVector3d(x, position.getY(), 0);
-	}
+	}// fin methode
 }// fin classe

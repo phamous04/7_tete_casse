@@ -22,10 +22,11 @@ public class BarreMagnetique {
 	/**
 	 * Constructeur
 	 * 
-	 * @param x       Position en x de la barre magnétique
-	 * @param y       Position en y de la barre magnétique
-	 * @param largeur Largeur de la barre magnétique
-	 * @param hauteur Hauteur de la barre magnétique
+	 * @param x              Position en x de la barre magnétique
+	 * @param y              Position en y de la barre magnétique
+	 * @param largeur        Largeur de la barre magnétique
+	 * @param hauteur        Hauteur de la barre magnétique
+	 * @param pixelsParMetre Pixel par metre
 	 */
 	public BarreMagnetique(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
 		this.x = x;
@@ -52,16 +53,16 @@ public class BarreMagnetique {
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
-		
+
 		g2dPrive.draw(mat.createTransformedShape(rect));
 		g2dPrive.setColor(Color.red);
-		g2dPrive.fillRect((int)x,(int) y,(int) largeur / 5,(int) hauteur);
-		g2dPrive.fillRect((int)(x + (4 * (largeur / 5))),(int) y, (int)largeur / 5,(int) hauteur);
+		g2dPrive.fillRect((int) x, (int) y, (int) largeur / 5, (int) hauteur);
+		g2dPrive.fillRect((int) (x + (4 * (largeur / 5))), (int) y, (int) largeur / 5, (int) hauteur);
 		g2dPrive.setColor(Color.yellow);
-		g2dPrive.fillRect((int)(x + largeur / 5),(int) y,(int) largeur / 5,(int) hauteur);
-		g2dPrive.fillRect((int)(x + (3 * (largeur / 5))),(int) y,(int) largeur / 5, (int)hauteur);
+		g2dPrive.fillRect((int) (x + largeur / 5), (int) y, (int) largeur / 5, (int) hauteur);
+		g2dPrive.fillRect((int) (x + (3 * (largeur / 5))), (int) y, (int) largeur / 5, (int) hauteur);
 		g2dPrive.setColor(Color.green);
-		g2dPrive.fillRect((int)(x + (2 * (largeur / 5))),(int) y,(int) largeur / 5,(int) hauteur);
+		g2dPrive.fillRect((int) (x + (2 * (largeur / 5))), (int) y, (int) largeur / 5, (int) hauteur);
 
 	}
 
@@ -141,10 +142,21 @@ public class BarreMagnetique {
 		this.hauteur = hauteur;
 	}// fin méthode
 
+	/**
+	 * Retourne le pixel par metre
+	 * 
+	 * @return Le pixel par metre
+	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
 
+	/**
+	 * * Modifie le pixel par metre et recreer la barre magnetique avec le nouveau
+	 * pixel par metre;
+	 * 
+	 * @param pixelsParMetre Le pixel par metre
+	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}// fin méthode

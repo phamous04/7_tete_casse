@@ -27,27 +27,29 @@ public class ObstacleSousEau extends ObjetEau implements Dessinable {
 	private double largeur;
 	/** Hauteur de l'obstacle sous eau */
 	private double hauteur;
-
+	/** Facteur de redimensionnement */
 	private double pixelsParMetre;
-
+	/** Rectangle fantome */
 	private Rectangle2D.Double mine;
-
+	/** Masse de la mine en kg */
 	private double masse = 1;
-
+	/** Charge de la mine */
 	private double charge;
-
+	/** Position de la mine */
 	private SVector3d position;
-
+	/** Vitesse de la mine (nulle) */
 	private SVector3d vitesse = new SVector3d(0, 0, 0);
 
 	/**
 	 * Constructeur
 	 * 
-	 * @param x       Position de l'obstacle sous eau en x
-	 * @param y       Position de l'obstacle sous eau en y
-	 * @param largeur Largeur de l'obstacle sous eau
-	 * @param hauteur Hauteur de l'obstacle sous eau
-	 * @param image   Le chemin d'accès à l'image de l'obstacle sous eau
+	 * @param x              Position de l'obstacle sous eau en x
+	 * @param y              Position de l'obstacle sous eau en y
+	 * @param largeur        Largeur de l'obstacle sous eau
+	 * @param hauteur        Hauteur de l'obstacle sous eau
+	 * @param masse          La masse de l'obstacle sous eau
+	 * @param charge         La charge de l'obstacle sous eau
+	 * @param pixelsParMetre Le pixel par metre
 	 */
 	public ObstacleSousEau(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse,
 			double charge, double pixelsParMetre) {
@@ -61,6 +63,9 @@ public class ObstacleSousEau extends ObjetEau implements Dessinable {
 		creerLaGeometrie();
 	}// fin constructeur
 
+	/**
+	 * Creer l'obstacle sous eau
+	 */
 	private void creerLaGeometrie() {
 		mine = new Rectangle2D.Double(position.getX(), position.getY(), largeur, hauteur);
 
@@ -80,13 +85,23 @@ public class ObstacleSousEau extends ObjetEau implements Dessinable {
 		g2dPrive.draw(mat.createTransformedShape(mine));
 	}// fin méthode
 
+	/**
+	 * Retourne la position
+	 * 
+	 * @return La position de la mine
+	 */
 	public SVector3d getPosition() {
 		return position;
-	}
+	}// fin methode
 
+	/**
+	 * Modifie la position et recreer l'obstacle sous eau avec la nouvelle position
+	 * 
+	 * @param position La position de l'obstacle sous eau
+	 */
 	public void setPosition(SVector3d position) {
 		this.position = position;
-	}
+	}// fin methode
 
 	/**
 	 * Retourne la valeur de la position en x de l'obstacle sous eau
@@ -167,32 +182,38 @@ public class ObstacleSousEau extends ObjetEau implements Dessinable {
 	}// fin méthode
 
 	/**
+	 * Retourne le pixel par metre
 	 * 
-	 * @return
+	 * @return Le pixel par metre
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Modifie le pixel par metre et recreer l'obstacle sous eay avec le nouveau
+	 * pixel par metre
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Le pixel par metre
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Retourne le rectangle fantome
 	 * 
-	 * @return
+	 * @return Le rectangle fantome
 	 */
 	public Rectangle2D.Double getMine() {
 		return mine;
 	}// fin méthode
 
 	/**
+	 * Modifie le rectangle fantome et recreer l'obstacle sous eau avec le nouveau
+	 * rectangle fantome
 	 * 
-	 * @param mine
+	 * @param mine Le rectangle fantome
 	 */
 	public void setMine(Rectangle2D.Double mine) {
 		this.mine = mine;
