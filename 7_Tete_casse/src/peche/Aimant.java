@@ -33,6 +33,7 @@ public class Aimant {
 	 * @param position Vecteur position de l'aimant
 	 * @param charge   Charge électrique de l'aimant
 	 */
+	//Tin Pham
 	public Aimant(SVector3d position, double charge) {
 		this.position = position;
 		this.charge = charge;

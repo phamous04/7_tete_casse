@@ -148,7 +148,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** */
 	private double xInitial = xCanne + largeurCanne - largeurAimant;
 	/** */
-	private double yInitial = yCanne;
+	private double yInitial = yCanne + 0.5;
 
 	/** */
 	private double xInitCorde = xCanne + largeurCanne - largeurAimant + 0.07;
@@ -432,7 +432,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
 
-						deplacementFilEtAimant(deltaAngle);
+						deplacementFilEtAimant(deltaAngle * rayon);
 						System.out.println("Delta angle : " + deltaAngle);
 						// System.out.println("Position : " + aimant.getX() + " , " + aimant.getY());
 
@@ -454,11 +454,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 
-				gestionClicSourisDemarrerArreter();
+				//gestionClicSourisDemarrerArreter();
 
 				clicks++;
 
-				if (clicks > 4) {
+				if (clicks > 2) {
 					clicks = 0;
 				}
 			}
@@ -680,8 +680,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		} // fin si
 
-		dessineAimant();
-
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -753,16 +751,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		positionAimant();
 		dessineAimant();
 
-		g2d.setColor(Color.black);
+		
 		ligneCanne();
 
 		if (clicks < 2) {
 			deplacerAimantSurArc();
 		}
 
-		if (clicks > 2 && clicks < 4) {
+		if (clicks >= 2) {
 			mouvementFleche();
 		}
+	
 	}
 
 	/**
@@ -955,7 +954,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void positionAimant() {
-		posAimant = new SVector3d(xInitial, yInitial + 0.5, 0);
+		posAimant = new SVector3d(xInitial, yInitial, 0);
 		aimant = new Aimant(posAimant, chargeAimant);
 	}
 
@@ -969,6 +968,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
+		g2d.setColor(Color.black);
 		g2d.draw(mat.createTransformedShape(ligne));
 	}
 
@@ -1160,6 +1160,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			mouvementPoisson();
 
 			deplacerAimantSurArc();
+			
+			
 
 			// repaint();
 
@@ -1172,7 +1174,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		} // fin while
 		System.out.println("Le thread est mort...!");
 	}// fin méthode
+	
 
+	/**
+	 * Déplace la flèche horizontalement à une vitesse donnée, tant qu'elle ne dépasse pas les limites de la barre électrique.
+	 */
 	// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
@@ -1189,6 +1195,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}
 
+	/**
+	 * Calcule une itération physique en utilisant les lois de l'électromagnétisme pour mettre à jour les positions des poissons et des mines.
+	 * 
+	 * @param deltaT le temps écoulé depuis la dernière itération.
+	 */
+	//Tin Pham
 	private void calculerUneIterationPhysique(double deltaT) {
 		for (Poisson poisson : poissonRandom) {
 			SVector3d force = MoteurPhysiqueElecMag.calculForceElectrique(aimant, poisson);
@@ -1211,6 +1223,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}
 
+	/**
+	 * Déplace l'aimant le long de l'arc défini par la ligne, en faisant un quart de
+	 * tour.
+	 */
+	//Tin Pham
 	private void deplacerAimantSurArc() {
 		double angleInit = Math.toRadians(270);
 
@@ -1250,6 +1267,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}
 
+	/**
+	 * Gère l'action lorsqu'un clic de souris est effectué sur le bouton de
+	 * démarrage/arrêt d'animation. Si l'animation est en cours, l'arrête. Sinon, la
+	 * démarre.
+	 */
 	private void gestionClicSourisDemarrerArreter() {
 		if (enCoursDAnimation) {
 			arreter();
@@ -1294,15 +1316,15 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
-	private void deplacementFilEtAimant(double dAngle) {
+	/**
+	 * Déplace l'aimant d'une distance donnée et met à jour sa position sur l'axe
+	 * des ordonnées.
+	 * 
+	 * @param deplacement La distance de déplacement de l'aimant.
+	 */
+	//Tin Pham
+	private void deplacementFilEtAimant(double deplacement) {
 
-		double deplacement;
-
-		if (dAngle < -1) {
-			deplacement = 0.05;
-		} else {
-			deplacement = -0.05;
-		}
 		aimant.deplacement(deplacement);
 
 		System.out.println("Position y : " + aimant.getY());
