@@ -376,9 +376,6 @@ public class AppPrincipale7 extends JFrame {
 
 						circuit.calculerTempsEcoule(true);
 
-						// params.chargerSon("clash-royale-hog-rider.wav");
-						// params.jouerSon();
-
 						break;
 
 					case "curling":
