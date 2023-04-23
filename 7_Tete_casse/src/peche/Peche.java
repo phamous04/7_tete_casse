@@ -99,7 +99,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double largeurBateau = 3.5;
 	private double hauteurBateau = 1.3;
 
-	private SVector3d posAimant;
+	private SVector3d posAimant=new SVector3d(xCanne,yCanne,0);
 	private double chargeAimant = 0.9;
 	private double largeurAimant = 0.2;
 	private double hauteurAimant = 0.3;
