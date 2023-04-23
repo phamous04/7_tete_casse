@@ -1158,15 +1158,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         }
 
         if (points >= 1) {
-            menuFinJeu.setVisible(true);
-            classeTemps.arreter();
-
-            DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
-            ArrayList<InformationEssais> tempCurling = donnesClassements.getCurlingArrayList();
-            tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
-            GestionnaireDesDonnes.getInstance().getDonnesClassements().setTankArrayList(tempCurling);
-
-            GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGcurling6(true);
+            victoire();
         }
 
         lblTirsRestantsNb.setText(String.valueOf(tirsRestants));
@@ -1175,6 +1167,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         requestFocusInWindow();
         repaint();
+    }
+
+    /**
+     * Méthode pour faire afficher l'écran de victoire
+     */
+    // Liangchen Liu
+    private void victoire() {
+        menuFinJeu.setVisible(true);
+        classeTemps.arreter();
+
+        DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
+        ArrayList<InformationEssais> tempCurling = donnesClassements.getCircuitArrayList();
+        tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
+        GestionnaireDesDonnes.getInstance().getDonnesClassements().setCurlingArrayList(tempCurling);
+
+        GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGcurling6(true);
+
     }
 
     /**

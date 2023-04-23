@@ -485,31 +485,6 @@ public class AppPrincipale7 extends JFrame {
 
 						break;
 
-					case "defaite":
-						// tank.setVisible(false);
-						// defaite.setVisible(true);
-						// setContentPane(defaite);
-						// defaite.requestFocusInWindow();
-
-						// tank.setPanelOuvert(false);
-
-						// if (tank.getFenetreGraphiques() != null) {
-						// tank.getFenetreGraphiques().setVisible(false);
-
-						// }
-
-						break;
-
-					case "victoire":
-						tank.setVisible(false);
-						victoire.setVisible(true);
-						setContentPane(victoire);
-						victoire.requestFocusInWindow();
-
-						tank.calculerTempsEcoule(false);
-
-						break;
-
 				}// fin switch
 			}// fin propertyChange
 		});

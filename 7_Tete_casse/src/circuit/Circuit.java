@@ -30,6 +30,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JSpinner;
 import javax.swing.JToggleButton;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.SwingConstants;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
@@ -37,9 +38,11 @@ import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
 import circuit.graph.Edge;
 import circuit.graph.Graph;
+import classements.DonnesClassements;
+import classements.InformationEssais;
+import menus.MenuFinJeu;
 import outils.OutilsImage;
 import outils.Utils;
-import javax.swing.SwingConstants;
 
 /**
  * 
@@ -190,6 +193,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private ImageIcon iconeErreurDisabled;
 	private JButton btnErreur;
 	private String messageErreur = "";
+
+	private MenuFinJeu menuFinJeu;
+
 	/**
 	 * Crée le panneau.
 	 */
@@ -197,8 +203,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	public Circuit() {
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		classeTemps = new Temps(1);
-		iconeErreur =  new ImageIcon(OutilsImage.lireImageEtRedimensionner("erreurenabled.png", 80, 80));
-		iconeErreurDisabled	= new ImageIcon(OutilsImage.lireImageEtRedimensionner("erreurdisabled.png", 80, 80));
+		menuFinJeu = new MenuFinJeu();
+
+		iconeErreur = new ImageIcon(OutilsImage.lireImageEtRedimensionner("erreurenabled.png", 80, 80));
+		iconeErreurDisabled = new ImageIcon(OutilsImage.lireImageEtRedimensionner("erreurdisabled.png", 80, 80));
 		pointDeSelection = new Ellipse2D.Double(0 - 2.5d, 0 - 2.5d, 5, 5);
 		setBackground(Color.white);
 		creerObjetsDessinables();
@@ -326,7 +334,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		spinnerResistance.setToolTipText("Résistance du résisteur (Ω)");
 		spinnerResistance.setBounds(850, 531, 173, 170);
 		add(spinnerResistance);
-		
+
 		btnErreur = new JButton("");
 		btnErreur.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -342,13 +350,13 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		btnErreur.setIcon(iconeErreurDisabled);
 
 		add(btnErreur);
-		
+
 		JLabel lblResistance = new JLabel("Résistance du résisteur (ohms)");
 		lblResistance.setVerticalAlignment(SwingConstants.TOP);
 		lblResistance.setHorizontalAlignment(SwingConstants.CENTER);
 		lblResistance.setBounds(850, 514, 173, 32);
 		add(lblResistance);
-		
+
 		JLabel lblElectromotance = new JLabel("Electromotance de la source (volts)");
 		lblElectromotance.setVerticalAlignment(SwingConstants.TOP);
 		lblElectromotance.setHorizontalAlignment(SwingConstants.CENTER);
@@ -444,6 +452,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		sauv();
 		btnReini();
+		menuFinJeuPropChange();
+
 	} // Fin constructeur
 
 	/**
@@ -500,8 +510,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				node.dessiner(g2d);
 			}
 		}
-		
-		
+
 		g2d.setColor(Color.WHITE);
 		g2d.fillRect(0, yMaxSeperator + 1, getWidth(), getHeight() - yMaxSeperator + 1);
 	} // Fin méthode
@@ -562,7 +571,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		fils = donnesCircuit.getFils();
 
 	}
-	
 
 	/**
 	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton.
@@ -749,7 +757,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				return;
 			}
 		}
-		
+
 		if (clicks == 1) {
 			fils.add(new Fil((int) selection.getX() - 2, (int) selection.getY() - 2, 4, 4, 0, 0));
 			selectionPrecedente = new Point(selection);
@@ -866,7 +874,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		premiereFoisMouseMoved = true;
 
 	}
-	
+
 	/**
 	 * Méthode qui gère les événements "mouseMouved" pour le dessin des fils.
 	 */
@@ -1401,8 +1409,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 						disableAllButtons();
 						spinnerElectromotance.setEnabled(false);
 						spinnerResistance.setEnabled(false);
-					}
-					else if (composantSelectionne instanceof Resistance) {
+					} else if (composantSelectionne instanceof Resistance) {
 						spinnerResistance.setValue(composantSelectionne.getResistance());
 						disableAllButtons();
 						spinnerElectromotance.setEnabled(false);
@@ -1534,37 +1541,96 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			arreter();
 		}
 		circuitToGraph2();
-				if (circuitFerme) {
-					try {
-						calculDesValeursScientifiques();
-						circuitValide = true;
-						demarrer();
-						isVictoire();
-					} catch (ArrayIndexOutOfBoundsException e1) {	
-						messageErreur = "CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts " +
+		if (circuitFerme) {
+			try {
+				calculDesValeursScientifiques();
+				circuitValide = true;
+				demarrer();
+				isVictoire();
+			} catch (ArrayIndexOutOfBoundsException e1) {
+				messageErreur = "CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts " +
 						"ou il y a des fils qui ne sont pas connecté au circuit principal. Enlevez" +
 						" les fils/circuits superflus.";
-						btnErreur.setIcon(iconeErreur);
-						circuitValide = false;
-					}
-				} else {
-					messageErreur = "CIRCUIT INVALIDE: Le circuit n'est pas fermé.";
-					btnErreur.setIcon(iconeErreur);
-					circuitValide = false;
-				}
+				btnErreur.setIcon(iconeErreur);
+				circuitValide = false;
+			}
+		} else {
+			messageErreur = "CIRCUIT INVALIDE: Le circuit n'est pas fermé.";
+			btnErreur.setIcon(iconeErreur);
+			circuitValide = false;
+		}
 	}
 
 	// Ismaïl Boukari
 	public void errorMessage(String message) {
 		JOptionPane.showMessageDialog(this, message, "Erreur", JOptionPane.ERROR_MESSAGE);
 	}
-	
+
+	// Ismaïl Boukari
 	public void isVictoire() {
 		for (Fil fil : fils) {
-			if ((fil instanceof Ampoule) && fil.getCourant()>0) {
-				firePropertyChange("victoire",0,1);
+			if ((fil instanceof Ampoule) && fil.getCourant() > 0) {
+				firePropertyChange("victoire", 0, 1);
 				System.out.println("Victoire!");
+				victoireClassementBadge();
 			}
 		}
 	}
+
+	/**
+	 * Méthode pour faire afficher l'écran de victoire
+	 */
+	// Liangchen Liu
+	private void victoireClassementBadge() {
+		menuFinJeu.setVisible(true);
+		classeTemps.arreter();
+
+		DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
+		ArrayList<InformationEssais> tempCircuit = donnesClassements.getCircuitArrayList();
+		tempCircuit.add(new InformationEssais("Circuit", clicks, Math.round(tempsEcoule / 1000000000.0)));
+		GestionnaireDesDonnes.getInstance().getDonnesClassements().setCircuitArrayList(tempCircuit);
+
+		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGciruit5(true);
+
+	}
+
+	/**
+	 * Écouteur pour le menu de fin de jeu
+	 */
+	// Liangchen Liu
+	private void menuFinJeuPropChange() {
+		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
+			public void propertyChange(PropertyChangeEvent evt) {
+				switch (evt.getPropertyName()) {
+					case "return":
+						firePropertyChange("selecNiveau", 0, 1);
+						menuFinJeu.setVisible(false);
+
+						break;
+
+					case "recommencer":
+						reini();
+						classeTemps.demarrer();
+						menuFinJeu.setVisible(false);
+						break;
+
+					case "suivant":
+						firePropertyChange("selecNiveau", 0, 1);
+						menuFinJeu.setVisible(false);
+
+						break;
+
+				}// fin switch
+			}// fin propertyChange
+		});
+
+		menuFinJeu.addWindowListener(new java.awt.event.WindowAdapter() {
+			@Override
+			public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+				classeTemps.demarrer();
+
+			}
+		});
+	}
+
 }
