@@ -1442,6 +1442,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Liangchen Liu
 	public void reini() {
+		classeTemps.reiniTemps();
 		xTank = POSITION_INI_TANK_X;
 		yTank = POSITION_INI_TANK_Y;
 		x1 = X1;

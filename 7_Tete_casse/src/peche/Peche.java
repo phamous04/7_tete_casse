@@ -631,7 +631,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Liangchen Liu
 	public void reini() {
-
+		classeTemps.reiniTemps();
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
 
 		repaint();

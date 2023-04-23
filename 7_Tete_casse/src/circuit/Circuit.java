@@ -593,8 +593,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		fils.clear();
 		lesResistors.clear();
 		clicks = 0;
+		classeTemps.reiniTemps();
 		donnesCircuit.setFils(fils);
-
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		circuitFerme = false;
 		requestFocusInWindow();
