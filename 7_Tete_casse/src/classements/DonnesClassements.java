@@ -14,7 +14,8 @@ public class DonnesClassements implements Serializable {
     private ArrayList<InformationEssais> curlingArrayList = new ArrayList<InformationEssais>();
     private ArrayList<InformationEssais> pecheArrayList = new ArrayList<InformationEssais>();
     private ArrayList<InformationEssais> tankArrayList = new ArrayList<InformationEssais>();
-    
+    private ArrayList<InformationEssais> meilleursTemps = new ArrayList<InformationEssais>();
+
     public ArrayList<InformationEssais> getCircuitArrayList() {
         return circuitArrayList;
     }
@@ -38,6 +39,12 @@ public class DonnesClassements implements Serializable {
     }
     public void setTankArrayList(ArrayList<InformationEssais> tankArrayList) {
         this.tankArrayList = tankArrayList;
+    }
+    public ArrayList<InformationEssais> getMeilleursTemps() {
+        return meilleursTemps;
+    }
+    public void setMeilleursTemps(ArrayList<InformationEssais> meilleursTemps) {
+        this.meilleursTemps = meilleursTemps;
     }
 
 
