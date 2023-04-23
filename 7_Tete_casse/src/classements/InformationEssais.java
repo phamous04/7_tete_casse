@@ -1,11 +1,23 @@
 package classements;
 
+/**
+ * Classe des informations des essais
+ * 
+ * @author Liangchen Liu
+ */
 public class InformationEssais {
     
     private String jeu;
     private String essais;
     private String temps;
 
+    /**
+     * Constructeur de la classe
+     * 
+     * @param jeu le nom du jeu
+     * @param essais le nombre d'essais ou de tours
+     * @param temps le temps
+     */
     public InformationEssais(String jeu, int essais, double temps) {
         this.jeu = jeu;
         this.essais = String.valueOf(essais);

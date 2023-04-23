@@ -628,6 +628,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin methode
 
+    /**
+     * Méthode permettand d'envoyer les données nécessaires aux graphiques.
+     * 
+     */
+    // Liangchen Liu
     private void donnesGraphiques() {
         fenetreGraphiques.setDonnes(tempsEcoule / 1000000000.0, particule.getVitesse().getX(),
                 particule.getVitesse().getY(),
@@ -635,6 +640,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }
 
+    /**
+     * Méthode qui permet de calculer le temps écoulé
+     * 
+     * @param panelOuvert booléen qui détermine si le panel est ouvert ou non
+     */
+    // Liangchen Liu
     public void calculerTempsEcoule(boolean panelOuvert) {
         if (panelOuvert) {
             classeTemps.demarrer();
@@ -666,6 +677,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }
 
+    /**
+     * Méthode qui permet de dessiner l'image des signes de la particule
+     */
+    // Liangchen Liu
     private void imageSignesParticule() {
         if ((double) spinnerChargeParticule.getValue() > 0) {
             imageSignesParticule = new ImageSignes(particule.getPosition().getX(), particule.getPosition().getY(),
@@ -703,10 +718,18 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode qui permet de dessiner l'image du but au milieu
+     */
+    // Liangchen Liu
     private void imagesButMilieu(double x, double y, double largeur, double hauteur, URL lienImageCible) {
         imageButMilieu = new ImageBut(x, y, largeur, hauteur, lienImageCible);
     }
 
+    /**
+     * Méthode qui permet de dessiner l'image des buts aux extrémités
+     */
+    // Liangchen Liu
     private void imagesButExt(double x, double y, double largeur, double hauteur, URL lienImageCible) {
         imageButExt = new ImageBut(x, y, largeur, hauteur, lienImageCible);
     }
@@ -869,6 +892,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode permettant de dessiner les buts
+     */
+    // Liangchen Liu
     private void dessinerButs() {
         if (butExtTouche == false && butMilieuTouche == false) {
             zoneButExt.dessiner(g2d);
@@ -925,7 +952,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Demarre le thread s'il n'est pas deja demarre
      * 
      */
-    // Par Caroline Houle
+    // Caroline Houle
     public void demarrer() {
         if (!enCoursDAnimation) {
             Thread proc = new Thread(this);
@@ -1075,6 +1102,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode pour réinitialiser la position de la particule
+     */
+    // Liangchen Liu
     private void reiniPartielle() {
         enCoursDAnimation = false;
         particuleLancee = false;
@@ -1117,6 +1148,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         if (tirsRestants == 0) {
             firePropertyChange("defaite", 0, 1);
+
         }
 
         if (points >= 5) {
@@ -1126,6 +1158,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             ArrayList<InformationEssais> tempCurling = donnesClassements.getTankArrayList();
             tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
             GestionnaireDesDonnes.getInstance().getDonnesClassements().setTankArrayList(tempCurling);
+
+            GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGcurling6(true);
         }
 
         lblTirsRestantsNb.setText(String.valueOf(tirsRestants));
@@ -1276,6 +1310,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode pour affichier les valeurs scientifiques des forces
+     */
+    // Liangchen Liu
     private void afficherLesValeursScientifiquesForces() {
         forceM = particule.getChampM().cross(particule.getVitesse()).multiply(donnesCurling.getChargeQ());
         forceE = champE.multiply(chargeQ);
@@ -1292,6 +1330,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }
 
+    /**
+     * Méthode pour affichier les valeurs scientifiques de la vitesse et de
+     * l'accélération
+     */
+    // Liangchen Liu
     private void afficherLesValeursScientifiquesVitAcc() {
         if (champE.getY() == 0 && champM.getZ() == 0) {
             htmlTexteVitesseX = new String("<html><font color='red'><center>" +

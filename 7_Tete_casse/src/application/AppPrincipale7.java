@@ -15,6 +15,7 @@ import com.formdev.flatlaf.FlatLightLaf;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import badges.Badges;
+import badges.DonnesBadges;
 import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
 import circuit.Circuit;
@@ -68,6 +69,8 @@ public class AppPrincipale7 extends JFrame {
 
 	private DonnesClassements donnesClassements;
 
+	private DonnesBadges donnesBadges;
+
 	/** Instance de la taille de l'écran */
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -114,6 +117,7 @@ public class AppPrincipale7 extends JFrame {
 		donnesCurling = new DonnesCurling();
 		donnesPeche = new DonnesPeche();
 		donnesClassements = new DonnesClassements();
+		donnesBadges = new DonnesBadges();
 
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
@@ -121,6 +125,7 @@ public class AppPrincipale7 extends JFrame {
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 
 		GestionnaireDesDonnes.getInstance().setDonnesClassements(donnesClassements);
+		GestionnaireDesDonnes.getInstance().setDonnesBadges(donnesBadges);
 
 		Rectangle dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
 				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 750);
@@ -208,6 +213,7 @@ public class AppPrincipale7 extends JFrame {
 
 					case "classements":
 						classements.organiserLesValeurs();
+						GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirClassement3(true);;
 
 						menuAccueil.setVisible(false);
 						classements.setVisible(true);
@@ -217,6 +223,8 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "badges":
+						badges.majBadges();
+
 						menuAccueil.setVisible(false);
 						badges.setVisible(true);
 						setContentPane(badges);

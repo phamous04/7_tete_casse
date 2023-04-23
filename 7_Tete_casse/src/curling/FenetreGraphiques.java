@@ -6,6 +6,11 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
+/**
+ * Fenêtre des graphiques
+ * 
+ * @author Liangchen
+ */
 public class FenetreGraphiques extends JFrame {
 
 	private JPanel contentPane;
@@ -16,7 +21,7 @@ public class FenetreGraphiques extends JFrame {
 	private Graphiques graphiquesAccY;
 
 	/**
-	 * Create the frame.
+	 * Création de la fenêtre.
 	 */
 	public FenetreGraphiques() {
 
@@ -72,6 +77,15 @@ public class FenetreGraphiques extends JFrame {
 		contentPane.add(lblAccY);
 	}
 
+	/**
+	 * Mise à jour des données des graphiques
+	 * 
+	 * @param temps le temps en secondes
+	 * @param vitesseX la vitesse en X en m/s
+	 * @param vitesseY la vitesse en Y en m/s
+	 * @param accelerationX l'accélération en X en m/s²
+	 * @param accelerationY l'accélération en Y en m/s²
+	 */
 	public void setDonnes(double temps, double vitesseX, double vitesseY, double accelerationX, double accelerationY) {
 		graphiqueVitX.setPosY(vitesseX);
 		graphiqueVitX.setTemps(temps);
