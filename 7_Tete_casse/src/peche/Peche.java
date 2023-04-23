@@ -1167,11 +1167,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		while (enCoursDAnimation) {
 
-			// mouvementFleche();
+			mouvementFleche();
 
 			mouvementPoisson();
 
-			deplacerAimantSurArc();
+			// deplacerAimantSurArc();
 
 			// repaint();
 
