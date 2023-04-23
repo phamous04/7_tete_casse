@@ -87,10 +87,10 @@ public class Terrain implements Serializable {
 			ligneBrisee.lineTo(x, y); // modifier cette ligne!!!
 
 		} // fin for
-		ligneBrisee.lineTo(x, y+150);
-		ligneBrisee.lineTo(0, y+150);
+		ligneBrisee.lineTo(x, y+(150/pixelsParMetre));
+		ligneBrisee.lineTo(0, y+(150/pixelsParMetre));
 		ligneBrisee.closePath();
-		aireTerrain = new Area (ligneBrisee);
+		System.out.println("xMax: "+xMax);
 	}// fin méthode
 
 	/**
@@ -131,8 +131,9 @@ public class Terrain implements Serializable {
 			g2dCopie.setColor(Color.DARK_GRAY);
 		}
 		g2dCopie.fill(mat.createTransformedShape(ligneBrisee));
+		aireTerrain = new Area (mat.createTransformedShape(ligneBrisee));
+		System.out.println(mat.createTransformedShape(ligneBrisee).getBounds2D());
 		//g2dCopie.fill(ligneBrisee);
-		System.out.println("Dessin du terrain:"+ mat.createTransformedShape(ligneBrisee).getBounds2D());
 	}// fin méthode
 
 	/**

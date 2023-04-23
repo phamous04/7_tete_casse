@@ -72,7 +72,6 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		g2dPrive.setColor(Color.CYAN );
 		//g2dPrive.fill(boulet);
 		g2dPrive.fill(bouletTransfo);
-		//System.out.println("boulet"+bouletTransfo.getBounds2D());
 	}//fin de méthode
 
 	/**

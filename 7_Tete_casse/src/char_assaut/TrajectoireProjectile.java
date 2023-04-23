@@ -87,7 +87,7 @@ public class TrajectoireProjectile {
 	public double evalFonction(double x) {
 		double y;
 
-		y = (yInit+5)-((gravite/-2)*(x*x)- (vitesseY) * x );
+		y = (yInit)-((gravite/-2)*(x*x)- (vitesseY) * x );
 
 		return (y);
 	}// fin méthode
