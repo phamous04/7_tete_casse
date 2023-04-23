@@ -20,6 +20,7 @@ import outils.OutilsImage;
  */
 public class Poisson extends ObjetEau implements Dessinable {
 
+	private SVector3d position;
 	/** Position du poisson en x */
 	private double x;
 	/** Position du poisson en y */
@@ -29,13 +30,14 @@ public class Poisson extends ObjetEau implements Dessinable {
 	/** Hauteur du poisson */
 	private double hauteur;
 	/** Masse du poisson */
-	private double masse;
+	private double masse = 0.4;
 
 	private double pixelsParMetre;
 
 	private Rectangle2D.Double poisson;
-	
+
 	private double vitesse;
+
 	/**
 	 * Constructeur
 	 * 
@@ -83,7 +85,31 @@ public class Poisson extends ObjetEau implements Dessinable {
 		g2dPrive.draw(mat.createTransformedShape(poisson));
 	}// fin méthode
 
-	
+	public SVector3d getPosition() {
+		return position;
+	}
+
+	public void setPosition(SVector3d position) {
+		this.position = position;
+	}
+
+	public double getX() {
+		return position.getX();
+	}
+
+	public void setX(double x) {
+		this.x = x;
+		this.position = new SVector3d(x, position.getY(), 0);
+	}
+
+	public double getY() {
+		return position.getY();
+	}
+
+	public void setY(double y) {
+		this.y = y;
+		this.position = new SVector3d(position.getX(), y, 0);
+	}
 
 	/**
 	 * Retourne la largeur du poisson
@@ -174,10 +200,10 @@ public class Poisson extends ObjetEau implements Dessinable {
 		this.poisson = poisson;
 	}// fin méthode
 
-	/*
-	 * public void deplacement() { this.x += 0.55; creerLaGeometrie(); }
-	 
-		creerLaGeometrie();
-	}*/
-	
+	public void deplacement() {
+		x = position.getX();
+		this.x += 0.01 * vitesse;
+		System.out.println(vitesse);
+		position = new SVector3d(x, position.getY(), 0);
+	}
 }// fin classe
