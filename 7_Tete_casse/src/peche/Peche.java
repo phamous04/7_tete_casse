@@ -14,6 +14,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
@@ -32,6 +33,7 @@ import application.Temps;
 import menus.InterfaceGenerale;
 import moteurPhysique.MoteurPhysiqueElecMag;
 import moteurPhysique.SVector3d;
+import peche.gestion_des_images.ImageAimant;
 import peche.gestion_des_images.ImageBateau;
 import peche.gestion_des_images.ImageCanneAPeche;
 import peche.gestion_des_images.ImageObstacleSousEau;
@@ -67,6 +69,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private Aimant aimant;
 
 	private boolean premiereFois = true;
+	
+	private SVector3d posAimant;
+	private double chargeAimant = 0.9;
+	private double largeurAimant = 0.2;
+	private double hauteurAimant = 0.3;
 
 	private double xFleche = 205;
 	private double yFleche = 580 + 45;
@@ -166,6 +173,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private URL lienImageMine = getClass().getClassLoader().getResource("obstacle_sous_eau.png");
 	private URL lienImagePecheur = getClass().getClassLoader().getResource("pecheur.png");
 	private URL lienImageBateau = getClass().getClassLoader().getResource("bateau.png");
+	private URL lienImageAimant = getClass().getClassLoader().getResource("crochet.png");
 
 	private ImageBateau imageBateau;
 	private ImageCanneAPeche imageCanne;
@@ -173,6 +181,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private ImagePecheur imagePecheur;
 	private ImageTresor imageTresor;
 	private ImagePoisson imagePoisson;
+	private ImageAimant imageAimant;
 	private double minXTresor;
 	private double maxXTresor;
 	private double rangeXTresor;
@@ -474,6 +483,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
 
 		fleche = new FlecheAnimeForce(xFleche, yFleche, hauteurFleche, largeurFleche);
+		
+		aimant = new Aimant(posAimant, chargeAimant);
 
 	}// fin constructeur
 
@@ -499,6 +510,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionTresor();
 			premiereFois = false;
 		} // fin si
+		
+		positionAimant();
+		dessineAimant();
+		
 
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -737,6 +752,21 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imagePoisson.dessiner(g2d);
 
 		}
+	}
+	
+	private void dessineAimant() {
+		imageAimant= new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
+				lienImageAimant);
+		imageAimant.setPixelsParMetre(pixelsParMetre);
+		imageAimant.dessiner(g2d);
+		
+	}
+	
+	private void positionAimant() {
+		double x = xCanne + largeurCanne;
+		double y = yCanne;
+		
+		posAimant = new SVector3d(x, y, 0);
 	}
 
 	private void positionPoisson() {
