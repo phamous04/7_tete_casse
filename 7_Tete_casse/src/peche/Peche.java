@@ -6,7 +6,6 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -53,154 +52,268 @@ import peche.gestion_des_images.ImageTresor;
  */
 public class Peche extends InterfaceGenerale implements Runnable {
 
+	/** Le contexte graphique */
 	private Graphics2D g2d;
+	/** Le trésor */
 	private Tresor tresor;
+	/** La canne à peche */
 	private CanneAPeche canne;
-	private ObjetEau objetEau;
+	/** La barre magnétique */
 	private BarreMagnetique barreMagnetique;
+	/** Le pecheur */
 	private Pecheur pecheur;
+	/** Le bateau */
 	private Bateau bateau;
+	/** Liste de poissons */
 	private ArrayList<Poisson> poissonRandom = new ArrayList<Poisson>();
+	/** Liste de mines */
 	private ArrayList<ObstacleSousEau> mineRandom = new ArrayList<ObstacleSousEau>();
+	/** Fleche pour selectionner force */
 	private FlecheAnimeForce fleche;
+	/** L'aimant */
 	private Aimant aimant;
 
+	/** Premiere fois */
 	private boolean premiereFois = true;
-
+	/** */
 	private double xFleche = 205;
+	/** */
 	private double yFleche = 580 + 45;
+	/** */
 	private double largeurFleche = 15;
+	/** */
 	private double hauteurFleche = 20;
 
+	/** */
 	private double yTresor = 5.15;
+	/** */
 	private double largeurTresor = 0.6;
+	/** */
 	private double hauteurTresor = 0.6;
 
+	/** */
 	private double xCanne = 4.2;
+	/** */
 	private double yCanne = 0.415;
+	/** */
 	private double largeurCanne = 0.7;
+	/** */
 	private double hauteurCanne = 0.7;
 
+	/** */
 	private double yObstacleEau = 4.8;
+	/** */
 	private double largeurObstacleEau = 1;
+	/** */
 	private double hauteurObstacleEau = 1;
 
+	/** */
 	private double xBarreMagnet = 50;
+	/** */
 	private double yBarreMagnet = 580;
+	/** */
 	private double largeurBarreMagnet = 325;
+	/** */
 	private double hauteurBarreMagnet = 45;
 
+	/** */
 	private double xPecheur = 3.7;
+	/** */
 	private double yPecheur = 0.5;
+	/** */
 	private double largeurPecheur = 1;
+	/** */
 	private double hauteurPecheur = 1;
 
+	/** */
 	private double xBateau = 1.0;
+	/** */
 	private double yBateau = 0.50;
+	/** */
 	private double largeurBateau = 3.5;
+	/** */
 	private double hauteurBateau = 1.3;
 
+	/** */
 	private SVector3d posAimant = new SVector3d(xCanne, yCanne, 0);
+	/** */
 	private double chargeAimant = 0.9;
+	/** */
 	private double largeurAimant = 0.2;
+	/** */
 	private double hauteurAimant = 0.3;
+	/** */
 	private double xInitial = xCanne + largeurCanne - largeurAimant;
+	/** */
 	private double yInitial = yCanne;
 
+	/** */
 	private double xInitCorde = xCanne + largeurCanne - largeurAimant + 0.07;
+	/** */
 	private double yInitCorde = yCanne + 0.05;
 
+	/** */
 	private String instructions = "Voici les éléments qui seront présents pour le jeu de pêche. Rien n'est fonctionnel pour l'instant.";
+	/** */
 	private double largeurDuComposantEnMetres = 13.00;
+	/** */
 	private double hauteurDuComposantEnMetres;
+	/** */
 	private double pixelsParMetre;
+	/** */
 	private DonnesPeche donnesPeche;
+	/** */
 	private JLabel lblChampMagnetiqueX;
+	/** */
 	private JLabel lblChampMagnetiqueY;
+	/** */
 	private JLabel lblValeurChampMY;
+	/** */
 	private JLabel lblValeurChampMX;
+	/** */
 	private JLabel lblForceMagnetiqueMineY;
+	/** */
 	private JLabel lblForceMagnetiqueMineX;
+	/** */
 	private JLabel lblValeurForceMMineX;
+	/** */
 	private JLabel lblValeurForceMMineY;
+	/** */
 	private JLabel lblForceMagnetiqueTresorX;
+	/** */
 	private JLabel lblForceMagnetiqueTresorY;
+	/** */
 	private JLabel lblValeurForceMTresorX;
+	/** */
 	private JLabel lblValeurForceMTresorY;
+	/** */
 	private JLabel lblMasseMine;
+	/** */
 	private JLabel lblValeurMasseMine;
+	/** */
 	private JLabel lblMasseTresor;
+	/** */
 	private JLabel lblValeurMasseTresor;
+	/** */
 	private JLabel lblTensionCordeX;
+	/** */
 	private JLabel lblValeurTensionCordeX;
+	/** */
 	private JLabel lblTensionCordeY;
+	/** */
 	private JLabel lblValeurTensionCordeY;
+	/** */
 	private JLabel lblForceGravitationnelleX;
+	/** */
 	private JLabel lblValeurForceGravX;
+	/** */
 	private JLabel lblForceGravitationnelleY;
+	/** */
 	private JLabel lblValeurForceGravY;
+	/** */
 	private JLabel lblNbEssai;
+	/** */
 	private JLabel lblValeurNbEssai;
+	/** */
 	private JLabel lblInfoEtudiant;
+	/** */
 	private double xMaxSeparator = 1125;
 
+	/** */
 	private double rangeXPoisson;
+	/** */
 	private double minY;
+	/** */
 	private double maxY;
+	/** */
 	private double rangeYPoisson;
+	/** */
 	private double randXPoisson;
+	/** */
 	private double randYPoisson;
+	/** */
 	private boolean enCoursDAnimation = false;
+	/** */
 	private double tempsTotal;
+	/** */
 	private long tempsDuSleep = 20;
+	/** */
 	private double deltaT = 0.05;
 
 	/** La position maximale en x du séparateur en mètres */
 	private double xMaxSeparatorMetres = 11.25;
 
+	/** */
 	private double yMaxSeperatorMetres = 5.6;
 
+	/** */
 	private double xMaxEchelle;
+	/** */
 	private double xMinEchelle;
+	/** */
 	private double xMilieuEchelle;
 
+	/** */
 	private double direction = 1;
 
+	/** */
 	private URL lienImagePoisson = getClass().getClassLoader().getResource("poisson.png");
+	/** */
 	private URL lienImageTresor = getClass().getClassLoader().getResource("trésor.png");
+	/** */
 	private URL lienImageCanne = getClass().getClassLoader().getResource("canne_a_peche.png");
+	/** */
 	private URL lienImageMine = getClass().getClassLoader().getResource("obstacle_sous_eau.png");
+	/** */
 	private URL lienImagePecheur = getClass().getClassLoader().getResource("pecheur.png");
+	/** */
 	private URL lienImageBateau = getClass().getClassLoader().getResource("bateau.png");
+	/** */
 	private URL lienImageAimant = getClass().getClassLoader().getResource("crochet.png");
 
+	/** */
 	private ImageBateau imageBateau;
+	/** */
 	private ImageCanneAPeche imageCanne;
+	/** */
 	private ImageObstacleSousEau imageMine;
+	/** */
 	private ImagePecheur imagePecheur;
+	/** */
 	private ImageTresor imageTresor;
+	/** */
 	private ImagePoisson imagePoisson;
+	/** */
 	private ImageAimant imageAimant;
+	/** */
 	private double minXTresor;
+	/** */
 	private double maxXTresor;
+	/** */
 	private double rangeXTresor;
+	/** */
 	private double randXTresor;
+	/** */
 	private double minXMine;
+	/** */
 	private double maxXMine;
+	/** */
 	private double rangeXMine;
+	/** */
 	private double randXMine;
+	/** */
 	private double xPoisson = -0.7;
+	/** */
 	private Poisson poisson;
-
-	/** */
+	/** Centre en x du spinner */
 	private double centreX = 2;
-	/** */
+	/** Centre en y du spinner */
 	private double centreY = 1.27;
-	/** */
+	/** Rayon du spinner */
 	private double rayon = 0.12;
-	/** */
+	/** Facteur de redimesionnement */
 	private double facteurRedim = 500;
-	/** */
+	/** Angle du point rouge */
 	private double angle = 0;
 	/** Angle total */
 	private double angleTotal = 0;
@@ -210,41 +323,58 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double maxTours = 1000;
 	/** Regarde si le point rouge tourne */
 	private boolean tourne = false;
-
+	/** La direction dans lequel on tourne */
 	private int directionSpinner = 0;
-
+	/** Etiquette pour le temps */
 	private JLabel lblTemps;
-
+	/** */
 	private Temps classeTemps;
+	/** Temps */
 	private long tempsEcoule;
-
+	/** Largeur du poisson */
 	private double largeurPoisson = 0.7;
+	/** Hauteur du poisson */
 	private double hauteurPoisson = 0.5;
+	/** Masse du poisson */
 	private double massePoisson = 0.4;
+	/** Mine */
 	private ObstacleSousEau mine;
 
 	/** Pour la sauvegarde, une donnée à sauvegarder */
 	private int nbEssai;
+	/** Nombre de poissons */
 	private int nbPoisson = 7;
+	/** Nombre de mines */
 	private int nbMine = 4;
+	/** Rectangle blanc pour cacher le dépassement dans le zone des données */
 	private Rectangle2D.Double max;
+	/** Minimum de vitesse */
 	private double minVitesse;
+	/** Maximum de vitesse */
 	private double maxVitesse;
+	/** Intervalle de vitesse */
 	private double rangeVitesse;
+	/** Valeur de vitesse aleatoire */
 	private double randXVitesse;
-
+	/** L'eau */
 	private Rectangle2D.Double eau;
+	/** Position d'un poisson */
 	private SVector3d posPoisson;
+	/** Vitesse d'un poisson */
 	private SVector3d vitesse;
+	/** Charge d'un poisson */
 	private double chargePoisson = -0.9;
-
+	/** Position d'une mine */
 	private SVector3d posMine;
+	/** Vitesse d'une mine */
 	private SVector3d vitesseMine;
+	/** Masse d'une mine */
 	private double masseMine = 1;
+	/** Charge d'une mine */
 	private double chargeMine = -1.8;
-
+	/** Taille de fenetre */
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-
+	/** Taille de la tete de fleche pour le vecteur vitesse des poissons */
 	private double tailleTeteFleche = 0.1;
 
 	/**
@@ -651,7 +781,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}
 
+	/**
+	 * 
+	 */
+	// Michel Vuu
 	private void chargerLesDonnees() {
+		tour = donnesPeche.getNbTours();
 
 	}// fin méthode
 
@@ -784,6 +919,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
+	/**
+	 * Méthode qui s'occupe à dessiner l'aimant
+	 */
+	// Tin Pham
 	private void dessineAimant() {
 		imageAimant = new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
 				lienImageAimant);
@@ -792,11 +931,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}
 
+	/**
+	 * Méthode qui s'occupe de placer l'aimant
+	 */
+	// Tin Pham
 	private void positionAimant() {
 		posAimant = new SVector3d(xInitial, yInitial + 0.5, 0);
 		aimant = new Aimant(posAimant, chargeAimant);
 	}
 
+	/**
+	 * Méthode qui s'occupe de dessiner la ligne de la canne à peche
+	 */
+	// Tin Pham
 	private void ligneCanne() {
 		Line2D.Double ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2,
 				posAimant.getY());
@@ -1089,12 +1236,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private void win() {
 		Area tresorAire = new Area(tresor.getTresor());
-
 		Area hook = new Area(aimant.getAimant());
+		boolean gagne = false;
 
 		hook.intersect(tresorAire);
-
-		boolean gagne = false;
 
 		if (!tresorAire.isEmpty()) {
 			gagne = true;

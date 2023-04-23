@@ -12,11 +12,17 @@ import java.awt.geom.Rectangle2D;
  *
  */
 public class BarreMagnetique {
+	/** Position en x de la barre magnétique */
 	private double x;
+	/** Position en y de la barre magnétique */
 	private double y;
+	/** Largeur de la barre magnétique */
 	private double largeur;
+	/** Hauteur de la barre magnetique */
 	private double hauteur;
+	/** Rectangle fantome */
 	private Rectangle2D.Double rect;
+	/** Pixel par metre */
 	private double pixelsParMetre;
 
 	/**
