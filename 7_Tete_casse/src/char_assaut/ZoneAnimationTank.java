@@ -497,7 +497,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblTemps.setBounds(852, 20, 249, 21);
-		lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
+		lblTemps.setText("" + tempsEcoule);
 		add(lblTemps);
 
 		terrain = new Terrain(x, getWidth(), hauteurDuComposantEnMetres + getHeight() / 4.0, nbSegmentsPourApproximer,
@@ -684,7 +684,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
 						case "temps":
-							lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
+							lblTemps.setText("" + evt.getNewValue());
 
 							break;
 
