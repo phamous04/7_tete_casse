@@ -7,6 +7,8 @@ import java.awt.Image;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
+import moteurPhysique.MoteurPhysiqueElecMag;
+import moteurPhysique.SVector3d;
 import outils.OutilsImage;
 
 /**
@@ -15,15 +17,14 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Poisson {
-	/** Position du poisson en x */
-	private double x;
-	/** Position du poisson en y */
-	private double y;
+public class Poisson extends ObjetEau {
+
 	/** Largeur du poisson */
 	private double largeur;
 	/** Hauteur du poisson */
 	private double hauteur;
+	/** Masse du poisson */
+	private double masse;
 
 	private double pixelsParMetre;
 
@@ -32,24 +33,32 @@ public class Poisson {
 	/**
 	 * Constructeur
 	 * 
-	 * @param x       Position en x du poisson
-	 * @param y       Position en y du poisson
-	 * @param largeur Largeur du poisson
-	 * @param hauteur Hauteur du poisson
-	 * @param image   Le chemin d'accès à l'image du poisson
+	 * @param position Position du poisson
+	 * @param vitesse  Vitesse du poisson
+	 * @param largeur  Largeur du poisson
+	 * @param hauteur  Hauteur du poisson
+	 * @param masse    Masse du poisson
+	 * @param charge   Charge du poisson
+	 * @param image    Le chemin d'accès à l'image du poisson
 	 */
-	public Poisson(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
-		this.x = x;
-		this.y = y;
+	public Poisson(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse, double charge,
+			double pixelsParMetre) {
+		super(position, vitesse, masse, charge);
+		this.position = position;
+		this.vitesseInit = vitesse;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
+		this.masse = masse;
 		this.pixelsParMetre = pixelsParMetre;
 
 		creerLaGeometrie();
 	}// fin constructeur
 
+	/**
+	 * 
+	 */
 	private void creerLaGeometrie() {
-		poisson = new Rectangle2D.Double(x, y, largeur, hauteur);
+		poisson = new Rectangle2D.Double(position.getX(), position.getY(), largeur, hauteur);
 
 	}
 
@@ -67,43 +76,7 @@ public class Poisson {
 		g2dPrive.draw(mat.createTransformedShape(poisson));
 	}// fin méthode
 
-	/**
-	 * Retourne la valeur de la position en x du poisson
-	 * 
-	 * @return La position en x du poisson
-	 */
-	public double getX() {
-		return x;
-	}// fin méthode
-
-	/**
-	 * Modifie la valeur de la position en x et recréer le poisson avec la nouvelle
-	 * position en x
-	 * 
-	 * @param x La position en x du poisson
-	 */
-	public void setX(double x) {
-		this.x = x;
-	}// fin méthode
-
-	/**
-	 * Retourne la valeur de la position en y du poisson
-	 * 
-	 * @return La position en y du poisson
-	 */
-	public double getY() {
-		return y;
-	}// fin méthode
-
-	/**
-	 * Modifie la valeur de la position en y et recréer le poisson avec la nouvelle
-	 * position en y
-	 * 
-	 * @param y La position en y du poisson
-	 */
-	public void setY(double y) {
-		this.y = y;
-	}// fin méthode
+	
 
 	/**
 	 * Retourne la largeur du poisson
@@ -144,6 +117,25 @@ public class Poisson {
 	}// fin méthode
 
 	/**
+	 * Retourne la masse du poisson
+	 * 
+	 * @return La masse du poisson
+	 */
+	public double getMasse() {
+		return masse;
+	}
+
+	/**
+	 * Modifie la valeur de la masse du poisson et recréer le poisson avec la
+	 * nouvelle masse
+	 * 
+	 * @param masse La masse du poisson
+	 */
+	public void setMasse(double masse) {
+		this.masse = masse;
+	}
+
+	/**
 	 * 
 	 * @return
 	 */
@@ -175,8 +167,7 @@ public class Poisson {
 		this.poisson = poisson;
 	}// fin méthode
 
-	public void deplacement() {
-		this.x += 0.55;
-		creerLaGeometrie();
-	}
+	/*
+	 * public void deplacement() { this.x += 0.55; creerLaGeometrie(); }
+	 */
 }// fin classe

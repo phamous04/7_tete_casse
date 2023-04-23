@@ -29,6 +29,7 @@ import javax.swing.SwingConstants;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
 import menus.InterfaceGenerale;
+import moteurPhysique.SVector3d;
 import peche.gestion_des_images.ImageBateau;
 import peche.gestion_des_images.ImageCanneAPeche;
 import peche.gestion_des_images.ImageObstacleSousEau;
@@ -209,6 +210,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private double largeurPoisson = 0.7;
 	private double hauteurPoisson = 0.5;
+	private double massePoisson = 0.4;
 	private ObstacleSousEau mine;
 
 	/**
@@ -493,7 +495,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			randXPoisson = (Math.random() * rangeXPoisson);
 			randYPoisson = (Math.random() * rangeYPoisson) + minY;
 
-			poisson = new Poisson(randXPoisson, randYPoisson, largeurPoisson, hauteurPoisson, pixelsParMetre);
+			poisson = new Poisson(randXPoisson, randYPoisson, largeurPoisson, hauteurPoisson, massePoisson, pixelsParMetre);
 			boolean collision = false;
 			for (Poisson other : poissonRandom) {
 				if (poisson.getPoisson().intersects(other.getPoisson())) {
@@ -768,6 +770,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
+	/*
 	private void mouvementPoisson() {
 
 		for (Poisson poisson : poissonRandom) {
@@ -778,7 +781,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			}
 		}
 		repaint();
-	}
+	}*/
 
 	/**
 	 * Demande l'arret du thread (prochain tour de boucle)
@@ -811,7 +814,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			mouvementFleche();
 
-			mouvementPoisson();
+			//mouvementPoisson();
 
 			// repaint();
 
@@ -840,6 +843,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		repaint();
 
 	}
+	
+	
+	private void calculerUneIterationPhysique(double deltaT) {
+		
+	}
 
 	private void gestionClicSourisDemarrerArreter() {
 		if (enCoursDAnimation) {
@@ -849,10 +857,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 	}
 
-	private void setForceMagnétique() {
-		aimant.setChampMag(null);
-
-	}
+	
 
 	private void tempsPoisson() {
 		Area hook = new Area();
