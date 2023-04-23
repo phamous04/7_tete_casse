@@ -13,7 +13,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import GestionDesFichiers.GestionnaireDesDonnes;
 import outils.OutilsImage;
+import selecteur_niveau.DonnesEtoiles;
+import javax.swing.SwingConstants;
+import java.awt.Font;
 
 /**
  * Classe représentant l'interface de fin des jeux.
@@ -35,15 +39,19 @@ public class MenuFinJeu extends JFrame {
 	private JLabel lblEtoile2;
 	private JLabel lblEtoile3;
 	private JLabel lblTemps1;
-	private JLabel lblTemps1_1;
-	private JLabel lblTemps1_2;
+	private JLabel lblTemps2;
+	private JLabel lblTemps3;
+
+	private DonnesEtoiles donnesEtoiles;
 
 	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+	private JLabel lblVictoireOuDefaite;
+	private JLabel lblLent;
 
 	/**
 	 * Constructeur de la scène.
 	 */
-	//Tin Pham
+	// Tin Pham
 	public MenuFinJeu() {
 		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 		setBounds(100, 100, 875, 500);
@@ -70,7 +78,7 @@ public class MenuFinJeu extends JFrame {
 		btnRecommencer = new JButton("");
 		btnRecommencer.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				recommencer();	
+				recommencer();
 			}
 		});
 		btnRecommencer.setBounds(405, 322, 45, 45);
@@ -111,17 +119,32 @@ public class MenuFinJeu extends JFrame {
 		lblEtoile3.setIcon(iconeEtoile);
 		getContentPane().add(lblEtoile3);
 
-		lblTemps1 = new JLabel("< 3:00");
+		lblTemps1 = new JLabel();
 		lblTemps1.setBounds(280, 184, 46, 14);
+		lblTemps1.setText("< 3:00");
 		getContentPane().add(lblTemps1);
 
-		lblTemps1_1 = new JLabel("< 2:00");
-		lblTemps1_1.setBounds(404, 184, 46, 14);
-		getContentPane().add(lblTemps1_1);
+		lblTemps2 = new JLabel();
+		lblTemps2.setBounds(404, 184, 46, 14);
+		lblTemps2.setText("< 2:00");
+		getContentPane().add(lblTemps2);
 
-		lblTemps1_2 = new JLabel("< 1:00");
-		lblTemps1_2.setBounds(529, 184, 46, 14);
-		getContentPane().add(lblTemps1_2);
+		lblTemps3 = new JLabel("< 1:00");
+		lblTemps3.setBounds(529, 184, 46, 14);
+		lblTemps3.setText("< 1:00");
+		getContentPane().add(lblTemps3);
+
+		lblVictoireOuDefaite = new JLabel("");
+		lblVictoireOuDefaite.setFont(new Font("Tahoma", Font.BOLD, 20));
+		lblVictoireOuDefaite.setHorizontalAlignment(SwingConstants.CENTER);
+		lblVictoireOuDefaite.setBounds(280, 11, 295, 91);
+		contentPane.add(lblVictoireOuDefaite);
+
+		lblLent = new JLabel("juste un peu lent...");
+		lblLent.setHorizontalAlignment(SwingConstants.CENTER);
+		lblLent.setBounds(280, 104, 295, 22);
+		lblLent.setVisible(false);
+		contentPane.add(lblLent);
 
 	}// Fin constructeur
 
@@ -129,7 +152,7 @@ public class MenuFinJeu extends JFrame {
 	 * Méthode qui permet de retourner au sélecteur de niveaux.
 	 */
 	// Liangchen Liu
-	private void retour(){
+	private void retour() {
 		pcs.firePropertyChange("return", -1, 1);
 
 	}
@@ -138,7 +161,7 @@ public class MenuFinJeu extends JFrame {
 	 * Méthode qui permet de recommencer le jeu.
 	 */
 	// Liangchen Liu
-	private void recommencer(){
+	private void recommencer() {
 		pcs.firePropertyChange("recommencer", -1, 1);
 
 	}
@@ -147,9 +170,137 @@ public class MenuFinJeu extends JFrame {
 	 * Méthode qui permet de passer au niveau suivant.
 	 */
 	// Liangchen Liu
-	private void suivant(){
+	private void suivant() {
 		pcs.firePropertyChange("suivant", -1, 1);
 
+	}
+
+	public void majEtoilesAffiches(int niveau) {
+		donnesEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles();
+		switch (niveau) {
+			case 1:
+				int nbEtoilesCircuit = donnesEtoiles.getNbEtoilesCircuit();
+
+				switch (nbEtoilesCircuit) {
+					case 0:
+						lblEtoile1.setVisible(false);
+						lblEtoile2.setVisible(false);
+						lblEtoile3.setVisible(false);
+
+						break;
+
+					case 1:
+						lblEtoile2.setVisible(false);
+						lblEtoile3.setVisible(false);
+
+						break;
+
+					case 2:
+						lblEtoile3.setVisible(false);
+						break;
+
+				}
+
+				break;
+
+			case 2:
+				int nbEtoilesCurling = donnesEtoiles.getNbEtoilesCurling();
+
+				switch (nbEtoilesCurling) {
+					case 0:
+						lblEtoile1.setVisible(false);
+						lblEtoile2.setVisible(false);
+						lblEtoile3.setVisible(false);
+
+						break;
+					case 1:
+						lblEtoile2.setVisible(false);
+						lblEtoile3.setVisible(false);
+
+						break;
+
+					case 2:
+						lblEtoile3.setVisible(false);
+						break;
+
+				}
+
+				break;
+
+			case 3:
+				int nbEtoilesPeche = donnesEtoiles.getNbEtoilesPeche();
+
+				switch (nbEtoilesPeche) {
+					case 0:
+						lblEtoile1.setVisible(false);
+						lblEtoile2.setVisible(false);
+						lblEtoile3.setVisible(false);
+
+						break;
+					case 1:
+						lblEtoile2.setVisible(false);
+						lblEtoile3.setVisible(false);
+
+						break;
+
+					case 2:
+						lblEtoile3.setVisible(false);
+						break;
+
+				}
+
+				break;
+
+			case 4:
+				int nbEtoilesTank = donnesEtoiles.getNbEtoilesTank();
+
+				switch (nbEtoilesTank) {
+					case 0:
+						lblEtoile1.setVisible(false);
+						lblEtoile2.setVisible(false);
+						lblEtoile3.setVisible(false);
+
+						break;
+					case 1:
+						lblEtoile2.setVisible(false);
+						lblEtoile3.setVisible(false);
+
+						break;
+
+					case 2:
+						lblEtoile3.setVisible(false);
+						break;
+
+				}
+
+				break;
+
+		}
+
+	}
+
+	public JLabel getLblVictoireOuDefaite() {
+		return lblVictoireOuDefaite;
+	}
+
+	public void setLblVictoireOuDefaite(JLabel lblVictoireOuDefaite) {
+		this.lblVictoireOuDefaite = lblVictoireOuDefaite;
+	}
+
+	public JLabel getLblLent() {
+		return lblLent;
+	}
+
+	public void setLblLent(JLabel lblLent) {
+		this.lblLent = lblLent;
+	}
+
+	public JButton getBtnSuivant() {
+		return btnSuivant;
+	}
+
+	public void setBtnSuivant(JButton btnSuivant) {
+		this.btnSuivant = btnSuivant;
 	}
 
 	/**
@@ -162,5 +313,4 @@ public class MenuFinJeu extends JFrame {
 		this.pcs.addPropertyChangeListener(listener);
 
 	}
-
 }// Fin classe
