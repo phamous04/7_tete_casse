@@ -511,10 +511,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionPoisson();
 			positionMine();
 			positionTresor();
+			positionAimant();
 			premiereFois = false;
 		} // fin si
 
-		positionAimant();
 		dessineAimant();
 
 		g2d.setColor(Color.black);
@@ -767,6 +767,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private void positionAimant() {
 		posAimant = new SVector3d(xInitial, yInitial + 0.5, 0);
+		aimant = new Aimant(posAimant, chargeAimant);
 	}
 
 	private void ligneCanne() {
@@ -1029,7 +1030,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Michel Vuu
 	private void tempsPoisson() {
-		Area hook = new Area();
+		Area hook = new Area(aimant.getAimant());
 
 		boolean contact = false;
 		for (Poisson poisson : poissonRandom) {
