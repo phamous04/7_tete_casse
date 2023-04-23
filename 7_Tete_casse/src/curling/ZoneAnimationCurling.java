@@ -22,6 +22,7 @@ import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.net.URL;
+import java.util.ArrayList;
 
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
@@ -41,6 +42,8 @@ import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
+import classements.DonnesClassements;
+import classements.InformationEssais;
 import curling.gestion_des_images.ImageBut;
 import curling.gestion_des_images.ImageDirectionChampE;
 import curling.gestion_des_images.ImageDirectionChampM;
@@ -251,8 +254,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /** Vecteur du champ électrique */
     private SVector3d champE;
 
-    private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 2.0);
-    private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, -25.0, 0);
+    private final SVector3d CHAMP_M_INITIALE = new SVector3d(0, 0, 40);
+    private final SVector3d CHAMP_E_INITIALE = new SVector3d(0, 4, 0);
 
     private SVector3d forceM;
     private SVector3d forceE;
@@ -330,6 +333,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double xMaxEchelle;
     private double xMinEchelle;
     private double xMilieuEchelle;
+
+    private int nbEssais;
 
     /**
      * Constructeur de la scène
@@ -540,9 +545,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         super.paintComponent(g);
         g2d = (Graphics2D) g;
         g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-		g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 
         pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
         hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
@@ -623,6 +628,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin methode
 
+    /**
+     * Méthode permettand d'envoyer les données nécessaires aux graphiques.
+     * 
+     */
+    // Liangchen Liu
     private void donnesGraphiques() {
         fenetreGraphiques.setDonnes(tempsEcoule / 1000000000.0, particule.getVitesse().getX(),
                 particule.getVitesse().getY(),
@@ -630,6 +640,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }
 
+    /**
+     * Méthode qui permet de calculer le temps écoulé
+     * 
+     * @param panelOuvert booléen qui détermine si le panel est ouvert ou non
+     */
+    // Liangchen Liu
     public void calculerTempsEcoule(boolean panelOuvert) {
         if (panelOuvert) {
             classeTemps.demarrer();
@@ -654,12 +670,17 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             });
 
         } else {
+            classeTemps.reiniTemps();
             classeTemps.arreter();
 
         }
 
     }
 
+    /**
+     * Méthode qui permet de dessiner l'image des signes de la particule
+     */
+    // Liangchen Liu
     private void imageSignesParticule() {
         if ((double) spinnerChargeParticule.getValue() > 0) {
             imageSignesParticule = new ImageSignes(particule.getPosition().getX(), particule.getPosition().getY(),
@@ -697,10 +718,18 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode qui permet de dessiner l'image du but au milieu
+     */
+    // Liangchen Liu
     private void imagesButMilieu(double x, double y, double largeur, double hauteur, URL lienImageCible) {
         imageButMilieu = new ImageBut(x, y, largeur, hauteur, lienImageCible);
     }
 
+    /**
+     * Méthode qui permet de dessiner l'image des buts aux extrémités
+     */
+    // Liangchen Liu
     private void imagesButExt(double x, double y, double largeur, double hauteur, URL lienImageCible) {
         imageButExt = new ImageBut(x, y, largeur, hauteur, lienImageCible);
     }
@@ -863,6 +892,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode permettant de dessiner les buts
+     */
+    // Liangchen Liu
     private void dessinerButs() {
         if (butExtTouche == false && butMilieuTouche == false) {
             zoneButExt.dessiner(g2d);
@@ -919,7 +952,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Demarre le thread s'il n'est pas deja demarre
      * 
      */
-    // Par Caroline Houle
+    // Caroline Houle
     public void demarrer() {
         if (!enCoursDAnimation) {
             Thread proc = new Thread(this);
@@ -971,6 +1004,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         chargeQ = donnesCurling.getChargeQ();
         masse = donnesCurling.getMasse();
+
+        nbEssais = donnesCurling.getNbEssais();
 
     }// fin méthode
 
@@ -1067,6 +1102,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode pour réinitialiser la position de la particule
+     */
+    // Liangchen Liu
     private void reiniPartielle() {
         enCoursDAnimation = false;
         particuleLancee = false;
@@ -1104,12 +1143,23 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         tirsRestants -= 1;
         donnesCurling.setTirsRestants(tirsRestants);
 
+        nbEssais += 1;
+        donnesCurling.setNbEssais(nbEssais);
+
         if (tirsRestants == 0) {
             firePropertyChange("defaite", 0, 1);
+
         }
 
         if (points >= 5) {
             firePropertyChange("victoire", 0, 1);
+
+            DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
+            ArrayList<InformationEssais> tempCurling = donnesClassements.getTankArrayList();
+            tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
+            GestionnaireDesDonnes.getInstance().getDonnesClassements().setTankArrayList(tempCurling);
+
+            GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGcurling6(true);
         }
 
         lblTirsRestantsNb.setText(String.valueOf(tirsRestants));
@@ -1141,7 +1191,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         chargeQ = CHARGE_Q_INITIALE;
         masse = MASSE_INITIALE;
         points = 0;
-        tirsRestants = 5;
+        tirsRestants = 15;
 
         afficherFlecheVitesse = true;
         afficherFlecheAccel = false;
@@ -1260,6 +1310,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }// fin méthode
 
+    /**
+     * Méthode pour affichier les valeurs scientifiques des forces
+     */
+    // Liangchen Liu
     private void afficherLesValeursScientifiquesForces() {
         forceM = particule.getChampM().cross(particule.getVitesse()).multiply(donnesCurling.getChargeQ());
         forceE = champE.multiply(chargeQ);
@@ -1276,6 +1330,11 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     }
 
+    /**
+     * Méthode pour affichier les valeurs scientifiques de la vitesse et de
+     * l'accélération
+     */
+    // Liangchen Liu
     private void afficherLesValeursScientifiquesVitAcc() {
         if (champE.getY() == 0 && champM.getZ() == 0) {
             htmlTexteVitesseX = new String("<html><font color='red'><center>" +

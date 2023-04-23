@@ -23,6 +23,7 @@ import javax.swing.JPanel;
  * Classe représentant les graphiques pour la vitesse et l'accélération.
  * 
  * @author Liangchen Liu
+ * 
  */
 public class Graphiques extends JPanel {
 	private final double DEFAUT_X_MIN = 0;
@@ -178,6 +179,13 @@ public class Graphiques extends JPanel {
 
 	}// fin constructeur
 
+	/**
+	 * Permet de dessiner les éléments sur le contexte graphique qui passe en
+	 * parametre.
+	 * 
+	 * @param g2d Le contexte graphique
+	 */
+	// Liang
 	@Override
 	public void paintComponent(Graphics g) {
 		pixelsParUniteX = getWidth() / (xMax - xMin);
@@ -258,6 +266,9 @@ public class Graphiques extends JPanel {
 
 	}// fin méthode
 
+	/**
+	 * Ajout d'un point à la liste des points
+	 */
 	private void addPoint(double x, double y) {
 		Point2D.Double p = new Point2D.Double(x, y);
 
@@ -272,7 +283,6 @@ public class Graphiques extends JPanel {
 	 * @param pixelsParUniteX Nombre de pixels par unité de x
 	 * @param pixelsParUniteY Nombre de pixels par unité de y
 	 */
-	// Liangchen Liu
 	private void drawNbReperes(Graphics2D g2d, double pixelsParUniteX, double pixelsParUniteY) {
 		g2d.setColor(Color.GRAY);
 		double posTexteXx;
@@ -280,14 +290,19 @@ public class Graphiques extends JPanel {
 		for (int k = (int) xMin; k <= (int) (xMax); k++) {
 			posTexteXx = (-xMin + k) * pixelsParUniteX + 5;
 			posTexteXy = (getHeight() / (yMax - yMin) * yMax) - 5;
+
 			if (posTexteXy < 0) {
-				if (k != xMin){
+				if (k != xMin) {
 					posTexteXy = 15;
+
 				}
-			} else if (posTexteXy > getHeight()){
+
+			} else if (posTexteXy > getHeight()) {
 				posTexteXy = getHeight() - 5;
+
 			}
 			g2d.drawString(k + "", (int) (posTexteXx), (int) (posTexteXy));
+
 		}
 		double posTexteY;
 		for (int k = (int) yMin; k <= (int) (yMax); k++) {
@@ -300,7 +315,6 @@ public class Graphiques extends JPanel {
 	/**
 	 * Creation du Path2D formant le quadrillage
 	 */
-	// Par Alex Phung
 	private void creerQuadrillage() {
 		quadrillage = new Path2D.Double();
 		double nbUniteX = xMax - xMin;
@@ -348,19 +362,6 @@ public class Graphiques extends JPanel {
 		repaint(); // refaire la courbe!
 	}// fin méthode
 
-	/**
-	 * Fonction pour réinitialiser toutes les variables à leur valeur d'origine
-	 */
-	// Par Alex Phung
-	public void reinitialiser() {
-		this.xMin = DEFAUT_X_MIN;
-		this.xMax = DEFAUT_X_MAX;
-		this.yMin = DEFAUT_Y_MIN;
-		this.yMax = DEFAUT_Y_MAX;
-
-		repaint();
-	}// fin méthode
-
 	public double getTemps() {
 		return temps;
 	}
@@ -376,45 +377,5 @@ public class Graphiques extends JPanel {
 	public void setPosY(double posY) {
 		this.posY = posY;
 	}
-
-	/**
-	 * Getter pour récuperer la valeur de xMin
-	 * 
-	 * @return xMin la valeur de xMin
-	 */
-	// Par Alex Phung
-	public double getxMin() {
-		return xMin;
-	}// fin méthode
-
-	/**
-	 * Getter pour récuperer la valeur de xMax
-	 * 
-	 * @return xMax la valeur de xMin
-	 */
-	// Par Alex Phung
-	public double getxMax() {
-		return xMax;
-	}// fin méthode
-
-	/**
-	 * Getter pour récuperer la valeur de yMin
-	 * 
-	 * @return xMin la valeur de yMin
-	 */
-	// Par Alex Phung
-	public double getyMin() {
-		return yMin;
-	}// fin méthode
-
-	/**
-	 * Getter pour récuperer la valeur de yMax
-	 * 
-	 * @return xMin la valeur de yMax
-	 */
-	// Par Alex Phung
-	public double getyMax() {
-		return yMax;
-	}// fin méthode
 
 }// fin classe

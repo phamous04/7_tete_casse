@@ -14,15 +14,17 @@ import javax.swing.border.EmptyBorder;
 import com.formdev.flatlaf.FlatLightLaf;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import badges.Badges;
+import badges.DonnesBadges;
 import char_assaut.DonnesTank;
 import char_assaut.ZoneAnimationTank;
 import circuit.Circuit;
 import circuit.DonnesCircuit;
+import classements.Classements;
+import classements.DonnesClassements;
 import curling.DonnesCurling;
 import curling.FenetreGraphiques;
 import curling.ZoneAnimationCurling;
-import menus.Badges;
-import menus.Classements;
 import menus.MenuFinJeu;
 import parametres.Parametres;
 import peche.DonnesPeche;
@@ -64,6 +66,11 @@ public class AppPrincipale7 extends JFrame {
 	private DonnesCurling donnesCurling;
 	/** Instance de la classe des donnés du jeu de pêche */
 	private DonnesPeche donnesPeche;
+
+	private DonnesClassements donnesClassements;
+
+	private DonnesBadges donnesBadges;
+
 	/** Instance de la taille de l'écran */
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
@@ -74,6 +81,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Lancer l'application.
 	 */
+	// Ismaïl Boukari
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -102,17 +110,22 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Constructeur de la scène
 	 */
-	// Ismaïl Boukari
+	// Liangchen Liu
 	public AppPrincipale7() {
 		donnesTank = new DonnesTank();
 		donnesCircuit = new DonnesCircuit();
 		donnesCurling = new DonnesCurling();
 		donnesPeche = new DonnesPeche();
+		donnesClassements = new DonnesClassements();
+		donnesBadges = new DonnesBadges();
 
 		GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 		GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
+
+		GestionnaireDesDonnes.getInstance().setDonnesClassements(donnesClassements);
+		GestionnaireDesDonnes.getInstance().setDonnesBadges(donnesBadges);
 
 		Rectangle dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 1300 / 2,
 				(int) screenSize.getHeight() / 2 - 700 / 2, 1300, 750);
@@ -199,6 +212,9 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "classements":
+						classements.organiserLesValeurs();
+						GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirClassement3(true);;
+
 						menuAccueil.setVisible(false);
 						classements.setVisible(true);
 						setContentPane(classements);
@@ -207,6 +223,8 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "badges":
+						badges.majBadges();
+
 						menuAccueil.setVisible(false);
 						badges.setVisible(true);
 						setContentPane(badges);
@@ -422,6 +440,31 @@ public class AppPrincipale7 extends JFrame {
 
 						tank.calculerTempsEcoule(false);
 						tank.reini();
+
+						break;
+
+					case "defaite":
+						// tank.setVisible(false);
+						// defaite.setVisible(true);
+						// setContentPane(defaite);
+						// defaite.requestFocusInWindow();
+
+						// tank.setPanelOuvert(false);
+
+						// if (tank.getFenetreGraphiques() != null) {
+						// tank.getFenetreGraphiques().setVisible(false);
+
+						// }
+
+						break;
+
+					case "victoire":
+						tank.setVisible(false);
+						victoire.setVisible(true);
+						setContentPane(victoire);
+						victoire.requestFocusInWindow();
+
+						tank.calculerTempsEcoule(false);
 
 						break;
 

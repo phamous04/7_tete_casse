@@ -13,8 +13,10 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import badges.DonnesBadges;
 import char_assaut.DonnesTank;
 import circuit.DonnesCircuit;
+import classements.DonnesClassements;
 import curling.DonnesCurling;
 import peche.DonnesPeche;
 
@@ -46,6 +48,9 @@ public class GestionnaireDesDonnes extends JPanel {
     private DonnesCircuit donnesCircuit;
     private DonnesCurling donnesCurling;
     private DonnesPeche donnesPeche;
+    private DonnesBadges donnesBadges;
+
+    private DonnesClassements donnesClassements;
 
     private static GestionnaireDesDonnes instance = null;
 
@@ -85,6 +90,9 @@ public class GestionnaireDesDonnes extends JPanel {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
                 sauvegarde = (Sauvegarde) ois.readObject();
                 niveau = sauvegarde.getNiveau();
+
+                donnesClassements = sauvegarde.getDonnesClassements();
+                donnesBadges = sauvegarde.getDonnesBadges();
 
                 switch (niveau) {
                     case 1:
@@ -191,6 +199,8 @@ public class GestionnaireDesDonnes extends JPanel {
 
                 }
 
+                sauvegarde.setDonnesClassements(donnesClassements);
+                sauvegarde.setDonnesBadges(donnesBadges);
                 oos.writeObject(sauvegarde);
 
                 System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
@@ -214,6 +224,23 @@ public class GestionnaireDesDonnes extends JPanel {
         }
 
     }// fin de la méthode
+
+
+    public DonnesBadges getDonnesBadges() {
+        return donnesBadges;
+    }
+
+    public void setDonnesBadges(DonnesBadges donnesBadges) {
+        this.donnesBadges = donnesBadges;
+    }
+
+    public DonnesClassements getDonnesClassements() {
+        return donnesClassements;
+    }
+
+    public void setDonnesClassements(DonnesClassements donnesClassements) {
+        this.donnesClassements = donnesClassements;
+    }
 
     public int getNiveau() {
         return niveau;
