@@ -494,6 +494,9 @@ public class Badges extends JPanel {
 		add(lblGtank8);
 	}
 
+	/**
+	 * Méthode qui met à jour les badges
+	 */
 	public void majBadges() {
 		donnesBadges = GestionnaireDesDonnes.getInstance().getDonnesBadges();
 

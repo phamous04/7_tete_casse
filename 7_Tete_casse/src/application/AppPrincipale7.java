@@ -309,6 +309,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans les crédits
 	 */
+	// Liangchen Liu
 	private void aProposPropChange() {
 		aPropos.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
