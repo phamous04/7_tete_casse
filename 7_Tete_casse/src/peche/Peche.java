@@ -13,7 +13,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
@@ -30,8 +29,8 @@ import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
-import javafx.scene.transform.Affine;
 import menus.InterfaceGenerale;
+import moteurPhysique.MoteurPhysiqueElecMag;
 import moteurPhysique.SVector3d;
 import peche.gestion_des_images.ImageBateau;
 import peche.gestion_des_images.ImageCanneAPeche;
@@ -50,7 +49,6 @@ import java.awt.event.MouseMotionAdapter;
  * 
  * @author Michel Vuu
  * @author Tin Pham
- * @author Liangchen Liu
  *
  */
 public class Peche extends InterfaceGenerale implements Runnable {
@@ -199,7 +197,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Angle total */
 	private double angleTotal = 0;
 	/** Nombre de tours fait par l'utilisateur */
-	private double tour;
+	private double tour = 0;
 	/** Maximum de tours */
 	private double maxTours = 1000;
 	/** Regarde si le point rouge tourne */
@@ -236,8 +234,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Création du panneau.
 	 */
 	public Peche() {
-		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
-		chargerLesDonnees();
 
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
@@ -275,7 +271,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						}
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
-
 					} else {
 						tourne = true;
 					}
@@ -317,6 +312,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			}
 
 		});
+
+		donnesPeche = GestionnaireDesDonnes.getInstance().getDonnesPeche();
+
+		chargerLesDonnees();
 
 		instProf();
 
@@ -508,64 +507,64 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		g2d.setColor(Color.blue);
-		g2d.fill(eau);
+		for (int i = 0; i < 10; i++) {
+			g2d.setColor(Color.blue);
+			g2d.fill(eau);
 
-		g2d.setColor(Color.black);
+			g2d.setColor(Color.black);
 
-		dessinePoisson();
-		dessineMine();
-		dessineTresor();
+			dessinePoisson();
+			dessineMine();
+			dessineTresor();
 
-		barreMagnetique.setPixelsParMetre(pixelsParMetre);
-		bateau.setPixelsParMetre(pixelsParMetre);
-		pecheur.setPixelsParMetre(pixelsParMetre);
-		obstacleEau.setPixelsParMetre(pixelsParMetre);
-		canne.setPixelsParMetre(pixelsParMetre);
-		imageBateau.setPixelsParMetre(pixelsParMetre);
-		imageCanne.setPixelsParMetre(pixelsParMetre);
-		imagePecheur.setPixelsParMetre(pixelsParMetre);
+			barreMagnetique.setPixelsParMetre(pixelsParMetre);
+			bateau.setPixelsParMetre(pixelsParMetre);
+			pecheur.setPixelsParMetre(pixelsParMetre);
+			obstacleEau.setPixelsParMetre(pixelsParMetre);
+			canne.setPixelsParMetre(pixelsParMetre);
+			imageBateau.setPixelsParMetre(pixelsParMetre);
+			imageCanne.setPixelsParMetre(pixelsParMetre);
+			imagePecheur.setPixelsParMetre(pixelsParMetre);
 
-		chargerLesDonnees();
+			chargerLesDonnees();
 
-		barreMagnetique.dessiner(g2d);
+			barreMagnetique.dessiner(g2d);
 
-		fleche.dessiner(g2d);
+			fleche.dessiner(g2d);
 
-		imageCanne.dessiner(g2d);
-		imageBateau.dessiner(g2d);
-		imagePecheur.dessiner(g2d);
+			imageCanne.dessiner(g2d);
+			imageTresor.dessiner(g2d);
+			imageBateau.dessiner(g2d);
+			imagePecheur.dessiner(g2d);
 
-		Path2D.Double echelle = creerEchelle();
-		g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
-		g2d.setColor(Color.magenta);
-		g2d.draw(echelle);
+			Path2D.Double echelle = creerEchelle();
+			g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
+			g2d.setColor(Color.magenta);
+			g2d.draw(echelle);
 
-		g2d.setColor(Color.BLACK);
-		g2d.drawOval((int) ((centreX - rayon) * facteurRedim), (int) ((centreY - rayon) * facteurRedim),
-				(int) (rayon * 2 * facteurRedim), (int) (rayon * 2 * facteurRedim));
+			g2d.setColor(Color.BLACK);
+			g2d.drawOval((int) ((centreX - rayon) * facteurRedim), (int) ((centreY - rayon) * facteurRedim),
+					(int) (rayon * 2 * facteurRedim), (int) (rayon * 2 * facteurRedim));
 
-		System.out.println(((int) tour + " / " + (int) maxTours));
+			System.out.println(((int) tour + " / " + (int) maxTours));
 
-		g2d.setColor(Color.RED);
-		Point p = getMousePosition();
+			g2d.setColor(Color.RED);
+			Point p = getMousePosition();
 
-		if (p != null) {
-			double x = p.x / facteurRedim;
-			double y = p.y / facteurRedim;
-			double dx = x - centreX;
-			double dy = y - centreY;
-			double dist = Math.sqrt(dx * dx + dy * dy);
+			if (p != null) {
+				double x = p.x / facteurRedim;
+				double y = p.y / facteurRedim;
+				double dx = x - centreX;
+				double dy = y - centreY;
+				double dist = Math.sqrt(dx * dx + dy * dy);
 
-			if (dist < rayon) {
-				g2d.fillOval(p.x - 5, p.y - 5, 10, 10);
+				if (dist < rayon) {
+					g2d.fillOval(p.x - 5, p.y - 5, 10, 10);
+				}
+				// System.out.println("Angle: " + Math.toDegrees(angle));
+				// System.out.println("Angle total: " + Math.toDegrees(angleTotal));
 			}
-			// System.out.println("Angle: " + Math.toDegrees(angle));
-			// System.out.println("Angle total: " + Math.toDegrees(angleTotal));
 		}
-		g2d.setColor(Color.white);
-		g2d.fill(max);
-
 	}// fin méthode
 
 	/**
@@ -596,7 +595,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			});
 
 		} else {
-			classeTemps.reiniTemps();
 			classeTemps.arreter();
 
 		}
@@ -841,13 +839,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private void mouvementPoisson() {
 
-		for (int i = 0; i < poissonRandom.size(); i++) {
-			Poisson poissonTemp = poissonRandom.get(i);
+		for (Poisson poisson : poissonRandom) {
+			poisson.deplacement();
 
-			poissonTemp.deplacement();
-
-			if (poissonTemp.getX() > xMaxSeparatorMetres) {
-				poissonTemp.setX(-largeurPoisson);
+			if (poisson.getX() > xMaxSeparatorMetres) {
+				poisson.setX(-largeurPoisson);
 			}
 		}
 		repaint();
@@ -879,13 +875,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Michel Vuu
 	@Override
 	public void run() {
+
 		while (enCoursDAnimation) {
 
 			mouvementFleche();
 
 			mouvementPoisson();
 
-			repaint();
+			// repaint();
 
 			try {
 				Thread.sleep(tempsDuSleep);
@@ -914,6 +911,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}
 
 	private void calculerUneIterationPhysique(double deltaT) {
+		for (Poisson poisson : poissonRandom) {
+			SVector3d force = MoteurPhysiqueElecMag.calculForceElectrique(aimant, poisson);
+			SVector3d accel = MoteurPhysiqueElecMag.calculAcceleration(force, aimant, poisson);
+			SVector3d vit = MoteurPhysiqueElecMag.calculVitesse(deltaT, poisson.getVitesseInit(), accel);
+			SVector3d pos = MoteurPhysiqueElecMag.calculPosition(deltaT, poisson.getPosition(), vit);
+
+			poisson.setPosition(pos);
+		}
 
 	}
 
