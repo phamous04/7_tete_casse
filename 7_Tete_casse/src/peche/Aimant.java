@@ -8,11 +8,16 @@ import moteurPhysique.SVector3d;
  * Classe Aimant représente l'aimant
  * 
  * @author Jason Yin
+ * @author Tin Pham
  *
  */
 public class Aimant {
 	/** Vecteur position */
 	private SVector3d position;
+	/** Position de l'aimant en x */
+	private double x;
+	/** Position de l'aimant en y */
+	private double y;
 	/** Charge électrique */
 	private double charge;
 	/** Rectangle fantome*/
@@ -105,6 +110,46 @@ public class Aimant {
 	public SVector3d getPosition() {
 		return position;
 	}// fin méthode
+	
+	/**
+	 * Retourne le x de l'aimant
+	 * 
+	 * @return Le x de l'aimant
+	 */
+	public double getX() {
+		return position.getX();
+	}// fin methode
+
+	/**
+	 * Modifie la valeur de x de l'aimant et recreer le poisson avec la nouvelle
+	 * valeur de x
+	 * 
+	 * @param x Le x de l'aimant
+	 */
+	public void setX(double x) {
+		this.x = x;
+		this.position = new SVector3d(x, position.getY(), 0);
+	}// fin methode
+
+	/**
+	 * Retourne le y de l'aimant
+	 * 
+	 * @return Le y de l'aimant
+	 */
+	public double getY() {
+		return position.getY();
+	}// fin methode
+
+	/**
+	 * Modifie la valeur de y de l'aimant et recreer le poisson avec la nouvelle
+	 * valeur de y
+	 * 
+	 * @param y Le y de l'aimant
+	 */
+	public void setY(double y) {
+		this.y = y;
+		this.position = new SVector3d(position.getX(), y, 0);
+	}// fin methode
 
 	/**
 	 * Modifie la valeur de vecteur position de l'aimant
@@ -132,4 +177,16 @@ public class Aimant {
 	public void setCharge(double charge) {
 		this.charge = charge;
 	}// fin méthode
+	
+	/**
+	 * Modifie la valeur de la position en appliquant un déplacement vertical
+	 * 
+	 * @param deplacement
+	 */
+	//Tin Pham
+	public void deplacement(double deplacement) {
+		y = position.getY();
+		this.y += deplacement;
+		position = new SVector3d(position.getX(), y, 0);
+	}// fin methode
 }// fin classe
