@@ -100,7 +100,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double largeurBateau = 3.5;
 	private double hauteurBateau = 1.3;
 
-	private SVector3d posAimant=new SVector3d(xCanne,yCanne,0);
+	private SVector3d posAimant = new SVector3d(xCanne, yCanne, 0);
 	private double chargeAimant = 0.9;
 	private double largeurAimant = 0.2;
 	private double hauteurAimant = 0.3;
@@ -139,8 +139,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private JLabel lblValeurForceGravX;
 	private JLabel lblForceGravitationnelleY;
 	private JLabel lblValeurForceGravY;
-	private JLabel lblVitesseRotation;
-	private JLabel lblValeurVitRotation;
 	private JLabel lblNbEssai;
 	private JLabel lblValeurNbEssai;
 	private JLabel lblInfoEtudiant;
@@ -348,115 +346,107 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		setPreferredSize(new Dimension(1300, 700));
 
 		lblChampMagnetiqueX = new JLabel("Champ magnétique (x) :");
-		lblChampMagnetiqueX.setBounds(1131, 40, 138, 14);
+		lblChampMagnetiqueX.setBounds(1131, 51, 138, 14);
 		add(lblChampMagnetiqueX);
 
 		lblChampMagnetiqueY = new JLabel("Champ magnétique (y) :");
-		lblChampMagnetiqueY.setBounds(1131, 66, 138, 14);
+		lblChampMagnetiqueY.setBounds(1131, 92, 138, 14);
 		add(lblChampMagnetiqueY);
 
 		lblValeurChampMX = new JLabel("0 N");
-		lblValeurChampMX.setBounds(1256, 40, 34, 14);
+		lblValeurChampMX.setBounds(1131, 76, 34, 14);
 		add(lblValeurChampMX);
 
 		lblValeurChampMY = new JLabel("0 N");
-		lblValeurChampMY.setBounds(1256, 65, 34, 14);
+		lblValeurChampMY.setBounds(1131, 112, 34, 14);
 		add(lblValeurChampMY);
 
-		lblForceMagnetiqueMineX = new JLabel("Force magnétique des mines (x) :");
-		lblForceMagnetiqueMineX.setBounds(1131, 148, 169, 14);
+		lblForceMagnetiqueMineX = new JLabel("Force magnétique des mines:");
+		lblForceMagnetiqueMineX.setBounds(1131, 134, 202, 14);
 		add(lblForceMagnetiqueMineX);
 
-		lblForceMagnetiqueMineY = new JLabel("Force magnétique des mines (y) :");
-		lblForceMagnetiqueMineY.setBounds(1131, 105, 169, 14);
+		lblForceMagnetiqueMineY = new JLabel("Force magnétique des mines:");
+		lblForceMagnetiqueMineY.setBounds(1131, 180, 202, 14);
 		add(lblForceMagnetiqueMineY);
 
 		lblValeurForceMMineX = new JLabel("0 N");
-		lblValeurForceMMineX.setBounds(1131, 123, 34, 14);
+		lblValeurForceMMineX.setBounds(1194, 205, 34, 14);
 		add(lblValeurForceMMineX);
 
 		lblValeurForceMMineY = new JLabel("0 N");
-		lblValeurForceMMineY.setBounds(1131, 168, 34, 14);
+		lblValeurForceMMineY.setBounds(1194, 155, 34, 14);
 		add(lblValeurForceMMineY);
 
-		lblForceMagnetiqueTresorY = new JLabel("Force magnétique du trésor (y) :");
-		lblForceMagnetiqueTresorY.setBounds(1131, 237, 159, 14);
+		lblForceMagnetiqueTresorY = new JLabel("Force magnétique du trésor:");
+		lblForceMagnetiqueTresorY.setBounds(1131, 280, 169, 14);
 		add(lblForceMagnetiqueTresorY);
 
-		lblForceMagnetiqueTresorX = new JLabel("Force magnétique du trésor (x) :");
-		lblForceMagnetiqueTresorX.setBounds(1131, 192, 159, 14);
+		lblForceMagnetiqueTresorX = new JLabel("Force magnétique du trésor:");
+		lblForceMagnetiqueTresorX.setBounds(1131, 235, 202, 14);
 		add(lblForceMagnetiqueTresorX);
 
 		lblValeurForceMTresorX = new JLabel("0 N");
-		lblValeurForceMTresorX.setBounds(1131, 212, 34, 14);
+		lblValeurForceMTresorX.setBounds(1194, 260, 34, 14);
 		add(lblValeurForceMTresorX);
 
 		lblValeurForceMTresorY = new JLabel("0 N");
-		lblValeurForceMTresorY.setBounds(1131, 254, 34, 14);
+		lblValeurForceMTresorY.setBounds(1194, 297, 34, 14);
 		add(lblValeurForceMTresorY);
 
 		lblMasseMine = new JLabel("Masse des mines:");
-		lblMasseMine.setBounds(1131, 279, 97, 14);
+		lblMasseMine.setBounds(1131, 322, 97, 14);
 		add(lblMasseMine);
 
 		lblValeurMasseMine = new JLabel("20 kg");
-		lblValeurMasseMine.setBounds(1235, 279, 34, 14);
+		lblValeurMasseMine.setBounds(1235, 319, 34, 21);
 		add(lblValeurMasseMine);
 
 		lblMasseTresor = new JLabel("Masse du trésor :");
-		lblMasseTresor.setBounds(1131, 304, 97, 14);
+		lblMasseTresor.setBounds(1131, 347, 97, 14);
 		add(lblMasseTresor);
 
 		lblValeurMasseTresor = new JLabel("35 kg");
-		lblValeurMasseTresor.setBounds(1235, 304, 34, 14);
+		lblValeurMasseTresor.setBounds(1235, 344, 34, 21);
 		add(lblValeurMasseTresor);
 
 		lblTensionCordeX = new JLabel("Tension de la corde (x) :");
-		lblTensionCordeX.setBounds(1131, 342, 122, 14);
+		lblTensionCordeX.setBounds(1131, 372, 138, 14);
 		add(lblTensionCordeX);
 
 		lblValeurTensionCordeX = new JLabel("0 N");
-		lblValeurTensionCordeX.setBounds(1256, 342, 34, 14);
+		lblValeurTensionCordeX.setBounds(1131, 398, 34, 14);
 		add(lblValeurTensionCordeX);
 
 		lblTensionCordeY = new JLabel("Tension de la corde (y) :");
-		lblTensionCordeY.setBounds(1131, 367, 122, 14);
+		lblTensionCordeY.setBounds(1131, 423, 138, 14);
 		add(lblTensionCordeY);
 
 		lblValeurTensionCordeY = new JLabel("0 N");
-		lblValeurTensionCordeY.setBounds(1256, 367, 34, 14);
+		lblValeurTensionCordeY.setBounds(1131, 444, 34, 14);
 		add(lblValeurTensionCordeY);
 
 		lblForceGravitationnelleX = new JLabel("Force Gravitationnelle (x):");
-		lblForceGravitationnelleX.setBounds(1131, 401, 97, 14);
+		lblForceGravitationnelleX.setBounds(1131, 469, 138, 14);
 		add(lblForceGravitationnelleX);
 
 		lblValeurForceGravX = new JLabel("0 N");
-		lblValeurForceGravX.setBounds(1235, 401, 34, 14);
+		lblValeurForceGravX.setBounds(1131, 491, 34, 14);
 		add(lblValeurForceGravX);
 
 		lblForceGravitationnelleY = new JLabel("Force Gravitationnelle (y):");
-		lblForceGravitationnelleY.setBounds(1131, 427, 97, 14);
+		lblForceGravitationnelleY.setBounds(1131, 516, 138, 14);
 		add(lblForceGravitationnelleY);
 
 		lblValeurForceGravY = new JLabel("98 N");
-		lblValeurForceGravY.setBounds(1235, 427, 34, 14);
+		lblValeurForceGravY.setBounds(1131, 537, 34, 14);
 		add(lblValeurForceGravY);
 
-		lblVitesseRotation = new JLabel("Vitesse de rotation (utilisateur) :");
-		lblVitesseRotation.setBounds(1131, 473, 97, 14);
-		add(lblVitesseRotation);
-
-		lblValeurVitRotation = new JLabel("0 rad/s");
-		lblValeurVitRotation.setBounds(1235, 473, 45, 14);
-		add(lblValeurVitRotation);
-
 		lblNbEssai = new JLabel("Nombre d'essaies :");
-		lblNbEssai.setBounds(1131, 502, 97, 14);
+		lblNbEssai.setBounds(1131, 562, 104, 14);
 		add(lblNbEssai);
 
 		lblValeurNbEssai = new JLabel("10");
-		lblValeurNbEssai.setBounds(1235, 502, 34, 14);
+		lblValeurNbEssai.setBounds(1245, 562, 34, 14);
 		add(lblValeurNbEssai);
 
 		lblInfoEtudiant = new JLabel("Allo");
@@ -472,14 +462,30 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
 		lblTemps.setBounds(852, 8, 249, 21);
 		add(lblTemps);
-		
+
 		JLabel lblForceMag = new JLabel("Force magnétique");
 		lblForceMag.setBounds(0, 562, 130, 14);
 		add(lblForceMag);
-		
+
 		JLabel lblWidget = new JLabel("Tourner pour faire remonter");
 		lblWidget.setBounds(759, 580, 169, 14);
 		add(lblWidget);
+
+		JLabel lblEnYMines = new JLabel("En Y:");
+		lblEnYMines.setBounds(1131, 205, 53, 14);
+		add(lblEnYMines);
+
+		JLabel lblEnYTresor = new JLabel("En Y:");
+		lblEnYTresor.setBounds(1131, 297, 53, 14);
+		add(lblEnYTresor);
+
+		JLabel lblEnXMines = new JLabel("En X:");
+		lblEnXMines.setBounds(1131, 155, 53, 14);
+		add(lblEnXMines);
+
+		JLabel lblEnXTresor = new JLabel("En X:");
+		lblEnXTresor.setBounds(1131, 260, 53, 14);
+		add(lblEnXTresor);
 
 		posAimant = new SVector3d(xCanne, yCanne, 0);
 
@@ -528,10 +534,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionTresor();
 			positionAimant();
 			premiereFois = false;
+			
 		} // fin si
 
 		dessineAimant();
-
+		
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -548,6 +555,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		dessineMine();
 		dessineTresor();
 
+		flecheVecPoisson();
+		
 		barreMagnetique.setPixelsParMetre(pixelsParMetre);
 		bateau.setPixelsParMetre(pixelsParMetre);
 		pecheur.setPixelsParMetre(pixelsParMetre);
@@ -1059,6 +1068,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				tempsEcoule = tempsEcoule - 5;
 			}
 		}
-
+	}
+	
+	private void flecheVecPoisson() {
+		FlecheVectorielle vecVitesse;
+		while(poissonRandom.size() < nbPoisson) {
+			vecVitesse = new FlecheVectorielle(posPoisson.getX() + (largeurPoisson/2), posPoisson.getY() + (hauteurPoisson/2), vitesse);
+			vecVitesse.setPixelsParMetre(pixelsParMetre);
+			vecVitesse.dessiner(g2d);
+		}
 	}
 }// fin classe
