@@ -563,6 +563,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			// System.out.println("Angle: " + Math.toDegrees(angle));
 			// System.out.println("Angle total: " + Math.toDegrees(angleTotal));
 		}
+		g2d.setColor(Color.white);
+		g2d.fill(max);
 	}
 
 	/**
@@ -578,7 +580,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
 					case "temps":
-						lblTemps.setText("Temps écoulé : " + evt.getNewValue() + " s");
+						lblTemps.setText("" + evt.getNewValue());
 
 						break;
 
