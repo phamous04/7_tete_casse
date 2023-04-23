@@ -1378,8 +1378,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         btnAide.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-                        new String[] { "Instructions/Curling/page1.jpeg", "Instructions/Curling/page2.jpeg", "Instructions/Curling/page3.jpeg", "Instructions/Curling/page4.jpeg", "Instructions/Curling/page5.jpeg",
-                                "aide6.jpg", "page6.jpg" });
+                        new String[] { "Instructions/Curling/page1.jpeg", "Instructions/Curling/page2.jpeg",
+                                "Instructions/Curling/page3.jpeg", "Instructions/Curling/page4.jpeg",
+                                "Instructions/Curling/page5.jpeg" });
                 fenetreAideInstructions.setVisible(true);
 
             }// fin méthode
