@@ -727,7 +727,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		imagePecheur.dessiner(g2d);
 
 		Path2D.Double echelle = creerEchelle();
-		g2d.drawString("1 mètre = 13 pixels ", (int) (xMaxSeparator - 105), 555);
 		g2d.setColor(Color.magenta);
 		g2d.draw(echelle);
 
