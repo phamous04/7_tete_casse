@@ -1155,7 +1155,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             firePropertyChange("victoire", 0, 1);
 
             DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
-            ArrayList<InformationEssais> tempCurling = donnesClassements.getTankArrayList();
+            ArrayList<InformationEssais> tempCurling = donnesClassements.getCurlingArrayList();
             tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
             GestionnaireDesDonnes.getInstance().getDonnesClassements().setTankArrayList(tempCurling);
 
