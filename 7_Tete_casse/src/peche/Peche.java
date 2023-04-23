@@ -973,7 +973,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			poisson.setPosition(pos);
 		}
 		for (ObstacleSousEau mine : mineRandom) {
+			SVector3d force = MoteurPhysiqueElecMag.calculForceElectrique(aimant, mine);
+			SVector3d accel = MoteurPhysiqueElecMag.calculAcceleration(force, aimant, mine);
+			SVector3d vit = MoteurPhysiqueElecMag.calculVitesse(deltaT, mine.getVitesseInit(), accel);
+			SVector3d pos = MoteurPhysiqueElecMag.calculPosition(deltaT, mine.getPosition(), vit);
 			
+			mine.setPosition(pos);
 		}
 
 	}
