@@ -1,5 +1,6 @@
 package char_assaut;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
@@ -88,12 +89,14 @@ public class Tank implements Dessinable, Serializable {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
-		aireTank = new Area(tank);
+		mat.rotate(theta, x, y);
+		aireTank = new Area(mat.createTransformedShape(tank));
 		//g2dCopie.scale(pixelsParMetre, pixelsParMetre);
-		g2dCopie.rotate(theta, x, y);
-		g2dCopie.fill(tank);
+		g2dCopie.setColor(Color.BLACK);
+		//mat.translate(0, -360);
+		g2dCopie.fill(mat.createTransformedShape(tank));
 		//g2dCopie.fill(tank);
-		//System.out.println("position dessin tank="+ tank.getBounds2D());
+		//System.out.println("position dessin tank="+ mat.createTransformedShape(tank).getBounds2D());
 
 	}// fin méthode
 

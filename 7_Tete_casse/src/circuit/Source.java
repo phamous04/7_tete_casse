@@ -1,4 +1,4 @@
-package circuit;
+  package circuit;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -61,6 +61,7 @@ public class Source extends Fil {
 		this.largeur = 50;
 		this.hauteur = 50;
 		this.potentiel = potentiel;
+		this.resistance = 0;
 		origine = new Point(x + 25, y + 50);
 		destination = new Point(x + 25, y);
 		pointDeRotation = new Point(x + largeur / 2, y + hauteur / 2);

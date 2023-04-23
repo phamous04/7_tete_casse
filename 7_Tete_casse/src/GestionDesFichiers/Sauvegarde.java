@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 import char_assaut.DonnesTank;
 import circuit.DonnesCircuit;
+import classements.DonnesClassements;
 import curling.DonnesCurling;
 import peche.DonnesPeche;
 
@@ -21,16 +22,19 @@ public class Sauvegarde implements Serializable {
     private DonnesTank donnesTank;
     private DonnesCurling donnesCurling;
     private DonnesPeche donnesPeche;
+    private DonnesClassements donnesClassements;
 
-    /**
-     * Creation du constructeur
-     * 
-     */
-    public Sauvegarde() {
+    public DonnesClassements getDonnesClassements() {
+        return donnesClassements;
+    }
 
-    }// fin constructeur
 
-    
+
+    public void setDonnesClassements(DonnesClassements donnesClassements) {
+        this.donnesClassements = donnesClassements;
+    }
+
+
 
     public int getNiveau() {
         return niveau;

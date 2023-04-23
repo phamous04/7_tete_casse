@@ -68,10 +68,9 @@ public class Canon implements Dessinable {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
-		g2dCopie.rotate(angle - calculPositionCanon(), x, y);
+		mat.rotate(angle - calculPositionCanon(), x, y);
 		g2dCopie.setColor(Color.ORANGE);
-		//g2dCopie.fill(mat.createTransformedShape(canon));	
-		g2dCopie.fill(canon);
+		g2dCopie.fill(mat.createTransformedShape(canon));
 	}
 
 	public double getX() {

@@ -15,6 +15,7 @@ import javax.swing.JPanel;
 
 import char_assaut.DonnesTank;
 import circuit.DonnesCircuit;
+import classements.DonnesClassements;
 import curling.DonnesCurling;
 import peche.DonnesPeche;
 
@@ -46,6 +47,8 @@ public class GestionnaireDesDonnes extends JPanel {
     private DonnesCircuit donnesCircuit;
     private DonnesCurling donnesCurling;
     private DonnesPeche donnesPeche;
+
+    private DonnesClassements donnesClassements;
 
     private static GestionnaireDesDonnes instance = null;
 
@@ -86,6 +89,8 @@ public class GestionnaireDesDonnes extends JPanel {
                 sauvegarde = (Sauvegarde) ois.readObject();
                 niveau = sauvegarde.getNiveau();
 
+                donnesClassements = sauvegarde.getDonnesClassements();
+                
                 switch (niveau) {
                     case 1:
                         donnesCircuit = sauvegarde.getDonnesCircuit();
@@ -191,6 +196,7 @@ public class GestionnaireDesDonnes extends JPanel {
 
                 }
 
+                sauvegarde.setDonnesClassements(donnesClassements);
                 oos.writeObject(sauvegarde);
 
                 System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
@@ -214,6 +220,15 @@ public class GestionnaireDesDonnes extends JPanel {
         }
 
     }// fin de la méthode
+
+
+    public DonnesClassements getDonnesClassements() {
+        return donnesClassements;
+    }
+
+    public void setDonnesClassements(DonnesClassements donnesClassements) {
+        this.donnesClassements = donnesClassements;
+    }
 
     public int getNiveau() {
         return niveau;

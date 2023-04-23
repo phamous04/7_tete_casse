@@ -41,9 +41,6 @@ public class Graphiques extends JPanel {
 	private Path2D.Double axes, ligneBrisee, quadrillage;
 
 	private boolean enCoursDAnimation = false;
-
-	// private DonnesCurling donnesCurling;
-
 	private ArrayList<Point2D.Double> points = new ArrayList<Point2D.Double>();
 
 	private int graphiqueNum = 0;
@@ -171,8 +168,6 @@ public class Graphiques extends JPanel {
 					xMax += direction;
 					xMin -= direction;
 
-					// yMax += direction;
-					// yMin -= direction;
 					recadrer(xMin, xMax, yMin, yMax);
 
 				}
@@ -286,10 +281,12 @@ public class Graphiques extends JPanel {
 			posTexteXx = (-xMin + k) * pixelsParUniteX + 5;
 			posTexteXy = (getHeight() / (yMax - yMin) * yMax) - 5;
 			if (posTexteXy < 0) {
-				if (k != xMin)
+				if (k != xMin){
 					posTexteXy = 15;
-			} else if (posTexteXy > getHeight())
+				}
+			} else if (posTexteXy > getHeight()){
 				posTexteXy = getHeight() - 5;
+			}
 			g2d.drawString(k + "", (int) (posTexteXx), (int) (posTexteXy));
 		}
 		double posTexteY;

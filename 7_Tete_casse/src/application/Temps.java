@@ -72,6 +72,11 @@ public class Temps implements Runnable {
         System.out.println("Le thread est mort...!");
     }
 
+    public void reiniTemps(){
+        tempsDebut = System.nanoTime();
+
+    }
+
     public void demarrer() {
         System.out.println("Le thread est démarré...! (temps)");
 

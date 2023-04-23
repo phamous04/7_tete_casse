@@ -42,7 +42,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	protected double courant = 0;
 	/** Le potentiel électrique du fil */
 	protected double potentiel = 0;
-	protected double resistance = 0;
+	protected double resistance = 0.000000001;
 	protected List<Rectangle2D.Double> currentRectangles = new ArrayList<Rectangle2D.Double>();
 	protected List<Point> points = new ArrayList<Point>();
 	/** La géométrie du fil */
@@ -419,9 +419,16 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 			if (dy != 0) {
 				dy = dy/Math.abs(dy);
 			}
-
-			double stepX = (dx*0.5*courant);
-			double stepY = (dy*0.5*courant);
+			double stepX;
+			double stepY;
+			if (courant > 100) {
+				stepX = (dx*0.08*100);
+				stepY = (dy*0.08*100);
+			}
+			else {
+				stepX = (dx*0.08*courant);
+				stepY = (dy*0.08*courant);
+			}
 
 			if (courant > 0.0001) {
 				for (int i = 0; i < currentRectangles.size()-1; i++) {

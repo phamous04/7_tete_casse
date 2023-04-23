@@ -7,6 +7,7 @@ import java.awt.Image;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
+import interfaces.Dessinable;
 import outils.OutilsImage;
 
 /**
@@ -15,7 +16,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Poisson {
+public class Poisson implements Dessinable{
 	/** Position du poisson en x */
 	private double x;
 	/** Position du poisson en y */
@@ -175,7 +176,8 @@ public class Poisson {
 		this.poisson = poisson;
 	}// fin méthode
 
-	public void mouvementPoisson() {
+	public void deplacement() {
 		this.x += 0.55;
+		creerLaGeometrie();
 	}
 }// fin classe

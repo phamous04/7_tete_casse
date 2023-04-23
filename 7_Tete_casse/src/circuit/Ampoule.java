@@ -61,7 +61,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 
 	@Override
 	public void creerLaGeometrie() {
-
+		this.resFantome = new Rectangle2D.Double(this.x, this.y+10, 50, 30);
 	}
 
 	/**
