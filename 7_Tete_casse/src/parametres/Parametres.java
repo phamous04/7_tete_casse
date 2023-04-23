@@ -22,6 +22,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import javax.swing.SwingConstants;
 
 /**
  * Classe qui affiche et effectue les méthodes liées au volume des différents
@@ -62,10 +63,8 @@ public class Parametres extends JPanel {
 	private String pathDeFichierMusique = null;
 	private File objetFichier = null;
 	private double volumeEntre0Et1 = 1.0;
-
-	
-	private JButton btnMusiqueTest;
-	private JToggleButton tglbtnMusiqueTest;
+	private JButton btnContinuerrMusique;
+	private JButton btnArreterMusique;
 
 	/**
 	 * Crée le panneau des paramètres
@@ -78,6 +77,7 @@ public class Parametres extends JPanel {
 		setLayout(null);
 
 		sldMusique = new JSlider();
+		sldMusique.setValue(100);
 		sldMusique.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				lblNiveauMusique.setText(sldMusique.getValue() + "");
@@ -85,7 +85,7 @@ public class Parametres extends JPanel {
 
 			}
 		});
-		sldMusique.setBounds(130, 400, 900, 60);
+		sldMusique.setBounds(163, 98, 900, 60);
 		add(sldMusique);
 
 		chckbxModeTriche = new JCheckBox("Activer le mode triche (professeur)");
@@ -104,7 +104,7 @@ public class Parametres extends JPanel {
 					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(0);
 					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
 					GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(false);
-					
+
 				}
 			}
 		});
@@ -113,12 +113,13 @@ public class Parametres extends JPanel {
 		add(chckbxModeTriche);
 
 		lblNiveauMusique = new JLabel(sldMusique.getValue() + "");
-		lblNiveauMusique.setBounds(1042, 421, 56, 16);
+		lblNiveauMusique.setBounds(1073, 118, 56, 16);
 		add(lblNiveauMusique);
 
-
 		lblTitreMusique = new JLabel("Volume de la musique");
-		lblTitreMusique.setBounds(512, 373, 135, 16);
+		lblTitreMusique.setFont(new Font("Tahoma", Font.BOLD, 20));
+		lblTitreMusique.setHorizontalAlignment(SwingConstants.CENTER);
+		lblTitreMusique.setBounds(488, 74, 266, 33);
 		add(lblTitreMusique);
 
 		btnRetour = new JButton("Retour");
@@ -130,35 +131,63 @@ public class Parametres extends JPanel {
 		btnRetour.setBounds(35, 37, 85, 21);
 		add(btnRetour);
 
-		btnMusiqueTest = new JButton("MusiqueTest");
-		btnMusiqueTest.addActionListener(new ActionListener() {
+		btnContinuerrMusique = new JButton("Démarrer musique");
+		btnContinuerrMusique.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (leClipMusique != null)
-					leClipMusique.close();
-				chargerMusique();
-				leClipMusique.start();
+				continuerMusique();
+
 			}
 		});
-		btnMusiqueTest.setBounds(836, 561, 135, 54);
-		add(btnMusiqueTest);
+		btnContinuerrMusique.setBounds(450, 399, 340, 60);
+		add(btnContinuerrMusique);
 
-		tglbtnMusiqueTest = new JToggleButton("Musique Test");
-		tglbtnMusiqueTest.addActionListener(new ActionListener() {
+		btnArreterMusique = new JButton("Arrêter musique");
+		btnArreterMusique.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (leClipMusique != null)
-					leClipMusique.close();
-				chargerMusique();
-				leClipMusique.start();
-				if (leClipMusique != null && !tglbtnMusiqueTest.isSelected())
-					leClipMusique.stop();
+				arreterMusique();
 
-			}// fin if
+			}
 		});
-		tglbtnMusiqueTest.setBounds(981, 533, 115, 21);
-		add(tglbtnMusiqueTest);
+		btnArreterMusique.setBounds(450, 483, 340, 60);
+		add(btnArreterMusique);
 		this.setVisible(false);
 
 	}// fin constructeur
+
+	/**
+	 * Permet de commencer la musique
+	 */
+	// Liangchen Liu
+	public void demarrerMusique() {
+		if (leClipMusique != null)
+			leClipMusique.loop(Clip.LOOP_CONTINUOUSLY);
+		chargerMusique();
+		leClipMusique.start();
+
+	}
+
+	/**
+	 * Permet de continuer la musique
+	 */
+	// Liangchen Liu
+	private void continuerMusique() {
+		if (leClipMusique != null)
+			leClipMusique.loop(Clip.LOOP_CONTINUOUSLY);
+		leClipMusique.start();
+
+	}
+
+	/**
+	 * Permet d'arrêter la musique
+	 */
+	// Liangchen Liu
+	private void arreterMusique() {
+		if (leClipMusique != null) {
+			leClipMusique.stop();
+
+		}
+
+	}
 
 	/**
 	 * Modifie le volume de la musique
@@ -167,41 +196,6 @@ public class Parametres extends JPanel {
 	private void volumeSldMusique() {
 		float valeurEntre0Et1 = (float) sldMusique.getValue() / 100;
 		modifierVolume(valeurEntre0Et1, leClipMusique);
-
-	}
-
-	/**
-	 * Modifie le volume des sons ambients
-	 */
-	// Liangchen Liu
-	private void volumeSldAmbient() {
-		float valeurEntre0Et1 = (float) sldAmbient.getValue() / 100;
-		modifierVolume(valeurEntre0Et1, leClipAmbient);
-
-	}
-
-	/**
-	 * Modifie le volume des projectiles
-	 */
-	// Liangchen Liu
-	private void volumeSldProjectile() {
-		float valeurEntre0Et1 = (float) sldProjectile.getValue() / 100;
-		modifierVolume(valeurEntre0Et1, leClipProjectile);
-
-	}
-
-	/**
-	 * Modifie le volume de tous les sons
-	 */
-	// Liangchen Liu
-	private void volumeSldMaitre() {
-		float valeurEntre0Et1P = (float) sldProjectile.getValue() / 100;
-		float valeurEntre0Et1A = (float) sldAmbient.getValue() / 100;
-		float valeurEntre0Et1M = (float) sldMusique.getValue() / 100;
-
-		modifierVolume(valeurEntre0Et1P, leClipProjectile);
-		modifierVolume(valeurEntre0Et1M, leClipMusique);
-		modifierVolume(valeurEntre0Et1A, leClipAmbient);
 
 	}
 
@@ -273,5 +267,4 @@ public class Parametres extends JPanel {
 		} // fin try/catch
 
 	}// fin methode
-
 }// fin classe

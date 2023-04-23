@@ -173,6 +173,8 @@ public class AppPrincipale7 extends JFrame {
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+		params.demarrerMusique();
+
 		menuAccueil.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setTitle("Tête-Cassée");
