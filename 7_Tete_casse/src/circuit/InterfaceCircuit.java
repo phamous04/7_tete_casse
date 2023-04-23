@@ -165,8 +165,7 @@ public class InterfaceCircuit extends JPanel {
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-						new String[] { "return.png", "general.jpg", "touches.jpg", "aide4.jpg", "aide5.jpg",
-								"aide6.jpg", "page6.jpg" });
+						new String[] { "Instructions/Circuit/page1.jpg", "Instructions/Circuit/page2.jpg" });
 				fenetreAideInstructions.setVisible(true);
 
 			}// fin méthode
