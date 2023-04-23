@@ -135,11 +135,17 @@ public class Parametres extends JPanel {
 		chckbxModeTriche.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (chckbxModeTriche.isSelected()) {
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoiles(12);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(3);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(3);
 					GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(true);
 
 				} else {
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoiles(0);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(0);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(0);
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
 					GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(false);
 					
 				}

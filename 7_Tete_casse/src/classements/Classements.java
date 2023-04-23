@@ -20,6 +20,11 @@ import javax.swing.table.DefaultTableModel;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import outils.OutilsImage;
+import javax.swing.border.TitledBorder;
+import javax.swing.border.SoftBevelBorder;
+import javax.swing.border.BevelBorder;
+import javax.swing.border.EtchedBorder;
+import javax.swing.ListSelectionModel;
 
 /**
  * Classe représentant les classements
@@ -34,8 +39,8 @@ public class Classements extends JPanel {
 
 	private JLabel lblTitreClassements;
 	private JScrollPane scrollPane;
-	private JTable tableTableCurling;
-	private JTable tableTempsCircuit;
+	private JTable tableCurling;
+	private JTable tableCircuit;
 	private JTable tablePeche;
 	private JTable tableTank;
 	private JTable tableMeilleursTemps;
@@ -48,6 +53,7 @@ public class Classements extends JPanel {
 	private ArrayList<InformationEssais> curlingArrayList;
 	private ArrayList<InformationEssais> pecheArrayList;
 	private ArrayList<InformationEssais> tankArrayList;
+	private ArrayList<InformationEssais> meilleursTempsArrayList;
 
 	/** Les instructions lié à la touche "p" du clavier */
 	private final String INSTRUCTIONS = "Les éléments ne fonctionnent pas, cela est juste pour montrer ce qui aura l'air dans le futur \n";
@@ -93,135 +99,131 @@ public class Classements extends JPanel {
 		lblTitreClassements.setBounds(427, 47, 363, 56);
 		add(lblTitreClassements);
 
-		tableTempsCircuit = new JTable();
-		tableTempsCircuit.setFillsViewportHeight(true);
-		tableTempsCircuit.setModel(new DefaultTableModel(
-			new Object[][] {
-				{"Essai(s)", "Temps"},
-				{"", ""},
-				{"", ""},
-				{"", ""},
-				{"", ""},
-				{"", ""},
-			},
-			new String[] {
-				"Essai(s)", "Temps"
-			}
-		) {
+		tableCircuit = new JTable();
+		tableCircuit.setEnabled(false);
+		tableCircuit.setFillsViewportHeight(true);
+		tableCircuit.setModel(new DefaultTableModel(
+				new Object[][] {
+						{ "Essai(s)", "Temps (s)" },
+						{ "", "" },
+						{ "", "" },
+						{ "", "" },
+						{ "", "" },
+						{ "", "" },
+				},
+				new String[] {
+						"Essai(s)", "Temps"
+				}) {
 			Class[] columnTypes = new Class[] {
-				String.class, String.class
+					String.class, String.class
 			};
+
 			public Class getColumnClass(int columnIndex) {
 				return columnTypes[columnIndex];
 			}
 		});
-		tableTempsCircuit.getColumnModel().getColumn(0).setPreferredWidth(74);
-		tableTempsCircuit.setBackground(Color.LIGHT_GRAY);
-		tableTempsCircuit.setBounds(175, 148, 238, 96);
-		add(tableTempsCircuit);
+		tableCircuit.getColumnModel().getColumn(0).setPreferredWidth(74);
+		tableCircuit.setBackground(Color.LIGHT_GRAY);
+		tableCircuit.setBounds(175, 148, 238, 96);
+		add(tableCircuit);
 
-		tableTableCurling = new JTable();
-		tableTableCurling.setBounds(825, 148, 238, 96);
-		add(tableTableCurling);
-		tableTableCurling.setModel(new DefaultTableModel(
-			new Object[][] {
-				{"Essai(s)", "Temps"},
-				{"", ""},
-				{"", ""},
-				{"", ""},
-				{"", ""},
-				{"", ""},
-			},
-			new String[] {
-				"Essai(s)", "Temps"
-			}
-		));
-		tableTableCurling.setForeground(Color.BLACK);
-		tableTableCurling.setFillsViewportHeight(true);
-		tableTableCurling.setColumnSelectionAllowed(true);
-		tableTableCurling.setCellSelectionEnabled(true);
-		tableTableCurling.setBackground(Color.LIGHT_GRAY);
+		tableCurling = new JTable();
+		tableCurling.setEnabled(false);
+		tableCurling.setBounds(825, 148, 238, 96);
+		add(tableCurling);
+		tableCurling.setModel(new DefaultTableModel(
+				new Object[][] {
+						{ "Essai(s)", "Temps (s)" },
+						{ "", "" },
+						{ "", "" },
+						{ "", "" },
+						{ "", "" },
+						{ "", "" },
+				},
+				new String[] {
+						"Essai(s)", "Temps"
+				}));
+		tableCurling.setForeground(Color.BLACK);
+		tableCurling.setFillsViewportHeight(true);
+		tableCurling.setBackground(Color.LIGHT_GRAY);
 
 		tablePeche = new JTable();
+		tablePeche.setEnabled(false);
 		tablePeche.setModel(new DefaultTableModel(
-			new Object[][] {
-				{"Essai(s)", "Temps"},
-				{"", ""},
-				{"", ""},
-				{"", ""},
-				{null, null},
-				{null, null},
-			},
-			new String[] {
-				"Essai(s)", "Temps"
-			}
-		) {
+				new Object[][] {
+						{ "Essai(s)", "Temps (s)" },
+						{ "", "" },
+						{ "", "" },
+						{ "", "" },
+						{ null, null },
+						{ null, null },
+				},
+				new String[] {
+						"Essai(s)", "Temps"
+				}) {
 			Class[] columnTypes = new Class[] {
-				String.class, String.class
+					String.class, String.class
 			};
+
 			public Class getColumnClass(int columnIndex) {
 				return columnTypes[columnIndex];
 			}
 		});
 		tablePeche.setFillsViewportHeight(true);
-		tablePeche.setColumnSelectionAllowed(true);
-		tablePeche.setCellSelectionEnabled(true);
 		tablePeche.setBackground(Color.LIGHT_GRAY);
 		tablePeche.setBounds(175, 305, 238, 96);
 		add(tablePeche);
 
 		tableTank = new JTable();
+		tableTank.setEnabled(false);
 		tableTank.setModel(new DefaultTableModel(
-			new Object[][] {
-				{"Essai(s)", "Temps"},
-				{"", ""},
-				{"", ""},
-				{null, null},
-				{null, null},
-				{null, null},
-			},
-			new String[] {
-				"Essai(s)", "Temps"
-			}
-		) {
+				new Object[][] {
+						{ "Essai(s)", "Temps (s)" },
+						{ "", "" },
+						{ "", "" },
+						{ null, null },
+						{ null, null },
+						{ null, null },
+				},
+				new String[] {
+						"Essai(s)", "Temps"
+				}) {
 			Class[] columnTypes = new Class[] {
-				String.class, String.class
+					String.class, String.class
 			};
+
 			public Class getColumnClass(int columnIndex) {
 				return columnTypes[columnIndex];
 			}
 		});
 		tableTank.setFillsViewportHeight(true);
-		tableTank.setColumnSelectionAllowed(true);
-		tableTank.setCellSelectionEnabled(true);
 		tableTank.setBackground(Color.LIGHT_GRAY);
 		tableTank.setBounds(825, 305, 238, 96);
 		add(tableTank);
 
 		tableMeilleursTemps = new JTable();
+		tableMeilleursTemps.setEnabled(false);
 		tableMeilleursTemps.setModel(new DefaultTableModel(
-			new Object[][] {
-				{"Jeux", "Essai(s)", "Temps"},
-				{"", "", ""},
-				{"", "", ""},
-				{"", "", ""},
-				{"", "", ""},
-				{"", "", ""},
-			},
-			new String[] {
-				"Jeux", "Essai(s)", "Temps"
-			}
-		) {
+				new Object[][] {
+						{ "Jeux", "Essai(s)", "Temps (s)" },
+						{ "", "", "" },
+						{ "", "", "" },
+						{ "", "", "" },
+						{ "", "", "" },
+						{ "", "", "" },
+				},
+				new String[] {
+						"Jeux", "Essai(s)", "Temps"
+				}) {
 			Class[] columnTypes = new Class[] {
-				String.class, String.class, String.class
+					String.class, String.class, String.class
 			};
+
 			public Class getColumnClass(int columnIndex) {
 				return columnTypes[columnIndex];
 			}
 		});
 		tableMeilleursTemps.setFillsViewportHeight(true);
-		tableMeilleursTemps.setColumnSelectionAllowed(true);
-		tableMeilleursTemps.setCellSelectionEnabled(true);
 		tableMeilleursTemps.setBackground(Color.LIGHT_GRAY);
 		tableMeilleursTemps.setBounds(485, 519, 238, 96);
 		add(tableMeilleursTemps);
@@ -254,15 +256,47 @@ public class Classements extends JPanel {
 	}// Fin constructeur
 
 	/**
-	 * Méthode qui permet d'organiser en ordre crossant les valeurs dans les tableaux et de les placer dans les trableaux
+	 * Méthode qui permet d'organiser en ordre crossant les valeurs dans les
+	 * tableaux et de les placer dans les trableaux
 	 */
-	//Inspiré de https://www.scaler.com/topics/selection-sort-java/
+	// Inspiré de https://www.scaler.com/topics/selection-sort-java/
 	public void organiserLesValeurs() {
 		donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
 		circuitArrayList = donnesClassements.getCircuitArrayList();
-		curlingArrayList = donnesClassements.getTankArrayList();
+		curlingArrayList = donnesClassements.getCurlingArrayList();
 		pecheArrayList = donnesClassements.getPecheArrayList();
 		tankArrayList = donnesClassements.getTankArrayList();
+		meilleursTempsArrayList = donnesClassements.getMeilleursTemps();
+
+		if (circuitArrayList != null) {
+			for (int i = 0; i < circuitArrayList.size() - 1; i++) {
+
+				int indexMin = i;
+
+				for (int j = i + 1; j < circuitArrayList.size(); j++) {
+
+					if (Double.parseDouble(circuitArrayList.get(j).getTemps()) < Double
+							.parseDouble((circuitArrayList.get(indexMin).getTemps()))) {
+						indexMin = j;
+
+					}
+
+				}
+
+				InformationEssais temp = circuitArrayList.get(i);
+				circuitArrayList.set(i, circuitArrayList.get(indexMin));
+				circuitArrayList.set(indexMin, temp);
+
+			}
+
+			for (int i = 0; i < circuitArrayList.size(); i++) {
+				meilleursTempsArrayList.add(circuitArrayList.get(i));
+				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
+
+				tableCircuit.setValueAt(circuitArrayList.get(i).getEssais(), i + 1, 0);
+				tableCircuit.setValueAt(circuitArrayList.get(i).getTemps(), i + 1, 1);
+			}
+		}
 
 		if (curlingArrayList != null) {
 			for (int i = 0; i < curlingArrayList.size() - 1; i++) {
@@ -270,8 +304,9 @@ public class Classements extends JPanel {
 				int indexMin = i;
 
 				for (int j = i + 1; j < curlingArrayList.size(); j++) {
-					
-					if (Double.parseDouble(curlingArrayList.get(j).getTemps()) < Double.parseDouble((curlingArrayList.get(indexMin).getTemps()))) {
+
+					if (Double.parseDouble(curlingArrayList.get(j).getTemps()) < Double
+							.parseDouble((curlingArrayList.get(indexMin).getTemps()))) {
 						indexMin = j;
 
 					}
@@ -282,56 +317,111 @@ public class Classements extends JPanel {
 				curlingArrayList.set(i, curlingArrayList.get(indexMin));
 				curlingArrayList.set(indexMin, temp);
 
-				System.out.println(curlingArrayList.get(indexMin).getTemps());
 			}
 
 			for (int i = 0; i < curlingArrayList.size(); i++) {
-				tableTableCurling.setValueAt(curlingArrayList.get(i).getEssais(), i + 1, 0);
-				tableTableCurling.setValueAt(curlingArrayList.get(i).getTemps(), i + 1, 1);
+				meilleursTempsArrayList.add(curlingArrayList.get(i));
+				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
+
+
+				tableCurling.setValueAt(curlingArrayList.get(i).getEssais(), i + 1, 0);
+				tableCurling.setValueAt(curlingArrayList.get(i).getTemps(), i + 1, 1);
 			}
 
 		}
 
-	}
+		if (pecheArrayList != null) {
+			for (int i = 0; i < pecheArrayList.size() - 1; i++) {
 
-	public JTable getTableTableCurling() {
-		return tableTableCurling;
-	}
+				int indexMin = i;
 
-	public void setTableTableCurling(JTable tableTableCurling) {
-		this.tableTableCurling = tableTableCurling;
-	}
+				for (int j = i + 1; j < pecheArrayList.size(); j++) {
 
-	public JTable getTableTempsCircuit() {
-		return tableTempsCircuit;
-	}
+					if (Double.parseDouble(pecheArrayList.get(j).getTemps()) < Double
+							.parseDouble((pecheArrayList.get(indexMin).getTemps()))) {
+						indexMin = j;
 
-	public void setTableTempsCircuit(JTable tableTempsCircuit) {
-		this.tableTempsCircuit = tableTempsCircuit;
-	}
+					}
 
-	public JTable getTablePeche() {
-		return tablePeche;
-	}
+				}
 
-	public void setTablePeche(JTable tablePeche) {
-		this.tablePeche = tablePeche;
-	}
+				InformationEssais temp = pecheArrayList.get(i);
+				pecheArrayList.set(i, pecheArrayList.get(indexMin));
+				pecheArrayList.set(indexMin, temp);
 
-	public JTable getTableTank() {
-		return tableTank;
-	}
+			}
 
-	public void setTableTank(JTable tableTank) {
-		this.tableTank = tableTank;
-	}
+			for (int i = 0; i < pecheArrayList.size(); i++) {
+				meilleursTempsArrayList.add(pecheArrayList.get(i));
+				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
 
-	public JTable getTableMeilleursTemps() {
-		return tableMeilleursTemps;
-	}
 
-	public void setTableMeilleursTemps(JTable tableMeilleursTemps) {
-		this.tableMeilleursTemps = tableMeilleursTemps;
+				tablePeche.setValueAt(pecheArrayList.get(i).getEssais(), i + 1, 0);
+				tablePeche.setValueAt(pecheArrayList.get(i).getTemps(), i + 1, 1);
+			}
+
+		}
+
+		if (tankArrayList != null) {
+			for (int i = 0; i < tankArrayList.size() - 1; i++) {
+
+				int indexMin = i;
+
+				for (int j = i + 1; j < tankArrayList.size(); j++) {
+
+					if (Double.parseDouble(tankArrayList.get(j).getTemps()) < Double
+							.parseDouble((tankArrayList.get(indexMin).getTemps()))) {
+						indexMin = j;
+
+					}
+
+				}
+
+				InformationEssais temp = tankArrayList.get(i);
+				tankArrayList.set(i, tankArrayList.get(indexMin));
+				tankArrayList.set(indexMin, temp);
+
+			}
+
+			for (int i = 0; i < tankArrayList.size(); i++) {
+				meilleursTempsArrayList.add(tankArrayList.get(i));
+				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
+
+				tableTank.setValueAt(tankArrayList.get(i).getEssais(), i + 1, 0);
+				tableTank.setValueAt(tankArrayList.get(i).getTemps(), i + 1, 1);
+			}
+
+		}
+
+		if (meilleursTempsArrayList != null) {
+			for (int i = 0; i < meilleursTempsArrayList.size() - 1; i++) {
+
+				int indexMin = i;
+
+				for (int j = i + 1; j < meilleursTempsArrayList.size(); j++) {
+
+					if (Double.parseDouble(meilleursTempsArrayList.get(j).getTemps()) < Double
+							.parseDouble((meilleursTempsArrayList.get(indexMin).getTemps()))) {
+						indexMin = j;
+
+					}
+
+				}
+
+				InformationEssais temp = meilleursTempsArrayList.get(i);
+				meilleursTempsArrayList.set(i, meilleursTempsArrayList.get(indexMin));
+				meilleursTempsArrayList.set(indexMin, temp);
+
+			}
+
+			for (int i = 0; i < meilleursTempsArrayList.size(); i++) {
+				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getJeu(), i + 1, 0);
+				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getEssais(), i + 1, 1);
+				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getTemps(), i + 1, 2);
+			}
+
+		}
+
 	}
 
 }// Fin classe
