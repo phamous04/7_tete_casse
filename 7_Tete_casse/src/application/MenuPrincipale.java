@@ -197,7 +197,7 @@ public class MenuPrincipale extends JPanel {
 	 * Méthode qui ouvre une fenêtre pour des instructions.
 	 */
 	private void fenetreAideInstructions() {
-		fenetreAideInstructions = new FenetreAideInstructions();
+		fenetreAideInstructions = new FenetreAideInstructions(new String[]{"return.png"});
 		fenetreAideInstructions.setVisible(true);
 	}
 

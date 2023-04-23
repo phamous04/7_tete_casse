@@ -25,13 +25,12 @@ public class FenetreAideInstructions extends JFrame {
 	private JButton btnPageSuivante;
 	
 	// c'est ici que l'on declare un tableau ou on enumere toutes les pages d'aide desirees
-	private String tableauImages[] = {"intro.jpg","general.jpg", "touches.jpg", "aide4.jpg","aide5.jpg", "aide6.jpg", "page6.jpg"};
 	private JLabel lblAttention;
 
 	/**
 	 * Constructeur: cr�e une fen�tre qui inclut une instance d'image avec d�filement
 	 */
-	public FenetreAideInstructions() {
+	public FenetreAideInstructions(String tableauImages[]) {
 		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 		setBounds(100, 100, 886, 808);
 		contentPane = new JPanel();
@@ -93,20 +92,13 @@ public class FenetreAideInstructions extends JFrame {
 	
 	}//fin constructeur
 
-	public String[] getTableauImages() {
-		return tableauImages;
-	}
-
-	public void setTableauImages(String[] tableauImages) {
-		this.tableauImages = tableauImages;
-	}
-
 	public JLabel getLblAttention() {
 		return lblAttention;
 	}
 
 	public void setLblAttention(JLabel lblAttention) {
 		this.lblAttention = lblAttention;
-	}	
+	}
+	
 
 }//fin classe

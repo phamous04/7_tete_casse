@@ -13,16 +13,14 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.Area;
-import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.net.URL;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -30,6 +28,7 @@ import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
+import menus.FenetreAideInstructions;
 import menus.InterfaceGenerale;
 import moteurPhysique.MoteurPhysiqueElecMag;
 import moteurPhysique.SVector3d;
@@ -40,11 +39,6 @@ import peche.gestion_des_images.ImageObstacleSousEau;
 import peche.gestion_des_images.ImagePecheur;
 import peche.gestion_des_images.ImagePoisson;
 import peche.gestion_des_images.ImageTresor;
-
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.Timer;
-import java.awt.event.MouseMotionAdapter;
 
 /**
  * Classe qui représente le panneau de jeu pour le jeu de pêche.
@@ -69,7 +63,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private Aimant aimant;
 
 	private boolean premiereFois = true;
-	
+
 	private SVector3d posAimant;
 	private double chargeAimant = 0.9;
 	private double largeurAimant = 0.2;
@@ -483,7 +477,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
 
 		fleche = new FlecheAnimeForce(xFleche, yFleche, hauteurFleche, largeurFleche);
-		
+
 		aimant = new Aimant(posAimant, chargeAimant);
 
 	}// fin constructeur
@@ -510,10 +504,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionTresor();
 			premiereFois = false;
 		} // fin si
-		
+
 		positionAimant();
 		dessineAimant();
-		
 
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -594,16 +587,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-					case "temps":
-						lblTemps.setText("" + evt.getNewValue());
+						case "temps":
+							lblTemps.setText("" + evt.getNewValue());
 
-						break;
+							break;
 
-					case "tempsEcoule":
+						case "tempsEcoule":
 
-						tempsEcoule = (long) evt.getNewValue();
+							tempsEcoule = (long) evt.getNewValue();
 
-						break;
+							break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -660,11 +653,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private void aide() {
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
-				JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
-						JOptionPane.INFORMATION_MESSAGE);
+				btnAide.addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent arg0) {
+						FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
+								new String[] { "return.png", "general.jpg", "touches.jpg", "aide4.jpg", "aide5.jpg",
+										"aide6.jpg", "page6.jpg" });
+						fenetreAideInstructions.setVisible(true);
 
-				repaint();
-				requestFocusInWindow();
+					}// fin méthode
+				});// fin listener
+
 			}// fin méthode
 		});// fin listener
 
@@ -753,19 +751,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		}
 	}
-	
+
 	private void dessineAimant() {
-		imageAimant= new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
+		imageAimant = new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
 				lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
 		imageAimant.dessiner(g2d);
-		
+
 	}
-	
+
 	private void positionAimant() {
 		double x = xCanne + largeurCanne;
 		double y = yCanne;
-		
+
 		posAimant = new SVector3d(x, y, 0);
 	}
 

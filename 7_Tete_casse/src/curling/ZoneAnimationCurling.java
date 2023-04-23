@@ -48,8 +48,11 @@ import curling.gestion_des_images.ImageBut;
 import curling.gestion_des_images.ImageDirectionChampE;
 import curling.gestion_des_images.ImageDirectionChampM;
 import curling.gestion_des_images.ImageSignes;
+import menus.FenetreAideInstructions;
 import menus.InterfaceGenerale;
 import moteurPhysique.SVector3d;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 
 /**
  * 
@@ -1251,11 +1254,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private void aide() {
         btnAide.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                JOptionPane.showMessageDialog(null, INSTRUCTIONS, "Fonctionnalités présentes",
-                        JOptionPane.INFORMATION_MESSAGE);
+                FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(new String[]{"return.png","general.jpg", "touches.jpg", "aide4.jpg","aide5.jpg", "aide6.jpg", "page6.jpg"});
+                fenetreAideInstructions.setVisible(true);
 
-                repaint();
-                requestFocusInWindow();
             }// fin méthode
         });// fin listener
 
