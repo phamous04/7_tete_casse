@@ -1592,6 +1592,36 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGciruit5(true);
 
+		if (Math.round(tempsEcoule / 1000000000.0) <= 120) {
+            System.out.println("3 étoiles");
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(1);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+
+        } else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(2);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(1);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+
+        } else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(1);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(1);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+
+        } else {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(0);
+            menuFinJeu.getBtnSuivant().setEnabled(false);
+            menuFinJeu.majEtoilesAffiches(1);
+			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+            menuFinJeu.getLblLent().setVisible(true);
+        }
+
 	}
 
 	/**
@@ -1615,7 +1645,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 						break;
 
 					case "suivant":
-						firePropertyChange("selecNiveau", 0, 1);
+						firePropertyChange("suivant", 0, 1);
 						menuFinJeu.setVisible(false);
 
 						break;
@@ -1628,6 +1658,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			@Override
 			public void windowClosing(java.awt.event.WindowEvent windowEvent) {
 				classeTemps.demarrer();
+				reini();
 
 			}
 		});

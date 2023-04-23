@@ -1153,7 +1153,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling.setNbEssais(nbEssais);
 
         if (tirsRestants == 0) {
-            firePropertyChange("defaite", 0, 1);
+            defaite();
 
         }
 
@@ -1184,6 +1184,49 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGcurling6(true);
 
+        if (Math.round(tempsEcoule / 1000000000.0) <= 120) {
+            System.out.println("3 étoiles");
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(2);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+        } else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(2);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(2);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+        } else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(1);
+            menuFinJeu.getBtnSuivant().setEnabled(true);
+            menuFinJeu.majEtoilesAffiches(2);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+
+        } else {
+            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
+            menuFinJeu.getBtnSuivant().setEnabled(false);
+            menuFinJeu.majEtoilesAffiches(2);
+            menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
+            menuFinJeu.getLblLent().setVisible(true);
+
+        }
+
+    }
+
+    /**
+     * Méthode pour faire afficher l'écran de défaite
+     */
+    // Liangchen Liu
+    private void defaite() {
+        menuFinJeu.setVisible(true);
+        menuFinJeu.getBtnSuivant().setEnabled(false);
+
+        menuFinJeu.getLblVictoireOuDefaite().setText("Défaite!");
+        menuFinJeu.getLblLent().setVisible(true);
+        menuFinJeu.getLblLent().setText("Vous n'avez plus assez de tirs!");
+        classeTemps.arreter();
+
     }
 
     /**
@@ -1207,7 +1250,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         break;
 
                     case "suivant":
-                        firePropertyChange("selecNiveau", 0, 1);
+                        firePropertyChange("suivant", 0, 1);
                         menuFinJeu.setVisible(false);
 
                         break;
@@ -1220,6 +1263,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
             @Override
             public void windowClosing(java.awt.event.WindowEvent windowEvent) {
                 classeTemps.demarrer();
+                reini();
 
             }
         });
