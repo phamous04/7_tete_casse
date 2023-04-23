@@ -8,6 +8,7 @@ import java.awt.geom.Rectangle2D;
 
 import org.w3c.dom.css.Rect;
 
+import interfaces.Dessinable;
 import outils.OutilsImage;
 
 /**
@@ -16,7 +17,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class ObstacleSousEau {
+public class ObstacleSousEau implements Dessinable{
 	/** Position de l'obstacle sous eau en x */
 	private double x;
 	/** Position de l'obstacle sous eau en y */
