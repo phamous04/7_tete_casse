@@ -78,6 +78,7 @@ public class AppPrincipale7 extends JFrame {
 
 	private MenuFinJeu victoire;
 
+
 	/**
 	 * Lancer l'application.
 	 */
@@ -213,7 +214,7 @@ public class AppPrincipale7 extends JFrame {
 
 					case "classements":
 						classements.organiserLesValeurs();
-						GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirClassement3(true);;
+						GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirClassement3(true);
 
 						menuAccueil.setVisible(false);
 						classements.setVisible(true);
@@ -231,6 +232,7 @@ public class AppPrincipale7 extends JFrame {
 						badges.requestFocusInWindow();
 
 						break;
+
 
 					case "circuit":
 						selecNiveau.setVisible(false);

@@ -23,7 +23,6 @@ import javax.swing.JPanel;
  * Classe représentant les graphiques pour la vitesse et l'accélération.
  * 
  * @author Liangchen Liu
- * 
  */
 public class Graphiques extends JPanel {
 	private final double DEFAUT_X_MIN = 0;

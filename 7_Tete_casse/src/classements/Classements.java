@@ -26,6 +26,8 @@ import outils.OutilsImage;
  * 
  * @author Liangchen Liu
  *
+ * Le code permettant d'organiser les données dans les tableaux est inspiré de https://www.scaler.com/topics/selection-sort-java/
+ * 
  */
 public class Classements extends JPanel {
 
