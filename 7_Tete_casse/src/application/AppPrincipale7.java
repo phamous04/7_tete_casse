@@ -84,6 +84,7 @@ public class AppPrincipale7 extends JFrame {
 
 	private Rectangle dimensions;
 
+
 	/**
 	 * Lancer l'application.
 	 */
@@ -289,12 +290,16 @@ public class AppPrincipale7 extends JFrame {
 						tank.setConditionCbo(true);
 
 						break;
+
 				}// fin switch
 			}// fin propertyChange
 		});
 
 	}// fin méthode
 
+	/**
+	 * Méthode qui permet de changer de panel dans les crédits
+	 */
 	private void aProposPropChange() {
 		aPropos.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -525,36 +530,6 @@ public class AppPrincipale7 extends JFrame {
 						setContentPane(selecNiveau);
 						selecNiveau.requestFocusInWindow();
 						curling.reini();
-
-						curling.calculerTempsEcoule(false);
-
-						if (curling.getFenetreGraphiques() != null) {
-							curling.getFenetreGraphiques().setVisible(false);
-
-						}
-
-						break;
-
-					case "defaite":
-						// curling.setVisible(false);
-						// defaite.setVisible(true);
-						// setContentPane(defaite);
-						// defaite.requestFocusInWindow();
-
-						// curling.setPanelOuvert(false);
-
-						// if (curling.getFenetreGraphiques() != null) {
-						// curling.getFenetreGraphiques().setVisible(false);
-
-						// }
-
-						break;
-
-					case "victoire":
-						curling.setVisible(false);
-						victoire.setVisible(true);
-						setContentPane(victoire);
-						victoire.requestFocusInWindow();
 
 						curling.calculerTempsEcoule(false);
 

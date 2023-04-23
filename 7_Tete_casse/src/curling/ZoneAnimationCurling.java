@@ -50,9 +50,8 @@ import curling.gestion_des_images.ImageDirectionChampM;
 import curling.gestion_des_images.ImageSignes;
 import menus.FenetreAideInstructions;
 import menus.InterfaceGenerale;
+import menus.MenuFinJeu;
 import moteurPhysique.SVector3d;
-import java.awt.event.FocusAdapter;
-import java.awt.event.FocusEvent;
 
 /**
  * 
@@ -338,6 +337,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double xMilieuEchelle;
 
     private int nbEssais;
+    private MenuFinJeu menuFinJeu;
 
     /**
      * Constructeur de la scène
@@ -516,6 +516,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         fenetreGraphiques = new FenetreGraphiques();
 
         composantsJSwing();
+
+        menuFinJeu = new MenuFinJeu();
+        menuFinJeuPropChange();
 
         imageDirectionChampE();
         imageDirectionChampM();
@@ -1155,7 +1158,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         }
 
         if (points >= 1) {
-            firePropertyChange("victoire", 0, 1);
+            menuFinJeu.setVisible(true);
+            classeTemps.arreter();
 
             DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
             ArrayList<InformationEssais> tempCurling = donnesClassements.getCurlingArrayList();
@@ -1171,6 +1175,46 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         requestFocusInWindow();
         repaint();
+    }
+
+    /**
+     * Écouteur pour le menu de fin de jeu
+     */
+    // Liangchen Liu
+    private void menuFinJeuPropChange() {
+        menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
+            public void propertyChange(PropertyChangeEvent evt) {
+                switch (evt.getPropertyName()) {
+                    case "return":
+                        firePropertyChange("selecNiveau", 0, 1);
+                        menuFinJeu.setVisible(false);
+
+                        break;
+
+                    case "recommencer":
+                        reini();
+                        classeTemps.demarrer();
+                        menuFinJeu.setVisible(false);
+                        break;
+
+                    case "suivant":
+                        firePropertyChange("selecNiveau", 0, 1);
+                        menuFinJeu.setVisible(false);
+
+                        break;
+
+                }// fin switch
+            }// fin propertyChange
+        });
+
+        menuFinJeu.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                classeTemps.demarrer();
+
+            }
+        });
+
     }
 
     /**
@@ -1254,7 +1298,9 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private void aide() {
         btnAide.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(new String[]{"return.png","general.jpg", "touches.jpg", "aide4.jpg","aide5.jpg", "aide6.jpg", "page6.jpg"});
+                FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
+                        new String[] { "return.png", "general.jpg", "touches.jpg", "aide4.jpg", "aide5.jpg",
+                                "aide6.jpg", "page6.jpg" });
                 fenetreAideInstructions.setVisible(true);
 
             }// fin méthode
@@ -1418,7 +1464,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             }// fin méthode
         });// fin listener
-        spinnerChampM.setModel(new SpinnerNumberModel(0.0, -40.0, 40.0, 0.002d));
+        spinnerChampM.setModel(new SpinnerNumberModel(0.0, -40.0, 40.0, 1d));
         add(spinnerChampM);
 
         spinnerChampE = new JSpinner();
