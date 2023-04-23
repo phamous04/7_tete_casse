@@ -36,6 +36,7 @@ import GestionDesFichiers.GestionnaireDesDonnes;
 import application.Temps;
 import circuit.graph.Edge;
 import circuit.graph.Graph;
+import outils.Utils;
 
 /**
  * 
@@ -492,13 +493,12 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			for (int i = 0; i < fils.size(); i++) {
 				fils.get(i).dessinerCourant(g2d);
 			} // Fin pour
-			for (Node node : listOfNodes) {
-				node.dessiner(g2d);
-			}
 		}
-		
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
+		for (Node node : listOfNodes) {
+			node.dessiner(g2d);
+		}
 		g2d.setColor(Color.WHITE);
 		g2d.fillRect(0, yMaxSeperator + 1, getWidth(), getHeight() - yMaxSeperator + 1);
 	} // Fin méthode
@@ -528,7 +528,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
 						case "temps":
-							lblTimer.setText("Temps écoulé : " + evt.getNewValue() + " s");
+							lblTimer.setText(""+evt.getNewValue());
 
 							break;
 
@@ -743,6 +743,18 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Ismaïl Boukari
 	private void creationFilAuPointDeSelection() {
+
+		for (Fil fil : fils) {
+			if (fil.isPointInside(pointDeSelectionPrecedent)) {
+				errorMessage("Un fil existe déjà à cet endroit! Il faut connecter les fils bout à bout.");
+				if (clicks > 1) {
+					cancelWireCreation();
+				}
+				clicks = 0;
+				return;
+			}
+		}
+
 		if (clicks == 1) {
 			fils.add(new Fil((int) selection.getX() - 2, (int) selection.getY() - 2, 4, 4, 0, 0));
 			selectionPrecedente = new Point(selection);
@@ -764,7 +776,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-					// getLastCreatedWire().generatePoints();
+					getLastCreatedWire().generatePositionPoints();
 					// getLastCreatedWire().generateCurrentRectangles();
 					// System.out.println("Liste de points:");
 					// for (Point p : getLastCreatedWire().getPoints()) {
@@ -781,7 +793,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-					// getLastCreatedWire().generatePoints();
+					getLastCreatedWire().generatePositionPoints();
 					// getLastCreatedWire().generateCurrentRectangles();
 					// System.out.println("Liste de points:");
 					// for (Point p : getLastCreatedWire().getPoints()) {
@@ -802,7 +814,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-					// getLastCreatedWire().generatePoints();
+					getLastCreatedWire().generatePositionPoints();
 					// getLastCreatedWire().generateCurrentRectangles();
 					// System.out.println("Liste de points:");
 					// for (Point p : getLastCreatedWire().getPoints()) {
@@ -819,7 +831,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					donnesCircuit.setFils(fils);
 					System.out.println("Origine: " + getLastCreatedWire().getOrigine().toString());
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
-					// getLastCreatedWire().generatePoints();
+					getLastCreatedWire().generatePositionPoints();
 					// getLastCreatedWire().generateCurrentRectangles();
 					// System.out.println("Liste de points:");
 					// for (Point p : getLastCreatedWire().getPoints()) {
@@ -1248,12 +1260,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		graph.printArrayCurrents();
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
-
+		double maxCourrant = Utils.findHighestValue(graph.getCurrentMatrix());
+		System.out.println("Max courrant : " + maxCourrant);
 		for (Fil wire : fils) {
 			int node1 = listOfNodes.indexOf(wire.getOrigineNode());
 			int node2 = listOfNodes.indexOf(wire.getDestinationNode());
 			double courant = graph.getCurrent(node1, node2);
-			if (courant < 0) {
+			if ((Math.abs(courant)/maxCourrant) < 0.00000001) { // Si le courant est négligeable (court-circuit)
+				System.out.println("Courant négligeable");
+				courant = 0;
+			}
+			else if (courant < 0) {
 				Node origine = wire.getOrigineNode();
 				wire.setOrigineNode(wire.getDestinationNode());
 				wire.setDestinationNode(origine);
@@ -1542,12 +1559,13 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					fil.currentAnimationStep();
 				}
 				repaint();
-				Thread.sleep(20);
+				Thread.sleep(10);
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
 			repaint();
 		}
+		System.out.println("Fin de l'animation");
 	}
 
 	public void demarrer() {
@@ -1609,17 +1627,23 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					try {
 						calculDesValeursScientifiques();
 						circuitValide = true;
+						if (enAnimation) {
+							arreter();
+						}
 						demarrer();
-					} catch (ArrayIndexOutOfBoundsException e1) {
-						JOptionPane.showMessageDialog(null, 
-						"CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts\n" +
+					} catch (ArrayIndexOutOfBoundsException e1) {	
+						errorMessage("CIRCUIT INVALIDE: Vous avez probablement créé deux circuits distincts\n" +
 						"ou il y a des fils qui ne sont pas connecté au circuit principal. Enlevez\n" +
-						"les fils/circuits superflus.", "Erreur", JOptionPane.ERROR_MESSAGE);
+						"les fils/circuits superflus.");
 						circuitValide = false;
 					}
 				} else {
 					JOptionPane.showMessageDialog(null, "CIRCUIT INVALIDE: Le circuit n'est pas fermé.", "Erreur", JOptionPane.ERROR_MESSAGE);
 					circuitValide = false;
 				}
+	}
+
+	public void errorMessage(String message) {
+		JOptionPane.showMessageDialog(this, message, "Erreur", JOptionPane.ERROR_MESSAGE);
 	}
 }

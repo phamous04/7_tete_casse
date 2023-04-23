@@ -208,7 +208,18 @@ public class Resistance extends Fil implements Selectionnable {
 			for (Line2D line: lines) {
 				g2dPrive.draw(mat.createTransformedShape(line));
 			}
-		}
+			if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
+				cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
+				cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
+				g2dPrive.setColor(COULEUR_CERCLE);
+				g2dPrive.fill(cercleOriginine);
+				g2dPrive.fill(cercleDestination);
+				g2dPrive.setStroke(new BasicStroke(2));
+				g2dPrive.setColor(Color.BLACK);
+				g2dPrive.draw(cercleOriginine);
+				g2dPrive.draw(cercleDestination);
+			}
+		}	
 	}
 
 	/**

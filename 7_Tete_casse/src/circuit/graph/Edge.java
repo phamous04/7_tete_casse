@@ -55,5 +55,19 @@ public class Edge {
 	public void setDestination(int destination) {
 		this.destination = destination;
 	}
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == this) {   // Si on parle du même objet
+            return true;  
+         }  
+        else if (!(obj instanceof Edge)) {  // Si l'objet n'est pas une arrête
+            return false;
+        }  
+        else { // Si l'objet est une arrête
+            Edge edge = (Edge) obj;
+            return (this.origine == edge.origine && this.destination == edge.destination) || (this.origine == edge.destination && this.destination == edge.origine);
+        }
+    }
     
 }
