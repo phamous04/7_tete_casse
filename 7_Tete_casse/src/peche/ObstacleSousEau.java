@@ -9,6 +9,7 @@ import java.awt.geom.Rectangle2D;
 import org.w3c.dom.css.Rect;
 
 import interfaces.Dessinable;
+import moteurPhysique.SVector3d;
 import outils.OutilsImage;
 
 /**
@@ -17,7 +18,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class ObstacleSousEau implements Dessinable{
+public class ObstacleSousEau extends ObjetEau implements Dessinable {
 	/** Position de l'obstacle sous eau en x */
 	private double x;
 	/** Position de l'obstacle sous eau en y */
@@ -31,6 +32,14 @@ public class ObstacleSousEau implements Dessinable{
 
 	private Rectangle2D.Double mine;
 
+	private double masse = 1;
+
+	private double charge;
+
+	private SVector3d position;
+
+	private SVector3d vitesse = new SVector3d(0, 0, 0);
+
 	/**
 	 * Constructeur
 	 * 
@@ -40,9 +49,11 @@ public class ObstacleSousEau implements Dessinable{
 	 * @param hauteur Hauteur de l'obstacle sous eau
 	 * @param image   Le chemin d'accès à l'image de l'obstacle sous eau
 	 */
-	public ObstacleSousEau(double x, double y, double largeur, double hauteur, double pixelsParMetre) {
-		this.x = x;
-		this.y = y;
+	public ObstacleSousEau(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse,
+			double charge, double pixelsParMetre) {
+		super(position, vitesse, masse, charge);
+		this.position = position;
+		this.vitesse = vitesse;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
 		this.pixelsParMetre = pixelsParMetre;
@@ -51,7 +62,7 @@ public class ObstacleSousEau implements Dessinable{
 	}// fin constructeur
 
 	private void creerLaGeometrie() {
-		mine = new Rectangle2D.Double(x, y, largeur, hauteur);
+		mine = new Rectangle2D.Double(position.getX(), position.getY(), largeur, hauteur);
 
 	}
 
@@ -69,13 +80,21 @@ public class ObstacleSousEau implements Dessinable{
 		g2dPrive.draw(mat.createTransformedShape(mine));
 	}// fin méthode
 
+	public SVector3d getPosition() {
+		return position;
+	}
+
+	public void setPosition(SVector3d position) {
+		this.position = position;
+	}
+
 	/**
 	 * Retourne la valeur de la position en x de l'obstacle sous eau
 	 * 
 	 * @return La position en x de l'obstacle sous eau
 	 */
 	public double getX() {
-		return x;
+		return position.getX();
 	}// fin méthode
 
 	/**
@@ -86,6 +105,7 @@ public class ObstacleSousEau implements Dessinable{
 	 */
 	public void setX(double x) {
 		this.x = x;
+		this.position = new SVector3d(x, position.getY(), 0);
 	}// fin méthode
 
 	/**
@@ -94,7 +114,7 @@ public class ObstacleSousEau implements Dessinable{
 	 * @return La position en y de l'obstacle sous eau
 	 */
 	public double getY() {
-		return y;
+		return position.getY();
 	}// fin méthode
 
 	/**
@@ -105,6 +125,7 @@ public class ObstacleSousEau implements Dessinable{
 	 */
 	public void setY(double y) {
 		this.y = y;
+		this.position = new SVector3d(position.getX(), y, 0);
 	}// fin méthode
 
 	/**

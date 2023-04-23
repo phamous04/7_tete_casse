@@ -13,8 +13,11 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.geom.AffineTransform;
 import java.awt.event.MouseMotionAdapter;
 import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
+import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
@@ -52,7 +55,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private Graphics2D g2d;
 	private Tresor tresor;
 	private CanneAPeche canne;
-	private ObstacleSousEau obstacleEau;
 	private ObjetEau objetEau;
 	private BarreMagnetique barreMagnetique;
 	private Pecheur pecheur;
@@ -64,10 +66,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private boolean premiereFois = true;
 
-	private SVector3d posAimant;
-	private double chargeAimant = 0.9;
-	private double largeurAimant = 0.2;
-	private double hauteurAimant = 0.3;
 
 	private double xFleche = 205;
 	private double yFleche = 580 + 45;
@@ -83,7 +81,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double largeurCanne = 0.7;
 	private double hauteurCanne = 0.7;
 
-	private double xObstacleEau = 4;
 	private double yObstacleEau = 4.8;
 	private double largeurObstacleEau = 1;
 	private double hauteurObstacleEau = 1;
@@ -102,6 +99,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double yBateau = 0.50;
 	private double largeurBateau = 3.5;
 	private double hauteurBateau = 1.3;
+
+	private SVector3d posAimant;
+	private double chargeAimant = 0.9;
+	private double largeurAimant = 0.2;
+	private double hauteurAimant = 0.3;
+	private double xInitial = xCanne + largeurCanne - largeurAimant;
+	private double yInitial = yCanne;
+	
+	private double xInitCorde = xCanne + largeurCanne - largeurAimant + 0.07;
+	private double yInitCorde = yCanne +0.05;
 
 	private String instructions = "Voici les éléments qui seront présents pour le jeu de pêche. Rien n'est fonctionnel pour l'instant.";
 	private double largeurDuComposantEnMetres = 13.00;
@@ -232,6 +239,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private SVector3d posPoisson;
 	private SVector3d vitesse;
 	private double chargePoisson = -0.9;
+
+	private SVector3d posMine;
+	private SVector3d vitesseMine;
+	private double masseMine = 1;
+	private double chargeMine = -1.8;
 
 	/**
 	 * Création du panneau.
@@ -458,8 +470,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		add(lblTemps);
 
 		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, pixelsParMetre);
-		obstacleEau = new ObstacleSousEau(xObstacleEau, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
-				pixelsParMetre);
+
 		barreMagnetique = new BarreMagnetique(xBarreMagnet, yBarreMagnet, largeurBarreMagnet, hauteurBarreMagnet,
 				pixelsParMetre);
 
@@ -470,9 +481,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		imageBateau = new ImageBateau(xBateau, yBateau, largeurBateau, hauteurBateau, lienImageBateau);
 
 		imageCanne = new ImageCanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, lienImageCanne);
-
-		imageMine = new ImageObstacleSousEau(xObstacleEau, yObstacleEau, largeurObstacleEau, hauteurObstacleEau,
-				lienImageMine);
 
 		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
 
@@ -505,6 +513,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			premiereFois = false;
 		} // fin si
 
+
 		positionAimant();
 		dessineAimant();
 
@@ -527,7 +536,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		barreMagnetique.setPixelsParMetre(pixelsParMetre);
 		bateau.setPixelsParMetre(pixelsParMetre);
 		pecheur.setPixelsParMetre(pixelsParMetre);
-		obstacleEau.setPixelsParMetre(pixelsParMetre);
 		canne.setPixelsParMetre(pixelsParMetre);
 		imageBateau.setPixelsParMetre(pixelsParMetre);
 		imageCanne.setPixelsParMetre(pixelsParMetre);
@@ -573,6 +581,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 		g2d.setColor(Color.white);
 		g2d.fill(max);
+
+		positionAimant();
+		dessineAimant();
+
+		g2d.setColor(Color.black);
+		ligneCanne();
+
 	}
 
 	/**
@@ -742,16 +757,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
-	private void dessinePoisson() {
-		for (Poisson autre : poissonRandom) {
-			imagePoisson = new ImagePoisson(autre.getX(), autre.getY(), largeurPoisson, hauteurPoisson,
-					lienImagePoisson);
-			imagePoisson.setPixelsParMetre(pixelsParMetre);
-			imagePoisson.dessiner(g2d);
-
-		}
-	}
-
 	private void dessineAimant() {
 		imageAimant = new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
 				lienImageAimant);
@@ -761,10 +766,26 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}
 
 	private void positionAimant() {
-		double x = xCanne + largeurCanne;
-		double y = yCanne;
+		posAimant = new SVector3d(xInitial, yInitial+ 0.5, 0);
+	}
 
-		posAimant = new SVector3d(x, y, 0);
+	private void ligneCanne() {
+		Line2D.Double ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX()+largeurAimant/2, posAimant.getY());
+		
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
+
+		g2d.draw(mat.createTransformedShape(ligne));
+	}
+
+	private void dessinePoisson() {
+		for (Poisson autre : poissonRandom) {
+			imagePoisson = new ImagePoisson(autre.getX(), autre.getY(), largeurPoisson, hauteurPoisson,
+					lienImagePoisson);
+			imagePoisson.setPixelsParMetre(pixelsParMetre);
+			imagePoisson.dessiner(g2d);
+
+		}
 	}
 
 	private void positionPoisson() {
@@ -817,7 +838,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			rangeXMine = maxXMine - minXMine + 1;
 			randXMine = (Math.random() * rangeXMine) + minXMine;
 
-			mine = new ObstacleSousEau(randXMine, yObstacleEau, largeurObstacleEau, hauteurObstacleEau, pixelsParMetre);
+			posMine = new SVector3d(randXMine, yObstacleEau, 0);
+
+			vitesseMine = new SVector3d(0, 0, 0);
+
+			mine = new ObstacleSousEau(posMine, vitesseMine, largeurObstacleEau, hauteurObstacleEau, masseMine,chargeMine, pixelsParMetre);
 			boolean collision = false;
 			Area mineAire = new Area(mine.getMine());
 			for (ObstacleSousEau autre : mineRandom) {
@@ -947,6 +972,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			poisson.setPosition(pos);
 		}
+		for (ObstacleSousEau mine : mineRandom) {
+			
+		}
 
 	}
 
@@ -961,8 +989,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private void tempsPoisson() {
 		Area hook = new Area();
 
+		boolean contact = false;
 		for (Poisson poisson : poissonRandom) {
 			Area poissonFantome = new Area();
+			poissonFantome.intersect(hook);
+			if (!poissonFantome.isEmpty()) {
+				contact = true;
+				break;
+			}
+			if (!contact) {
+				tempsEcoule = tempsEcoule - 5;
+			}
 		}
 
 	}
