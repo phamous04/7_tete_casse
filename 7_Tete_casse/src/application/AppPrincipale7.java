@@ -585,5 +585,5 @@ public class AppPrincipale7 extends JFrame {
 		});
 
 	}// fin méthode
-
+	
 }// fin classe
