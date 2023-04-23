@@ -260,6 +260,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		}
 		this.x = x;
 		creerLaGeometrie();
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}
 	
 	// Tin Pham
@@ -278,6 +281,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		}
 		this.y = y;
 		creerLaGeometrie();
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}
 	
 	// Tin Pham
@@ -381,39 +387,42 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	// Ismaïl Boukari
 	public void generatePositionPoints() {
 		pointsPosition.clear();
-		int dx = (int) (destination.getX() - origine.getX());
-		int dy = (int) (destination.getY() - origine.getY());
+		try {
+			int dx = (int) (destination.getX() - origine.getX());
+			int dy = (int) (destination.getY() - origine.getY());
 
-		System.out.println(" (GENERATION DE POINTS POSITION) dx: " + dx + ", dy: " + dy);
-		pointsPosition.add(origine);
-		
-		if (dx>25) {
-			for (int i = 1; i <= dx/25-1; i++) {
-				Point p = new Point((int) (origine.getX() + i*25), (int) (origine.getY()));
-				pointsPosition.add(p);
+			System.out.println(" (GENERATION DE POINTS POSITION) dx: " + dx + ", dy: " + dy);
+			pointsPosition.add(origine);
+			
+			if (dx>25) {
+				for (int i = 1; i <= dx/25-1; i++) {
+					Point p = new Point((int) (origine.getX() + i*25), (int) (origine.getY()));
+					pointsPosition.add(p);
+				}
 			}
-		}
-		else if (dx < -25) {
-			for (int i = 1; i <= (dx/-25)-1; i++) {
-				Point p = new Point((int) (origine.getX() - i*25), (int) (origine.getY()));
-				pointsPosition.add(p);
+			else if (dx < -25) {
+				for (int i = 1; i <= (dx/-25)-1; i++) {
+					Point p = new Point((int) (origine.getX() - i*25), (int) (origine.getY()));
+					pointsPosition.add(p);
+				}
 			}
-		}
-		else if (dy > 25) {
-			for (int i = 1; i <= dy/25-1; i++) {
-				Point p = new Point((int) (origine.getX()), (int) (origine.getY() + i*25));
-				pointsPosition.add(p);
+			else if (dy > 25) {
+				for (int i = 1; i <= dy/25-1; i++) {
+					Point p = new Point((int) (origine.getX()), (int) (origine.getY() + i*25));
+					pointsPosition.add(p);
+				}
 			}
-		}
-		else if (dy < -25) {
-			for (int i = 1; i <= dy/-25-1; i++) {
-				Point p = new Point((int) (origine.getX()), (int) (origine.getY() - i*25));
-				pointsPosition.add(p);
+			else if (dy < -25) {
+				for (int i = 1; i <= dy/-25-1; i++) {
+					Point p = new Point((int) (origine.getX()), (int) (origine.getY() - i*25));
+					pointsPosition.add(p);
+				}
 			}
-		}
 
-		pointsPosition.add(destination);
-		
+			pointsPosition.add(destination);
+		} catch (NullPointerException e) {
+			System.out.println(" (GENERATION DE POINTS POSITION) NullPointerException");
+		}
 	}
 
 	// Ismaïl Boukari

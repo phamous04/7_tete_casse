@@ -289,19 +289,25 @@ public class SelecteurDeNiveau extends JPanel {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 				if (rectangleCircuit.contient(e.getX(), e.getY())) {
-					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
-				+ "ce niveau n'as pas  implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
+					firePropertyChange("circuit",1,-1);
 				}//fin if
 				if (rectangleCurling.contient(e.getX(), e.getY())) {
-					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
-				+ "ce niveau n'as pas été implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
+					if (nbEtoiles >= 3) {
+						firePropertyChange("curling",1,-1);
+					} else
+					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles...", "Erreur",JOptionPane.ERROR_MESSAGE);
 				}//fin if
 				if (rectanglePeche.contient(e.getX(), e.getY())) {
-					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles ou"+ "\n"
-				+ "ce niveau n'as pas été implémenté!", "Erreur",JOptionPane.ERROR_MESSAGE);
+					if (nbEtoiles >= 6) {
+						firePropertyChange("peche",1,-1);
+					} else
+					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles...", "Erreur",JOptionPane.ERROR_MESSAGE);
 				}//fin if	
 				if (rectangleTank.contient(e.getX(), e.getY())) {
-					firePropertyChange("tank",1,-1);
+					if (nbEtoiles >= 9) {
+						firePropertyChange("tank",1,-1);
+					} else
+					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles...", "Erreur",JOptionPane.ERROR_MESSAGE);
 				}//fin if
 			}//fin methode
 		});//fin addMouseListener

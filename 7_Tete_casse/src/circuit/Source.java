@@ -144,7 +144,6 @@ public class Source extends Fil {
 				g2dPrive.draw(cercleOriginine);
 				g2dPrive.draw(cercleDestination);
 			}
-
 		}
 
 	}// Fin méthode
@@ -175,6 +174,9 @@ public class Source extends Fil {
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}// Fin méthode
 
 	/**
@@ -203,7 +205,9 @@ public class Source extends Fil {
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
-
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}// Fin méthode
 
 	/**
@@ -249,8 +253,10 @@ public class Source extends Fil {
 	// Ismaïl Boukari
 	@Override
 	public boolean contient(double xPix, double yPix) {
-		return (mat.createTransformedShape(ligneVertInf).contains(xPix, yPix)|| mat.createTransformedShape(ligneVertSup).contains(xPix, yPix)
-				|| mat.createTransformedShape(borneInf).contains(xPix, yPix) || mat.createTransformedShape(borneSup).contains(xPix, yPix));
+		AffineTransform matContient = new AffineTransform();
+		matContient.rotate(theta, pointDeRotation.x, pointDeRotation.y);
+		return (matContient.createTransformedShape(ligneVertInf).contains(xPix, yPix)|| matContient.createTransformedShape(ligneVertSup).contains(xPix, yPix)
+				|| matContient.createTransformedShape(borneInf).contains(xPix, yPix) || matContient.createTransformedShape(borneSup).contains(xPix, yPix));
 	}
 
 	// Ismaïl Boukari
@@ -265,6 +271,10 @@ public class Source extends Fil {
 		destination.setLocation(x + 25, y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
+
 	}
 
 	// Ismaïl Boukari
@@ -279,5 +289,8 @@ public class Source extends Fil {
 		destination.setLocation(x + 25, y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}
 }

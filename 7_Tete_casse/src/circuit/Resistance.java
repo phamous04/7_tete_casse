@@ -219,7 +219,7 @@ public class Resistance extends Fil implements Selectionnable {
 				g2dPrive.draw(cercleOriginine);
 				g2dPrive.draw(cercleDestination);
 			}
-		}	
+		}
 	}
 
 	/**
@@ -246,6 +246,9 @@ public class Resistance extends Fil implements Selectionnable {
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}//Fin méthode
 
 	/**
@@ -271,6 +274,9 @@ public class Resistance extends Fil implements Selectionnable {
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
 		creerLaGeometrie();
+		if (!enPlacement) {
+			generatePositionPoints();
+		}	
 	}//Fin méthode
 
 	/**
@@ -317,7 +323,9 @@ public class Resistance extends Fil implements Selectionnable {
 	 */
 	@Override
 	public boolean contient(double xPix, double yPix) {
-		return mat.createTransformedShape(resFantome).contains(xPix, yPix);
+		AffineTransform matContient = new AffineTransform();
+		matContient.rotate(theta, pointDeRotation.x, pointDeRotation.y);
+		return matContient.createTransformedShape(resFantome).contains(xPix, yPix);
 	}//Fin méthode
 	
 	// @Override
@@ -338,6 +346,9 @@ public class Resistance extends Fil implements Selectionnable {
 		destination.setLocation(x+25,y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}
 	
 	// Ismaïl Boukari
@@ -353,6 +364,9 @@ public class Resistance extends Fil implements Selectionnable {
 		destination.setLocation(x+25,y);
 		Utils.rotatePoint(origine, pointDeRotation, theta);
 		Utils.rotatePoint(destination, pointDeRotation, theta);
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
 	}
 	
 }
