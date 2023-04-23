@@ -39,6 +39,16 @@ public class DonnesCurling implements Serializable {
 
     private int nbEssais = 0;
 
+    private boolean modeTriche= false;
+
+    public boolean isModeTriche() {
+        return modeTriche;
+    }
+
+    public void setModeTriche(boolean modeTriche) {
+        this.modeTriche = modeTriche;
+    }
+
     public int getNbEssais() {
         return nbEssais;
     }
