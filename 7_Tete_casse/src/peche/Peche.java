@@ -13,8 +13,10 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
+import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.beans.PropertyChangeEvent;
@@ -69,11 +71,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private Aimant aimant;
 
 	private boolean premiereFois = true;
-	
-	private SVector3d posAimant;
-	private double chargeAimant = 0.9;
-	private double largeurAimant = 0.2;
-	private double hauteurAimant = 0.3;
 
 	private double xFleche = 205;
 	private double yFleche = 580 + 45;
@@ -108,6 +105,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double yBateau = 0.50;
 	private double largeurBateau = 3.5;
 	private double hauteurBateau = 1.3;
+
+	private SVector3d posAimant;
+	private double chargeAimant = 0.9;
+	private double largeurAimant = 0.2;
+	private double hauteurAimant = 0.3;
+	private double xInitial = xCanne + largeurCanne - largeurAimant;
+	private double yInitial = yCanne;
+	
+	private double xInitCorde = xCanne + largeurCanne - largeurAimant + 0.07;
+	private double yInitCorde = yCanne +0.05;
 
 	private String instructions = "Voici les éléments qui seront présents pour le jeu de pêche. Rien n'est fonctionnel pour l'instant.";
 	private double largeurDuComposantEnMetres = 13.00;
@@ -483,7 +490,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		imagePecheur = new ImagePecheur(xPecheur, yPecheur, largeurPecheur, hauteurPecheur, lienImagePecheur);
 
 		fleche = new FlecheAnimeForce(xFleche, yFleche, hauteurFleche, largeurFleche);
-		
+
 		aimant = new Aimant(posAimant, chargeAimant);
 
 	}// fin constructeur
@@ -510,10 +517,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionTresor();
 			premiereFois = false;
 		} // fin si
-		
-		positionAimant();
-		dessineAimant();
-		
 
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
@@ -580,6 +583,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		}
 		g2d.setColor(Color.white);
 		g2d.fill(max);
+
+		positionAimant();
+		dessineAimant();
+
+		g2d.setColor(Color.black);
+		ligneCanne();
+
 	}
 
 	/**
@@ -744,6 +754,27 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
+	private void dessineAimant() {
+		imageAimant = new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
+				lienImageAimant);
+		imageAimant.setPixelsParMetre(pixelsParMetre);
+		imageAimant.dessiner(g2d);
+
+	}
+
+	private void positionAimant() {
+		posAimant = new SVector3d(xInitial, yInitial+ 0.5, 0);
+	}
+
+	private void ligneCanne() {
+		Line2D.Double ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX()+largeurAimant/2, posAimant.getY());
+		
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
+
+		g2d.draw(mat.createTransformedShape(ligne));
+	}
+
 	private void dessinePoisson() {
 		for (Poisson autre : poissonRandom) {
 			imagePoisson = new ImagePoisson(autre.getX(), autre.getY(), largeurPoisson, hauteurPoisson,
@@ -752,21 +783,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imagePoisson.dessiner(g2d);
 
 		}
-	}
-	
-	private void dessineAimant() {
-		imageAimant= new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
-				lienImageAimant);
-		imageAimant.setPixelsParMetre(pixelsParMetre);
-		imageAimant.dessiner(g2d);
-		
-	}
-	
-	private void positionAimant() {
-		double x = xCanne + largeurCanne;
-		double y = yCanne;
-		
-		posAimant = new SVector3d(x, y, 0);
 	}
 
 	private void positionPoisson() {
@@ -948,6 +964,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			SVector3d pos = MoteurPhysiqueElecMag.calculPosition(deltaT, poisson.getPosition(), vit);
 
 			poisson.setPosition(pos);
+		}
+		for (ObstacleSousEau mine : mineRandom) {
+			
 		}
 
 	}
