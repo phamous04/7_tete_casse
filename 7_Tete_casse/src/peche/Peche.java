@@ -147,9 +147,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double hauteurAimant = 0.3;
 	/** Position initial en x de l'aimant */
 	private double xInitial = xCanne + largeurCanne - largeurAimant;
-	/** Position initial en y de l'aimant */
-	private double yInitial = yCanne;
-
+	/** */
+	private double yInitial = yCanne + 0.5;
 	/** Position initial en x du bout de la ligne de la canne */
 	private double xInitCorde = xCanne + largeurCanne - largeurAimant + 0.07;
 	/** Position initial en y du bout de la ligne de la canne */
@@ -384,8 +383,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Taille de la tete de fleche pour le vecteur vitesse des poissons */
 	private double tailleTeteFleche = 0.1;
 
-	private Line2D.Double ligne;
-
 	private double clicks;
 
 	private MenuFinJeu menuFinJeu;
@@ -393,6 +390,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	private double masseTresor = 34;
 	private double chargeTresor = -2;
+	
+	private Line2D.Double ligne;
 
 	/**
 	 * Création du panneau.
@@ -441,7 +440,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
 
-						deplacementFilEtAimant(deltaAngle);
+						deplacementFilEtAimant(deltaAngle * rayon);
 						System.out.println("Delta angle : " + deltaAngle);
 						// System.out.println("Position : " + aimant.getX() + " , " + aimant.getY());
 
@@ -463,11 +462,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 
-				gestionClicSourisDemarrerArreter();
+				// gestionClicSourisDemarrerArreter();
 
 				clicks++;
 
-				if (clicks > 4) {
+				if (clicks > 2) {
 					clicks = 0;
 				} // fin si
 			}// fin méthode
@@ -689,8 +688,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		} // fin si
 
-		dessineAimant();
-
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -761,24 +758,28 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		positionAimant();
 		dessineAimant();
 
-		g2d.setColor(Color.black);
 		ligneCanne();
 
 		if (clicks < 2) {
 			deplacerAimantSurArc();
 		} // fin si
 
-		if (clicks > 2 && clicks < 4) {
+		if (clicks >= 2) {
 			mouvementFleche();
-		} // fin si
-	}// fin méthode
+
+		}
+
+	}
+
+	// fin si
+// fin méthode
 
 	/**
 	 * Méthode qui permet de calculer le temps écoulé
 	 * 
 	 * @param panelOuvert booléen qui détermine si le panel est ouvert ou non
 	 */
-	// Liangchen Liu
+// Liangchen Liu
 	public void calculerTempsEcoule(boolean panelOuvert) {
 		if (panelOuvert) {
 			classeTemps.demarrer();
@@ -810,7 +811,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui permet de charger les données du niveau
 	 */
-	// Liangchen Liu
+// Liangchen Liu
 	private void chargerLesDonnees() {
 		// tour = donnesPeche.getNbTours();
 
@@ -820,7 +821,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour faire sauvegarder le niveau lors du clic sur le bouton.
 	 */
-	// Liangchen Liu
+// Liangchen Liu
 	private void sauv() {
 		btnSauvegarder.addActionListener(new ActionListener() {
 			@Override
@@ -841,7 +842,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour faire réinitialiser les données du niveau
 	 */
-	// Liangchen Liu
+// Liangchen Liu
 	public void reini() {
 		classeTemps.reiniTemps();
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
@@ -853,7 +854,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
-	// Liangchen Liu
+// Liangchen Liu
 	private void aide() {
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -875,7 +876,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
-	// Liangchen Liu
+// Liangchen Liu
 	private void infoJoueur() {
 		btnInformations.addMouseListener(new java.awt.event.MouseAdapter() {
 			public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -892,7 +893,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode pour ouvrir le menu d'instructions au professeur avec la touche P
 	 */
-	// Liangchen Liu
+// Liangchen Liu
 	private void instProf() {
 		addKeyListener(new KeyAdapter() {
 			@Override
@@ -911,7 +912,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
 	 * sur le bouton
 	 */
-	// Liangchen Liu
+// Liangchen Liu
 	private void exProf() {
 		btnExProf.addActionListener(new ActionListener() {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
@@ -931,7 +932,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * 
 	 * @return un Path2D qui représente le nombre de pixel par mètre
 	 */
-	// Jason Yin
+// Jason Yin
 	private Path2D.Double creerEchelle() {
 		Path2D.Double echelle = new Path2D.Double();
 		xMaxEchelle = 130 / pixelsParMetre;
@@ -953,7 +954,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe à dessiner l'aimant
 	 */
-	// Tin Pham
+// Tin Pham
 	private void dessineAimant() {
 		imageAimant = new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
 				lienImageAimant);
@@ -965,29 +966,30 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de placer l'aimant
 	 */
-	// Tin Pham
+// Tin Pham
 	private void positionAimant() {
-		posAimant = new SVector3d(xInitial, yInitial + 0.5, 0);
+		posAimant = new SVector3d(xInitial, yInitial, 0);
 		aimant = new Aimant(posAimant, chargeAimant);
 	}// fin méthode
 
 	/**
 	 * Méthode qui s'occupe de dessiner la ligne de la canne à peche
 	 */
-	// Tin Pham
+// Tin Pham
 	private void ligneCanne() {
 		ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2, posAimant.getY());
 
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
+		g2d.setColor(Color.black);
 		g2d.draw(mat.createTransformedShape(ligne));
 	}// fin méthode
 
 	/**
 	 * Méthode qui s'occupe à dessiner les poissons
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void dessinePoisson() {
 		for (Poisson autre : poissonRandom) {
 			imagePoisson = new ImagePoisson(autre.getX(), autre.getY(), largeurPoisson, hauteurPoisson,
@@ -1001,7 +1003,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de placer les poissons
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void positionPoisson() {
 		while (poissonRandom.size() < nbPoisson) {
 
@@ -1038,7 +1040,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de dessiner les mines
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void dessineMine() {
 		for (ObstacleSousEau autre : mineRandom) {
 			imageMine = new ImageObstacleSousEau(autre.getX(), autre.getY(), largeurObstacleEau, hauteurObstacleEau,
@@ -1052,7 +1054,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de placer les mines
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void positionMine() {
 		while (mineRandom.size() < nbMine) {
 			minXMine = 2;
@@ -1086,7 +1088,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de placer le trésor
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void positionTresor() {
 
 		boolean estValide = false;
@@ -1115,7 +1117,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de dessiner le trésor
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void dessineTresor() {
 		imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 		imageTresor.setPixelsParMetre(pixelsParMetre);
@@ -1125,7 +1127,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui se charge du déplacement des poissons
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void mouvementPoisson() {
 
 		for (Poisson poisson : poissonRandom) {
@@ -1141,7 +1143,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Demande l'arret du thread (prochain tour de boucle)
 	 */
-	// Caroline Houle
+// Caroline Houle
 	public void arreter() {
 		enCoursDAnimation = false;
 	}// fin méthode
@@ -1149,7 +1151,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Demarre le thread s'il n'est pas deja demarre
 	 */
-	// Par Caroline Houle
+// Par Caroline Houle
 	public void demarrer() {
 		if (!enCoursDAnimation) {
 			Thread proc = new Thread(this);
@@ -1161,7 +1163,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui effectue l'animation des poissons
 	 */
-	// Michel Vuu
+// Michel Vuu
 	@Override
 	public void run() {
 
@@ -1185,7 +1187,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		System.out.println("Le thread est mort...!");
 	}// fin méthode
 
-	// Tin Pham
+	/**
+	 * Déplace la flèche horizontalement à une vitesse donnée, tant qu'elle ne
+	 * dépasse pas les limites de la barre électrique.
+	 */
+// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
 		double vitesse = 20;
@@ -1202,10 +1208,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}// fin méthode
 
 	/**
-	 * Méthode qui calcule une itération physique
+	 * Calcule une itération physique en utilisant les lois de l'électromagnétisme
+	 * pour mettre à jour les positions des poissons et des mines.
 	 * 
-	 * @param deltaT Le delta temps
+	 * @param deltaT le temps écoulé depuis la dernière itération.
 	 */
+// Tin Pham
 	private void calculerUneIterationPhysique(double deltaT) {
 		for (Poisson poisson : poissonRandom) {
 			SVector3d force = MoteurPhysiqueElecMag.calculForceElectrique(aimant, poisson);
@@ -1229,9 +1237,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}// fin méthode
 
 	/**
-	 * Méthode qui fait basculer la ligne de la canne à pêche
+	 * Déplace l'aimant le long de l'arc défini par la ligne, en faisant un quart de
+	 * tour.
 	 */
-	// Tin Pham
+// Tin Pham
 	private void deplacerAimantSurArc() {
 		double angleInit = Math.toRadians(270);
 
@@ -1272,9 +1281,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}// fin méthode
 
 	/**
-	 * Commence et arrête l'animation avec un clic
+	 * Gère l'action lorsqu'un clic de souris est effectué sur le bouton de
+	 * démarrage/arrêt d'animation. Si l'animation est en cours, l'arrête. Sinon, la
+	 * démarre.
 	 */
-	// Caroline Houle
+// Caroline Houle
 	private void gestionClicSourisDemarrerArreter() {
 		if (enCoursDAnimation) {
 			arreter();
@@ -1287,7 +1298,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Méthode qui s'occupe d'enlever du 5 secondes au temps total quand
 	 * l'utilisateur attrape un poisson
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void tempsPoisson() {
 		Area hook = new Area(aimant.getAimant());
 
@@ -1308,7 +1319,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui dessine un vecteur vitesse pour chaque poisson
 	 */
-	// Michel Vuu
+// Michel Vuu
 	private void flecheVecVitPoisson() {
 		for (Poisson autre : poissonRandom) {
 			FlecheVectorielle vecVitesse;
@@ -1324,10 +1335,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}// fin méthode
 
 	/**
-	 * Méthode qui se charge du déplacement de la ligne de la canne à pêche et
-	 * l'hameçon (aimant)
+	 * Déplace l'aimant d'une distance donnée et met à jour sa position sur l'axe
+	 * des ordonnées.
 	 * 
-	 * @param dAngle
+	 * @param deplacement La distance de déplacement de l'aimant.
 	 */
 	// Tin Pham
 	private void deplacementFilEtAimant(double dAngle) {
