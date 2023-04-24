@@ -168,9 +168,8 @@ public class InterfaceCircuit extends JPanel {
 						new String[] { "Instructions/Circuit/page1.jpg", "Instructions/Circuit/page2.jpg" });
 				fenetreAideInstructions.setVisible(true);
 
-			}// fin méthode
-		});// fin listener
-
+	            }// fin méthode
+	        });// fin listener
 	}// fin méthode
 
 }// fin classe

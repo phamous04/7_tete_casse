@@ -3278,26 +3278,22 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(3);
 			menuFinJeu.getBtnSuivant().setEnabled(true);
 			menuFinJeu.majEtoilesAffiches(4);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
 
 		} else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(2);
 			menuFinJeu.getBtnSuivant().setEnabled(true);
 			menuFinJeu.majEtoilesAffiches(4);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
 
 		} else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(1);
 			menuFinJeu.getBtnSuivant().setEnabled(true);
 			menuFinJeu.majEtoilesAffiches(4);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
 
 		} else {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
 			menuFinJeu.getBtnSuivant().setEnabled(false);
 			menuFinJeu.majEtoilesAffiches(4);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
-			menuFinJeu.getLblLent().setVisible(true);
+			menuFinJeu.getMessageLabel().setVisible(true);
 
 		}
 	}
@@ -3310,9 +3306,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		menuFinJeu.setVisible(true);
 		menuFinJeu.getBtnSuivant().setEnabled(false);
 
-		menuFinJeu.getLblVictoireOuDefaite().setText("Défaite!");
-		menuFinJeu.getLblLent().setVisible(true);
-		menuFinJeu.getLblLent().setText("Vous êtes mort!");
+		menuFinJeu.getMessageLabel().setVisible(true);
+		menuFinJeu.getMessageLabel().setText("Vous êtes mort!");
 		classeTemps.arreter();
 
 	}

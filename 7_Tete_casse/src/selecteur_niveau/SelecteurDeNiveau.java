@@ -32,10 +32,6 @@ public class SelecteurDeNiveau extends JPanel {
 	 */
 	private Graphics2D g2d;
 	/**
-	 * Nombre d'étoiles
-	 */
-	private int nbEtoiles;
-	/**
 	 * 
 	 */
 	private boolean premiereFois = true;
@@ -132,8 +128,7 @@ public class SelecteurDeNiveau extends JPanel {
 	 */
 	public SelecteurDeNiveau() {
 		donneesEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles();
-		nbEtoiles = donneesEtoiles.getNbEtoiles();
-
+		int nbEtoiles = donneesEtoiles.getNbEtoiles();
 		setLayout(null);
 		
 		lblNbEtoiles = new JLabel(nbEtoiles+"/12");
@@ -257,7 +252,7 @@ public class SelecteurDeNiveau extends JPanel {
 	 * Méthode permettant de faire la mise à jour du nombre d'étoiles
 	 */
 	public void majNbEtoiles() {
-		nbEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles().getNbEtoiles();
+		int nbEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles().getNbEtoiles();
 		
 		lblNbEtoiles.setText(nbEtoiles + "/12");
 
@@ -273,9 +268,9 @@ public class SelecteurDeNiveau extends JPanel {
 		imageLevelLockedSelected = OutilsImage.lireImage("selecteur_de_niveau/lockedlevelselected.png");
 		
 		imageTank = imageTankNonSelectionne;
-		imageCircuit = imageLevelLocked;
-		imageCurling = imageLevelLocked;
-		imagePeche = imageLevelLocked;
+		imageCircuit =  OutilsImage.lireImage("selecteur_de_niveau/circuit.png");;
+		imageCurling =  OutilsImage.lireImage("selecteur_de_niveau/curling.png");;
+		imagePeche =  OutilsImage.lireImage("selecteur_de_niveau/peche.png");;
 		
 
 	}//fin methode
@@ -285,6 +280,7 @@ public class SelecteurDeNiveau extends JPanel {
 	 * @param nbEtoiles nouveau nombre d'étoiles
 	 */
 	public void addMouseListeners() {
+		int nbEtoiles = donneesEtoiles.getNbEtoiles();
 		addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
@@ -311,63 +307,63 @@ public class SelecteurDeNiveau extends JPanel {
 				}//fin if
 			}//fin methode
 		});//fin addMouseListener
-		addMouseMotionListener(new MouseMotionAdapter() {
-			@Override
-			public void mouseMoved(MouseEvent e) {
-				if (rectangleCircuit.contient(e.getX(), e.getY())) {
-					if (imageCircuit.equals(imageLevelLocked)) {
-						imageCircuit = imageLevelLockedSelected;
-						repaint();
-					} else {
-						// a faire
-					}//fin if else
-				} else {
-					if (imageCircuit.equals(imageLevelLockedSelected)) {
-						imageCircuit = imageLevelLocked;
-						repaint();
-					}//fin if
-				}//fin if else
-				if (rectangleCurling.contient(e.getX(), e.getY())) {
-					if (imageCurling.equals(imageLevelLocked)) {
-						imageCurling = imageLevelLockedSelected;
-						repaint();
-					} else {
-						// a faire
-					}//fin if else
-				} else {
-					if (imageCurling.equals(imageLevelLockedSelected)) {
-						imageCurling = imageLevelLocked;
-						repaint();
-					}//fin if
-				}//fin if else
-				
-				if (rectanglePeche.contient(e.getX(), e.getY())) {
-					if (imagePeche.equals(imageLevelLocked)) {
-						imagePeche = imageLevelLockedSelected;
-						repaint();
-					} else {
-						// a faire
-					}//fin if else
-				} else {
-					if (imagePeche.equals(imageLevelLockedSelected)) {
-						imagePeche = imageLevelLocked;
-						repaint();
-					}//fin if
-				}//fin if else
-				
-				if (rectangleTank.contient(e.getX(), e.getY())) {
-					if (imageTank.equals(imageLevelLocked)) {
-						imageTank = imageLevelLockedSelected;
-						repaint();
-					} else {
-						imageTank = imageTankSelectionne;
-						repaint();
-					}//fin if else
-				} else {
-					imageTank = imageTankNonSelectionne;
-					repaint();
-				}//fin if else
-			}
-		});//fin addMouseMotionListener
+//		addMouseMotionListener(new MouseMotionAdapter() {
+//			@Override
+//			public void mouseMoved(MouseEvent e) {
+//				if (rectangleCircuit.contient(e.getX(), e.getY())) {
+//					if (imageCircuit.equals(imageLevelLocked)) {
+//						imageCircuit = imageLevelLockedSelected;
+//						repaint();
+//					} else {
+//						// a faire
+//					}//fin if else
+//				} else {
+//					if (imageCircuit.equals(imageLevelLockedSelected)) {
+//						imageCircuit = imageLevelLocked;
+//						repaint();
+//					}//fin if
+//				}//fin if else
+//				if (rectangleCurling.contient(e.getX(), e.getY())) {
+//					if (imageCurling.equals(imageLevelLocked)) {
+//						imageCurling = imageLevelLockedSelected;
+//						repaint();
+//					} else {
+//						// a faire
+//					}//fin if else
+//				} else {
+//					if (imageCurling.equals(imageLevelLockedSelected)) {
+//						imageCurling = imageLevelLocked;
+//						repaint();
+//					}//fin if
+//				}//fin if else
+//				
+//				if (rectanglePeche.contient(e.getX(), e.getY())) {
+//					if (imagePeche.equals(imageLevelLocked)) {
+//						imagePeche = imageLevelLockedSelected;
+//						repaint();
+//					} else {
+//						// a faire
+//					}//fin if else
+//				} else {
+//					if (imagePeche.equals(imageLevelLockedSelected)) {
+//						imagePeche = imageLevelLocked;
+//						repaint();
+//					}//fin if
+//				}//fin if else
+//				
+//				if (rectangleTank.contient(e.getX(), e.getY())) {
+//					if (imageTank.equals(imageLevelLocked)) {
+//						imageTank = imageLevelLockedSelected;
+//						repaint();
+//					} else {
+//						imageTank = imageTankSelectionne;
+//						repaint();
+//					}//fin if else
+//				} else {
+//					imageTank = imageTankNonSelectionne;
+//					repaint();
+//				}//fin if else
+//			}
+//		});//fin addMouseMotionListener
 	}//fin methode
 }//fin classe

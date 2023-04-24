@@ -69,6 +69,9 @@ public class Source extends Fil {
 		creerLaGeometrie();
 	}
 
+	/**
+	 * Crée la géométrie de la source
+	*/
 	// Ismaïl Boukari
 	public void creerLaGeometrie() {
 		ligneVertSup = new Rectangle2D.Double(x + largeur / 2 - 2, y - 2, 4, hauteur / 2 - 3);
@@ -88,6 +91,7 @@ public class Source extends Fil {
 	 * @param g2d Le contexte graphique
 	 */
 	@Override
+	// Ismaïl Boukari
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		mat = g2dPrive.getTransform();
@@ -250,6 +254,9 @@ public class Source extends Fil {
 		this.hauteur = hauteur;
 	}// Fin méthode
 
+	/**
+	 * Méthode qui détermine si la source est survolé (ou sélectionné) ou non
+	 */
 	// Ismaïl Boukari
 	@Override
 	public boolean contient(double xPix, double yPix) {
@@ -259,6 +266,9 @@ public class Source extends Fil {
 				|| matContient.createTransformedShape(borneInf).contains(xPix, yPix) || matContient.createTransformedShape(borneSup).contains(xPix, yPix));
 	}
 
+	/**
+	 * Tourne la source dans le sens des aiguilles d'une montre de 90 degrés
+	 */
 	// Ismaïl Boukari
 	@Override
 	public void rotate90Deg() {
@@ -277,6 +287,9 @@ public class Source extends Fil {
 
 	}
 
+	/**
+	 * Tourne la source dans le sens inverse des aiguilles d'une montre de 90 degrés
+	 */
 	// Ismaïl Boukari
 	@Override
 	public void rotateMinus90Deg() {
