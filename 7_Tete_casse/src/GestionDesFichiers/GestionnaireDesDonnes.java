@@ -25,8 +25,8 @@ import selecteur_niveau.DonnesEtoiles;
  * Classe offrant une méthode pour charge les données d'un fichier binaire et
  * une méthode pour sauvegarder les données dans un fichier binaire.
  * 
- * @author Caroline Houle
  * @author Liangchen Liu
+ * @author Caroline Houle
  */
 public class GestionnaireDesDonnes extends JPanel {
     /** Instance JFileChooser */
@@ -35,7 +35,7 @@ public class GestionnaireDesDonnes extends JPanel {
     private String sousDossierSurBureau = "Tête cassée";
 
     private File dossier = new File(System.getProperty("user.home"), "Desktop" + "\\" + sousDossierSurBureau);
-    
+
     /**
      * Variable pour la réponse du JFileChooser lors du clic sur le bouton ouvrir en
      * 1 ou 0
@@ -58,6 +58,10 @@ public class GestionnaireDesDonnes extends JPanel {
 
     private int niveau;
 
+    /**
+     * Méthode singleton pour appeler l'instance de la classe
+     */
+    // Liangchen Liu
     public static GestionnaireDesDonnes getInstance() {
         if (instance == null) {
             instance = new GestionnaireDesDonnes();
@@ -70,15 +74,9 @@ public class GestionnaireDesDonnes extends JPanel {
     /**
      * Méthode pour charger les fichiers binaires
      */
-    // Liangchen Liu
+    // Caroline Houle
     public void chargerLesFichiers() {
-        if (!dossier.mkdir()) {
-            fileChooser = new JFileChooser(dossier);
-            
-        }else{
-            fileChooser = new JFileChooser();
-            
-        }
+        detFichier();
 
         reponse = fileChooser.showOpenDialog(null);
 
@@ -91,31 +89,8 @@ public class GestionnaireDesDonnes extends JPanel {
             try {
                 ois = new ObjectInputStream(new FileInputStream(fichierDeTravail));
                 sauvegarde = (Sauvegarde) ois.readObject();
-                niveau = sauvegarde.getNiveau();
 
-                donnesClassements = sauvegarde.getDonnesClassements();
-                donnesBadges = sauvegarde.getDonnesBadges();
-                donnesEtoiles = sauvegarde.getDonnesEtoiles();
-
-                switch (niveau) {
-                    case 1:
-                        donnesCircuit = sauvegarde.getDonnesCircuit();
-                        break;
-
-                    case 2:
-                        donnesCurling = sauvegarde.getDonnesCurling();
-                        break;
-
-                    case 3:
-                        donnesPeche = sauvegarde.getDonnesPeche();
-                        break;
-
-                    case 4:
-                        donnesTank = sauvegarde.getDonnesTank();
-                        break;
-
-                }
-
+                detChargement();
             } // fin try
 
             catch (ClassNotFoundException e) {
@@ -154,6 +129,53 @@ public class GestionnaireDesDonnes extends JPanel {
     }// fin de la méthode
 
     /**
+     * Méthode pour déterminer où sauvegarder les données
+     */
+    // Liangchen Liu
+    private void detFichier() {
+        if (!dossier.mkdir()) {
+            fileChooser = new JFileChooser(dossier);
+
+        } else {
+            fileChooser = new JFileChooser();
+
+        }
+
+    }
+
+    /**
+     * Méthode pour déterminer quel fichier sauvegarder
+     */
+    // Liangchen Liu
+    private void detChargement() {
+        niveau = sauvegarde.getNiveau();
+
+        donnesClassements = sauvegarde.getDonnesClassements();
+        donnesBadges = sauvegarde.getDonnesBadges();
+        donnesEtoiles = sauvegarde.getDonnesEtoiles();
+
+        switch (niveau) {
+            case 1:
+                donnesCircuit = sauvegarde.getDonnesCircuit();
+                break;
+
+            case 2:
+                donnesCurling = sauvegarde.getDonnesCurling();
+                break;
+
+            case 3:
+                donnesPeche = sauvegarde.getDonnesPeche();
+                break;
+
+            case 4:
+                donnesTank = sauvegarde.getDonnesTank();
+                break;
+
+        }
+
+    }
+
+    /**
      * Méthode pour créer une sauvegarde avec des fichiers binaires
      */
     // Liangchen Liu
@@ -177,34 +199,8 @@ public class GestionnaireDesDonnes extends JPanel {
             try {
                 oos = new ObjectOutputStream(new FileOutputStream(fichierDeTravail));
 
-                sauvegarde.setNiveau(niveau);
+                detSauvegarde();
 
-                switch (niveau) {
-                    case 1:
-                        sauvegarde.setDonnesCircuit(donnesCircuit);
-
-                        break;
-
-                    case 2:
-                        sauvegarde.setDonnesCurling(donnesCurling);
-
-                        break;
-
-                    case 3:
-                        sauvegarde.setDonnesPeche(donnesPeche);
-
-                        break;
-
-                    case 4:
-                        sauvegarde.setDonnesTank(donnesTank);
-
-                        break;
-
-                }
-
-                sauvegarde.setDonnesClassements(donnesClassements);
-                sauvegarde.setDonnesBadges(donnesBadges);
-                sauvegarde.setDonnesEtoiles(donnesEtoiles);
                 oos.writeObject(sauvegarde);
 
                 System.out.println("\nLes informations ete ecrites avec succes. \nLe fichier "
@@ -229,7 +225,37 @@ public class GestionnaireDesDonnes extends JPanel {
 
     }// fin de la méthode
 
-    
+    private void detSauvegarde() {
+        sauvegarde.setNiveau(niveau);
+
+        switch (niveau) {
+            case 1:
+                sauvegarde.setDonnesCircuit(donnesCircuit);
+
+                break;
+
+            case 2:
+                sauvegarde.setDonnesCurling(donnesCurling);
+
+                break;
+
+            case 3:
+                sauvegarde.setDonnesPeche(donnesPeche);
+
+                break;
+
+            case 4:
+                sauvegarde.setDonnesTank(donnesTank);
+
+                break;
+
+        }
+
+        sauvegarde.setDonnesClassements(donnesClassements);
+        sauvegarde.setDonnesBadges(donnesBadges);
+        sauvegarde.setDonnesEtoiles(donnesEtoiles);
+
+    }
 
     public DonnesEtoiles getDonnesEtoiles() {
         return donnesEtoiles;

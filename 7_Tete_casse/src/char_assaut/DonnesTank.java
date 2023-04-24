@@ -16,7 +16,7 @@ public class DonnesTank implements Serializable {
 	private long tempsEcoule = 0;
 	private double temps = 0;
 
-	private final double largeurDuTank = 40;
+	private final double LARGEUR_DU_TANK = 40;
 
 	private double hauteurDuComposantEnMetres;
 	/** Position du char d'assaut en x */
@@ -35,14 +35,14 @@ public class DonnesTank implements Serializable {
 	private double theta = 0;
 	private double angleTir = 20;
 
-	private final double hauteurDuTank = 20;
+	private final double HAUTEUR_DU_TANK = 20;
 	private double x3 = 1000;
-	private double x4 = x3 + largeurDuTank;
+	private double x4 = x3 + LARGEUR_DU_TANK;
 	private double y3;
 	private double y4;
 	private double thetaEnnemi = 0;
-	private double xTankEnnemi = x3 + (hauteurDuTank * Math.sin(thetaEnnemi));
-	private double yTankEnnemi = y3 - (hauteurDuTank * Math.cos(thetaEnnemi));
+	private double xTankEnnemi = x3 + (HAUTEUR_DU_TANK * Math.sin(thetaEnnemi));
+	private double yTankEnnemi = y3 - (HAUTEUR_DU_TANK * Math.cos(thetaEnnemi));
 
 	private double vitesseInit = 100;
 

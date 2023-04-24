@@ -11,7 +11,6 @@ import javax.imageio.ImageIO;
 /**
  * Classe qui représente la direction de l'image du champ magnétique
  * 
- * @author Michel Vuu
  * @author Liangchen Liu
  */
 public class ImageDirectionChampM {
@@ -39,7 +38,6 @@ public class ImageDirectionChampM {
 	 * @param hauteur Hauteur du trésor
 	 * @param image   Le chemin d'accès à l'image du champ magnétique
 	 */
-	// Michel Vuu
 	public ImageDirectionChampM(double x, double y, double largeur, double hauteur, URL image) {
 		this.x = x;
 		this.y = y;
@@ -50,6 +48,10 @@ public class ImageDirectionChampM {
 		creerLaGeometrie();
 	}// fin constructeur
 
+	/**
+	 * Permet de créer la géométrie de l'image
+	 */
+	// Liangchen Liu
 	private void creerLaGeometrie() {
 		image = null;
 		try {

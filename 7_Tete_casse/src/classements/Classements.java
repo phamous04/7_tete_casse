@@ -414,12 +414,6 @@ public class Classements extends JPanel {
 
 			}
 
-			for (int i = 0; i < meilleursTempsArrayList.size(); i++) {
-				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getJeu(), i + 1, 0);
-				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getEssais(), i + 1, 1);
-				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getTemps(), i + 1, 2);
-			}
-
 		}
 
 	}

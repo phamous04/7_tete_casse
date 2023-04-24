@@ -10,7 +10,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionAdapter;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -21,6 +20,8 @@ import javax.swing.JPanel;
 import GestionDesFichiers.GestionnaireDesDonnes;
 import outils.OutilsImage;
 /**
+ * 
+ * Classe gérant la sélection  un niveau.
  * 
  * @author Ismaïl Boukari
  *
@@ -277,12 +278,11 @@ public class SelecteurDeNiveau extends JPanel {
 	
 	/**
 	 * Méthode ajoutant les écouteurs de souris
-	 * @param nbEtoiles nouveau nombre d'étoiles
+	 * 
 	 */
 	public void addMouseListeners() {
 		int nbEtoiles = donneesEtoiles.getNbEtoiles();
 		addMouseListener(new MouseAdapter() {
-			@Override
 			public void mouseClicked(MouseEvent e) {
 				if (rectangleCircuit.contient(e.getX(), e.getY())) {
 					firePropertyChange("circuit",1,-1);

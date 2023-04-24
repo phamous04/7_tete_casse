@@ -99,7 +99,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private JSpinner spinnerMasseParticule;
     private JRadioButton rdbtnVecteurAccel;
     private JRadioButton rdbtnVecteurVitesse;
-    private final ButtonGroup buttonGroup = new ButtonGroup();
+    private final ButtonGroup BUTTON_GROUP = new ButtonGroup();
     private JSlider sliderChampM;
     private JSlider sliderChampE;
     private JTextPane textPaneChampM;
@@ -129,9 +129,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private double deltaT = 0.05;
     /** Facteur de mise à l'échelle utilisé lors du dessin. */
     private double pixelsParMetre;
-    /** Hauteur du composant en mètres */
-    @SuppressWarnings("unused")
-    private double hauteurDuComposantEnMetres;
     /** Instance du contexte graphique */
     private Graphics2D g2d;
 
@@ -280,7 +277,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private String htmlTexteAccelerationY;
     private String htmlTexteAvertissement;
 
-    FenetreGraphiques fenetreGraphiques;
+    private FenetreGraphiques fenetreGraphiques;
 
     private Area aireParticule;
     private Area aireZoneButExt;
@@ -367,7 +364,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         && !enCoursDAnimation
                         && tirsRestants > 0) {
                     pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
-                    hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
+                    // hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
                     flecheVit.setPixelsParMetre(pixelsParMetre);
                     flecheVit.setLongueurTraitDeTete(5 / pixelsParMetre);
 
@@ -538,7 +535,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Permet de dessiner les éléments sur le contexte graphique qui passe en
      * parametre.
      * 
-     * @param g2d Le contexte graphique
+     * @param g Le contexte graphique
      */
     // Liangchen Liu
     @Override
@@ -561,7 +558,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
 
         pixelsParMetre = getWidth() / largeurDuComposantEnMetres;
-        hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
+        // hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 
         particule.setPixelsParMetre(pixelsParMetre);
         plaqueHaut.setPixelsParMetre(pixelsParMetre);
@@ -731,6 +728,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     /**
      * Méthode qui permet de dessiner l'image du but au milieu
+     * 
+     * @param x              coordonnée x du but
+     * @param y              coordonnée y du but
+     * @param largeur        largeur du but
+     * @param hauteur        hauteur du but
+     * @param lienImageCible lien de l'image du but
      */
     // Liangchen Liu
     private void imagesButMilieu(double x, double y, double largeur, double hauteur, URL lienImageCible) {
@@ -739,6 +742,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
     /**
      * Méthode qui permet de dessiner l'image des buts aux extrémités
+     * 
+     * @param x              coordonnée x du but
+     * @param y              coordonnée y du but
+     * @param largeur        largeur du but
+     * @param hauteur        hauteur du but
+     * @param lienImageCible lien de l'image du but
      */
     // Liangchen Liu
     private void imagesButExt(double x, double y, double largeur, double hauteur, URL lienImageCible) {
@@ -1587,7 +1596,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(spinnerChampE);
 
         rdbtnVecteurVitesse = new JRadioButton("Vecteur Vitesse");
-        buttonGroup.add(rdbtnVecteurVitesse);
+        BUTTON_GROUP.add(rdbtnVecteurVitesse);
         rdbtnVecteurVitesse.setBounds(975, 586, 127, 21);
         rdbtnVecteurVitesse.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -1600,7 +1609,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(rdbtnVecteurVitesse);
 
         rdbtnVecteurAccel = new JRadioButton("Vecteur Accélération");
-        buttonGroup.add(rdbtnVecteurAccel);
+        BUTTON_GROUP.add(rdbtnVecteurAccel);
         rdbtnVecteurAccel.setBounds(975, 622, 127, 21);
         rdbtnVecteurAccel.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -1740,7 +1749,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
             }// fin méthode
         });// fin listener
-        spinnerChargeParticule.setModel(new SpinnerNumberModel(chargeQ, null, null, 1E-18));
+        spinnerChargeParticule.setModel(new SpinnerNumberModel(chargeQ, null, null, 0.5));
         spinnerChargeParticule.setBounds(817, 604, 117, 25);
         add(spinnerChargeParticule);
 
@@ -2185,10 +2194,12 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         return echelle;
     }// fin méthode
 
+    // Liangchen Liu
     public FenetreGraphiques getFenetreGraphiques() {
         return fenetreGraphiques;
     }
 
+    // Liangchen Liu
     public void setFenetreGraphiques(FenetreGraphiques fenetreGraphiques) {
         this.fenetreGraphiques = fenetreGraphiques;
     }

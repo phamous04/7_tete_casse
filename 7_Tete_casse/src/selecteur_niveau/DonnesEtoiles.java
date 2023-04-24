@@ -18,6 +18,9 @@ public class DonnesEtoiles implements Serializable{
 
     private int nbEtoilesTank = 0;
 
+    /**
+     * Méthode pour calculer le total des étoiles.
+     */
     private void total(){
         nbEtoiles = nbEtoilesCircuit + nbEtoilesCurling + nbEtoilesPeche + nbEtoilesTank;
 
