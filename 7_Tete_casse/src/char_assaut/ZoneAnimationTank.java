@@ -58,7 +58,7 @@ import javax.swing.JTextPane;
 public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** Version de séralisation de la classe */
 	private static final long serialVersionUID = 100L;
-	/** Numéro du niveau. */
+	/** Numéro du niveau. */  
 	private static final int niveau = 4;
 	/** Création du char d'assaut. */
 	private Tank char_assaut;

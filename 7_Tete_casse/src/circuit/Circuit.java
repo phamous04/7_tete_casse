@@ -93,24 +93,18 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private int posXRes = 150;
 	/** Position y d'un nouveau résisteur */
 	private int posYRes = 50;
-	/** Les */
+	/** Les resisteurs */
 	private ArrayList<Resistance> lesResistors;
 	/** Résisteur actuellement sélectionné */
 	private Resistance curRes;
-	/** Ampèremètre */
-	private Amperemetre ampere;
 	private int posXampe = 500;
 	private int posYampe = 50;
-	private Amperemetre curAmpe;
 	private boolean ampeSelec = false;
-	/** Voltmètre */
-	private Voltmetre volt;
 	/** Position X d'un nouveau voltmètre */
 	private int posXvolt = 550;
 	/** Position Y d'un nouveau voltmètre */
 	private int posYvolt = 50;
 	/** Voltmètre actuellement sélectionné */
-	private Voltmetre curVolt;
 	private boolean voltSelec = false;
 	/** Position X d'un nouvel ampèremetre */
 	private int posXAmp = 1025;
@@ -490,13 +484,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		for (int i = 0; i < fils.size(); i++) {
 			fils.get(i).dessiner(g2d);
 		} // Fin pour
-
-		if (volt != null) {
-			volt.dessiner(g2d);
-		} // Fin si
-		if (ampere != null) {
-			ampere.dessiner(g2d);
-		} // Fin si
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
 		if (circuitValide && circuitFerme) {
@@ -577,7 +564,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 				GestionnaireDesDonnes.getInstance().sauvegarder();
 
-				requestFocusInWindow();
+				focus();
 			}// fin méthode
 		});// fin listener
 
