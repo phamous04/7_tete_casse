@@ -99,21 +99,23 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 			}
 			else if (survole) {
 				g2dPrive.drawImage(ampouleHover, mat, null);
+				if (origine != null && destination != null) { // Je veux que les cercles apparaissent au dessus du fil.
+					cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
+					cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
+					g2dPrive.setColor(COULEUR_CERCLE);
+					g2dPrive.fill(cercleOriginine);
+					g2dPrive.fill(cercleDestination);
+					g2dPrive.setStroke(new BasicStroke(2));
+					g2dPrive.setColor(Color.BLACK);
+					g2dPrive.draw(cercleOriginine);
+					g2dPrive.draw(cercleDestination);
+					g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohm(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+				}
 			}
 			else {
 				g2dPrive.drawImage(ampoule, mat, null);
 			}
-			if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
-				cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
-				cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
-				g2dPrive.setColor(COULEUR_CERCLE);
-				g2dPrive.fill(cercleOriginine);
-				g2dPrive.fill(cercleDestination);
-				g2dPrive.setStroke(new BasicStroke(2));
-				g2dPrive.setColor(Color.BLACK);
-				g2dPrive.draw(cercleOriginine);
-				g2dPrive.draw(cercleDestination);
-			}
+			
 		}
 		
 	}// fin méthode
