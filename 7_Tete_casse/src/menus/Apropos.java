@@ -113,9 +113,14 @@ public class Apropos extends JPanel {
 				"<br>Image de la particule positive: https://thenounproject.com/icon/plus-2310784/" +
 				"<br>Image de la particule négative: https://thenounproject.com/icon/minus-2310783/" +
 				"<br>Image des points: https://thenounproject.com/icon/points-3187865/" +
+				"<br>Musique de fond: https://www.youtube.com/watch?v=x23I8f9PwlI" +
 
 				"<br><br>SOURCES CODE"
 				+ "<br>Code pour mettre en ordre croissant la liste d'objets pour les classements: https://www.scaler.com/topics/selection-sort-java/"
+				+ "<br>Code pour le théorie des graphes: https://www.researchgate.net/publication/351869800_Using_Graph_Theory_for_Automated_Electric_Network_Solving_and_Analysis"
+				+ "<br>Code pour le circuit: https://diposit.ub.edu/dspace/bitstream/2445/170548/1/170548.pdf"
+				+ "<br>Code pour le circuit: https://core.ac.uk/download/53745212.pdf"
+				+ "<br>Code pour la théorie des graphes: https://www.programiz.com/java-programming/examples/graph-implementation "
 				+
 				"</center></html>", SwingConstants.CENTER);
 		lblSources.setBounds(1, 5, 1161, 649);

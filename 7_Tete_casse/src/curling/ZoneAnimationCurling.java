@@ -55,9 +55,10 @@ import moteurPhysique.SVector3d;
 
 /**
  * 
+ * Classe d'animation pour le jeu de curling
+ * 
  * @author Liangchen Liu
  * @author Jason Yin
- * @author Caroline Houle
  */
 public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable {
     /** Les instructions lié à la touche "p" du clavier */
@@ -962,7 +963,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
      * Demarre le thread s'il n'est pas deja demarre
      * 
      */
-    // Caroline Houle
+    // Liangchen Liu
     public void demarrer() {
         if (!enCoursDAnimation) {
             Thread proc = new Thread(this);
@@ -992,10 +993,10 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     /**
      * Demande l'arret du thread (prochain tour de boucle)
      */
-    // Caroline Houle
+    // Liangchen Liu
     public void arreter() {
         enCoursDAnimation = false;
-        // fenetreGraphiques.calculerGraphique(enCoursDAnimation);
+
     }// fin methode
 
     /**
@@ -1508,8 +1509,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         setBackground(Color.white);
         setPreferredSize(new Dimension(1500, 700));
 
-        lblInfoEtudiant = new JLabel("Allo");
-        lblInfoEtudiant.setBounds(117, 137, 38, 45);
+        lblInfoEtudiant = new JLabel("Obtenez 5 points en tirant sur les cibles");
+        lblInfoEtudiant.setBounds(117, 137, 290, 45);
         lblInfoEtudiant.setFont(new Font("Tahoma", Font.PLAIN, 16));
         lblInfoEtudiant.setEnabled(true);
         lblInfoEtudiant.setVisible(false);

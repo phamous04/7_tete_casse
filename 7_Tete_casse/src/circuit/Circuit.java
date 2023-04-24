@@ -363,8 +363,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		lblElectromotance.setBounds(393, 514, 188, 32);
 		add(lblElectromotance);
 
-		// changeTimer();
-
 		addMouseMotionListener(new MouseMotionAdapter() {
 			@Override
 			public void mouseDragged(MouseEvent e) {
@@ -460,7 +458,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 * Crée les objets dessinables pour le circuit.
 	 */
 	// Tin Pham
-
 	private void creerObjetsDessinables() {
 		// amp = new Ampoule(posXAmp, posYAmp, IMAGE_SIZE, IMAGE_SIZE, 0, 0,
 		// "light-bulb.png");
@@ -472,8 +469,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 * 
 	 * @param g Le contexte graphique
 	 */
-	@Override
 	// Tin Pham
+	@Override
 	public void paintComponent(Graphics g) {
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		chargerLesDonnees();
@@ -550,24 +547,13 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	}
 
-	// /**
-	// * Méthode qui change le temps du chronomètre à chaque milliseconde.
-	// */
-	// // Tin Pham
-	// public void changeTimer() {
-	// startTime = System.currentTimeMillis();
-	// long elapsedTime = System.currentTimeMillis() - startTime;
-	// lblTimer.setText(formatTime(elapsedTime));
-	// repaint();
 
-	// }// Fin méthode
 
 	/**
 	 * Méthode chargeant les données du circuit à partir de la sauvegarde.
 	 */
 	// Liangchen Liu
 	private void chargerLesDonnees() {
-		// tempsEcoule = donnesCircuit.getTempsEcoule();
 		fils = donnesCircuit.getFils();
 
 	}
@@ -649,41 +635,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			} // Fin sinon
 		} // Fin pour
 		return null;
-	}// Fin méthode
-
-	/**
-	 * Méthode qui retourne vrai ou faux si l'ampèremètre est sélectionné
-	 * 
-	 * @param xPos position x
-	 * @param yPos postiion y
-	 * @return vrai ou faux
-	 */
-	private boolean isAmpeSelec(double xPos, double yPos) {
-		if (ampere != null) {
-			if (ampere.contient(xPos, yPos))
-				return true;
-			else
-				return false;
-		} // Fin si
-		else {
-			return false;
-		} // Fin sinon
-	}// Fin méthode
-
-	/**
-	 * Méthode qui retourne vrai ou faux si le voltmètre est sélectionné
-	 * 
-	 * @param xPos position x
-	 * @param yPos postiion y
-	 * @return vrai ou faux
-	 */
-	private boolean isVoltSelec(double xPos, double yPos) {
-		if (volt.contient(xPos, yPos) && volt != null) {
-			return true;
-		} // Fin si
-		else {
-			return false;
-		} // Fin sinon
 	}// Fin méthode
 
 	/**
@@ -928,101 +879,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Ismaïl Boukari
 	private void circuitToGraph() {
-		Stack<Fil> wiresToVisit = new Stack<Fil>();
-		List<Fil> visitedWires = new ArrayList<Fil>();
-		listOfEdges.clear();
-		listOfNodes.clear();
-		boolean firstIteration = true;
-		try {
-			wiresToVisit.add(fils.get(0));
-		} catch (IndexOutOfBoundsException e) {
-			System.out.println("Le circuit est vide. Ajoutez des fils et complétez le circuit!");
-		}
-
-		while (!wiresToVisit.isEmpty()) {
-			Fil currentWire = wiresToVisit.pop();
-			visitedWires.add(currentWire);
-			if (firstIteration) {
-				currentWire.setOrigineNode(new Node(currentWire.getOrigine(), 0, 0));
-				currentWire.setDestinationNode(new Node(currentWire.getDestination(), 0, 0));
-				listOfNodes.add(currentWire.getOrigineNode());
-				listOfNodes.add(currentWire.getDestinationNode());
-				listOfEdges.add(new Edge(0, 1));
-
-				addResistanceOrVoltageSource(currentWire);
-
-				firstIteration = false;
-			}
-			for (Fil wire : fils) {
-				if (!wire.equals(currentWire) && !visitedWires.contains(wire)) {
-					if (wire.getOrigine().equals(currentWire.getDestination())) {
-						wire.setOrigineNode(currentWire.getDestinationNode());
-
-						boolean nodeAlreadyExists = false;
-						for (Node node : listOfNodes) {
-							if (node.getPosition().equals(wire.getDestination())) { // Si le noeud existe déjà
-								wire.setDestinationNode(node);
-								nodeAlreadyExists = true;
-								break;
-							}
-						}
-
-						if (!nodeAlreadyExists) {
-							wire.setDestinationNode(new Node(wire.getDestination(), 0, 0));
-							listOfNodes.add(wire.getDestinationNode());
-						}
-
-						listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()),
-								listOfNodes.indexOf(wire.getDestinationNode())));
-						addResistanceOrVoltageSource(wire);
-						wiresToVisit.add(wire);
-					} else if (wire.getDestination().equals(currentWire.getDestination())) {
-						wire.setOrigineNode(currentWire.getDestinationNode());
-
-						boolean nodeAlreadyExists = false;
-						for (Node node : listOfNodes) {
-							if (node.getPosition().equals(wire.getOrigine())) { // Si le noeud existe déjà
-								wire.setDestinationNode(node);
-								nodeAlreadyExists = true;
-								break;
-							}
-						}
-
-						if (!nodeAlreadyExists) {
-							wire.setDestinationNode(new Node(wire.getOrigine(), 0, 0));
-							listOfNodes.add(wire.getDestinationNode());
-						}
-
-						wire.setDestination(wire.getOrigine());
-						wire.setOrigine(currentWire.getDestination());
-
-						listOfEdges.add(new Edge(listOfNodes.indexOf(wire.getOrigineNode()),
-								listOfNodes.indexOf(wire.getDestinationNode())));
-						addResistanceOrVoltageSource(wire);
-						wiresToVisit.add(wire);
-					}
-
-				}
-			}
-		}
-		graph = new Graph(listOfEdges, listOfNodes.size());
-		for (double[] potentiel : listOfVoltage) {
-			graph.addVoltage((int) potentiel[0], (int) potentiel[1], potentiel[2]);
-		}
-		for (double[] resistance : listOfResistance) {
-			graph.addResistance((int) resistance[0], (int) resistance[1], resistance[2]);
-		}
-
-		graph.findAllPossibleCycles();
-		graph.printListOfEdges();
-		graph.printCycles();
-		if (graph.getCycles().isEmpty()) {
-			System.out.println("Le circuit n'est pas fermé!");
-		}
-	}
-
-	private void circuitToGraph2() {
-
 		resetNodesOfWires();
 		Stack<Node> nodesToVisit = new Stack<Node>();
 		List<Node> visitedNodes = new ArrayList<Node>();
@@ -1114,24 +970,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			JOptionPane.showMessageDialog(null, "Le circuit est vide. Ajoutez des fils et complétez le circuit!",
 					"Erreur", JOptionPane.ERROR_MESSAGE);
 		}
-	}
-
-	/**
-	 * Méthode déterminant si le circuit est fermé ou non.
-	 * 
-	 * @return true si le circuit est fermé, false sinon.
-	 */
-	// Ismaïl Boukari
-	private boolean isCircuitClosed() {
-		Node referenceNode = filSourceInferieur.getOrigineNode();
-		Node currentNode = referenceNode;
-		// while (currentNode.next() != null) {
-		// currentNode = currentNode.next();
-		// if (currentNode.equals(referenceNode)) {
-		// return true;
-		// }
-		// }
-		return false;
 	}
 
 	/**
@@ -1263,22 +1101,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			fils.get(i).setOrigineNode(null);
 			fils.get(i).setDestinationNode(null);
 		}
-	}
-
-	/**
-	 * Méthode dessinant les différents noeuds avec leur valeur de voltage et
-	 * courant respective.
-	 */
-	// Ismaïl Boukari
-	private void drawNodesVoltagesCurrent(Graphics2D g2d) {
-		// if (circuitFerme) {
-		// Node referenceNode = filSourceSuperieur.getDestinationNode();
-		// Node currentNode = filSourceSuperieur.getDestinationNode();
-		// do {
-		// currentNode.dessiner(g2d);
-		// // currentNode = currentNode.next();
-		// } while (currentNode != referenceNode);
-		// }
 	}
 
 	/**
@@ -1540,7 +1362,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		if (enAnimation) {
 			arreter();
 		}
-		circuitToGraph2();
+		circuitToGraph();
 		if (circuitFerme) {
 			try {
 				calculDesValeursScientifiques();

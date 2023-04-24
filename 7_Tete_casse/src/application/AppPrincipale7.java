@@ -172,6 +172,8 @@ public class AppPrincipale7 extends JFrame {
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+		params.demarrerMusique();
+
 		menuAccueil.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		setTitle("Tête-Cassée");
@@ -283,6 +285,7 @@ public class AppPrincipale7 extends JFrame {
 						peche.requestFocusInWindow();
 
 						peche.calculerTempsEcoule(true);
+						peche.demarrer();
 
 						break;
 
@@ -308,6 +311,7 @@ public class AppPrincipale7 extends JFrame {
 	/**
 	 * Méthode qui permet de changer de panel dans les crédits
 	 */
+	// Liangchen Liu
 	private void aProposPropChange() {
 		aPropos.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
@@ -371,9 +375,6 @@ public class AppPrincipale7 extends JFrame {
 
 						circuit.calculerTempsEcoule(true);
 
-						// params.chargerSon("clash-royale-hog-rider.wav");
-						// params.jouerSon();
-
 						break;
 
 					case "curling":
@@ -393,6 +394,7 @@ public class AppPrincipale7 extends JFrame {
 						peche.requestFocusInWindow();
 
 						peche.calculerTempsEcoule(true);
+						peche.demarrer();
 
 						break;
 
@@ -470,10 +472,15 @@ public class AppPrincipale7 extends JFrame {
 
 						peche.calculerTempsEcoule(false);
 						peche.reini();
+						peche.arreter();
 
 						break;
 
 					case "suivant":
+						peche.calculerTempsEcoule(false);
+						peche.reini();
+						peche.arreter();
+
 						peche.setVisible(false);
 						tank.setVisible(true);
 						setContentPane(tank);
@@ -539,6 +546,9 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "suivant":
+						curling.reini();
+						curling.calculerTempsEcoule(false);
+
 						curling.setVisible(false);
 						peche.setVisible(true);
 						setContentPane(peche);
@@ -574,6 +584,9 @@ public class AppPrincipale7 extends JFrame {
 						break;
 
 					case "suivant":
+						circuit.calculerTempsEcoule(false);
+						circuit.reini();
+
 						circuit.setVisible(false);
 						curling.setVisible(true);
 						setContentPane(curling);

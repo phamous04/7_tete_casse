@@ -162,11 +162,11 @@ public class InterfaceCircuit extends JPanel {
 	 */
 	// Liangchen Liu
 	private void aide() {
-		 btnAide.addActionListener(new ActionListener() {
-	            public void actionPerformed(ActionEvent arg0) {
-	                FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-	                        new String[] { "Instructions/Circuit/1.jpg", "Instructions/Circuit/2.jpg"});
-	                fenetreAideInstructions.setVisible(true);
+		btnAide.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
+						new String[] { "Instructions/Circuit/page1.jpg", "Instructions/Circuit/page2.jpg" });
+				fenetreAideInstructions.setVisible(true);
 
 	            }// fin méthode
 	        });// fin listener
