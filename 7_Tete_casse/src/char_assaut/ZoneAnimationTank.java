@@ -1881,7 +1881,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Liangchen Liu
 	private void chargerLesDonnees() {
-		if (!modeTriche) {
+		if (modeTriche) {
 			xTank = donnesTank.getXTank();
 			yTank = donnesTank.getYTank();
 			x1 = donnesTank.getX1();
