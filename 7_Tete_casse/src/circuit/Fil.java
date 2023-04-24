@@ -143,9 +143,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 			g2dCopie.setColor(HOVER_COLOR);
 			g2dCopie.fill(rectangleDeSelection);
 			g2dCopie.setColor(Color.RED);
-			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+width/2-15), (int)(y+height/2-15));
 			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
-			
 		} 
 		if (enPlacement) {
 			g2dCopie.setColor(PLACEMENT_COLOR);
