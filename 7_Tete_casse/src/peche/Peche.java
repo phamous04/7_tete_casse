@@ -1402,26 +1402,21 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
 			menuFinJeu.getBtnSuivant().setEnabled(true);
 			menuFinJeu.majEtoilesAffiches(2);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
 
 		} else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(2);
 			menuFinJeu.getBtnSuivant().setEnabled(true);
 			menuFinJeu.majEtoilesAffiches(2);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
 
 		} else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(1);
 			menuFinJeu.getBtnSuivant().setEnabled(true);
 			menuFinJeu.majEtoilesAffiches(2);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
 
 		} else {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
 			menuFinJeu.getBtnSuivant().setEnabled(false);
 			menuFinJeu.majEtoilesAffiches(2);
-			menuFinJeu.getLblVictoireOuDefaite().setText("Victoire!");
-			menuFinJeu.getLblLent().setVisible(true);
 
 		} // fin si
 
@@ -1435,9 +1430,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		menuFinJeu.setVisible(true);
 		menuFinJeu.getBtnSuivant().setEnabled(false);
 
-		menuFinJeu.getLblVictoireOuDefaite().setText("Défaite!");
-		menuFinJeu.getLblLent().setVisible(true);
-		menuFinJeu.getLblLent().setText("Vous n'avez plus assez de tirs!");
+
 		classeTemps.arreter();
 
 	}// fin méthode
