@@ -14,6 +14,7 @@ import peche.DonnesPeche;
  * Classe représentant le temps écoulé depuis le début de la partie.
  * 
  * @author Liangchen Liu
+ * @author Tin Pham
  */
 
 public class Temps implements Runnable {
@@ -42,6 +43,7 @@ public class Temps implements Runnable {
      * 
      * @param niveau le niveau de jeu
      */
+    // Liangchen Liu
     public Temps(int niveau) {
         this.niveau = niveau;
 
@@ -52,6 +54,7 @@ public class Temps implements Runnable {
     /**
      * Méthode permettant d'effectuer le calcul du temps écoulé.
      */
+    // Liangchen Liu
     @Override
     public void run() {
         while (enCoursDeCalcul) {
@@ -83,6 +86,7 @@ public class Temps implements Runnable {
     /**
      * Méthode permettant de réinitialiser le temps écoulé.
      */
+    // Liangchen Liu
     public void reiniTemps(){
         tempsDebut = System.nanoTime();
     }
@@ -90,6 +94,7 @@ public class Temps implements Runnable {
     /**
      * Méthode permettant de démarrer le thread.
      */
+    // Liangchen Liu
     public void demarrer() {
         System.out.println("Le thread est démarré...! (temps)");
 
@@ -106,6 +111,7 @@ public class Temps implements Runnable {
     /**
      * Méthode permettant de sauvegarder le temps écoulé.
      */
+    // Liangchen Liu
     private void setLesDonnees() {
         switch (niveau) {
             case 1:
@@ -136,6 +142,7 @@ public class Temps implements Runnable {
     /**
      * Méthode permettant de charger les données.
      */
+    // Liangchen Liu
     private void chargerLesDonnees() {
         switch (niveau) {
             case 1:
@@ -166,6 +173,7 @@ public class Temps implements Runnable {
     /**
      * Méthode permettant d'arrêter le thread.
      */
+    // Liangchen Liu
     public void arreter() {
         enCoursDeCalcul = false;
 
@@ -177,6 +185,7 @@ public class Temps implements Runnable {
      * 
      * @param listener Écouteur
      */
+    // Liangchen Liu
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         this.pcs.addPropertyChangeListener(listener);
 

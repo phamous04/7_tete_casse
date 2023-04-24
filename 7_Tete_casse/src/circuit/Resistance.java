@@ -6,7 +6,6 @@ import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Point;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Area;
 import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
@@ -14,7 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import interfaces.Selectionnable;
-import outils.OutilsImage;
 import outils.Utils;
 
 /**

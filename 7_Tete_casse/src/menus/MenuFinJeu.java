@@ -175,6 +175,12 @@ public class MenuFinJeu extends JFrame {
 
 	}
 
+	/**
+	 * Méthode qui permet de mettre à jour les étoiles affichées.
+	 * 
+	 * @param niveau  Le niveau du jeu.
+	 */
+	// Liangchen Liu
 	public void majEtoilesAffiches(int niveau) {
 		donnesEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles();
 		switch (niveau) {

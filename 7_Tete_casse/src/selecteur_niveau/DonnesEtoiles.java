@@ -2,6 +2,11 @@ package selecteur_niveau;
 
 import java.io.Serializable;
 
+/**
+ * Classe représentant les données des étoiles.
+ * 
+ * @author Liangchen Liu
+ */
 public class DonnesEtoiles implements Serializable{
     private int nbEtoiles = 0;
 

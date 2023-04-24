@@ -90,7 +90,6 @@ public class Terrain implements Serializable {
 		ligneBrisee.lineTo(x, y+(150/pixelsParMetre));
 		ligneBrisee.lineTo(0, y+(150/pixelsParMetre));
 		ligneBrisee.closePath();
-		System.out.println("xMax: "+xMax);
 	}// fin méthode
 
 	/**
