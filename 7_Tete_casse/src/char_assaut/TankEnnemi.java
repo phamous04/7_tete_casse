@@ -46,6 +46,7 @@ public class TankEnnemi extends Tank{
 	 * parametre.
 	 *
 	 * @param g2d Le contexte graphique
+	 * 
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {

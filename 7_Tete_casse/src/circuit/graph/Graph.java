@@ -1,3 +1,9 @@
+/* L'implémentation de la théorie des graphes a été basé sur plusieurs articles/sites. Voici les liens:
+https://diposit.ub.edu/dspace/bitstream/2445/170548/1/170548.pdf
+https://core.ac.uk/download/53745212.pdf
+https://www.programiz.com/java-programming/examples/graph-implementation
+https://www.researchgate.net/publication/351869800_Using_Graph_Theory_for_Automated_Electric_Network_Solving_and_Analysis
+ */
 package circuit.graph;
 
 import java.util.ArrayList;
@@ -655,22 +661,6 @@ public class Graph {
   }
 
   /**
-   * Méthode qui effectue l'affichage de la liste des équations.
-   * @param equations
-   */
-  private void printListOfEquations(List<double[]> equations)
-  {
-	for(double[] eq : equations)
-	{
-	  for(int i = 0; i < eq.length; i++)
-	  {
-		System.out.print(eq[i] + " ");
-	  }
-	  System.out.println();
-	}
-  }
-
-  /**
    * Méthode qui effectue l'affichage de la matrice de branches communes.
    * @param commonBranchesMatrices La liste des matrices de branches communes.
    * @param cycle Le cycle dont on affiche la matrice de branches communes.
@@ -727,25 +717,7 @@ public class Graph {
 	public void setCyclesForAnalysis(List<ArrayList<Integer>> cyclesForAnalysis) {
 		this.cyclesForAnalysis = cyclesForAnalysis;
 	}
-
-//   public void removeDependentCycles() {
-// 	List<Integer> otherCycles = new ArrayList<Integer>();
-// 	List<ArrayList<Integer>> dependentCycles = new ArrayList<ArrayList<Integer>>();
-// 	for (int i = 0; i < cycles.size(); i++) {
-// 		ArrayList<Integer> currentCycle = cycles.get(i);
-// 		for (int j = 0; j < cycles.size(); j++) {
-// 			if (i != j)	 {
-// 				List<Integer> otherCycle = cycles.get(j);
-// 				if (!dependentCycles.contains(otherCycle)) otherCycles.addAll(cycles.get(j));
-// 			}
-// 		}
-// 		if (otherCycles.containsAll(currentCycle)) {
-// 			dependentCycles.add(currentCycle);
-// 		}
-// 		otherCycles.clear();
-// 	}
-// 	cycles.removeAll(dependentCycles);
-//   }
+	
 	/**
 	 * Méthode qui effectue l'affichage de la matrice des courants.
 	 */

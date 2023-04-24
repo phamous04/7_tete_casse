@@ -1,16 +1,12 @@
 package char_assaut;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Stroke;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Path2D;
 import java.awt.geom.Path2D.Double;
 import java.io.Serializable;
-
-import javax.lang.model.util.ElementScanner14;
 
 /**
  * La classe Terrain représente un terrain, qui peut être dessiné dans une

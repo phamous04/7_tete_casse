@@ -40,8 +40,12 @@ public class RK4Curling extends RK4 {
 	 * Calcule l'accélération de l'objet en fonction de la somme des forces
 	 * appliquées et de sa masse.
 	 * 
-	 * @param sommeDesForces La somme des forces appliquées à l'objet.
-	 * @param masse          La masse de l'objet.
+	 * @param sommeDesForces  La somme des forces appliquées à l'objet.
+	 * @param masse           La masse de l'objet.
+	 * @param vitesse         La vitesse de l'objet.
+	 * @param champElectrique Le champ électrique appliqué à l'objet.
+	 * @param champMagnetique Le champ magnétique appliqué à l'objet.
+	 * @param chargeParticule La charge de l'objet.
 	 * @return La nouvelle accélération de l'objet.
 	 */
 	private static SVector3d calculAccel(SVector3d sommeDesForces, double masse, SVector3d vitesse,
@@ -68,10 +72,14 @@ public class RK4Curling extends RK4 {
 	 * force dépend de la position, de la vitesse, de l'accélération ou d'autres
 	 * facteurs.
 	 * 
-	 * @param dt           Le pas de temps pour le calcul.
-	 * @param position     La position actuelle de l'objet.
-	 * @param vitesse      La vitesse actuelle de l'objet.
-	 * @param acceleration L'accélération actuelle de l'objet.
+	 * @param objet           L'objet dont on veut calculer l'accélération.
+	 * @param dt              Le pas de temps pour le calcul.
+	 * @param position        La position actuelle de l'objet.
+	 * @param vitesse         La vitesse actuelle de l'objet.
+	 * @param acceleration    L'accélération actuelle de l'objet.
+	 * @param champElectrique Le champ électrique appliqué à l'objet.
+	 * @param champMagnetique Le champ magnétique appliqué à l'objet.
+	 * @param chargeParticule La charge de l'objet.
 	 * @return La nouvelle accélération calculée a partir de la somme des forces.
 	 */
 	private static SVector3d f(Objet objet, double dt, SVector3d position, SVector3d vitesse, SVector3d acceleration,
@@ -85,23 +93,31 @@ public class RK4Curling extends RK4 {
 	/**
 	 * Méthode faisant une itération de l'algorithme RK4. Elle évalue les pentes
 	 * k1,k2,k3,k4 et calcule la vitesse et la position à partir de ces dernières.
+	 * 
+	 * @param objet L'objet dont on veut calculer la nouvelle position
+	 *              et la nouvelle vitesse.
+	 * @param dt    Le pas de temps pour le calcul.
+	 * @param champElectrique Le champ électrique appliqué à l'objet.
+	 * @param champMagnetique Le champ magnétique appliqué à l'objet.
+	 * @param chargeParticule La charge de l'objet.
+	 * 
 	 */
 	public static void step(Objet objet, double dt, SVector3d champElectrique, SVector3d champMagnetique,
 			double chargeParticule) {
-		SVector3d vitesse_temp, pos_temp;
+		SVector3d vitesseTemp, posTemp;
 		k1 = f(objet, 0, objet.getPosition(), objet.getVitesse(), objet.getAcceleration(), champElectrique,
 				champMagnetique, chargeParticule);
-		vitesse_temp = objet.getVitesse().add(k1.multiply(dt / 2));
-		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt / 2));
-		k2 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique,
+		vitesseTemp = objet.getVitesse().add(k1.multiply(dt / 2));
+		posTemp = objet.getPosition().add(vitesseTemp.multiply(dt / 2));
+		k2 = f(objet, dt / 2, posTemp, vitesseTemp, objet.getAcceleration(), champElectrique, champMagnetique,
 				chargeParticule);
-		vitesse_temp = objet.getVitesse().add(k2.multiply(dt / 2));
-		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt / 2));
-		k3 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique,
+		vitesseTemp = objet.getVitesse().add(k2.multiply(dt / 2));
+		posTemp = objet.getPosition().add(vitesseTemp.multiply(dt / 2));
+		k3 = f(objet, dt / 2, posTemp, vitesseTemp, objet.getAcceleration(), champElectrique, champMagnetique,
 				chargeParticule);
-		vitesse_temp = objet.getVitesse().add(k3.multiply(dt));
-		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt));
-		k4 = f(objet, dt, pos_temp, vitesse_temp, objet.getAcceleration(), champElectrique, champMagnetique,
+		vitesseTemp = objet.getVitesse().add(k3.multiply(dt));
+		posTemp = objet.getPosition().add(vitesseTemp.multiply(dt));
+		k4 = f(objet, dt, posTemp, vitesseTemp, objet.getAcceleration(), champElectrique, champMagnetique,
 				chargeParticule);
 
 		objet.setVitesse(objet.getVitesse()

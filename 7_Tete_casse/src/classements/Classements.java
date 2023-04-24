@@ -20,11 +20,6 @@ import javax.swing.table.DefaultTableModel;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import outils.OutilsImage;
-import javax.swing.border.TitledBorder;
-import javax.swing.border.SoftBevelBorder;
-import javax.swing.border.BevelBorder;
-import javax.swing.border.EtchedBorder;
-import javax.swing.ListSelectionModel;
 
 /**
  * Classe représentant les classements
@@ -323,7 +318,6 @@ public class Classements extends JPanel {
 				meilleursTempsArrayList.add(curlingArrayList.get(i));
 				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
 
-
 				tableCurling.setValueAt(curlingArrayList.get(i).getEssais(), i + 1, 0);
 				tableCurling.setValueAt(curlingArrayList.get(i).getTemps(), i + 1, 1);
 			}
@@ -354,7 +348,6 @@ public class Classements extends JPanel {
 			for (int i = 0; i < pecheArrayList.size(); i++) {
 				meilleursTempsArrayList.add(pecheArrayList.get(i));
 				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
-
 
 				tablePeche.setValueAt(pecheArrayList.get(i).getEssais(), i + 1, 0);
 				tablePeche.setValueAt(pecheArrayList.get(i).getTemps(), i + 1, 1);
@@ -412,12 +405,6 @@ public class Classements extends JPanel {
 				meilleursTempsArrayList.set(i, meilleursTempsArrayList.get(indexMin));
 				meilleursTempsArrayList.set(indexMin, temp);
 
-			}
-
-			for (int i = 0; i < meilleursTempsArrayList.size(); i++) {
-				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getJeu(), i + 1, 0);
-				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getEssais(), i + 1, 1);
-				tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getTemps(), i + 1, 2);
 			}
 
 		}

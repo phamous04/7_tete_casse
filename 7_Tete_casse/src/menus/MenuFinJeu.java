@@ -2,6 +2,8 @@ package menus;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Rectangle;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.beans.PropertyChangeListener;
@@ -11,21 +13,12 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import outils.OutilsImage;
 import selecteur_niveau.DonnesEtoiles;
-import javax.swing.SwingConstants;
-import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.Image;
-import java.awt.Rectangle;
-import java.awt.RenderingHints;
-import java.awt.Toolkit;
-import javax.swing.JList;
 
 /**
  * Classe représentant l'interface de fin des jeux.
@@ -47,7 +40,7 @@ public class MenuFinJeu extends JFrame {
 	private int largeurBouton =45;
 	private DonnesEtoiles donnesEtoiles;
 
-	private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+	private final PropertyChangeSupport PCS = new PropertyChangeSupport(this);
 	private Rectangle dimensions;
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private JLabel lblMessage;
@@ -58,6 +51,7 @@ public class MenuFinJeu extends JFrame {
 	// Tin Pham
 	public MenuFinJeu() {
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		setAlwaysOnTop(true);
 		setUndecorated(true);
 		setForeground(new Color(0,0,0,0));
 		setBackground(new Color(0,0,0,0));
@@ -129,7 +123,7 @@ public class MenuFinJeu extends JFrame {
 	 */
 	// Liangchen Liu
 	private void retour() {
-		pcs.firePropertyChange("return", -1, 1);
+		PCS.firePropertyChange("return", -1, 1);
 
 	}
 
@@ -138,7 +132,7 @@ public class MenuFinJeu extends JFrame {
 	 */
 	// Liangchen Liu
 	private void recommencer() {
-		pcs.firePropertyChange("recommencer", -1, 1);
+		PCS.firePropertyChange("recommencer", -1, 1);
 
 	}
 
@@ -147,7 +141,7 @@ public class MenuFinJeu extends JFrame {
 	 */
 	// Liangchen Liu
 	private void suivant() {
-		pcs.firePropertyChange("suivant", -1, 1);
+		PCS.firePropertyChange("suivant", -1, 1);
 
 	}
 
@@ -273,7 +267,7 @@ public class MenuFinJeu extends JFrame {
 	 */
 	// Liangchen Liu
 	public void addPropertyChangeListener(PropertyChangeListener listener) {
-		this.pcs.addPropertyChangeListener(listener);
+		this.PCS.addPropertyChangeListener(listener);
 
 	}
 
