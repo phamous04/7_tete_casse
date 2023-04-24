@@ -72,8 +72,82 @@ public class DonnesTank implements Serializable {
 	private double yPointDeVieEnnemi = yTankEnnemi - espaceEntreTankEtBarre;
 	private double xBouclierEnnemi = xTankEnnemi;
 	private double yBouclierEnnemi = yTankEnnemi - espaceEntreTankEtBarre - 5;
-
 	private int randAmelio;
+
+	private boolean modeTriche = false;
+
+	private int tirEparp = 5;
+	private int tirEparpT = 1000;
+	private int carburantJoueurT = 10000000;
+	private int nbPointDeVieEnnemiT = 1;
+	private int nbBouclierEnnemiT = 0;
+
+	private int tirRebond = 5;
+	private int tirRebondT = 1000;
+
+	public int getTirRebond() {
+		return tirRebond;
+	}
+
+	public void setTirRebond(int tirRebond) {
+		this.tirRebond = tirRebond;
+	}
+
+	public int getTirRebondT() {
+		return tirRebondT;
+	}
+
+	public void setTirRebondT(int tirRebondT) {
+		this.tirRebondT = tirRebondT;
+	}
+
+	public int getTirEparp() {
+		return tirEparp;
+	}
+
+	public void setTirEparp(int tirEparp) {
+		this.tirEparp = tirEparp;
+	}
+
+	public int getTirEparpT() {
+		return tirEparpT;
+	}
+
+	public void setTirEparpT(int tirEparpT) {
+		this.tirEparpT = tirEparpT;
+	}
+
+	public int getCarburantJoueurT() {
+		return carburantJoueurT;
+	}
+
+	public void setCarburantJoueurT(int carburantBonusJoueurT) {
+		this.carburantJoueurT = carburantBonusJoueurT;
+	}
+
+	public int getNbPointDeVieEnnemiT() {
+		return nbPointDeVieEnnemiT;
+	}
+
+	public void setNbPointDeVieEnnemiT(int nbPointDeVieEnnemiT) {
+		this.nbPointDeVieEnnemiT = nbPointDeVieEnnemiT;
+	}
+
+	public int getNbBouclierEnnemiT() {
+		return nbBouclierEnnemiT;
+	}
+
+	public void setNbBouclierEnnemiT(int nbBouclierEnnemiT) {
+		this.nbBouclierEnnemiT = nbBouclierEnnemiT;
+	}
+
+	public boolean isModeTriche() {
+		return modeTriche;
+	}
+
+	public void setModeTriche(boolean modeTriche) {
+		this.modeTriche = modeTriche;
+	}
 
 	public int getRandAmelio() {
 		return randAmelio;

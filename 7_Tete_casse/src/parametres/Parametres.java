@@ -256,6 +256,7 @@ public class Parametres extends JPanel {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(3);
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(3);
 			GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(true);
+			GestionnaireDesDonnes.getInstance().getDonnesTank().setModeTriche(true);
 
 		} else {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(0);
@@ -263,6 +264,8 @@ public class Parametres extends JPanel {
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(0);
 			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
 			GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(false);
+			GestionnaireDesDonnes.getInstance().getDonnesTank().setModeTriche(false);
+
 
 		}
 
