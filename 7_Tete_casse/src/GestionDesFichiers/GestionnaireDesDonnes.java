@@ -282,7 +282,6 @@ public class GestionnaireDesDonnes extends JPanel {
     public DonnesCurling getDonnesCurling() {
         return donnesCurling;
     }
-
     public void setDonnesCurling(DonnesCurling donnesCurling) {
         this.donnesCurling = donnesCurling;
     }

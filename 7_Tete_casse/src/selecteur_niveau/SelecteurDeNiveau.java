@@ -280,6 +280,7 @@ public class SelecteurDeNiveau extends JPanel {
 	 * @param nbEtoiles nouveau nombre d'étoiles
 	 */
 	public void addMouseListeners() {
+		donneesEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles();
 		int nbEtoiles = donneesEtoiles.getNbEtoiles();
 		addMouseListener(new MouseAdapter() {
 			@Override
