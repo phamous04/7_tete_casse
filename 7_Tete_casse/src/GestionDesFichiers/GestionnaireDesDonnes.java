@@ -60,6 +60,8 @@ public class GestionnaireDesDonnes extends JPanel {
 
     /**
      * Méthode singleton pour appeler l'instance de la classe
+     * 
+     * @return l'instance de la classe
      */
     // Liangchen Liu
     public static GestionnaireDesDonnes getInstance() {
@@ -144,7 +146,7 @@ public class GestionnaireDesDonnes extends JPanel {
     }
 
     /**
-     * Méthode pour déterminer quel fichier sauvegarder
+     * Méthode pour déterminer quel fichier charger
      */
     // Liangchen Liu
     private void detChargement() {
@@ -225,6 +227,10 @@ public class GestionnaireDesDonnes extends JPanel {
 
     }// fin de la méthode
 
+    /**
+     * Méthode pour déterminer quel fichier sauvegarder
+     */
+    // Liangchen Liu
     private void detSauvegarde() {
         sauvegarde.setNiveau(niveau);
 
