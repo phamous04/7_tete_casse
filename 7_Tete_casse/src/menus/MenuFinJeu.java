@@ -51,6 +51,7 @@ public class MenuFinJeu extends JFrame {
 	// Tin Pham
 	public MenuFinJeu() {
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		setAlwaysOnTop(true);
 		setUndecorated(true);
 		setForeground(new Color(0,0,0,0));
 		setBackground(new Color(0,0,0,0));

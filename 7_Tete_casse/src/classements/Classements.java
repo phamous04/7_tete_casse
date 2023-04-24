@@ -393,28 +393,28 @@ public class Classements extends JPanel {
 
 		}
 
-		if (meilleursTempsArrayList != null) {
-			for (int i = 0; i < meilleursTempsArrayList.size() - 1; i++) {
+		// if (meilleursTempsArrayList != null) {
+		// 	for (int i = 0; i < meilleursTempsArrayList.size() - 1; i++) {
 
-				int indexMin = i;
+		// 		int indexMin = i;
 
-				for (int j = i + 1; j < meilleursTempsArrayList.size(); j++) {
+		// 		for (int j = i + 1; j < meilleursTempsArrayList.size(); j++) {
 
-					if (Double.parseDouble(meilleursTempsArrayList.get(j).getTemps()) < Double
-							.parseDouble((meilleursTempsArrayList.get(indexMin).getTemps()))) {
-						indexMin = j;
+		// 			if (Double.parseDouble(meilleursTempsArrayList.get(j).getTemps()) < Double
+		// 					.parseDouble((meilleursTempsArrayList.get(indexMin).getTemps()))) {
+		// 				indexMin = j;
 
-					}
+		// 			}
 
-				}
+		// 		}
 
-				InformationEssais temp = meilleursTempsArrayList.get(i);
-				meilleursTempsArrayList.set(i, meilleursTempsArrayList.get(indexMin));
-				meilleursTempsArrayList.set(indexMin, temp);
+		// 		InformationEssais temp = meilleursTempsArrayList.get(i);
+		// 		meilleursTempsArrayList.set(i, meilleursTempsArrayList.get(indexMin));
+		// 		meilleursTempsArrayList.set(indexMin, temp);
 
-			}
+		// 	}
 
-		}
+		// }
 
 	}
 

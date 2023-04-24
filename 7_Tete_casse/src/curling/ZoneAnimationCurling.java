@@ -1214,7 +1214,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         classeTemps.arreter();
 
         DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
-        ArrayList<InformationEssais> tempCurling = donnesClassements.getCircuitArrayList();
+        ArrayList<InformationEssais> tempCurling = donnesClassements.getCurlingArrayList();
         tempCurling.add(new InformationEssais("Curling", nbEssais, Math.round(tempsEcoule / 1000000000.0)));
         GestionnaireDesDonnes.getInstance().getDonnesClassements().setCurlingArrayList(tempCurling);
 
