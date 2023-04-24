@@ -288,8 +288,20 @@ public class Classements extends JPanel {
 				meilleursTempsArrayList.add(circuitArrayList.get(i));
 				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
 
-				tableCircuit.setValueAt(circuitArrayList.get(i).getEssais(), i + 1, 0);
-				tableCircuit.setValueAt(circuitArrayList.get(i).getTemps(), i + 1, 1);
+				if (circuitArrayList.size() < 4) {
+					tableCircuit.setValueAt(circuitArrayList.get(i).getEssais(), i + 1, 0);
+					tableCircuit.setValueAt(circuitArrayList.get(i).getTemps(), i + 1, 1);
+
+				} else {
+					for (int j = circuitArrayList.size(); j > 3; j--) {
+						circuitArrayList.remove(j - 1);
+
+					}
+
+					tableCircuit.setValueAt(circuitArrayList.get(i).getEssais(), i + 1, 0);
+					tableCircuit.setValueAt(circuitArrayList.get(i).getTemps(), i + 1, 1);
+
+				}
 			}
 		}
 
@@ -318,8 +330,20 @@ public class Classements extends JPanel {
 				meilleursTempsArrayList.add(curlingArrayList.get(i));
 				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
 
-				tableCurling.setValueAt(curlingArrayList.get(i).getEssais(), i + 1, 0);
-				tableCurling.setValueAt(curlingArrayList.get(i).getTemps(), i + 1, 1);
+				if (curlingArrayList.size() < 4) {
+					tableCurling.setValueAt(curlingArrayList.get(i).getEssais(), i + 1, 0);
+					tableCurling.setValueAt(curlingArrayList.get(i).getTemps(), i + 1, 1);
+
+				} else {
+					for (int j = curlingArrayList.size(); j > 3; j--) {
+						curlingArrayList.remove(j - 1);
+
+					}
+
+					tableCurling.setValueAt(curlingArrayList.get(i).getEssais(), i + 1, 0);
+					tableCurling.setValueAt(curlingArrayList.get(i).getTemps(), i + 1, 1);
+
+				}
 			}
 
 		}
@@ -349,8 +373,20 @@ public class Classements extends JPanel {
 				meilleursTempsArrayList.add(pecheArrayList.get(i));
 				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
 
-				tablePeche.setValueAt(pecheArrayList.get(i).getEssais(), i + 1, 0);
-				tablePeche.setValueAt(pecheArrayList.get(i).getTemps(), i + 1, 1);
+				if (pecheArrayList.size() < 4) {
+					tablePeche.setValueAt(pecheArrayList.get(i).getEssais(), i + 1, 0);
+					tablePeche.setValueAt(pecheArrayList.get(i).getTemps(), i + 1, 1);
+
+				} else {
+					for (int j = pecheArrayList.size(); j > 3; j--) {
+						pecheArrayList.remove(j - 1);
+
+					}
+
+					tablePeche.setValueAt(pecheArrayList.get(i).getEssais(), i + 1, 0);
+					tablePeche.setValueAt(pecheArrayList.get(i).getTemps(), i + 1, 1);
+
+				}
 			}
 
 		}
@@ -380,8 +416,21 @@ public class Classements extends JPanel {
 				meilleursTempsArrayList.add(tankArrayList.get(i));
 				GestionnaireDesDonnes.getInstance().getDonnesClassements().setMeilleursTemps(meilleursTempsArrayList);
 
-				tableTank.setValueAt(tankArrayList.get(i).getEssais(), i + 1, 0);
-				tableTank.setValueAt(tankArrayList.get(i).getTemps(), i + 1, 1);
+				if (tankArrayList.size() < 4) {
+					tableTank.setValueAt(tankArrayList.get(i).getEssais(), i + 1, 0);
+					tableTank.setValueAt(tankArrayList.get(i).getTemps(), i + 1, 1);
+
+				} else {
+					for (int j = tankArrayList.size(); j > 3; j--) {
+						tankArrayList.remove(j - 1);
+
+					}
+
+					tableTank.setValueAt(tankArrayList.get(i).getEssais(), i + 1, 0);
+					tableTank.setValueAt(tankArrayList.get(i).getTemps(), i + 1, 1);
+
+				}
+
 			}
 
 		}
@@ -404,6 +453,27 @@ public class Classements extends JPanel {
 				InformationEssais temp = meilleursTempsArrayList.get(i);
 				meilleursTempsArrayList.set(i, meilleursTempsArrayList.get(indexMin));
 				meilleursTempsArrayList.set(indexMin, temp);
+
+			}
+
+			for (int i = 0; i < meilleursTempsArrayList.size(); i++) {
+
+				if (meilleursTempsArrayList.size() < 4) {
+					tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getJeu(), i + 1, 0);
+					tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getEssais(), i + 1, 1);
+					tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getTemps(), i + 1, 2);
+
+				} else {
+					for (int j = meilleursTempsArrayList.size(); j > 3; j--) {
+						meilleursTempsArrayList.remove(j - 1);
+
+					}
+
+					tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getJeu(), i + 1, 0);
+					tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getEssais(), i + 1, 1);
+					tableMeilleursTemps.setValueAt(meilleursTempsArrayList.get(i).getTemps(), i + 1, 2);
+
+				}
 
 			}
 

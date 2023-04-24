@@ -1324,6 +1324,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         masse = MASSE_INITIALE;
         points = 0;
         tirsRestants = 15;
+        nbEssais = 0;
 
         afficherFlecheVitesse = true;
         afficherFlecheAccel = false;
@@ -1349,6 +1350,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         donnesCurling.setMasse(masse);
         donnesCurling.setPoints(points);
         donnesCurling.setTirsRestants(tirsRestants);
+        donnesCurling.setNbEssais(nbEssais);
 
         GestionnaireDesDonnes.getInstance().setDonnesCurling(donnesCurling);
 
