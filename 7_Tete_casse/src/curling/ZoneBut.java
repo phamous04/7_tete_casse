@@ -33,7 +33,6 @@ public class ZoneBut implements Dessinable {
      * @param y              Position y de la zone de but
      * @param largeur        Largeur de la zone de but
      * @param hauteur        Hauteur de la zone de but
-     * @param pixelsParMetre Nombre de pixels par mètre
      */
     public ZoneBut(double x, double y, double largeur, double hauteur) {
         this.x = x;

@@ -38,7 +38,6 @@ import selecteur_niveau.SelecteurDeNiveau;
  * 
  * @author Ismaïl Boukari
  * @author Liangchen Liu
- * @author Caroline Houle
  * 
  */
 public class AppPrincipale7 extends JFrame {
@@ -86,6 +85,8 @@ public class AppPrincipale7 extends JFrame {
 
 	/**
 	 * Lancer l'application.
+	 * 
+	 * @param args Arguments de la ligne de commande
 	 */
 	// Ismaïl Boukari
 	public static void main(String[] args) {

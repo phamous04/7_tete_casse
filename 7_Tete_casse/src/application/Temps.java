@@ -36,7 +36,7 @@ public class Temps implements Runnable {
 
     private Thread proc;
 
-    private final PropertyChangeSupport pcs = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport PCS = new PropertyChangeSupport(this);
 
     /**
      * Constructeur de la classe
@@ -66,8 +66,8 @@ public class Temps implements Runnable {
 
             temps = tempsEcoule / 1000000000.0;
 
-            pcs.firePropertyChange("temps", -1, formatTime(tempsEcoule/1000000));
-            pcs.firePropertyChange("tempsEcoule", -1, (tempsEcoule));
+            PCS.firePropertyChange("temps", -1, formatTime(tempsEcoule/1000000));
+            PCS.firePropertyChange("tempsEcoule", -1, (tempsEcoule));
 
             setLesDonnees();
 
@@ -187,23 +187,29 @@ public class Temps implements Runnable {
      */
     // Liangchen Liu
     public void addPropertyChangeListener(PropertyChangeListener listener) {
-        this.pcs.addPropertyChangeListener(listener);
+        this.PCS.addPropertyChangeListener(listener);
 
     }
 
+    // Liangchen Liu
     public boolean isEnCoursDeCalcul() {
         return enCoursDeCalcul;
     }
 
+    // Liangchen Liu
     public void setEnCoursDeCalcul(boolean panelOuvert) {
         this.enCoursDeCalcul = panelOuvert;
     }
 
     /**
 	 * Méthode qui fait la mise en forme du temps
-	 */
-	// Originalement créé par: Carlos Roberto de Paula Junior (sur StackOverflow)
-    // Modifiée par: Tin Pham
+     * 
+     * Originalement créé par: Carlos Roberto de Paula Junior (sur StackOverflow)
+     * 
+     * @param timeInMillis Le temps en millisecondes
+     * @return Le temps formaté
+     */
+    // Tin Pham
 	private String formatTime(long timeInMillis) {
 		int hours = (int) (timeInMillis / 3600000);
 		int minutes = (int) ((timeInMillis - hours * 3600000) / 60000);
