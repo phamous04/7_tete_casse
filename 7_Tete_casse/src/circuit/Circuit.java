@@ -367,6 +367,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			@Override
 			public void mouseReleased(MouseEvent arg0) {
 				if (composantSelectionne != null) {
+					if (isComponentInOtherComponent(composantSelectionne) && pointDrag != null) {
+						composantSelectionne.setX((int)pointDrag.getX());
+						composantSelectionne.setY((int)pointDrag.getY());
+						errorMessage("Vous ne pouvez pas glisser un composant sur un autre! Rappel connectez les composants bout à bout.");
+					}
 					simulerLeCircuit();
 				}
 				repaint();
@@ -1074,12 +1079,16 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Ismaïl Boukari
 	public void placementComposant() {
 		if (composantEnAjout != null) {
-			composantEnAjout.setEnPlacement(false);
-			composantEnAjout.generatePositionPoints();
-			unselectAllTglButtons();
-			composantEnAjout = null;
-			simulerLeCircuit();
-			repaint();
+			if (isComponentInOtherComponent(composantEnAjout)) {
+				errorMessage("Vous ne pouvez pas placer un composant sur un autre composant. Rappel: connectez les composants bout à bout.");
+			} else {
+				composantEnAjout.setEnPlacement(false);
+				composantEnAjout.generatePositionPoints();
+				unselectAllTglButtons();
+				composantEnAjout = null;
+				simulerLeCircuit();
+				repaint();
+			}	
 		}
 	}
 
@@ -1121,7 +1130,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			unselectAllTglButtons();
 			cancelCreation();
 		} else if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE || e.getKeyCode() == KeyEvent.VK_DELETE) {
-			deleteSelected();
+			if (deleteSelected()) {
+				enableAllButtons();
+				unselectAllTglButtons();
+			}
 			repaint();
 		}
 	}
@@ -1179,15 +1191,18 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	
 	/**
 	 * Méthode qui supprime le composant sélectionné.
+	 * @return true si un composant a été supprimé, false sinon.
 	 */
 	// Ismaïl Boukari
-	public void deleteSelected() {
+	public boolean deleteSelected() {
 		if (composantSelectionne != null) {
 			fils.remove(composantSelectionne);
 			composantSelectionne = null;
 			simulerLeCircuit();
 			repaint();
+			return true;
 		}
+		return false;
 	}
 
 	/**
@@ -1436,4 +1451,25 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		});
 	}
 
+	/**
+	 * Méthode qui détermine si un composant est dans un autre composant.
+	 * @param fil le fil (composant) à vérifier.	
+	 * @return true si le composant est dans un autre composant, false sinon.
+	 */
+	// Ismaïl Boukari
+	private boolean isComponentInOtherComponent(Fil fil) {
+		fil.generatePositionPoints();
+		List<Point> points = fil.getPositionPoints();	
+		for (Fil wire : fils) {
+			if (wire.equals(fil)) {
+				continue;
+			}
+			for (Point point : points) {
+				if (wire.isPointInside(point)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
 }

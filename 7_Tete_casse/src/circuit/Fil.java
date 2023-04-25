@@ -405,8 +405,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		try {
 			int dx = (int) (destination.getX() - origine.getX());
 			int dy = (int) (destination.getY() - origine.getY());
-
-			System.out.println(" (GENERATION DE POINTS POSITION) dx: " + dx + ", dy: " + dy);
 			pointsPosition.add(origine);
 			
 			if (dx>25) {
@@ -449,7 +447,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		int dx = (int) (destinationNode.getPosition().getX() - origineNode.getPosition().getX());
 		int dy = (int) (destinationNode.getPosition().getY() - origineNode.getPosition().getY());
 
-		System.out.println(" (GENERATION DE POINTS) dx: " + dx + ", dy: " + dy);
 		points.add(origine);
 
 		if (dx>25) {
@@ -586,4 +583,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		return points;
 	}
 
+	// Ismaïl Boukari
+	public List<Point> getPositionPoints() {
+		return pointsPosition;
+	} 
 }
