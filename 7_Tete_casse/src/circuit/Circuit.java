@@ -204,8 +204,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					tglbtnFil.setSelected(false);
 					cancelWireCreation();
 					tglbtnFil.setSelected(false);
-					System.out.println("Ajout d'une source");
-					composantEnAjout = new Ampoule(selection.x - cellSpacing, selection.y - 2 * cellSpacing);
+					composantEnAjout = new Ampoule((int)selection.getX() - cellSpacing, (int)selection.getY() - 2 * cellSpacing);
 					fils.add(composantEnAjout);
 					repaint();
 				}
@@ -222,8 +221,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					tglbtnFil.setSelected(false);
 					cancelWireCreation();
 					tglbtnFil.setSelected(false);
-					System.out.println("Ajout d'une source");
-					composantEnAjout = new Source(selection.x - cellSpacing, selection.y - 2 * cellSpacing,
+					composantEnAjout = new Source((int)selection.getX() - cellSpacing, (int)selection.getY() - 2 * cellSpacing,
 							electromotance);
 					fils.add(composantEnAjout);
 					repaint();
