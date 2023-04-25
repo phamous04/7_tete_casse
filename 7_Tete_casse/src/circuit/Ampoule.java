@@ -96,18 +96,6 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 			}
 			else if (survole) {
 				g2dPrive.drawImage(ampouleHover, mat, null);
-				if (origine != null && destination != null) { // Je veux que les cercles apparaissent au dessus du fil.
-					cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
-					cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
-					g2dPrive.setColor(COULEUR_CERCLE);
-					g2dPrive.fill(cercleOriginine);
-					g2dPrive.fill(cercleDestination);
-					g2dPrive.setStroke(new BasicStroke(2));
-					g2dPrive.setColor(Color.BLACK);
-					g2dPrive.draw(cercleOriginine);
-					g2dPrive.draw(cercleDestination);
-					g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohm(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
-				}
 			}
 			else {
 				g2dPrive.drawImage(ampoule, mat, null);
@@ -116,6 +104,41 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 		}
 		
 	}// fin méthode
+
+	/**
+	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance.
+	 * @param g Contexte graphique
+	 */
+	@Override
+	public void dessinerCerclesExtremites(Graphics2D g) {
+		if (origine != null && destination != null && (survole||selectionne)) {
+			Graphics2D g2dPrive = (Graphics2D) g.create();
+			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
+			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
+			g2dPrive.setColor(COULEUR_CERCLE);
+			g2dPrive.fill(cercleOriginine);
+			g2dPrive.fill(cercleDestination);
+			g2dPrive.setStroke(new BasicStroke(2));
+			g2dPrive.setColor(Color.BLACK);
+			g2dPrive.draw(cercleOriginine);
+			g2dPrive.draw(cercleDestination);
+		}
+	}
+
+	/**
+	 * Méthode pour dessiner les données scientifiques de l'ampoule.
+	 * @param g le contexte graphique
+	 */
+	@Override
+	public void dessinerDonnesScientifiques(Graphics2D g) {
+		if (survole) {
+			Graphics2D g2dPrive = (Graphics2D) g.create();
+			g2dPrive.setColor(COULEUR_DONNEES);
+			g2dPrive.setFont(Circuit.interBlack.deriveFont(15f));
+			g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohm(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+		}
+	}
 
 	/**
 	 * Getter pour la coordonnée y de l'ampoule.

@@ -3,6 +3,7 @@ package application;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.EventQueue;
+import java.awt.FontFormatException;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.beans.PropertyChangeEvent;
@@ -119,6 +120,7 @@ public class AppPrincipale7 extends JFrame {
 	 */
 	// Liangchen Liu
 	public AppPrincipale7() {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(AppPrincipale7.class.getResource("/logo/logo.png")));
 		donnesTank = new DonnesTank();
 		donnesCircuit = new DonnesCircuit();
 		donnesCurling = new DonnesCurling();
@@ -144,7 +146,11 @@ public class AppPrincipale7 extends JFrame {
 		curling = new ZoneAnimationCurling();
 		curling.setBounds(dimensions);
 
-		circuit = new Circuit();
+		try {
+			circuit = new Circuit();
+		} catch (FontFormatException e) {
+			e.printStackTrace();
+		}
 		circuit.setBounds(dimensions);
 
 		peche = new Peche();

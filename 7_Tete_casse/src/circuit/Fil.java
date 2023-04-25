@@ -33,7 +33,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	final protected Color HOVER_COLOR = new Color(108,180,238,180);
 	final protected Color CURRENT_COLOR = new Color(255,255,0);
 	final protected Color COULEUR_CERCLE = new Color(169,169,169);
-
+	final protected Color COULEUR_DONNEES = new Color(168,0,255);
+	
 	protected Ellipse2D.Double cercleOriginine;
 	protected Ellipse2D.Double cercleDestination;
 	protected Point origine;
@@ -143,8 +144,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		} else if (survole) {
 			g2dCopie.setColor(HOVER_COLOR);
 			g2dCopie.fill(rectangleDeSelection);
-			g2dCopie.setColor(Color.RED);
-			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
 		} 
 		if (enPlacement) {
 			g2dCopie.setColor(PLACEMENT_COLOR);
@@ -153,19 +152,40 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 			g2dCopie.setColor(Color.BLACK);
 		}
 		g2dCopie.fill(fil);
-		if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
+	}//Fin méthode
+	
+	/**
+	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance.
+	 * @param g Contexte graphique
+	 */
+	public void dessinerCerclesExtremites(Graphics2D g) {
+		if (origine != null && destination != null && (survole||selectionne)) {
+			Graphics2D g2dPrive = (Graphics2D) g.create();
 			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
 			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
-			g2dCopie.setColor(COULEUR_CERCLE);
-			g2dCopie.fill(cercleOriginine);
-			g2dCopie.fill(cercleDestination);
-			g2dCopie.setStroke(new BasicStroke(2));
-			g2dCopie.setColor(Color.BLACK);
-			g2dCopie.draw(cercleOriginine);
-			g2dCopie.draw(cercleDestination);
+			g2dPrive.setColor(COULEUR_CERCLE);
+			g2dPrive.fill(cercleOriginine);
+			g2dPrive.fill(cercleDestination);
+			g2dPrive.setStroke(new BasicStroke(2));
+			g2dPrive.setColor(Color.BLACK);
+			g2dPrive.draw(cercleOriginine);
+			g2dPrive.draw(cercleDestination);
 		}
-	}//Fin méthode
+	}
 
+	/**
+	 * Cette méthode dessine les données scientifiques du fil.
+	 * @param g Le contexte graphique.
+	 */
+	// Ismaïl Boukari
+	public void dessinerDonnesScientifiques(Graphics2D g) {
+		if (survole) {
+			Graphics2D g2dCopie = (Graphics2D) g.create();
+			g2dCopie.setColor(COULEUR_DONNEES);
+			g2dCopie.setFont(Circuit.interBlack.deriveFont(15f));
+			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
+		}
+	}
 	/**
 	 * Cette méthode dessine le courant dans le fil.
 	 * @param g2d Contexte graphique

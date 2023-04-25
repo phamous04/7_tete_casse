@@ -2,6 +2,7 @@ package circuit;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -17,6 +18,7 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -133,14 +135,23 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private ImageIcon iconeErreurDisabled;
 	private JButton btnErreur;
 	private String messageErreur = "";
-
+	public static Font interBlack;
 	private MenuFinJeu menuFinJeu;
 
 	/**
 	 * Crée le panneau.
+	 * @throws FontFormatException 
 	 */
 	// Tin Pham
-	public Circuit() {
+	public Circuit() throws FontFormatException {
+		
+		try {
+			interBlack = Font.createFont(Font.TRUETYPE_FONT,
+					Circuit.class.getClassLoader().getResourceAsStream(("Inter-Black.ttf")));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		classeTemps = new Temps(1);
 		menuFinJeu = new MenuFinJeu();
@@ -432,6 +443,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		for (int i = 0; i < fils.size(); i++) {
 			fils.get(i).dessiner(g2d);
 		} // Fin pour
+		for (int i = 0; i < fils.size(); i++) {
+			fils.get(i).dessinerCerclesExtremites(g2d);
+		} 
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
 		if (circuitValide && circuitFerme) {
@@ -441,6 +455,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			for (Node node : listOfNodes) {
 				node.dessiner(g2d);
 			}
+			for (int i = 0; i < fils.size(); i++) { // On veut que le courant apparaisse par dessus les fils
+				fils.get(i).dessinerDonnesScientifiques(g2d);
+			} // Fin pour
 		}
 
 		g2d.setColor(Color.WHITE);
@@ -1316,6 +1333,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Ismaïl Boukari
 	public void simulerLeCircuit() {
+		resetCurrents();
 		btnErreur.setIcon(iconeErreurDisabled);
 		if (enAnimation) {
 			arreter();
@@ -1469,5 +1487,15 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Méthode qui réinitialise le courant de tous les composants.
+	 */
+	// Ismaïl Boukari
+	public void resetCurrents() {
+		for (Fil fil : fils) {
+			fil.setCourant(0);
+		}
 	}
 }
