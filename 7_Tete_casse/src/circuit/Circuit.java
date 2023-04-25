@@ -1015,6 +1015,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode qui gère l'affichage du voltage et du courant (pour chaque noeud).
+	 * @param e l'évènement de la souris.
 	 */
 	// Ismaïl Boukari
 	private void gestionDeLAffichageDuVoltageEtCourant(MouseEvent e) {
@@ -1055,36 +1056,21 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui gère les évènements de la souris lors de la création d'un nouveau composant.
+	 */
 	// Ismaïl Boukari
 	public void gestionMouseMovedComposant() {
 		if (composantEnAjout != null) {
-			// if (selection.x < 25) {
-			// sourceEnAjout.setX(25);
-			// }
-			// else if (selection.x > getWidth()-25) {
-			// sourceEnAjout.setX(getWidth()-25);
-			// }
-			// else {
-			// sourceEnAjout.setX(selection.x+25);
-			// }
-
-			// if (selection.y < 25) {
-			// sourceEnAjout.setY(25);
-			// }
-			// else if (selection.y > yMaxSeperator-25) {
-			// sourceEnAjout.setY(yMaxSeperator-25);
-			// }
-			// else {
-			// sourceEnAjout.setY(selection.y+25);
-			// }
-
 			composantEnAjout.setX(selection.x - 25);
 			composantEnAjout.setY(selection.y - 25);
-
 			repaint();
 		}
 	}
 
+	/**
+	 * Méthode qui effectue le placement d'un composant.
+	 */
 	// Ismaïl Boukari
 	public void placementComposant() {
 		if (composantEnAjout != null) {
@@ -1097,11 +1083,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui met le focus sur le panneau.
+	 */
 	// Ismaïl Boukari
 	public void focus() {
 		this.requestFocusInWindow();
 	}
 
+	/**
+	 * Méthode qui gère les évènements du clavier.
+	 */
 	// Ismaïl Boukari
 	public void gestionKeyPressed(KeyEvent e) {
 		if (e.getKeyCode() == KeyEvent.VK_RIGHT) {
@@ -1133,6 +1125,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui gère les évènements "mousePressed" de la souris.
+	 * @param e l'évènement de la souris.
+	 */
 	// Ismaïl Boukari
 	public void gestionMousePressed(MouseEvent e) {
 		if (e.getButton() == MouseEvent.BUTTON1) {
@@ -1142,16 +1138,16 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					composantSelectionne = fil;
 					if (composantSelectionne instanceof Ampoule) {
 						spinnerResistance.setValue(composantSelectionne.getResistance());
-						disableAllButtons();
+						disableAllTglButtons();
 						spinnerElectromotance.setEnabled(false);
 						spinnerResistance.setEnabled(false);
 					} else if (composantSelectionne instanceof Resistance) {
 						spinnerResistance.setValue(composantSelectionne.getResistance());
-						disableAllButtons();
+						disableAllTglButtons();
 						spinnerElectromotance.setEnabled(false);
 					} else if (composantSelectionne instanceof Source) {
 						spinnerElectromotance.setValue(composantSelectionne.getPotentiel());
-						disableAllButtons();
+						disableAllTglButtons();
 						spinnerResistance.setEnabled(false);
 					}
 					break;
@@ -1166,6 +1162,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui annule la création d'un composant.
+	 */
 	// Ismaïl Boukari
 	public void cancelCreation() {
 		if (composantEnAjout != null) {
@@ -1176,7 +1175,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			repaint();
 		}
 	}
-
+	
+	/**
+	 * Méthode qui supprime le composant sélectionné.
+	 */
 	// Ismaïl Boukari
 	public void deleteSelected() {
 		if (composantSelectionne != null) {
@@ -1187,6 +1189,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode d'animation du circuit.
+	 */
 	// Ismaïl Boukari
 	@Override
 	public void run() {
@@ -1205,6 +1210,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		System.out.println("Fin de l'animation");
 	}
 
+	/**
+	 * Méthode qui démarre l'animation du circuit.
+	 */
 	// Ismaïl Boukari
 	public void demarrer() {
 		if (!enAnimation) {
@@ -1218,6 +1226,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui arrête l'animation du circuit.
+	 */
 	// Ismaïl Boukari
 	public void arreter() {
 		enAnimation = false;
@@ -1229,12 +1240,19 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui génère les points et les rectangles (courant) pour un fil.
+	 * @param fil le fil pour lequel on génère les points et les rectangles.
+	 */
 	// Ismaïl Boukari
 	public void genPointsAndCurrentRectangles(Fil fil) {
 		fil.generatePoints();
 		fil.generateCurrentRectangles();
 	}
 
+	/**
+	 * Méthode qui déselectionne tous les boutons à deux états.
+	 */
 	// Ismaïl Boukari
 	public void unselectAllTglButtons() {
 		tglbtnSource.setSelected(false);
@@ -1243,14 +1261,20 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		tglbtnAmpoule.setSelected(false);
 	}
 
+	/**
+	 * Méthode qui désactive tous les boutons à deux états.
+	 */
 	// Ismaïl Boukari
-	public void disableAllButtons() {
+	public void disableAllTglButtons() {
 		tglbtnSource.setEnabled(false);
 		tglbtnRes1.setEnabled(false);
 		tglbtnFil.setEnabled(false);
 		tglbtnAmpoule.setEnabled(false);
 	}
 
+	/**
+	 * Méthode qui active tous les boutons en plus des tourniquets.
+	 */
 	// Ismaïl Boukari
 	public void enableAllButtons() {
 		tglbtnSource.setEnabled(true);
@@ -1261,6 +1285,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		spinnerResistance.setEnabled(true);
 	}
 
+	/**
+	 * Méthode qui réinitialise les tous les listes.
+	 */
 	// Ismaïl Boukari
 	public void clearAllLists() {
 		fils.clear();
@@ -1270,6 +1297,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		listOfVoltage.clear();
 	}
 
+	/**
+	 * Méthode qui convertit simule le circuit
+	 */
 	// Ismaïl Boukari
 	public void simulerLeCircuit() {
 		btnErreur.setIcon(iconeErreurDisabled);
@@ -1297,22 +1327,28 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui affiche un message d'erreur.
+	 * @param message le message d'erreur à afficher.
+	 */
 	// Ismaïl Boukari
 	public void errorMessage(String message) {
 		JOptionPane.showMessageDialog(this, message, "Erreur", JOptionPane.ERROR_MESSAGE);
 	}
 
+	/**
+	 * Méthode qui détermine si l'utilisateur a gagné.
+	 */
 	// Ismaïl Boukari
 	public void isVictoire() {
 		for (Fil fil : fils) {
 			if ((fil instanceof Ampoule) && fil.getCourant() > 0) {
-				firePropertyChange("victoire", 0, 1);
 				new Thread(new Runnable () {
 					@Override
 					public void run() {
 						try {
 							Thread.sleep(1000);
-							firePropertyChange("victoire", 1, 0);
+							victoireClassementBadge();
 						} catch (InterruptedException e) {
 							e.printStackTrace();
 						}
