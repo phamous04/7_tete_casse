@@ -14,18 +14,23 @@ import javax.swing.JPanel;
 
 import outils.OutilsImage;
 
+/**
+ * Classe représentant le paneau de victoire.
+ * @author Ismaïl Boukari
+ * @auhtor Caroline Houle
+ */
 public class VictoireJPanel extends JPanel {
 
-	/**
-	 * 
-	 */
+	
 	private static final long serialVersionUID = 1L;
 	private Graphics2D g2d;
 	private final Color TRANSPARENT_COLOR = new Color(0,0,0,0);
 	private int nbEtoiles = 1;
-	Image imageVictoire;
+	private Image imageVictoire;
+
 	/**
-	 * Create the panel.
+	 * Création du paneau
+	 * @param nbEtoiles Le nombre d'étoiles à afficher
 	 */
 	public VictoireJPanel(int nbEtoiles) {
 		this.nbEtoiles = nbEtoiles;
@@ -34,6 +39,10 @@ public class VictoireJPanel extends JPanel {
 		
 	}
 	
+	/**
+	 * Méthode de dessin du paneau
+	 * @param g Le contexte graphique
+	 */
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		imageVictoire = lireImage("victoire"+nbEtoiles%4+".gif");
@@ -41,10 +50,6 @@ public class VictoireJPanel extends JPanel {
 		g2d = (Graphics2D) g;
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.drawImage(imageVictoire,0,0, this);
-	}
-	
-	public void setNbEtoiles(int nbEtoiles) {
-		this.nbEtoiles = nbEtoiles;
 	}
 	
 	/**
@@ -64,4 +69,8 @@ public class VictoireJPanel extends JPanel {
 		img = new ImageIcon(urlFichier).getImage();
 		return(img);
 	}//fin methode
+
+	public void setNbEtoiles(int nbEtoiles) {
+		this.nbEtoiles = nbEtoiles;
+	}
 }

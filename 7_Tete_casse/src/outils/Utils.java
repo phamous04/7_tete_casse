@@ -26,9 +26,9 @@ public abstract class Utils {
     * @param pointDeRotation le point autour duquel on effectue la rotation
     * @param angle l'angle de rotation
     */
-    // ON ADORE LES MATHS! :)
     public static void rotatePoint(Point point, Point pointDeRotation, double angle)
     {
+        // ON ADORE LES MATHS! :)
         if (angle == 0) return;
         double sinus = Math.sin(angle);
         double cosinus = Math.cos(angle);
@@ -56,6 +56,7 @@ public abstract class Utils {
 
     /**
      * Méthode permettant d'ajouter tous les éléments d'une collection à une autre collection sans ajouter les doublons.
+     * @param <E> le type des éléments de la collection
      * @param collection la collection à laquelle on veut ajouter les éléments
      * @param collectionToAdd la collection dont on veut ajouter les éléments
      * @return la collection à laquelle on a ajouté les éléments

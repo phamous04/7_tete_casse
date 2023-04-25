@@ -34,7 +34,7 @@ public abstract class RK4 {
 	 * appliquées et de sa masse.
 	 * 
 	 * @param sommeDesForces La somme des forces appliquées à l'objet.
-	 * @param masse          La masse de l'objet.
+	 * @param masse La masse de l'objet.
 	 * @return La nouvelle accélération de l'objet.
 	 */
 	private static SVector3d calculAccel(SVector3d sommeDesForces, double masse) {
@@ -100,6 +100,7 @@ public abstract class RK4 {
 	 * force dépend de la position, de la vitesse, de l'accélération ou d'autres
 	 * facteurs.
 	 * 
+	 * @param objet        L'objet sur lequel on applique l'algorithme.
 	 * @param dt           Le pas de temps pour le calcul.
 	 * @param position     La position actuelle de l'objet.
 	 * @param vitesse      La vitesse actuelle de l'objet.
@@ -115,19 +116,21 @@ public abstract class RK4 {
 	/**
 	 * Méthode faisant une itération de l'algorithme RK4. Elle évalue les pentes
 	 * k1,k2,k3,k4 et calcule la vitesse et la position à partir de ces dernières.
+	 * @param objet L'objet sur lequel on applique l'algorithme.
+	 * @param dt Le pas de temps utilisé pour le calcul.
 	 */
 	public static void step(Objet objet, double dt) {
-		SVector3d vitesse_temp, pos_temp;
+		SVector3d vitesseTemp, posTemp;
 		k1 = f(objet, 0, objet.getPosition(), objet.getVitesse(), objet.getAcceleration());
-		vitesse_temp = objet.getVitesse().add(k1.multiply(dt / 2));
-		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt / 2));
-		k2 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration());
-		vitesse_temp = objet.getVitesse().add(k2.multiply(dt / 2));
-		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt / 2));
-		k3 = f(objet, dt / 2, pos_temp, vitesse_temp, objet.getAcceleration());
-		vitesse_temp = objet.getVitesse().add(k3.multiply(dt));
-		pos_temp = objet.getPosition().add(vitesse_temp.multiply(dt));
-		k4 = f(objet, dt, pos_temp, vitesse_temp, objet.getAcceleration());
+		vitesseTemp = objet.getVitesse().add(k1.multiply(dt / 2));
+		posTemp = objet.getPosition().add(vitesseTemp.multiply(dt / 2));
+		k2 = f(objet, dt / 2, posTemp, vitesseTemp, objet.getAcceleration());
+		vitesseTemp = objet.getVitesse().add(k2.multiply(dt / 2));
+		posTemp = objet.getPosition().add(vitesseTemp.multiply(dt / 2));
+		k3 = f(objet, dt / 2, posTemp, vitesseTemp, objet.getAcceleration());
+		vitesseTemp = objet.getVitesse().add(k3.multiply(dt));
+		posTemp = objet.getPosition().add(vitesseTemp.multiply(dt));
+		k4 = f(objet, dt, posTemp, vitesseTemp, objet.getAcceleration());
 
 		objet.setVitesse(objet.getVitesse()
 				.add(k1

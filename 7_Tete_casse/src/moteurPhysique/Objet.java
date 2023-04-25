@@ -32,6 +32,14 @@ public class Objet {
 	 */
 	protected double masse;
 
+	/**
+	 * Contructeur de la classe Objet.
+	 * @param position La position de l'objet.
+	 * @param vitesse La vitesse de l'objet.
+	 * @param acceleration L'accélération de l'objet.
+	 * @param sommeDesForces La somme des forces appliquées sur l'objet.
+	 * @param masse La masse de l'objet.
+	 */
 	public Objet(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForces,
 			double masse) {
 		this.vitesse = vitesse;

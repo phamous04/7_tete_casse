@@ -95,9 +95,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	/** Fil en création (actuellement) */
 	private Fil filCourant;
 	/** Données du ciruit à sauvegarder */
-	DonnesCircuit donnesCircuit;
+	private DonnesCircuit donnesCircuit;
 	/** Nombre de clics */
-	byte clicks = 0;
+	private byte clicks = 0;
 	/** Valeur bouléenne associé à la sélection d'un fil */
 	private boolean filSelec = false;
 	/** Valeur bouléenne associé à si le circuit est fermé ou non */
@@ -932,7 +932,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				if (!visitedNodes.contains(neighbour)) {
 					nodesToVisit.add(neighbour);
 					System.out
-							.println("Noeud courant : " + currentNode.number + " | Noeud voisin : " + neighbour.number);
+							.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : " + neighbour.getNumber());
 					for (Fil wire : fils) {
 						if (wire.getOrigineNode().equals(currentNode) && wire.getDestinationNode().equals(neighbour)) {
 							if (Resistance.class.isInstance(wire)) {
@@ -945,13 +945,13 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 								} else {
 									neighbour.setVoltage(currentNode.getVoltage() - electromotance);
 								}
-								System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : "
-										+ neighbour.number);
+								System.out.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
+										+ neighbour.getNumber());
 								System.out.println("Electromotance = " + electromotance);
 								currentNode.addNdVisited(neighbour);
 							} else {
-								System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : "
-										+ neighbour.number);
+								System.out.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
+										+ neighbour.getNumber());
 								System.out.println("Vi = " + neighbour.getVoltage());
 								neighbour.setVoltage(neighbour.getVoltage() + currentNode.getVoltage());
 								System.out.println("Vf = " + neighbour.getVoltage());
@@ -970,14 +970,14 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 								} else {
 									neighbour.setVoltage(currentNode.getVoltage() + electromotance);
 								}
-								System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : "
-										+ neighbour.number);
+								System.out.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
+										+ neighbour.getNumber());
 								System.out.println("2Electromotance = " + electromotance);
 								currentNode.addNdVisited(neighbour);
 
 							} else {
-								System.out.println("Noeud courant : " + currentNode.number + " | Noeud voisin : "
-										+ neighbour.number);
+								System.out.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
+										+ neighbour.getNumber());
 								System.out.println("Vi = " + neighbour.getVoltage());
 								neighbour.setVoltage(neighbour.getVoltage() + currentNode.getVoltage());
 								System.out.println("Vf = " + neighbour.getVoltage());
@@ -1093,6 +1093,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode qui gère les évènements du clavier.
+	 * @param e l'évènement du clavier.
 	 */
 	// Ismaïl Boukari
 	public void gestionKeyPressed(KeyEvent e) {

@@ -97,8 +97,8 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 			else if (survole) {
 				g2dPrive.drawImage(ampouleHover, mat, null);
 				if (origine != null && destination != null) { // Je veux que les cercles apparaissent au dessus du fil.
-					cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
-					cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
+					cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
+					cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
 					g2dPrive.setColor(COULEUR_CERCLE);
 					g2dPrive.fill(cercleOriginine);
 					g2dPrive.fill(cercleDestination);
