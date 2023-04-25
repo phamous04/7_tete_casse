@@ -33,7 +33,6 @@ public class MenuFinJeu extends JFrame {
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeReinitialiser;
 	private ImageIcon iconeFleche;
-	private ImageIcon iconeEtoile;
 	private JButton btnReturn;
 	private JButton btnRecommencer;
 	private JButton btnSuivant;
@@ -44,7 +43,6 @@ public class MenuFinJeu extends JFrame {
 	private Rectangle dimensions;
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private JLabel lblMessage;
-
 	/**
 	 * Constructeur de la scène.
 	 */
@@ -53,10 +51,10 @@ public class MenuFinJeu extends JFrame {
 		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		setAlwaysOnTop(true);
 		setUndecorated(true);
-		setForeground(new Color(0,0,0,0));
-		setBackground(new Color(0,0,0,0));
-		dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 875 / 2,
-				(int) screenSize.getHeight() / 2 - 700 / 2, 875, 500);
+		setForeground(TRANSPARENT_COLOR);
+		setBackground(TRANSPARENT_COLOR);
+		dimensions = new Rectangle((int) screenSize.getWidth() / 2 - 400 / 2,
+				(int) screenSize.getHeight() / 2 - 300 / 2, 400, 300);
 		setBounds(dimensions);
 		contentPane = new VictoireJPanel(1);
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -72,10 +70,10 @@ public class MenuFinJeu extends JFrame {
 				recommencer();
 			}
 		});
-		btnRecommencer.setBounds(415, 386, largeurBouton, largeurBouton);
+		btnRecommencer.setBounds(getWidth()/2-largeurBouton/2, 220, largeurBouton, largeurBouton);
 		iconeReinitialiser = new ImageIcon(OutilsImage.lireImageEtRedimensionner("reinitialiser.png", 45, 45));
 		btnRecommencer.setIcon(iconeReinitialiser);
-		btnRecommencer.setBackground(new Color(0, 0, 0, 0));
+		btnRecommencer.setBackground(TRANSPARENT_COLOR);
 		btnRecommencer.setOpaque(false);
 		btnRecommencer.setBorder(null);
 		getContentPane().add(btnRecommencer);
@@ -87,10 +85,10 @@ public class MenuFinJeu extends JFrame {
 				retour();
 			}
 		});
-		btnReturn.setBounds(350, 386, largeurBouton, largeurBouton);
+		btnReturn.setBounds(btnRecommencer.getX()-largeurBouton-10, 220, largeurBouton, largeurBouton);
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
-		btnReturn.setBackground(new Color(0, 0, 0, 0));
+		btnReturn.setBackground(TRANSPARENT_COLOR);
 		btnReturn.setOpaque(false);
 		btnReturn.setBorder(null);
 		getContentPane().add(btnReturn);
@@ -102,15 +100,13 @@ public class MenuFinJeu extends JFrame {
 				suivant();
 			}
 		});
-		btnSuivant.setBounds(480, 386, largeurBouton, largeurBouton);
+		btnSuivant.setBounds(btnRecommencer.getX()+largeurBouton+10, 220, largeurBouton, largeurBouton);
 		iconeFleche = new ImageIcon(OutilsImage.lireImageEtRedimensionner("Flèche.png", 45, 45));
 		btnSuivant.setIcon(iconeFleche);
-		btnSuivant.setBackground(new Color(0, 0, 0, 0));
+		btnSuivant.setBackground(TRANSPARENT_COLOR);
 		btnSuivant.setOpaque(false);
 		btnSuivant.setBorder(null);
-		getContentPane().add(btnSuivant);
-		iconeEtoile = new ImageIcon(OutilsImage.lireImageEtRedimensionner("star.png", 45, 45));
-		
+		getContentPane().add(btnSuivant);		
 		lblMessage = new JLabel("");
 		lblMessage.setHorizontalAlignment(SwingConstants.CENTER);
 		lblMessage.setBounds(243, 350, 397, 14);

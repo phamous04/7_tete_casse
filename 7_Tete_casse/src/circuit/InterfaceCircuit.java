@@ -24,20 +24,19 @@ import outils.OutilsImage;
  */
 public class InterfaceCircuit extends JPanel {
 
+	protected JButton btnSuppComp;
+	protected JButton btnReinitialiser;
+	protected JButton btnSauvegarder;
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
 	private ImageIcon iconeInformations;
 	private ImageIcon iconeAide;
 	private ImageIcon iconeReinitialiser;
-	private ImageIcon iconeExProf;
 	private ImageIcon iconeSupprimer;
 	private JSeparator separatorVerticale;
 	private JSeparator separatorHoriontale;
-	protected JButton btnSuppComp;
-	protected JButton btnReinitialiser;
 	private JButton btnAide;
 	private JButton btnInformations;
-	protected JButton btnSauvegarder;
 	private JButton btnReturn;
 	private String instructions = "Bonjour, voici notre jeu de circuit. Vous \n"
 			+ "pouvez créer n'importe quel circuit en série en connectant \n"
@@ -59,6 +58,7 @@ public class InterfaceCircuit extends JPanel {
 	/**
 	 * Constructeur de la scène
 	 */
+	// Liangchen Liu
 	public InterfaceCircuit() {
 		addKeyListener(new KeyAdapter() {
 
@@ -140,7 +140,6 @@ public class InterfaceCircuit extends JPanel {
 		btnReinitialiser.setOpaque(false);
 		btnReinitialiser.setBounds(95, 444, 45, 45);
 		add(btnReinitialiser);
-		iconeExProf = new ImageIcon(OutilsImage.lireImageEtRedimensionner("professeur.png", 60, 60));
 
 		btnSuppComp = new JButton("");
 		btnSuppComp.setToolTipText("Supprimer un composant");

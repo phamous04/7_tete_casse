@@ -2041,7 +2041,6 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                 } // fin if else
 
             } else {
-
                 if (yBut + hauteurButMax > rExtremiteSection1) {
                     zoneButExt = new ZoneBut(xBut,
                             rExtremiteSection1 - (rExtremiteSection1 + hauteurButMax - hauteurExtBut1),

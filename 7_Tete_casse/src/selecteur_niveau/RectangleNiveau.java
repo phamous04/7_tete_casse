@@ -31,7 +31,7 @@ public class RectangleNiveau implements Dessinable, Selectionnable {
 	/**
 	 * Arc d'arrondissement du rectangle
 	 */
-	private final int arc = 15;
+	private final int ARC = 15;
 	
 	/**
 	 * Rectangle arrondi
@@ -46,7 +46,7 @@ public class RectangleNiveau implements Dessinable, Selectionnable {
      * @param largeur la largeur du rectangle
      * @param hauteur la hauteur du rectangle
      */
-	RectangleNiveau(int x, int y, int largeur, int hauteur) {
+	public RectangleNiveau(int x, int y, int largeur, int hauteur) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
@@ -59,7 +59,7 @@ public class RectangleNiveau implements Dessinable, Selectionnable {
      * @param largeur la largeur du rectangle
      * @param hauteur la hauteur du rectangle
      */
-	RectangleNiveau(int largeur, int hauteur) {
+	public RectangleNiveau(int largeur, int hauteur) {
 		this.x = 0;
 		this.y = 0;
 		this.largeur = largeur;
@@ -70,7 +70,7 @@ public class RectangleNiveau implements Dessinable, Selectionnable {
      * Crée la géométrie du rectangle avec coins arrondis.
      */
 	public  void creationDeLaGeometrie() {
-		rectangle = new RoundRectangle2D.Double(this.x,this.y, this.largeur, this.hauteur, this.arc, this.arc);
+		rectangle = new RoundRectangle2D.Double(this.x,this.y, this.largeur, this.hauteur, this.ARC, this.ARC);
 	}
 	
 	/**
@@ -110,6 +110,12 @@ public class RectangleNiveau implements Dessinable, Selectionnable {
 		this.y = y;
 	}
 	
+	/**
+	 * Détermine si le rectangle avec coins arrondis contient un point.
+	 * @param xPix la coordonnée x du point
+	 * @param yPix la coordonnée y du point
+	 * @return true si le rectangle avec coins arrondis contient le point, false sinon
+	 */
 	@Override
 	public boolean contient(double xPix, double yPix) {
 		

@@ -29,11 +29,11 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	private double courant;
 	private Point position;
 	private Ellipse2D.Double cercle;
-	private final double rayon = 10;
+	private final double RAYON = 10;
 	private boolean afficherVoltage = false;
 	private List<Node> neighbours = new ArrayList<Node>();
 	private List<Node> neighboursVisited = new ArrayList<Node>();
-	int number = 0;
+	private int number = 0;
 
 	
 	/**
@@ -46,7 +46,7 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		this.voltage = voltage;
 		this.courant = courant;
 		this.position = position;
-		cercle = new Ellipse2D.Double(position.getX()-rayon/2,position.getY()-rayon/2,rayon,rayon);
+		cercle = new Ellipse2D.Double(position.getX()-RAYON/2,position.getY()-RAYON/2,RAYON,RAYON);
 	}
 	
 	/**
@@ -87,7 +87,7 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 
 	/**
 	 * Méthode retournant la liste des voisins du noeud.
-	 * @return
+	 * @return Liste des voisins
 	 */
 	public List<Node> getNeighbours() {
 		return neighbours;
@@ -174,8 +174,8 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		this.cercle = cercle;
 	}
 
-	public double getRayon() {
-		return this.rayon;
+	public double getRAYON() {
+		return this.RAYON;
 	}
 
 

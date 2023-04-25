@@ -29,7 +29,6 @@ public class Source extends Fil {
 	/** Hauteur de la source */
 	private int hauteur;
 	/** L'image de la source */
-	private Image source;
 	private Rectangle2D.Double ligneVertSup;
 	private Rectangle2D.Double borneSup;
 	private Rectangle2D.Double ligneVertInf;
@@ -40,8 +39,8 @@ public class Source extends Fil {
 	private Rectangle2D.Double ligneVertInfSelec;
 	private Rectangle2D.Double borneSupSelec;
 	private Rectangle2D.Double borneInfSelec;
-	private final double pi = Math.PI;
-	private final double piSur2 = pi / 2;
+	private final double PI = Math.PI;
+	private final double PISUR2 = PI / 2;
 	private AffineTransform mat = new AffineTransform();
 
 	/**
@@ -51,7 +50,6 @@ public class Source extends Fil {
 	 * 
 	 * @param x         La position en x de la source
 	 * @param y         La position en y de la source
-	 * @param courant   Le courant traversant la source
 	 * @param potentiel Le potentiel électrique de la source
 	 */
 	// Tin Pham
@@ -90,8 +88,8 @@ public class Source extends Fil {
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
-	@Override
 	// Ismaïl Boukari
+	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		mat = g2dPrive.getTransform();
@@ -120,34 +118,24 @@ public class Source extends Fil {
 				g2dPrive.fill(mat.createTransformedShape(borneInfSelec));
 
 				if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
-			cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
-			cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
-			g2dPrive.setColor(COULEUR_CERCLE);
-			g2dPrive.fill(cercleOriginine);
-			g2dPrive.fill(cercleDestination);
-			g2dPrive.setStroke(new BasicStroke(2));
-			g2dPrive.setColor(Color.BLACK);
-			g2dPrive.draw(cercleOriginine);
-			g2dPrive.draw(cercleDestination);
-		}
+					cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
+					cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
+					g2dPrive.setColor(COULEUR_CERCLE);
+					g2dPrive.fill(cercleOriginine);
+					g2dPrive.fill(cercleDestination);
+					g2dPrive.setStroke(new BasicStroke(2));
+					g2dPrive.setColor(Color.BLACK);
+					g2dPrive.draw(cercleOriginine);
+					g2dPrive.draw(cercleDestination);
+				}
+				g2dPrive.setColor(Color.GREEN);
+				g2dPrive.drawString("ε = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
 			}
 			g2dPrive.setColor(Color.BLACK);
 			g2dPrive.fill(mat.createTransformedShape(ligneVertSup));
 			g2dPrive.fill(mat.createTransformedShape(ligneVertInf));
 			g2dPrive.fill(mat.createTransformedShape(borneSup));
 			g2dPrive.fill(mat.createTransformedShape(borneInf));
-			
-			if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
-				cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
-				cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
-				g2dPrive.setColor(COULEUR_CERCLE);
-				g2dPrive.fill(cercleOriginine);
-				g2dPrive.fill(cercleDestination);
-				g2dPrive.setStroke(new BasicStroke(2));
-				g2dPrive.setColor(Color.BLACK);
-				g2dPrive.draw(cercleOriginine);
-				g2dPrive.draw(cercleDestination);
-			}
 		}
 
 	}// Fin méthode
@@ -255,7 +243,10 @@ public class Source extends Fil {
 	}// Fin méthode
 
 	/**
-	 * Méthode qui détermine si la source est survolé (ou sélectionné) ou non
+	 * Méthode qui détermine si la source est survolé (ou sélectionné) ou non.
+	 * @param xPix La position en x de la souris
+	 * @param yPix La position en y de la souris
+	 * @return Vrai si la source est survolé (ou sélectionné), faux sinon.
 	 */
 	// Ismaïl Boukari
 	@Override
@@ -272,10 +263,10 @@ public class Source extends Fil {
 	// Ismaïl Boukari
 	@Override
 	public void rotate90Deg() {
-		if (Utils.almostEqual(theta, 2 * pi, 0.01d)) {
-			theta = piSur2;
+		if (Utils.almostEqual(theta, 2 * PI, 0.01d)) {
+			theta = PISUR2;
 		} else {
-			theta += piSur2;
+			theta += PISUR2;
 		}
 		origine.setLocation(x + 25, y + 50);
 		destination.setLocation(x + 25, y);
@@ -293,10 +284,10 @@ public class Source extends Fil {
 	// Ismaïl Boukari
 	@Override
 	public void rotateMinus90Deg() {
-		if (Utils.almostEqual(theta, -2 * pi, 0.01d)) {
-			theta = -piSur2;
+		if (Utils.almostEqual(theta, -2 * PI, 0.01d)) {
+			theta = -PISUR2;
 		} else {
-			theta -= piSur2;
+			theta -= PISUR2;
 		}
 		origine.setLocation(x + 25, y + 50);
 		destination.setLocation(x + 25, y);
