@@ -419,7 +419,8 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
                         && tirsRestants > 0
                         && (double) spinnerChargeParticule.getValue() != 0
                         && (double) spinnerChampE.getValue() != 0
-                        && (double) spinnerChampM.getValue() != 0) {
+                        && (double) spinnerChampM.getValue() != 0
+                        && e.getButton() == MouseEvent.BUTTON1) {
 
                     particule.setVitesse(new SVector3d(0, 0, 0));
                     particuleSelectionnee = true;
@@ -1221,26 +1222,37 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGcurling6(true);
 
         if (Math.round(tempsEcoule / 1000000000.0) <= 120) {
-            System.out.println("3 étoiles");
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
-            menuFinJeu.getBtnSuivant().setEnabled(true);
-            menuFinJeu.majEtoilesAffiches(2);
+            if (GestionnaireDesDonnes.getInstance().getDonnesCurling().isModeTriche() == false) {
+                System.out.println("3 étoiles");
+                GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
+                menuFinJeu.getBtnSuivant().setEnabled(true);
+                menuFinJeu.majEtoilesAffiches(2);
+
+            }
 
         } else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(2);
-            menuFinJeu.getBtnSuivant().setEnabled(true);
-            menuFinJeu.majEtoilesAffiches(2);
+            if (GestionnaireDesDonnes.getInstance().getDonnesCurling().isModeTriche() == false) {
+                GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(2);
+                menuFinJeu.getBtnSuivant().setEnabled(true);
+                menuFinJeu.majEtoilesAffiches(2);
+
+            }
 
         } else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(1);
-            menuFinJeu.getBtnSuivant().setEnabled(true);
-            menuFinJeu.majEtoilesAffiches(2);
+            if (GestionnaireDesDonnes.getInstance().getDonnesCurling().isModeTriche() == false) {
+                GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(1);
+                menuFinJeu.getBtnSuivant().setEnabled(true);
+                menuFinJeu.majEtoilesAffiches(2);
+
+            }
 
         } else {
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
-            menuFinJeu.getBtnSuivant().setEnabled(false);
-            menuFinJeu.majEtoilesAffiches(2);
-            menuFinJeu.getMessageLabel().setVisible(true);
+            if (GestionnaireDesDonnes.getInstance().getDonnesCurling().isModeTriche() == false) {
+                GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
+                menuFinJeu.getBtnSuivant().setEnabled(false);
+                menuFinJeu.majEtoilesAffiches(2);
+                menuFinJeu.getMessageLabel().setVisible(true);
+            }
 
         }
 
