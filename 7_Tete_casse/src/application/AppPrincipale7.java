@@ -212,102 +212,102 @@ public class AppPrincipale7 extends JFrame {
 		menuAccueil.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "nouvellePartie":
-						selecNiveau.majNbEtoiles();
+				case "nouvellePartie":
+					selecNiveau.majNbEtoiles();
 
-						menuAccueil.setVisible(false);
-						selecNiveau.setVisible(true);
-						setContentPane(selecNiveau);
-						selecNiveau.requestFocusInWindow();
+					menuAccueil.setVisible(false);
+					selecNiveau.setVisible(true);
+					setContentPane(selecNiveau);
+					selecNiveau.requestFocusInWindow();
 
-						break;
+					break;
 
-					case "settings":
-						menuAccueil.setVisible(false);
-						params.setVisible(true);
-						setContentPane(params);
-						params.requestFocusInWindow();
+				case "settings":
+					menuAccueil.setVisible(false);
+					params.setVisible(true);
+					setContentPane(params);
+					params.requestFocusInWindow();
 
-						break;
+					break;
 
-					case "classements":
-						classements.organiserLesValeurs();
-						GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirClassement3(true);
+				case "classements":
+					classements.organiserLesValeurs();
+					GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirClassement3(true);
 
-						menuAccueil.setVisible(false);
-						classements.setVisible(true);
-						setContentPane(classements);
-						classements.requestFocusInWindow();
+					menuAccueil.setVisible(false);
+					classements.setVisible(true);
+					setContentPane(classements);
+					classements.requestFocusInWindow();
 
-						break;
+					break;
 
-					case "badges":
-						badges.majBadges();
+				case "badges":
+					badges.majBadges();
 
-						menuAccueil.setVisible(false);
-						badges.setVisible(true);
-						setContentPane(badges);
-						badges.requestFocusInWindow();
+					menuAccueil.setVisible(false);
+					badges.setVisible(true);
+					setContentPane(badges);
+					badges.requestFocusInWindow();
 
-						break;
+					break;
 
-					case "aPropos":
-						GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirApropos4(true);
-						menuAccueil.setVisible(false);
-						aPropos.setVisible(true);
-						aPropos.setBackground(new Color(22, 22, 30));
-						setContentPane(aPropos);
-						aPropos.requestFocusInWindow();
+				case "aPropos":
+					GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeOuvrirApropos4(true);
+					menuAccueil.setVisible(false);
+					aPropos.setVisible(true);
+					aPropos.setBackground(new Color(22, 22, 30));
+					setContentPane(aPropos);
+					aPropos.requestFocusInWindow();
 
-						break;
+					break;
 
-					case "circuit":
-						selecNiveau.majNbEtoiles();
+				case "circuit":
+					selecNiveau.majNbEtoiles();
 
-						selecNiveau.setVisible(false);
-						setContentPane(circuit);
-						circuit.setVisible(true);
-						circuit.requestFocusInWindow();
+					selecNiveau.setVisible(false);
+					setContentPane(circuit);
+					circuit.setVisible(true);
+					circuit.requestFocusInWindow();
 
-						circuit.calculerTempsEcoule(true);
-						break;
+					circuit.calculerTempsEcoule(true);
+					break;
 
-					case "curling":
-						selecNiveau.majNbEtoiles();
+				case "curling":
+					selecNiveau.majNbEtoiles();
 
-						selecNiveau.setVisible(false);
-						curling.setVisible(true);
-						setContentPane(curling);
-						curling.requestFocusInWindow();
+					selecNiveau.setVisible(false);
+					curling.setVisible(true);
+					setContentPane(curling);
+					curling.requestFocusInWindow();
 
-						curling.calculerTempsEcoule(true);
-						break;
+					curling.calculerTempsEcoule(true);
+					break;
 
-					case "peche":
-						selecNiveau.majNbEtoiles();
+				case "peche":
+					selecNiveau.majNbEtoiles();
 
-						selecNiveau.setVisible(false);
-						peche.setVisible(true);
-						setContentPane(peche);
-						peche.requestFocusInWindow();
+					selecNiveau.setVisible(false);
+					peche.setVisible(true);
+					setContentPane(peche);
+					peche.requestFocusInWindow();
 
-						peche.calculerTempsEcoule(true);
-						peche.demarrer();
+					peche.calculerTempsEcoule(true);
+					peche.demarrer();
 
-						break;
+					break;
 
-					case "tank":
-						selecNiveau.majNbEtoiles();
+				case "tank":
+					selecNiveau.majNbEtoiles();
 
-						selecNiveau.setVisible(false);
-						tank.setVisible(true);
-						setContentPane(tank);
-						tank.requestFocusInWindow();
+					selecNiveau.setVisible(false);
+					tank.setVisible(true);
+					setContentPane(tank);
+					tank.requestFocusInWindow();
 
-						tank.calculerTempsEcoule(true);
-						tank.setConditionCbo(true);
+					tank.calculerTempsEcoule(true);
+					tank.setConditionCbo(true);
 
-						break;
+					break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -323,14 +323,14 @@ public class AppPrincipale7 extends JFrame {
 		aPropos.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "menuAccueil":
-						setBounds(dimensions);
-						aPropos.setVisible(false);
-						menuAccueil.setVisible(true);
-						setContentPane(menuAccueil);
-						menuAccueil.requestFocusInWindow();
+				case "menuAccueil":
+					setBounds(dimensions);
+					aPropos.setVisible(false);
+					menuAccueil.setVisible(true);
+					setContentPane(menuAccueil);
+					menuAccueil.requestFocusInWindow();
 
-						break;
+					break;
 				}// fin switch
 			}// fin propertyChange
 		});
@@ -345,13 +345,13 @@ public class AppPrincipale7 extends JFrame {
 		params.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "menuAccueil":
-						params.setVisible(false);
-						menuAccueil.setVisible(true);
-						setContentPane(menuAccueil);
-						menuAccueil.requestFocusInWindow();
+				case "menuAccueil":
+					params.setVisible(false);
+					menuAccueil.setVisible(true);
+					setContentPane(menuAccueil);
+					menuAccueil.requestFocusInWindow();
 
-						break;
+					break;
 				}// fin switch
 			}// fin propertyChange
 		});
@@ -366,54 +366,54 @@ public class AppPrincipale7 extends JFrame {
 		selecNiveau.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "menuAccueil":
-						selecNiveau.setVisible(false);
-						setContentPane(menuAccueil);
-						menuAccueil.setVisible(true);
-						menuAccueil.requestFocusInWindow();
+				case "menuAccueil":
+					selecNiveau.setVisible(false);
+					setContentPane(menuAccueil);
+					menuAccueil.setVisible(true);
+					menuAccueil.requestFocusInWindow();
 
-						break;
+					break;
 
-					case "circuit":
-						selecNiveau.setVisible(false);
-						setContentPane(circuit);
-						circuit.setVisible(true);
-						circuit.requestFocusInWindow();
+				case "circuit":
+					selecNiveau.setVisible(false);
+					setContentPane(circuit);
+					circuit.setVisible(true);
+					circuit.requestFocusInWindow();
 
-						circuit.calculerTempsEcoule(true);
+					circuit.calculerTempsEcoule(true);
 
-						break;
+					break;
 
-					case "curling":
-						selecNiveau.setVisible(false);
-						curling.setVisible(true);
-						setContentPane(curling);
-						curling.requestFocusInWindow();
+				case "curling":
+					selecNiveau.setVisible(false);
+					curling.setVisible(true);
+					setContentPane(curling);
+					curling.requestFocusInWindow();
 
-						curling.calculerTempsEcoule(true);
+					curling.calculerTempsEcoule(true);
 
-						break;
+					break;
 
-					case "peche":
-						selecNiveau.setVisible(false);
-						peche.setVisible(true);
-						setContentPane(peche);
-						peche.requestFocusInWindow();
+				case "peche":
+					selecNiveau.setVisible(false);
+					peche.setVisible(true);
+					setContentPane(peche);
+					peche.requestFocusInWindow();
 
-						peche.calculerTempsEcoule(true);
-						peche.demarrer();
+					peche.calculerTempsEcoule(true);
+					peche.demarrer();
 
-						break;
+					break;
 
-					case "tank":
-						selecNiveau.setVisible(false);
-						tank.setVisible(true);
-						setContentPane(tank);
-						tank.requestFocusInWindow();
+				case "tank":
+					selecNiveau.setVisible(false);
+					tank.setVisible(true);
+					setContentPane(tank);
+					tank.requestFocusInWindow();
 
-						tank.calculerTempsEcoule(true);
-						tank.setConditionCbo(true);
-						break;
+					tank.calculerTempsEcoule(true);
+					tank.setConditionCbo(true);
+					break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -428,13 +428,13 @@ public class AppPrincipale7 extends JFrame {
 		classements.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "menuAccueil":
-						classements.setVisible(false);
-						menuAccueil.setVisible(true);
-						setContentPane(menuAccueil);
-						menuAccueil.requestFocusInWindow();
+				case "menuAccueil":
+					classements.setVisible(false);
+					menuAccueil.setVisible(true);
+					setContentPane(menuAccueil);
+					menuAccueil.requestFocusInWindow();
 
-						break;
+					break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -449,13 +449,13 @@ public class AppPrincipale7 extends JFrame {
 		badges.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "menuAccueil":
-						badges.setVisible(false);
-						menuAccueil.setVisible(true);
-						setContentPane(menuAccueil);
-						menuAccueil.requestFocusInWindow();
+				case "menuAccueil":
+					badges.setVisible(false);
+					menuAccueil.setVisible(true);
+					setContentPane(menuAccueil);
+					menuAccueil.requestFocusInWindow();
 
-						break;
+					break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -470,31 +470,31 @@ public class AppPrincipale7 extends JFrame {
 		peche.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "selecNiveau":
-						selecNiveau.majNbEtoiles();
-						peche.setVisible(false);
-						selecNiveau.setVisible(true);
-						setContentPane(selecNiveau);
-						selecNiveau.requestFocusInWindow();
+				case "selecNiveau":
+					selecNiveau.majNbEtoiles();
+					peche.setVisible(false);
+					selecNiveau.setVisible(true);
+					setContentPane(selecNiveau);
+					selecNiveau.requestFocusInWindow();
 
-						peche.calculerTempsEcoule(false);
-						peche.reini();
-						peche.arreter();
+					peche.calculerTempsEcoule(false);
+					peche.reini();
+					peche.arreter();
 
-						break;
+					break;
 
-					case "suivant":
-						peche.calculerTempsEcoule(false);
-						peche.reini();
-						peche.arreter();
+				case "suivant":
+					peche.calculerTempsEcoule(false);
+					peche.reini();
+					peche.arreter();
 
-						peche.setVisible(false);
-						tank.setVisible(true);
-						setContentPane(tank);
-						tank.requestFocusInWindow();
+					peche.setVisible(false);
+					tank.setVisible(true);
+					setContentPane(tank);
+					tank.requestFocusInWindow();
 
-						tank.calculerTempsEcoule(true);
-						break;
+					tank.calculerTempsEcoule(true);
+					break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -509,17 +509,17 @@ public class AppPrincipale7 extends JFrame {
 		tank.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "selecNiveau":
-						selecNiveau.majNbEtoiles();
-						tank.setVisible(false);
-						selecNiveau.setVisible(true);
-						setContentPane(selecNiveau);
-						selecNiveau.requestFocusInWindow();
+				case "selecNiveau":
+					selecNiveau.majNbEtoiles();
+					tank.setVisible(false);
+					selecNiveau.setVisible(true);
+					setContentPane(selecNiveau);
+					selecNiveau.requestFocusInWindow();
 
-						tank.calculerTempsEcoule(false);
-						tank.reini();
+					tank.calculerTempsEcoule(false);
+					tank.reini();
 
-						break;
+					break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -535,34 +535,35 @@ public class AppPrincipale7 extends JFrame {
 		curling.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "selecNiveau":
-						selecNiveau.majNbEtoiles();
-						curling.setVisible(false);
-						selecNiveau.setVisible(true);
-						setContentPane(selecNiveau);
-						selecNiveau.requestFocusInWindow();
-						curling.reini();
+				case "selecNiveau":
+					selecNiveau.majNbEtoiles();
+					curling.setVisible(false);
+					selecNiveau.setVisible(true);
+					setContentPane(selecNiveau);
+					selecNiveau.requestFocusInWindow();
+					curling.reini();
 
-						curling.calculerTempsEcoule(false);
+					curling.calculerTempsEcoule(false);
 
-						if (curling.getFenetreGraphiques() != null) {
-							curling.getFenetreGraphiques().setVisible(false);
+					if (curling.getFenetreGraphiques() != null) {
+						curling.getFenetreGraphiques().setVisible(false);
 
-						}
+					}
 
-						break;
+					break;
 
-					case "suivant":
-						curling.reini();
-						curling.calculerTempsEcoule(false);
+				case "suivant":
+					curling.reini();
+					curling.calculerTempsEcoule(false);
 
-						curling.setVisible(false);
-						peche.setVisible(true);
-						setContentPane(peche);
-						peche.requestFocusInWindow();
+					curling.setVisible(false);
+					peche.setVisible(true);
+					setContentPane(peche);
+					peche.requestFocusInWindow();
 
-						peche.calculerTempsEcoule(true);
-						break;
+					peche.calculerTempsEcoule(true);
+					peche.demarrer();
+					break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -578,29 +579,29 @@ public class AppPrincipale7 extends JFrame {
 		circuit.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "selecNiveau":
-						selecNiveau.majNbEtoiles();
-						circuit.setVisible(false);
-						selecNiveau.setVisible(true);
-						setContentPane(selecNiveau);
-						selecNiveau.requestFocusInWindow();
+				case "selecNiveau":
+					selecNiveau.majNbEtoiles();
+					circuit.setVisible(false);
+					selecNiveau.setVisible(true);
+					setContentPane(selecNiveau);
+					selecNiveau.requestFocusInWindow();
 
-						circuit.calculerTempsEcoule(false);
+					circuit.calculerTempsEcoule(false);
 
-						circuit.reini();
-						break;
+					circuit.reini();
+					break;
 
-					case "suivant":
-						circuit.calculerTempsEcoule(false);
-						circuit.reini();
+				case "suivant":
+					circuit.calculerTempsEcoule(false);
+					circuit.reini();
 
-						circuit.setVisible(false);
-						curling.setVisible(true);
-						setContentPane(curling);
-						curling.requestFocusInWindow();
+					circuit.setVisible(false);
+					curling.setVisible(true);
+					setContentPane(curling);
+					curling.requestFocusInWindow();
 
-						curling.calculerTempsEcoule(true);
-						break;
+					curling.calculerTempsEcoule(true);
+					break;
 				}// fin switch
 			}// fin propertyChange
 		});
