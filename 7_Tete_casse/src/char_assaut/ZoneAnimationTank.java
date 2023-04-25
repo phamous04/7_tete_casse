@@ -238,7 +238,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private boolean tourJoueur = true;
 	private boolean tourFini = false;
 	private int nbTourDepuisTouche = 0;
-	private final int NB_DEGAT_INIT = 10;
+	private final int NB_DEGAT_INIT = 15;
 	private int nbDegatJoueur = NB_DEGAT_INIT;
 	private int nbDegatEnnemi = NB_DEGAT_INIT;
 
@@ -3214,9 +3214,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Jason Yin
 	private void gereurDegatEnnemi() {
 		if (nbBouclierEnnemi > 0) {
-			nbBouclierEnnemi -= nbDegatJoueur;
+			nbBouclierEnnemi -= calculDegatJoueur();
 		} else if (nbPointDeVieEnnemi > 0 && nbBouclierEnnemi == 0) {
-			nbPointDeVieEnnemi -= nbDegatJoueur;
+			nbPointDeVieEnnemi -= calculDegatJoueur();
 		} else if (nbPointDeVieEnnemi == 0) {
 			System.out.println("Vous avez gagné");
 			nbPointDeVieEnnemi = 0;
@@ -3256,6 +3256,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		// donnesTank.setNbPVJoueur(nbPointDeVieJoueur);
 		lblPointDeVieJoueur.setText("Point de Vie Joueur: " + nbPointDeVieJoueur);
 		lblBouclierJoueur.setText("Point de bouclier:" + nbBouclierJoueur);
+	}
+
+	private int calculDegatJoueur(){
+		int degatSelonMasse = nbDegatJoueur+((int)(2*masseJoueur));
+		return degatSelonMasse;
 	}
 
 	/**
@@ -3454,7 +3459,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				tirEparpilleSelectionne = false;
 				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-				bouletCanonNormal.setVitesse(vitesse);
+				bouletCanonRebond.setVitesse(vitesse);
 
 				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
 				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
@@ -3467,7 +3472,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				tirEparpilleSelectionne = true;
 				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-				bouletCanonNormal.setVitesse(vitesse);
+				bouletCanonEparpilleGrand.setVitesse(vitesse);
+				bouletCanonEparpilleMoyen.setVitesse(vitesse);
+				bouletCanonEparpillePetit.setVitesse(vitesse);
 
 				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
 				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
