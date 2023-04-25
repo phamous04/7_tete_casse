@@ -350,7 +350,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private Mine mine;
 
 	/** Nombre de poissons */
-	private int nbPoisson = 10;
+	private int nbPoisson = 7;
 	/** Nombre de mines */
 	private int nbMine = 4;
 	/** Rectangle blanc pour cacher le dépassement dans le zone des données */
@@ -776,7 +776,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	}
 
 	// fin si
-// fin méthode
+	// fin méthode
 
 	/**
 	 * Méthode qui permet de calculer le temps écoulé
@@ -790,16 +790,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-					case "temps":
-						lblTemps.setText("" + evt.getNewValue());
+						case "temps":
+							lblTemps.setText("" + evt.getNewValue());
 
-						break;
+							break;
 
-					case "tempsEcoule":
+						case "tempsEcoule":
 
-						tempsEcoule = (long) evt.getNewValue();
+							tempsEcoule = (long) evt.getNewValue();
 
-						break;
+							break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -1002,7 +1002,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			imagePoisson.dessiner(g2d);
 
 		} // fin pour
-		System.out.println(OutilsImage.lireImage("poisson.png"));
 	}// fin méthode
 
 	/**
@@ -1045,7 +1044,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de dessiner les mines
 	 */
-// Michel Vuu
+	// Michel Vuu
 	private void dessineMine() {
 		for (Mine autre : mineRandom) {
 			imageMine = new ImageMine(autre.getX(), autre.getY(), largeurMine, hauteurMine, lienImageMine);
@@ -1058,7 +1057,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de placer les mines
 	 */
-// Michel Vuu
+	// Michel Vuu
 	private void positionMine() {
 		while (mineRandom.size() < nbMine) {
 			minXMine = 2;
@@ -1091,7 +1090,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/**
 	 * Méthode qui s'occupe de placer le trésor
 	 */
-// Michel Vuu
+	// Michel Vuu
 	private void positionTresor() {
 
 		boolean estValide = false;
@@ -1172,7 +1171,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		while (enCoursDAnimation) {
 
-			mouvementFleche();
+			// mouvementFleche();
 
 			mouvementPoisson();
 
@@ -1412,25 +1411,37 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGpeche7(true);
 
 		if (Math.round(tempsEcoule / 1000000000.0) <= 120) {
-			System.out.println("3 étoiles");
-			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
-			menuFinJeu.getBtnSuivant().setEnabled(true);
-			menuFinJeu.majEtoilesAffiches(2);
+			if (GestionnaireDesDonnes.getInstance().getDonnesPeche().isModeTriche() == false) {
+				System.out.println("3 étoiles");
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(3);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(2);
+
+			}
 
 		} else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
-			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(2);
-			menuFinJeu.getBtnSuivant().setEnabled(true);
-			menuFinJeu.majEtoilesAffiches(2);
+			if (GestionnaireDesDonnes.getInstance().getDonnesPeche().isModeTriche() == false) {
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(2);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(2);
+
+			}
 
 		} else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
-			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(1);
-			menuFinJeu.getBtnSuivant().setEnabled(true);
-			menuFinJeu.majEtoilesAffiches(2);
+			if (GestionnaireDesDonnes.getInstance().getDonnesPeche().isModeTriche() == false) {
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(1);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(2);
+
+			}
 
 		} else {
-			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
-			menuFinJeu.getBtnSuivant().setEnabled(false);
-			menuFinJeu.majEtoilesAffiches(2);
+			if (GestionnaireDesDonnes.getInstance().getDonnesPeche().isModeTriche() == false) {
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(0);
+				menuFinJeu.getBtnSuivant().setEnabled(false);
+				menuFinJeu.majEtoilesAffiches(2);
+
+			}
 
 		} // fin si
 
@@ -1456,23 +1467,23 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-				case "return":
-					firePropertyChange("selecNiveau", 0, 1);
-					menuFinJeu.setVisible(false);
+					case "return":
+						firePropertyChange("selecNiveau", 0, 1);
+						menuFinJeu.setVisible(false);
 
-					break;
+						break;
 
-				case "recommencer":
-					reini();
-					classeTemps.demarrer();
-					menuFinJeu.setVisible(false);
-					break;
+					case "recommencer":
+						reini();
+						classeTemps.demarrer();
+						menuFinJeu.setVisible(false);
+						break;
 
-				case "suivant":
-					firePropertyChange("suivant", 0, 1);
-					menuFinJeu.setVisible(false);
+					case "suivant":
+						firePropertyChange("suivant", 0, 1);
+						menuFinJeu.setVisible(false);
 
-					break;
+						break;
 
 				}// fin switch
 			}// fin propertyChange

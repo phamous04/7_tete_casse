@@ -127,9 +127,7 @@ public class Source extends Fil {
 					g2dPrive.setColor(Color.BLACK);
 					g2dPrive.draw(cercleOriginine);
 					g2dPrive.draw(cercleDestination);
-				}
-				g2dPrive.setColor(Color.GREEN);
-				g2dPrive.drawString("ε = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+				}			
 			}
 			g2dPrive.setColor(Color.BLACK);
 			g2dPrive.fill(mat.createTransformedShape(ligneVertSup));
@@ -139,6 +137,42 @@ public class Source extends Fil {
 		}
 
 	}// Fin méthode
+
+
+	/**
+	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance.
+	 * @param g Contexte graphique
+	 */
+	@Override
+	public void dessinerCerclesExtremites(Graphics2D g) {
+		if (origine != null && destination != null && (survole||selectionne)) {
+			Graphics2D g2dPrive = (Graphics2D) g.create();
+			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
+			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
+			g2dPrive.setColor(COULEUR_CERCLE);
+			g2dPrive.fill(cercleOriginine);
+			g2dPrive.fill(cercleDestination);
+			g2dPrive.setStroke(new BasicStroke(2));
+			g2dPrive.setColor(Color.BLACK);
+			g2dPrive.draw(cercleOriginine);
+			g2dPrive.draw(cercleDestination);
+		}
+	}
+
+	/**
+	 * Permet de dessiner les données scientifiques de la source.
+	 * @param g Le contexte graphique
+	 */
+	// Ismaïl Boukari
+	@Override
+	public void dessinerDonnesScientifiques(Graphics2D g) {
+		if (survole) {
+			Graphics2D g2dPrive = (Graphics2D) g.create();
+			g2dPrive.setColor(COULEUR_DONNEES);
+			g2dPrive.setFont(Circuit.interBlack.deriveFont(15f));
+			g2dPrive.drawString("ε = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+		}
+	}
 
 	/**
 	 * Retourne la position en x de la source

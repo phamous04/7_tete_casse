@@ -2,6 +2,7 @@ package circuit;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.FontFormatException;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -17,6 +18,7 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Path2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -133,14 +135,24 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private ImageIcon iconeErreurDisabled;
 	private JButton btnErreur;
 	private String messageErreur = "";
-
+	public static Font interBlack;
 	private MenuFinJeu menuFinJeu;
 
 	/**
 	 * Crée le panneau.
+	 * 
+	 * @throws FontFormatException
 	 */
 	// Tin Pham
-	public Circuit() {
+	public Circuit() throws FontFormatException {
+
+		try {
+			interBlack = Font.createFont(Font.TRUETYPE_FONT,
+					Circuit.class.getClassLoader().getResourceAsStream(("Inter-Black.ttf")));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		classeTemps = new Temps(1);
 		menuFinJeu = new MenuFinJeu();
@@ -204,8 +216,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					tglbtnFil.setSelected(false);
 					cancelWireCreation();
 					tglbtnFil.setSelected(false);
-					System.out.println("Ajout d'une source");
-					composantEnAjout = new Ampoule(selection.x - cellSpacing, selection.y - 2 * cellSpacing);
+					composantEnAjout = new Ampoule((int) selection.getX() - cellSpacing,
+							(int) selection.getY() - 2 * cellSpacing);
 					fils.add(composantEnAjout);
 					repaint();
 				}
@@ -222,8 +234,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					tglbtnFil.setSelected(false);
 					cancelWireCreation();
 					tglbtnFil.setSelected(false);
-					System.out.println("Ajout d'une source");
-					composantEnAjout = new Source(selection.x - cellSpacing, selection.y - 2 * cellSpacing,
+					composantEnAjout = new Source((int) selection.getX() - cellSpacing,
+							(int) selection.getY() - 2 * cellSpacing,
 							electromotance);
 					fils.add(composantEnAjout);
 					repaint();
@@ -367,6 +379,12 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			@Override
 			public void mouseReleased(MouseEvent arg0) {
 				if (composantSelectionne != null) {
+					if (isComponentInOtherComponent(composantSelectionne) && pointDrag != null) {
+						composantSelectionne.setX((int) pointDrag.getX());
+						composantSelectionne.setY((int) pointDrag.getY());
+						errorMessage(
+								"Vous ne pouvez pas glisser un composant sur un autre! Rappel connectez les composants bout à bout.");
+					}
 					simulerLeCircuit();
 				}
 				repaint();
@@ -429,6 +447,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		for (int i = 0; i < fils.size(); i++) {
 			fils.get(i).dessiner(g2d);
 		} // Fin pour
+		for (int i = 0; i < fils.size(); i++) {
+			fils.get(i).dessinerCerclesExtremites(g2d);
+		}
 		g2d.setColor(Color.red);
 		g2d.fill(pointDeSelection);
 		if (circuitValide && circuitFerme) {
@@ -438,6 +459,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			for (Node node : listOfNodes) {
 				node.dessiner(g2d);
 			}
+			for (int i = 0; i < fils.size(); i++) { // On veut que le courant apparaisse par dessus les fils
+				fils.get(i).dessinerDonnesScientifiques(g2d);
+			} // Fin pour
 		}
 
 		g2d.setColor(Color.WHITE);
@@ -478,8 +502,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 
 	}
-
-
 
 	/**
 	 * Méthode chargeant les données du circuit à partir de la sauvegarde.
@@ -768,6 +790,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode retournant le dernier fil créée.
+	 * 
 	 * @return Le dernier fil créé.
 	 */
 	// Ismaïl Boukari
@@ -932,7 +955,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				if (!visitedNodes.contains(neighbour)) {
 					nodesToVisit.add(neighbour);
 					System.out
-							.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : " + neighbour.getNumber());
+							.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
+									+ neighbour.getNumber());
 					for (Fil wire : fils) {
 						if (wire.getOrigineNode().equals(currentNode) && wire.getDestinationNode().equals(neighbour)) {
 							if (Resistance.class.isInstance(wire)) {
@@ -1015,6 +1039,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode qui gère l'affichage du voltage et du courant (pour chaque noeud).
+	 * 
 	 * @param e l'évènement de la souris.
 	 */
 	// Ismaïl Boukari
@@ -1031,7 +1056,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	}
 
 	/**
-	 * Méthode qui ajoute une source ou un resisteur dans la liste des tensions/resistances.
+	 * Méthode qui ajoute une source ou un resisteur dans la liste des
+	 * tensions/resistances.
+	 * 
 	 * @param fil le fil contenant la source ou le resisteur à ajouter.
 	 */
 	// Ismaïl Boukari
@@ -1057,7 +1084,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	}
 
 	/**
-	 * Méthode qui gère les évènements de la souris lors de la création d'un nouveau composant.
+	 * Méthode qui gère les évènements de la souris lors de la création d'un nouveau
+	 * composant.
 	 */
 	// Ismaïl Boukari
 	public void gestionMouseMovedComposant() {
@@ -1074,12 +1102,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Ismaïl Boukari
 	public void placementComposant() {
 		if (composantEnAjout != null) {
-			composantEnAjout.setEnPlacement(false);
-			composantEnAjout.generatePositionPoints();
-			unselectAllTglButtons();
-			composantEnAjout = null;
-			simulerLeCircuit();
-			repaint();
+			if (isComponentInOtherComponent(composantEnAjout)) {
+				errorMessage(
+						"Vous ne pouvez pas placer un composant sur un autre composant. Rappel: connectez les composants bout à bout.");
+			} else {
+				composantEnAjout.setEnPlacement(false);
+				composantEnAjout.generatePositionPoints();
+				unselectAllTglButtons();
+				composantEnAjout = null;
+				simulerLeCircuit();
+				repaint();
+			}
 		}
 	}
 
@@ -1093,6 +1126,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode qui gère les évènements du clavier.
+	 * 
 	 * @param e l'évènement du clavier.
 	 */
 	// Ismaïl Boukari
@@ -1121,13 +1155,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			unselectAllTglButtons();
 			cancelCreation();
 		} else if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE || e.getKeyCode() == KeyEvent.VK_DELETE) {
-			deleteSelected();
+			if (deleteSelected()) {
+				enableAllButtons();
+				unselectAllTglButtons();
+			}
 			repaint();
 		}
 	}
 
 	/**
 	 * Méthode qui gère les évènements "mousePressed" de la souris.
+	 * 
 	 * @param e l'évènement de la souris.
 	 */
 	// Ismaïl Boukari
@@ -1176,18 +1214,22 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			repaint();
 		}
 	}
-	
+
 	/**
 	 * Méthode qui supprime le composant sélectionné.
+	 * 
+	 * @return true si un composant a été supprimé, false sinon.
 	 */
 	// Ismaïl Boukari
-	public void deleteSelected() {
+	public boolean deleteSelected() {
 		if (composantSelectionne != null) {
 			fils.remove(composantSelectionne);
 			composantSelectionne = null;
 			simulerLeCircuit();
 			repaint();
+			return true;
 		}
+		return false;
 	}
 
 	/**
@@ -1243,6 +1285,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode qui génère les points et les rectangles (courant) pour un fil.
+	 * 
 	 * @param fil le fil pour lequel on génère les points et les rectangles.
 	 */
 	// Ismaïl Boukari
@@ -1303,6 +1346,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Ismaïl Boukari
 	public void simulerLeCircuit() {
+		resetCurrents();
 		btnErreur.setIcon(iconeErreurDisabled);
 		if (enAnimation) {
 			arreter();
@@ -1330,6 +1374,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode qui affiche un message d'erreur.
+	 * 
 	 * @param message le message d'erreur à afficher.
 	 */
 	// Ismaïl Boukari
@@ -1344,7 +1389,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	public void isVictoire() {
 		for (Fil fil : fils) {
 			if ((fil instanceof Ampoule) && fil.getCourant() > 0) {
-				new Thread(new Runnable () {
+				new Thread(new Runnable() {
 					@Override
 					public void run() {
 						try {
@@ -1374,25 +1419,32 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		GestionnaireDesDonnes.getInstance().getDonnesClassements().setCircuitArrayList(tempCircuit);
 
 		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGciruit5(true);
-		
+
 		if (nbCycles >= 3) {
-            System.out.println("3 étoiles");
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
-            menuFinJeu.getBtnSuivant().setEnabled(true);
-            menuFinJeu.majEtoilesAffiches(1);
+			if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
+				System.out.println("3 étoiles");
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(1);
 
+			}
 
-        } else if (nbCycles == 2) {
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(2);
-            menuFinJeu.getBtnSuivant().setEnabled(true);
-            menuFinJeu.majEtoilesAffiches(1);
+		} else if (nbCycles == 2) {
+			if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(2);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(1);
 
+			}
 
-        } else {
-            GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(1);
-            menuFinJeu.getBtnSuivant().setEnabled(true);
-            menuFinJeu.majEtoilesAffiches(1);
-        } 
+		} else {
+			if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(1);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(1);
+
+			}
+		}
 
 	}
 
@@ -1436,4 +1488,36 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		});
 	}
 
+	/**
+	 * Méthode qui détermine si un composant est dans un autre composant.
+	 * 
+	 * @param fil le fil (composant) à vérifier.
+	 * @return true si le composant est dans un autre composant, false sinon.
+	 */
+	// Ismaïl Boukari
+	private boolean isComponentInOtherComponent(Fil fil) {
+		fil.generatePositionPoints();
+		List<Point> points = fil.getPositionPoints();
+		for (Fil wire : fils) {
+			if (wire.equals(fil)) {
+				continue;
+			}
+			for (Point point : points) {
+				if (wire.isPointInside(point)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Méthode qui réinitialise le courant de tous les composants.
+	 */
+	// Ismaïl Boukari
+	public void resetCurrents() {
+		for (Fil fil : fils) {
+			fil.setCourant(0);
+		}
+	}
 }
