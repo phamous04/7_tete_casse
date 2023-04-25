@@ -69,52 +69,12 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private final double DEFAUT_Y_MIN = -10;
 	/** Valeur par défaut de y maximum */
 	private final double DEFAUT_Y_MAX = 10;
-
-	/** Valeur de xMin */
-	private double xMin = DEFAUT_X_MIN;
-	/** Valeur de xMax */
-	private double xMax = DEFAUT_X_MAX;
-	/** Valeur de yMin */
-	private double yMin = DEFAUT_Y_MIN;
-	/** Valeur de yMax */
-	private double yMax = DEFAUT_Y_MAX;
-
-	/** La taille de l'image pour les objets dessinables */
-	private final int IMAGE_SIZE = 50;
-	/** L'ampoule dessinée dans le circuit */
-	private Ampoule amp;
-	/** La résistance dessinée dans le circuit */
-	private Resistance res;
-	/** La source dessinée dans le circuit */
-	private Source source;
-	/** Valeur bouléenne associé à la sélection d'un résisteur */
-	private boolean resSelec = false;
 	/** Position X d'un nouveau résisteur */
 	private int posXRes = 150;
 	/** Position y d'un nouveau résisteur */
 	private int posYRes = 50;
 	/** Les resisteurs */
 	private ArrayList<Resistance> lesResistors;
-	/** Résisteur actuellement sélectionné */
-	private Resistance curRes;
-	private int posXampe = 500;
-	private int posYampe = 50;
-	private boolean ampeSelec = false;
-	/** Position X d'un nouveau voltmètre */
-	private int posXvolt = 550;
-	/** Position Y d'un nouveau voltmètre */
-	private int posYvolt = 50;
-	/** Voltmètre actuellement sélectionné */
-	private boolean voltSelec = false;
-	/** Position X d'un nouvel ampèremetre */
-	private int posXAmp = 1025;
-	/** Position Y d'un nouvel ampèremetre */
-	private int posYAmp = 200;
-
-	/** Position X de la source */
-	private int posXSource = 200;
-	/** Position Y de la source */
-	private int posYSource = 200;
 
 	/** Position x du séparateur vertical */
 	private int xMaxSeperator = 1300;
@@ -134,30 +94,16 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private boolean premiereFoisMouseMoved = true;
 	/** Fil en création (actuellement) */
 	private Fil filCourant;
-	/** Fil en dessous de la source */
-	private Fil filSourceInferieur;
-	/** Fil au dessus de la source */
-	private Fil filSourceSuperieur;
-	/** Fil associé à l'ampoule */
-	private Fil filAmpoule;
 	/** Données du ciruit à sauvegarder */
 	DonnesCircuit donnesCircuit;
 	/** Nombre de clics */
 	byte clicks = 0;
-	/** Résistance équivalente du circuit */
-	private double resistanceEquivalente;
-	/** Électromotance de la source */
-	private final int ELECTROMOTANCE_DE_LA_SOURCE = 10;
-	/** Courant */
-	private double courant;
 	/** Valeur bouléenne associé à la sélection d'un fil */
 	private boolean filSelec = false;
 	/** Valeur bouléenne associé à si le circuit est fermé ou non */
 	private boolean circuitFerme = false;
 	/**  */
 	private JLabel lblTimer;
-	/** */
-	private long startTime = 0;
 	/** Liste des noeuds */
 	private List<Node> listOfNodes = new ArrayList<Node>();
 	/** Liste des arêtes */
@@ -601,29 +547,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	}
 
 	/**
-	 * Méthode retournant le résisteur à la position (xPos, yPos). Cette méthode
-	 * retournera "null" s'il
-	 * n'y a aucun résisteur à cette position.
-	 * 
-	 * @param xPos position x
-	 * @param yPos postiion y
-	 * @return Le résisteur à la position (xPos, yPos).
-	 */
-	// Tin Pham
-	private Resistance getResPos(double xPos, double yPos) {
-		for (Resistance res : lesResistors) {
-			if (res.contient(xPos, yPos)) {
-				resSelec = true;
-				return res;
-			} // Fin si
-			else {
-				resSelec = false;
-			} // Fin sinon
-		} // Fin pour
-		return null;
-	}// Fin méthode
-
-	/**
 	 * Creation du Path2D formant la grille
 	 */
 	// Tin Pham
@@ -845,6 +768,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode retournant le dernier fil créée.
+	 * @return Le dernier fil créé.
 	 */
 	// Ismaïl Boukari
 	private Fil getLastCreatedWire() {
@@ -1105,6 +1029,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui ajoute une source ou un resisteur dans la liste des tensions/resistances.
+	 * @param fil le fil contenant la source ou le resisteur à ajouter.
+	 */
 	// Ismaïl Boukari
 	public void addResistanceOrVoltageSource(Fil fil) {
 		int node1 = listOfNodes.indexOf(fil.getOrigineNode());
@@ -1379,7 +1307,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		for (Fil fil : fils) {
 			if ((fil instanceof Ampoule) && fil.getCourant() > 0) {
 				firePropertyChange("victoire", 0, 1);
-				victoireClassementBadge();
+				new Thread(new Runnable () {
+					@Override
+					public void run() {
+						try {
+							Thread.sleep(1000);
+							firePropertyChange("victoire", 1, 0);
+						} catch (InterruptedException e) {
+							e.printStackTrace();
+						}
+					}
+				}).start();
 			}
 		}
 	}
