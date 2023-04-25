@@ -17,6 +17,16 @@ public class DonnesPeche implements Serializable {
 	/** Le nombre de tours fait avec le widget */
 	private int nbTours;
 
+	private boolean modeTriche = false;
+
+	public boolean isModeTriche() {
+		return modeTriche;
+	}
+
+	public void setModeTriche(boolean modeTriche) {
+		this.modeTriche = modeTriche;
+	}
+
 	/**
 	 * Retourne le nombre de tours fait avec le widget
 	 * 
