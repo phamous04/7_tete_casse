@@ -182,9 +182,8 @@ public class Graphiques extends JPanel {
 	 * Permet de dessiner les éléments sur le contexte graphique qui passe en
 	 * parametre.
 	 * 
-	 * @param g2d Le contexte graphique
+	 * @param g Le contexte graphique
 	 */
-	// Liang
 	@Override
 	public void paintComponent(Graphics g) {
 		pixelsParUniteX = getWidth() / (xMax - xMin);
@@ -267,6 +266,9 @@ public class Graphiques extends JPanel {
 
 	/**
 	 * Ajout d'un point à la liste des points
+	 * 
+	 * @param x Abscisse du point
+	 * @param y Ordonnée du point
 	 */
 	private void addPoint(double x, double y) {
 		Point2D.Double p = new Point2D.Double(x, y);

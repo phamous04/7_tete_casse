@@ -31,6 +31,10 @@ public class Tresor implements Dessinable {
 	private double pixelsParMetre;
 	/** Rectangle fantome */
 	private Rectangle2D.Double tresor;
+	/** Charge du trésor */
+	private double charge;
+	/** Masse du trésor */
+	private double masse;
 
 	/**
 	 * Constructeur
@@ -39,13 +43,18 @@ public class Tresor implements Dessinable {
 	 * @param y              Position du trésor en y
 	 * @param largeur        Largeur du trésor
 	 * @param hauteur        Hauteur du trésor
+	 * @param masse          Masse du trésor
+	 * @param charge         Charge du trésor
 	 * @param pixelsParMetre Pixel par metre
 	 */
-	public Tresor(double x, double y, double largeur, double hauteur, double masse, double charge, double pixelsParMetre) {
+	public Tresor(double x, double y, double largeur, double hauteur, double masse, double charge,
+			double pixelsParMetre) {
 		this.x = x;
 		this.y = y;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
+		this.masse = masse;
+		this.charge = charge;
 		this.pixelsParMetre = pixelsParMetre;
 
 		creerLaGeometrie();
@@ -149,6 +158,42 @@ public class Tresor implements Dessinable {
 	}// fin méthode
 
 	/**
+	 * Retourne la charge du trésor
+	 * 
+	 * @return La charge du trésor
+	 */
+	public double getCharge() {
+		return charge;
+	}
+
+	/**
+	 * Modifie la charge du trésor
+	 * 
+	 * @param charge Charge du trésor
+	 */
+	public void setCharge(double charge) {
+		this.charge = charge;
+	}
+
+	/**
+	 * Retourne la masse du trésor
+	 * 
+	 * @return Masse du trésor
+	 */
+	public double getMasse() {
+		return masse;
+	}
+
+	/**
+	 * Modifie la masse du trésor
+	 * 
+	 * @param masse Masse du trésor
+	 */
+	public void setMasse(double masse) {
+		this.masse = masse;
+	}
+
+	/**
 	 * Retourne le pixel par metre
 	 * 
 	 * @return Le pixel par metre
@@ -161,7 +206,7 @@ public class Tresor implements Dessinable {
 	 * Modifie le pixel par metre et recreer le tresor avec le nouveau pixel par
 	 * metre
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Pixel par mètre
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;

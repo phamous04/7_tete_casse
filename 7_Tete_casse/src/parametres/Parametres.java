@@ -17,12 +17,11 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSlider;
-import javax.swing.JToggleButton;
+import javax.swing.SwingConstants;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
-import javax.swing.SwingConstants;
 
 /**
  * Classe qui affiche et effectue les méthodes liées au volume des différents
@@ -30,6 +29,7 @@ import javax.swing.SwingConstants;
  * 
  * @author Jason Yin
  * @author Liangchen Liu
+ * @author Caroline Houle
  *
  */
 
@@ -40,23 +40,12 @@ public class Parametres extends JPanel {
 			+ "- Les trois sons fonctionnent lorsque l'utilisateur n'est pas dans le menu paramètres";
 
 	private static final long serialVersionUID = 1L;
-	private JSlider sldMaitre;
-	private JSlider sldAmbient;
-	private JSlider sldProjectile;
 	private JSlider sldMusique;
 	private JCheckBox chckbxModeTriche;
-	private JLabel lblNiveauMaitre;
-	private JLabel lblNiveauProjectile;
-	private JLabel lblNiveauAmbient;
 	private JLabel lblNiveauMusique;
-	private JLabel lblTitreMaitre;
-	private JLabel lblTitreProjectile;
-	private JLabel lblTitreAmbients;
 	private JLabel lblTitreMusique;
 	private JButton btnRetour;
 	private Clip leClipMusique = null;
-	private Clip leClipAmbient = null;
-	private Clip leClipProjectile = null;
 
 	private final String NOM_FICHIER_MUSIQUE = "musique.wav";
 	private AudioInputStream audioStrMus;
@@ -91,21 +80,8 @@ public class Parametres extends JPanel {
 		chckbxModeTriche = new JCheckBox("Activer le mode triche (professeur)");
 		chckbxModeTriche.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (chckbxModeTriche.isSelected()) {
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(3);
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(3);
-					GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(true);
+				mettreEtoilesTriche();
 
-				} else {
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(0);
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(0);
-					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
-					GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(false);
-
-				}
 			}
 		});
 		chckbxModeTriche.setFont(new Font("Tahoma", Font.PLAIN, 20));
@@ -204,6 +180,7 @@ public class Parametres extends JPanel {
 	 * 
 	 * @param valeurEntre0Et1 valeur du volume, 1=volume original du son 0=aucun
 	 *                        volume
+	 * @param leClip          le clip audio
 	 */
 	// Caroline Houle
 	private void modifierVolume(double valeurEntre0Et1, Clip leClip) {
@@ -236,7 +213,7 @@ public class Parametres extends JPanel {
 	/**
 	 * Méthode qui charge la musique(à complété)
 	 */
-	// Jason Yin
+	// Caroline Houle
 	private void chargerMusique() {
 
 		try {
@@ -267,4 +244,30 @@ public class Parametres extends JPanel {
 		} // fin try/catch
 
 	}// fin methode
+
+	/**
+	 * Méthode qui donne tous les étoiles
+	 */
+	// Liangchen Liu
+	private void mettreEtoilesTriche() {
+		if (chckbxModeTriche.isSelected()) {
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(3);
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(3);
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(3);
+			GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(true);
+			GestionnaireDesDonnes.getInstance().getDonnesTank().setModeTriche(true);
+
+		} else {
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(0);
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCurling(0);
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(0);
+			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
+			GestionnaireDesDonnes.getInstance().getDonnesCurling().setModeTriche(false);
+			GestionnaireDesDonnes.getInstance().getDonnesTank().setModeTriche(false);
+
+
+		}
+
+	}
 }// fin classe

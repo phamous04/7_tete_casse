@@ -11,7 +11,6 @@ import javax.imageio.ImageIO;
 /**
  * Classe qui représente la direction de l'image du champ électrique
  * 
- * @author Michel Vuu
  * @author Liangchen Liu
  *
  */
@@ -43,7 +42,6 @@ public class ImageDirectionChampE {
 	 * @param image   Le chemin d'accès à l'image de la direction du champ
 	 *                électrique
 	 */
-	// Michel Vuu
 	public ImageDirectionChampE(Double x, Double y, Double largeur, Double hauteur, URL image) {
 		this.x = x;
 		this.y = y;
@@ -54,6 +52,10 @@ public class ImageDirectionChampE {
 		creerLaGeometrie();
 	}// fin constructeur
 
+	/**
+	 * Permet de créer la géométrie de l'image
+	 */
+	// Liangchen Liu
 	private void creerLaGeometrie() {
 		image = null;
 		try {

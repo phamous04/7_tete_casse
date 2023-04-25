@@ -24,6 +24,8 @@ import outils.OutilsImage;
 public class Apropos extends JPanel {
 	private ImageIcon iconeReturn;
 	private JButton btnReturn;
+	private JTabbedPane tabOnglets;
+	private JPanel pnlAuteurs;
 
 	/**
 	 * Create the panel.
@@ -49,6 +51,8 @@ public class Apropos extends JPanel {
 		add(btnReturn);
 
 		methodePanelProf();
+		source();
+
 
 	}
 
@@ -57,17 +61,24 @@ public class Apropos extends JPanel {
 	 */
 	// Caroline Houle
 	private void methodePanelProf() {
-		JTabbedPane tabOnglets = new JTabbedPane(JTabbedPane.LEFT);
+		tabOnglets = new JTabbedPane(JTabbedPane.LEFT);
 		tabOnglets.setBackground(new Color(26, 27, 38));
 		tabOnglets.setForeground(new Color(59, 62, 82));
 		tabOnglets.setBounds(40, 81, 1220, 658);
 		add(tabOnglets);
-		JPanel pnlAuteurs = new JPanel();
+		pnlAuteurs = new JPanel();
 		pnlAuteurs.setBackground(new Color(26, 27, 38));
 		pnlAuteurs.setForeground(new Color(185, 196, 230));
 		tabOnglets.addTab("Auteurs", null, pnlAuteurs, null);
 		pnlAuteurs.setLayout(null);
 
+	}
+
+	/**
+	 * Méthode qui permet de créer les onglets de sources
+	 */
+	// Liangchen Liu
+	private void source() {
 		JLabel lblAuteurs = new JLabel("<html><center>" +
 				"Équipe 8 " +
 				"<br>" +
@@ -128,6 +139,7 @@ public class Apropos extends JPanel {
 		lblSources.setForeground(new Color(185, 196, 230));
 		lblSources.setFont(new Font("Arial Black", Font.PLAIN, 15));
 		pnlSources.add(lblSources);
+
 	}
 
 }

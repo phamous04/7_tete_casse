@@ -20,24 +20,23 @@ import outils.OutilsImage;
  * Classe représentant l'interface du jeux des circuits.
  * 
  * @author Liangchen Liu
+ * @author Ismaïl Boukari
  */
 public class InterfaceCircuit extends JPanel {
 
+	protected JButton btnSuppComp;
+	protected JButton btnReinitialiser;
+	protected JButton btnSauvegarder;
 	private ImageIcon iconeReturn;
 	private ImageIcon iconeSauvegarder;
 	private ImageIcon iconeInformations;
 	private ImageIcon iconeAide;
 	private ImageIcon iconeReinitialiser;
-	private ImageIcon iconeExProf;
 	private ImageIcon iconeSupprimer;
 	private JSeparator separatorVerticale;
 	private JSeparator separatorHoriontale;
-	protected JButton btnSuppComp;
-	private JButton btnExProf;
-	protected JButton btnReinitialiser;
 	private JButton btnAide;
 	private JButton btnInformations;
-	protected JButton btnSauvegarder;
 	private JButton btnReturn;
 	private String instructions = "Bonjour, voici notre jeu de circuit. Vous \n"
 			+ "pouvez créer n'importe quel circuit en série en connectant \n"
@@ -54,10 +53,12 @@ public class InterfaceCircuit extends JPanel {
 			+ "de créer votre circuit. Gardez un oeil sur la console. Vous pouvez \n"
 			+ "faire afficher le courant et la tension d'un noeud \n"
 			+ "en bougeant la souris sur celui-ci. Amusez-vous bien! \n";
-
+	private String indice = "Le but du jeu est d'alimenter une ampoule. Toutefois, le nombre d'étoiles gagnées dépend de la complexité de votre circuit."
+	+ "Plus il y a des mailles, plus vous gagnez d'étoiles! Qu'est-ce qu'une maille? Une maille est une boucle fermé qui ne passe pas deux fois par la même branche (ou fil).";
 	/**
 	 * Constructeur de la scène
 	 */
+	// Liangchen Liu
 	public InterfaceCircuit() {
 		addKeyListener(new KeyAdapter() {
 
@@ -85,6 +86,7 @@ public class InterfaceCircuit extends JPanel {
 		add(separatorHoriontale);
 
 		btnReturn = new JButton("");
+		btnReturn.setToolTipText("Retourner au menu principal");
 		btnReturn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				firePropertyChange("selecNiveau", -1, 1);
@@ -100,6 +102,7 @@ public class InterfaceCircuit extends JPanel {
 		add(btnReturn);
 
 		btnSauvegarder = new JButton("");
+		btnSauvegarder.setToolTipText("Sauvegarder");
 		btnSauvegarder.setBorder(null);
 		btnSauvegarder.setBounds(40, 81, 45, 45);
 		iconeSauvegarder = new ImageIcon(OutilsImage.lireImageEtRedimensionner("sauvegarde_icone.png", 46, 46));
@@ -109,6 +112,7 @@ public class InterfaceCircuit extends JPanel {
 		add(btnSauvegarder);
 
 		btnInformations = new JButton("");
+		btnInformations.setToolTipText("Indice");
 		btnInformations.setBorder(null);
 		iconeInformations = new ImageIcon(OutilsImage.lireImageEtRedimensionner("information.png", 46, 46));
 		btnInformations.setIcon(iconeInformations);
@@ -118,6 +122,7 @@ public class InterfaceCircuit extends JPanel {
 		add(btnInformations);
 
 		btnAide = new JButton("");
+		btnAide.setToolTipText("Aide/Instructions");
 		btnAide.setBorder(null);
 		iconeAide = new ImageIcon(OutilsImage.lireImageEtRedimensionner("aide.png", 46, 46));
 		btnAide.setIcon(iconeAide);
@@ -127,6 +132,7 @@ public class InterfaceCircuit extends JPanel {
 		add(btnAide);
 
 		btnReinitialiser = new JButton("");
+		btnReinitialiser.setToolTipText("Recommencer");
 		btnReinitialiser.setBorder(null);
 		iconeReinitialiser = new ImageIcon(OutilsImage.lireImageEtRedimensionner("reinitialiser.png", 46, 46));
 		btnReinitialiser.setIcon(iconeReinitialiser);
@@ -135,26 +141,18 @@ public class InterfaceCircuit extends JPanel {
 		btnReinitialiser.setBounds(95, 444, 45, 45);
 		add(btnReinitialiser);
 
-		btnExProf = new JButton("");
-		btnExProf.setBounds(150, 444, 45, 45);
-		iconeExProf = new ImageIcon(OutilsImage.lireImageEtRedimensionner("professeur.png", 60, 60));
-		btnExProf.setIcon(iconeExProf);
-		btnExProf.setBackground(new Color(0, 0, 0, 0));
-		btnExProf.setOpaque(false);
-		btnExProf.setBorder(null);
-		add(btnExProf);
-
 		btnSuppComp = new JButton("");
+		btnSuppComp.setToolTipText("Supprimer un composant");
 		btnSuppComp.setBorder(null);
 		iconeSupprimer = new ImageIcon(OutilsImage.lireImageEtRedimensionner("poubelle.png", 46, 46));
 		btnSuppComp.setIcon(iconeSupprimer);
 		btnSuppComp.setBackground(new Color(0, 0, 0, 0));
 		btnSuppComp.setOpaque(false);
-		btnSuppComp.setBounds(205, 444, 45, 45);
+		btnSuppComp.setBounds(150, 444, 45, 45);
 		add(btnSuppComp);
 
 		aide();
-
+		indice();
 	}// fin constructeur
 
 	/**
@@ -167,9 +165,31 @@ public class InterfaceCircuit extends JPanel {
 				FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
 						new String[] { "Instructions/Circuit/page1.jpg", "Instructions/Circuit/page2.jpg" });
 				fenetreAideInstructions.setVisible(true);
-
+				focus();
 	            }// fin méthode
 	        });// fin listener
 	}// fin méthode
 
+
+	/**
+	 * Méthode pour ouvrir une fenêtre d'indices lors du clic sur le bouton
+	 */
+	// Ismaïl Boukari
+	public void indice() {
+		btnInformations.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				JOptionPane.showMessageDialog(null,indice, "Indices",
+						JOptionPane.INFORMATION_MESSAGE);
+				focus();
+			}// fin méthode
+		});// fin listener
+	}// fin méthode
+
+	/**
+	 * Méthode ajustant le focus sur la fenêtre
+	 */
+	// Ismaïl Boukari
+	public void focus() {
+		this.requestFocusInWindow();
+	}
 }// fin classe

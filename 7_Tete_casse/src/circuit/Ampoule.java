@@ -45,11 +45,6 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * 
 	 * @param x         la coordonnée x du coin supérieur gauche de l'ampoule
 	 * @param y         la coordonnée y du coin supérieur gauche de l'ampoule
-	 * @param largeur   la largeur de l'ampoule
-	 * @param hauteur   la hauteur de l'ampoule
-	 * @param courant   le courant de l'ampoule
-	 * @param potentiel le potentiel de l'ampoule
-	 * @param image     le chemin d'accès à l'image de l'ampoule
 	 */
 	public Ampoule(int x, int y) {
 		super();
@@ -65,6 +60,9 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 
 	}// fin constructeur
 
+	/**
+	 * Génère la géométrie de l'ampoule.
+	 */
 	@Override
 	public void creerLaGeometrie() {
 		this.resFantome = new Rectangle2D.Double(this.x, this.y+10, 50, 30);
@@ -72,7 +70,6 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 
 	/**
 	 * Méthode pour dessiner l'ampoule électrique.
-	 * 
 	 * @param g2d le contexte graphique
 	 */
 	@Override
@@ -99,21 +96,23 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 			}
 			else if (survole) {
 				g2dPrive.drawImage(ampouleHover, mat, null);
+				if (origine != null && destination != null) { // Je veux que les cercles apparaissent au dessus du fil.
+					cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
+					cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
+					g2dPrive.setColor(COULEUR_CERCLE);
+					g2dPrive.fill(cercleOriginine);
+					g2dPrive.fill(cercleDestination);
+					g2dPrive.setStroke(new BasicStroke(2));
+					g2dPrive.setColor(Color.BLACK);
+					g2dPrive.draw(cercleOriginine);
+					g2dPrive.draw(cercleDestination);
+					g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohm(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+				}
 			}
 			else {
 				g2dPrive.drawImage(ampoule, mat, null);
 			}
-			if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
-				cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
-				cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
-				g2dPrive.setColor(COULEUR_CERCLE);
-				g2dPrive.fill(cercleOriginine);
-				g2dPrive.fill(cercleDestination);
-				g2dPrive.setStroke(new BasicStroke(2));
-				g2dPrive.setColor(Color.BLACK);
-				g2dPrive.draw(cercleOriginine);
-				g2dPrive.draw(cercleDestination);
-			}
+			
 		}
 		
 	}// fin méthode
@@ -216,6 +215,9 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 *
 	 * Cette méthode retourne si le fil contient le point (xPix, yPix). Elle prend
 	 * en paramètre les coordonnées du point en pixels.
+	 * @param xPix la coordonnée x du point en pixels
+	 * @param yPix la coordonnée y du point en pixels
+	 * @return true si le fil contient le point (xPix, yPix), false sinon
 	 */
 	@Override
 	public boolean contient(double xPix, double yPix) {

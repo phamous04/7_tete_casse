@@ -55,6 +55,8 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
      * @param masse          Masse du boulet de canon
      * @param dt             Différence de temps entre les incrémentations de la
      *                       simulation
+     * @param diametre       Diamètre de la particule
+     * @param vitesseInit    Vitesse initiale de la particule
      * @param pixelsParMetre Nombre de pixels par mètre
      */
     public Particule(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
@@ -121,6 +123,8 @@ public class Particule extends Objet implements Dessinable, Selectionnable {
     /**
      * Permet de savoir si la particule est sélectionnée ou pas.
      * 
+     * @param xPix La position x du clic de la souris
+     * @param yPix La position y du clic de la souris
      * @return true si la particule est sélectionnée, false sinon
      */
     @Override

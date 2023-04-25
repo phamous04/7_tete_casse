@@ -1,7 +1,7 @@
 /* Inspiré de https://www.programiz.com/java-programming/examples/graph-implementation */
 package circuit.graph;
 /**
- * Classe représentant une arrête (edge) d'un graphe.
+ * Classe représentant une arête (edge) d'un graphe.
  * @author  Ismaïl Boukari
  */
 public class Edge {
@@ -16,7 +16,7 @@ public class Edge {
     private int destination;
 
     /**
-     * Constructeur créant une nouvelle arrête.
+     * Constructeur créant une nouvelle arête.
      * @param origine origine
      * @param destination destination
      */
@@ -58,15 +58,16 @@ public class Edge {
 	}
 
     /**
-     * Méthode qui retourne une une valeur booléenne indiquant si l'objet passé en paramètre est égal à l'arrête.
+     * Méthode qui retourne une une valeur booléenne indiquant si l'objet passé en paramètre est égal à l'arête.
      * @param obj objet à comparer
+     * @return true si l'objet est égal à l'arête, false sinon
      */
     @Override
     public boolean equals(Object obj) {
         if (obj == this) {   // Si on parle du même objet
             return true;  
          }  
-        else if (!(obj instanceof Edge)) {  // Si l'objet n'est pas une arrête
+        else if (!(obj instanceof Edge)) {  // Si l'objet n'est pas une arête
             return false;
         }  
         else { // Si l'objet est une arrête

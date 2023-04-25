@@ -20,11 +20,11 @@ public class Aimant {
 	private double y;
 	/** Charge électrique */
 	private double charge;
-	/** Rectangle fantome*/
+	/** Rectangle fantome */
 	private Rectangle2D.Double aimant;
-	/** Largeur de l'aimant*/
+	/** Largeur de l'aimant */
 	private double largeur;
-	/** Hauteur de l'aimant*/
+	/** Hauteur de l'aimant */
 	private double hauteur;
 
 	/**
@@ -33,7 +33,7 @@ public class Aimant {
 	 * @param position Vecteur position de l'aimant
 	 * @param charge   Charge électrique de l'aimant
 	 */
-	//Tin Pham
+	// Jason Yin
 	public Aimant(SVector3d position, double charge) {
 		this.position = position;
 		this.charge = charge;
@@ -43,6 +43,7 @@ public class Aimant {
 	/**
 	 * Creer l'aimant
 	 */
+	// Jason Yin
 	private void creerLaGeometrie() {
 		aimant = new Rectangle2D.Double(position.getX(), position.getY(), hauteur, largeur);
 	}
@@ -52,6 +53,7 @@ public class Aimant {
 	 * 
 	 * @return Le rectangle fantome
 	 */
+	// Jason Yin
 	public Rectangle2D.Double getAimant() {
 		return aimant;
 	}// fin methode
@@ -62,6 +64,7 @@ public class Aimant {
 	 * 
 	 * @param aimant Le rectangle fantome
 	 */
+	// Jason Yin
 	public void setAimant(Rectangle2D.Double aimant) {
 		this.aimant = aimant;
 	}// fin methode
@@ -71,6 +74,7 @@ public class Aimant {
 	 * 
 	 * @return La largeur de l'aimant
 	 */
+	// Jason Yin
 	public double getLargeur() {
 		return largeur;
 	}// fin methode
@@ -80,6 +84,7 @@ public class Aimant {
 	 * 
 	 * @param largeur La largeur de l'aimant
 	 */
+	// Jason Yin
 	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 	}// fin methode
@@ -89,6 +94,7 @@ public class Aimant {
 	 * 
 	 * @return La hauteur de l'aimant
 	 */
+	// Jason Yin
 	public double getHauteur() {
 		return hauteur;
 	}// fin methode
@@ -99,6 +105,7 @@ public class Aimant {
 	 * 
 	 * @param hauteur La hauteur de l'aimant
 	 */
+	// Jason Yin
 	public void setHauteur(double hauteur) {
 		this.hauteur = hauteur;
 	}// fin methode
@@ -108,15 +115,17 @@ public class Aimant {
 	 * 
 	 * @return Vecteur position de l'aimant
 	 */
+	// Jason Yin
 	public SVector3d getPosition() {
 		return position;
 	}// fin méthode
-	
+
 	/**
 	 * Retourne le x de l'aimant
 	 * 
 	 * @return Le x de l'aimant
 	 */
+	// Jason Yin
 	public double getX() {
 		return position.getX();
 	}// fin methode
@@ -127,6 +136,7 @@ public class Aimant {
 	 * 
 	 * @param x Le x de l'aimant
 	 */
+	// Jason Yin
 	public void setX(double x) {
 		this.x = x;
 		this.position = new SVector3d(x, position.getY(), 0);
@@ -137,6 +147,7 @@ public class Aimant {
 	 * 
 	 * @return Le y de l'aimant
 	 */
+	// Jason Yin
 	public double getY() {
 		return position.getY();
 	}// fin methode
@@ -147,6 +158,7 @@ public class Aimant {
 	 * 
 	 * @param y Le y de l'aimant
 	 */
+	// Jason Yin
 	public void setY(double y) {
 		this.y = y;
 		this.position = new SVector3d(position.getX(), y, 0);
@@ -157,6 +169,7 @@ public class Aimant {
 	 * 
 	 * @param position Vecteur position
 	 */
+	// Jason Yin
 	public void setPosition(SVector3d position) {
 		this.position = position;
 	}// fin méthode
@@ -166,6 +179,7 @@ public class Aimant {
 	 * 
 	 * @return Charge électrique de l'aimant
 	 */
+	// Jason Yin
 	public double getCharge() {
 		return charge;
 	}// fin méthode
@@ -175,16 +189,17 @@ public class Aimant {
 	 * 
 	 * @param charge Charge de l'aimant
 	 */
+	// Jason Yin
 	public void setCharge(double charge) {
 		this.charge = charge;
 	}// fin méthode
-	
+
 	/**
 	 * Modifie la valeur de la position en appliquant un déplacement vertical
 	 * 
-	 * @param deplacement
+	 * @param deplacement Le déplacement de l'aimant
 	 */
-	//Tin Pham
+	// Tin Pham
 	public void deplacement(double deplacement) {
 		y = position.getY();
 		this.y += deplacement;

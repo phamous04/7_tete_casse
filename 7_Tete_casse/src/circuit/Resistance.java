@@ -23,16 +23,14 @@ import outils.Utils;
  * @author Ismaïl Boukari
  *
  */
-public class Resistance extends Fil implements Selectionnable {
+public class Resistance extends Fil {
 
-	private final double pi = Math.PI;
-	private final double piSur2 = pi/2;
+	private final double PI = Math.PI;
+	private final double PISUR2 = PI/2;
 	protected Point pointDeRotation;
 	protected Rectangle2D.Double resFantome;
 	protected double theta = 0;
 
-
-	/** La résistance de la résistance */
 	/** La coordonnée x du coin supérieur gauche de la résistance */
 	private int x;
 	/** La coordonnée y du coin supérieur gauche de la résistance */
@@ -42,13 +40,13 @@ public class Resistance extends Fil implements Selectionnable {
 	/** La hauteur de la résistance */
 	private int hauteur;
 	/** L'image du resistor */
-	private Image resistor = null;
-	private Rectangle2D.Double rectangleDeSelection;
-	private Path2D.Double path = new Path2D.Double();
-	List<Line2D.Double> lines = new ArrayList<>();
+	private List<Line2D.Double> lines = new ArrayList<>();
 
 	private AffineTransform mat;
 
+	/**
+	 * Constructeur de la classe Resistance.
+	 */
 	// Tin Pham
 	public Resistance() {
 		super(0,0);
@@ -59,13 +57,9 @@ public class Resistance extends Fil implements Selectionnable {
 	 *
 	 * @param x          la coordonnée x du coin supérieur gauche de la résistance
 	 * @param y          la coor du coin supérieur gauche de la résistance
-	 * @param largeur    la largeur de la résistance
-	 * @param hauteur    la hauteur de la résistancedonnée y
-	 * @param courant    le courant dans la résistance
-	 * @param potentiel  le potentiel de la résistance
 	 * @param resistance la résistance de la résistance
-	 * @param image      le chemin d'accès à l'image de la résistance
 	 */
+	// Tin Pham
 	public Resistance(int x, int y, double resistance) {
 		super(0, 0);
 		this.x = x;
@@ -79,8 +73,11 @@ public class Resistance extends Fil implements Selectionnable {
 		pointDeRotation = new Point(x+25, y+25);
 		creerLaGeometrie();
 	} //Fin constructeur
-		
-	// Tin Pham
+	
+	/**
+	 * Génère la géométrie de la résistance.
+	 */
+	// Ismaïl Boukari
 	public void creerLaGeometrie() {
 		double x = this.x;
 		double y = this.y+25;
@@ -90,89 +87,39 @@ public class Resistance extends Fil implements Selectionnable {
 		lines.clear();
 		lines.add(new Line2D.Double(x, y, x+step, y));
 		x+=step;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+step, y+spike));
 		x+=step;
 		y+=spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+2*step, y-2*spike));
 		x+=2*step;
 		y-=2*spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
-		// lines.add(new Line2D.Double(x, y, x+step, y-spike));
-		// x+=step;
-		// y-=spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+2*step, y+2*spike));
 		x+=2*step;
 		y+=2*spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
-		// lines.add(new Line2D.Double(x, y, x+step, y+spike));
-		// x+=step;
-		// y+=spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+2*step, y-2*spike));
 		x+=2*step;
 		y-=2*spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
-		// lines.add(new Line2D.Double(x, y, x+step, y-spike));
-		// x+=step;
-		// y-=spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+2*step, y+2*spike));
 		x+=2*step;
 		y+=2*spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
-		// lines.add(new Line2D.Double(x, y, x+step, y+spike));
-		// x+=step;
-		// y+=spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+2*step, y-2*spike));
 		x+=2*step;
 		y-=2*spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
-		// lines.add(new Line2D.Double(x, y, x+step, y-spike));
-		// x+=step;
-		// y-=spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+2*step, y+2*spike));
 		x+=2*step;
 		y+=2*spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
-		// lines.add(new Line2D.Double(x, y, x+step, y+spike));
-		// x+=step;
-		// y+=spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+step, y-spike));
 		x+=step;
 		y-=spike;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 		lines.add(new Line2D.Double(x, y, x+step, y));
-		// x+=step;
-		// path.lineTo(x, y);
-		// path.moveTo(x, y);
 	}
 	
 	/**
 	 * Cette méthode dessine la résistance. Elle prend en paramètre un objet "Graphics2D".
+	 * @param g2d Contexte graphique
 	 */
+	// Ismaïl Boukari
 	@Override
-	// Ismail Boukari
 	public void dessiner(Graphics2D g2d) {
 		
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
@@ -202,6 +149,7 @@ public class Resistance extends Fil implements Selectionnable {
 				g2dPrive.setColor(Color.GREEN);
 				g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
 				g2dPrive.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-35));
+				g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohms(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-45));
 			}
 
 			g2dPrive.setColor(Color.black);
@@ -210,8 +158,8 @@ public class Resistance extends Fil implements Selectionnable {
 				g2dPrive.draw(mat.createTransformedShape(line));
 			}
 			if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
-				cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
-				cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
+				cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
+				cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
 				g2dPrive.setColor(COULEUR_CERCLE);
 				g2dPrive.fill(cercleOriginine);
 				g2dPrive.fill(cercleDestination);
@@ -329,28 +277,31 @@ public class Resistance extends Fil implements Selectionnable {
 	 *
 	 * Cette méthode retourne si le fil contient le point (xPix, yPix). Elle prend
 	 * en paramètre les coordonnées du point en pixels.
+	 * @param xPix la coordonnée x du point en pixels
+	 * @param yPix la coordonnée y du point en pixels
+	 * @return true si le fil contient le point (xPix, yPix), false sinon
 	 */
-	@Override
 	// Ismaïl Boukari
+	@Override
 	public boolean contient(double xPix, double yPix) {
 		AffineTransform matContient = new AffineTransform();
 		matContient.rotate(theta, pointDeRotation.x, pointDeRotation.y);
 		return matContient.createTransformedShape(resFantome).contains(xPix, yPix);
 	}//Fin méthode
 	
-	// @Override
-	// public Area getArea() {
-	// 	return new Area(resFantome);
-	// }
 
+	
+	/**
+	 * Méthode qui effectue la rotation d'un composant de 90 degrés dans le sens des aiguilles d'une montre.
+	 */
 	// Ismaïl Boukari
 	@Override
 	public void rotate90Deg() {
-		if (Utils.almostEqual(theta,2*pi, 0.01f)) {
-			theta = piSur2;
+		if (Utils.almostEqual(theta,2*PI, 0.01f)) {
+			theta = PISUR2;
 		}
 		else {
-			theta += piSur2;
+			theta += PISUR2;
 		}
 		origine.setLocation(x+25,y+50);
 		destination.setLocation(x+25,y);
@@ -361,14 +312,17 @@ public class Resistance extends Fil implements Selectionnable {
 		}
 	}
 	
+	/**
+	 * Méthode qui effectue la rotation d'un composant de 90 degrés dans le sens inverse des aiguilles d'une montre.
+	 */
 	// Ismaïl Boukari
 	@Override
 	public void rotateMinus90Deg() {
-		if (Utils.almostEqual(theta,-2*pi, 0.01f)) {
-			theta = -piSur2;
+		if (Utils.almostEqual(theta,-2*PI, 0.01f)) {
+			theta = -PISUR2;
 		}
 		else {
-			theta -= piSur2;
+			theta -= PISUR2;
 		}
 		origine.setLocation(x+25,y+50);
 		destination.setLocation(x+25,y);

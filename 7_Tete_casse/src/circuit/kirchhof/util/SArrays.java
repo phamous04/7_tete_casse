@@ -95,7 +95,7 @@ public final class SArrays {
    * 
    * @param tab Le tableau � copier.
    * @param copy Le tableau qui va recevoir la copie.
-   * @throws SRuntimeException Si les deux tableaux n'ont pas la m�me longueur.
+   * @throws ArrayIndexOutOfBoundsException Si l'index est plus grand que la taille du tableau.
    */
   public static void copy(double[] tab, double[] copy) throws ArrayIndexOutOfBoundsException
   {
@@ -408,8 +408,8 @@ public final class SArrays {
    * Les indices autoris�s sont d�termin� par le second tableau o� 1.0 signifie que l'indice peut �tre autoris�e et 0.0 n'aurorisant pas.
    * Si aucun indice est autoris�, une exception sera lanc�e.
    * 
-   * @param array
-   * @param authorization
+   * @param array Le tableau.
+   * @param authorization Le tableau d'autorisation.
    * @throws IllegalArgumentException Si aucun indice est autoris� dans la recherche.
    * @throws ArrayIndexOutOfBoundsException Si les deux tableaux n'ont pas la m�me taille.
    * @return La valeur maximale autoris�e dans le tableau.
@@ -528,15 +528,15 @@ public final class SArrays {
     if(min > max)
       throw new SRuntimeException("Error SArrays 011 : La borne minimale " + min + " et la borne maximale " + max + " sont mal d�finies.");
     
-    int min_value = findMin(data);
-    int max_value = findMax(data);
+    int minValue = findMin(data);
+    int maxValue = findMax(data);
     
     double[] result = new double[data.length];
     
     // It�rer sur l'ensemble des �l�ments du tableau.
     for(int i = 0; i < result.length; i++)
     {
-      double t = SMath.reverseLinearInterpolation((double)data[i], (double)min_value, (double)max_value);
+      double t = SMath.reverseLinearInterpolation((double)data[i], (double)minValue, (double)maxValue);
       result[i] = SMath.linearInterpolation(min, max, t);
     }
     
@@ -561,13 +561,13 @@ public final class SArrays {
   /**
    * ...
    * 
-   * @param data
-   * @param double_min
-   * @param double_max
-   * @param int_min
-   * @param int_max
-   * @return
-   * @throws IllegalArgumentException
+   * @param data Les donn�es
+   * @param double_min La borne minimale des donn�es
+   * @param double_max La borne maximale des donn�es
+   * @param int_min La borne minimale des entiers
+   * @param int_max La borne maximale des entiers
+   * @return Le tableau converti
+   * @throws IllegalArgumentException Si les bornes sont mal d�finies
    */
   public static int[] mappingDoubleToInt(double[] data, double double_min, double double_max, int int_min, int int_max) throws IllegalArgumentException
   {
@@ -730,6 +730,7 @@ public final class SArrays {
    * Si le tableau contient uniquement des z�ros, il restera avec des z�ros et la probablitit� totale du tableau sera z�ro (et non 1.0).
    * 
    * @param array Le tableau � convertir en probabilit�.
+   * @throws IllegalArgumentException Si la somme des �l�ments du tableau est �gale � z�ro.
    */
   public static void convertToAbsoluteProbability(double[] array) throws IllegalArgumentException
   {

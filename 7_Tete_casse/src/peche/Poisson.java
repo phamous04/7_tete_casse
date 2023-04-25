@@ -19,7 +19,7 @@ import outils.OutilsImage;
  *
  */
 public class Poisson extends ObjetEau implements Dessinable {
-
+	/** Position du poisson sous forme de vecteur */
 	private SVector3d position;
 	/** Position du poisson en x */
 	private double x;
@@ -31,12 +31,16 @@ public class Poisson extends ObjetEau implements Dessinable {
 	private double hauteur;
 	/** Masse du poisson */
 	private double masse = 0.4;
-
+	/** Le pixel par mètre */
 	private double pixelsParMetre;
-
+	/** Rectangle fantome */
 	private Rectangle2D.Double poisson;
-
+	/** Vitesse du poisson sous forme de vecteur */
 	private SVector3d vitesse;
+	/** Vitesse initiale du poisson sous forme de vecteur */
+	private SVector3d vitesseInit;
+	/** Booléan qui vérifie s'il a été dessiné ou non */
+	private boolean dessinee;
 
 	/**
 	 * Constructeur
@@ -60,7 +64,7 @@ public class Poisson extends ObjetEau implements Dessinable {
 		this.hauteur = hauteur;
 		this.masse = masse;
 		this.pixelsParMetre = pixelsParMetre;
-
+		this.dessinee = false;
 		creerLaGeometrie();
 	}// fin constructeur
 
@@ -144,6 +148,44 @@ public class Poisson extends ObjetEau implements Dessinable {
 		this.y = y;
 		this.position = new SVector3d(position.getX(), y, 0);
 	}// fin methode
+
+	/**
+	 * Retourne la vitesse du poisson sous forme de vecteur
+	 * 
+	 * @return La vitesse du poisson sous forme de vecteur
+	 */
+	public SVector3d getVitesse() {
+		return vitesse;
+	}// fin méthode
+
+	/**
+	 * Modifie la vitesse et récreer le poisson avec la nouvelle vitesse
+	 * 
+	 * @param vitesse La vitesse du poisson sous forme de vecteur
+	 */
+	public void setVitesse(SVector3d vitesse) {
+		this.vitesse = vitesse;
+	}// fin méthode
+
+	/**
+	 * Retourne la vitesse initiale du poisson sous forme de vecteur
+	 * 
+	 * @return La vitesse initiale du poisson sous forme de vecteur
+	 */
+	public SVector3d getVitesseInit() {
+		return vitesseInit;
+	}// fin méthode
+
+	/**
+	 * Modifie la vitesse initiale et récreer le poisson avec la nouvelle vitesse
+	 * initiale
+	 * 
+	 * @param vitesseInit La vitesse initiale du poisson sous forme de vecteur
+	 * 
+	 */
+	public void setVitesseInit(SVector3d vitesseInit) {
+		this.vitesseInit = vitesseInit;
+	}// fin méthode
 
 	/**
 	 * Retourne la largeur du poisson
@@ -239,6 +281,27 @@ public class Poisson extends ObjetEau implements Dessinable {
 		this.poisson = poisson;
 	}// fin méthode
 
+	/**
+	 * Retourne la valeur du booléan
+	 * 
+	 * @return Le boolean qui dit s'il est dessiné
+	 */
+	public boolean isDessinee() {
+		return dessinee;
+	}// fin méthode
+
+	/**
+	 * Modifie s'il est dessiné ou non
+	 * 
+	 * @param dessinee Booléan
+	 */
+	public void setDessinee(boolean dessinee) {
+		this.dessinee = dessinee;
+	}// fin méthode
+
+	/**
+	 * Méthode qui se charge du déplacement des poissons
+	 */
 	public void deplacement() {
 		x = position.getX();
 		this.x += 0.01 * vitesse.getX();

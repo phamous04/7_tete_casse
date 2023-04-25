@@ -10,7 +10,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionAdapter;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -20,7 +19,10 @@ import javax.swing.JPanel;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
 import outils.OutilsImage;
+import javax.swing.SwingConstants;
 /**
+ * 
+ * Classe gérant la sélection  un niveau.
  * 
  * @author Ismaïl Boukari
  *
@@ -132,9 +134,10 @@ public class SelecteurDeNiveau extends JPanel {
 		setLayout(null);
 		
 		lblNbEtoiles = new JLabel(nbEtoiles+"/12");
+		lblNbEtoiles.setHorizontalAlignment(SwingConstants.TRAILING);
 		lblNbEtoiles.setForeground(new Color(10, 10, 10));
 		lblNbEtoiles.setFont(new Font("Arial Black", Font.PLAIN, 25));
-		lblNbEtoiles.setBounds(1150, 25, 65, 46);
+		lblNbEtoiles.setBounds(1084, 25, 131, 46);
 		add(lblNbEtoiles);
 		
 		lblImageEtoiles = new JLabel("New label");
@@ -157,47 +160,6 @@ public class SelecteurDeNiveau extends JPanel {
 		btnReturn.setOpaque(false);
 		btnReturn.setBorder(null);
 		add(btnReturn);
-		
-		JButton btnCircuit = new JButton("Circuit");
-		btnCircuit.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				firePropertyChange("circuit",1,-1);
-			}
-		});
-		btnCircuit.setBounds(espacementHorizontalRectangle+50, espacementVerticalRectangle, 89, 23);
-		add(btnCircuit);
-		
-		JButton btnCurling = new JButton("Curling");
-		btnCurling.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				firePropertyChange("curling",1,-1);
-			}
-		});
-		btnCurling.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, espacementVerticalRectangle, 89, 23);
-		add(btnCurling);
-		
-		JButton btnPeche = new JButton("Pêche");
-		btnPeche.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mousePressed(MouseEvent e) {
-				firePropertyChange("peche",1,-1);
-			}
-		});
-		btnPeche.setBounds(espacementHorizontalRectangle+50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
-		add(btnPeche);
-		
-		JButton btnTank = new JButton("Char d'assault");
-		btnTank.addMouseListener(new MouseAdapter() {
-		@Override
-			public void mousePressed(MouseEvent e) {
-				firePropertyChange("tank",1,-1);
-			}
-		});
-		btnTank.setBounds(2*espacementHorizontalRectangle+largeurDuRectangle-50, 2*espacementVerticalRectangle+hauteurDuRectangle, 89, 23);
-		add(btnTank);
-		
 		
 		rectangleCircuit = new RectangleNiveau(largeurDuRectangle, hauteurDuRectangle);
 		rectangleCurling = new RectangleNiveau(largeurDuRectangle, hauteurDuRectangle);
@@ -277,13 +239,13 @@ public class SelecteurDeNiveau extends JPanel {
 	
 	/**
 	 * Méthode ajoutant les écouteurs de souris
-	 * @param nbEtoiles nouveau nombre d'étoiles
+	 * 
 	 */
 	public void addMouseListeners() {
-		int nbEtoiles = donneesEtoiles.getNbEtoiles();
 		addMouseListener(new MouseAdapter() {
-			@Override
 			public void mouseClicked(MouseEvent e) {
+				donneesEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles();
+				int nbEtoiles = donneesEtoiles.getNbEtoiles();
 				if (rectangleCircuit.contient(e.getX(), e.getY())) {
 					firePropertyChange("circuit",1,-1);
 				}//fin if

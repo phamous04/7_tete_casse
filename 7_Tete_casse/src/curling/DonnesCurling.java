@@ -119,22 +119,6 @@ public class DonnesCurling implements Serializable {
         this.tempsEcoule = tempsEcoule;
     }
 
-    public double getxParticule() {
-        return xParticule;
-    }
-
-    public void setxParticule(double xParticule) {
-        this.xParticule = xParticule;
-    }
-
-    public double getyParticule() {
-        return yParticule;
-    }
-
-    public void setyParticule(double yParticule) {
-        this.yParticule = yParticule;
-    }
-
     public double getPoints() {
         return points;
     }
