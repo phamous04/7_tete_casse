@@ -18,7 +18,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class ObstacleSousEau extends ObjetEau implements Dessinable {
+public class Mine extends ObjetEau implements Dessinable {
 	/** Position de l'obstacle sous eau en x */
 	private double x;
 	/** Position de l'obstacle sous eau en y */
@@ -43,21 +43,23 @@ public class ObstacleSousEau extends ObjetEau implements Dessinable {
 	/**
 	 * Constructeur
 	 * 
-	 * @param x              Position de l'obstacle sous eau en x
-	 * @param y              Position de l'obstacle sous eau en y
+	 * @param position       Position de l'obstacle sous eau
+	 * @param vitesse        Vitesse de l'obstacle sous eau
 	 * @param largeur        Largeur de l'obstacle sous eau
 	 * @param hauteur        Hauteur de l'obstacle sous eau
 	 * @param masse          La masse de l'obstacle sous eau
 	 * @param charge         La charge de l'obstacle sous eau
 	 * @param pixelsParMetre Le pixel par metre
 	 */
-	public ObstacleSousEau(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse,
+	public Mine(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse,
 			double charge, double pixelsParMetre) {
 		super(position, vitesse, masse, charge);
 		this.position = position;
 		this.vitesse = vitesse;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
+		this.masse = masse;
+		this.charge = charge;
 		this.pixelsParMetre = pixelsParMetre;
 
 		creerLaGeometrie();
