@@ -769,6 +769,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Méthode retournant le dernier fil créée.
+	 * @return Le dernier fil créé.
 	 */
 	// Ismaïl Boukari
 	private Fil getLastCreatedWire() {
@@ -1029,6 +1030,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 	}
 
+	/**
+	 * Méthode qui ajoute une source ou un resisteur dans la liste des tensions/resistances.
+	 * @param fil le fil contenant la source ou le resisteur à ajouter.
+	 */
 	// Ismaïl Boukari
 	public void addResistanceOrVoltageSource(Fil fil) {
 		int node1 = listOfNodes.indexOf(fil.getOrigineNode());
@@ -1303,7 +1308,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		for (Fil fil : fils) {
 			if ((fil instanceof Ampoule) && fil.getCourant() > 0) {
 				firePropertyChange("victoire", 0, 1);
-				victoireClassementBadge();
+				new Thread(new Runnable () {
+					@Override
+					public void run() {
+						try {
+							Thread.sleep(1000);
+							firePropertyChange("victoire", 1, 0);
+						} catch (InterruptedException e) {
+							e.printStackTrace();
+						}
+					}
+				}).start();
 			}
 		}
 	}

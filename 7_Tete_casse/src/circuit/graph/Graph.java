@@ -40,7 +40,7 @@ public class Graph {
 	/**
 	 * Nombre de sommets (noeuds)
 	 */
-	private int V;
+	private int v;
 	/**
 	 * Liste d'ajacence
 	 */
@@ -72,34 +72,30 @@ public class Graph {
 	/**
 	 * Liste des équations
 	 */
-	List<double[]> equations = new ArrayList<double[]>();
+	private List<double[]> equations = new ArrayList<double[]>();
 	/**
 	 * Matrice des équations
 	 */
-	SMatrix kirchhofEquations;
+	private SMatrix kirchhofEquations;
 	/**
 	 * Liste des index des cycles vides
 	 */
-	List<Integer> cyclesVidesIndex = new ArrayList<Integer>();
-	/**
-	 * Liste des index des cycles courts-circuités
-	 */
-	List<Integer> shortCircuitCycles = new ArrayList<Integer>();
+	private List<Integer> cyclesVidesIndex = new ArrayList<Integer>();
 
 	/**
 	 * Contructeur créant une nouveau graphe.
 	 * 
-	 * @param V Nombre de sommets (noeuds)
+	 * @param adjacencyMatrix matrice d'adjacence
 	 */
 	public Graph(int[][] adjacencyMatrix) {
-		this.V = adjacencyMatrix.length;
+		this.v = adjacencyMatrix.length;
 		this.adjacencyMatrix = adjacencyMatrix;
 		adjacencyList = new ArrayList<ArrayList<Integer>>();
-		for (int i = 0; i < this.V; i++) {
+		for (int i = 0; i < this.v; i++) {
 			adjacencyList.add(new ArrayList<Integer>());
 		}
-		for (int i = 0; i < this.V; i++) {
-			for (int j = 0; j < this.V; j++) {
+		for (int i = 0; i < this.v; i++) {
+			for (int j = 0; j < this.v; j++) {
 				if (adjacencyMatrix[i][j] == 1) {
 					adjacencyList.get(i).add(j);
 				}
@@ -120,18 +116,19 @@ public class Graph {
 	 * Contructeur créant une nouveau graphe à partir d'une liste d'arrêts.
 	 * 
 	 * @param edges Liste d'arrêts
+	 * @param numberOfNodes Nombre de sommets (noeuds)
 	 */
 	public Graph(List<Edge> edges, int numberOfNodes) {
 		this.edges = edges;
-		this.V = numberOfNodes;
+		this.v = numberOfNodes;
 
-		adjacencyMatrix = new int[this.V][this.V];
+		adjacencyMatrix = new int[this.v][this.v];
 		adjacencyList = new ArrayList<ArrayList<Integer>>();
-		resistanceMatrix = new double[this.V][this.V];
-		voltageMatrix = new double[this.V][this.V];
-		currentMatrix = new double[this.V][this.V];
+		resistanceMatrix = new double[this.v][this.v];
+		voltageMatrix = new double[this.v][this.v];
+		currentMatrix = new double[this.v][this.v];
 
-		for (int i = 0; i < this.V; i++) {
+		for (int i = 0; i < this.v; i++) {
 			adjacencyList.add(new ArrayList<Integer>());
 		}
 
@@ -159,7 +156,7 @@ public class Graph {
 	 */
 	public ArrayList<int[]> generateListOfEdges() {
 		ArrayList<int[]> listOfEdges = new ArrayList<int[]>();
-		for (int origine = 0; origine < this.V; origine++) {
+		for (int origine = 0; origine < this.v; origine++) {
 			ArrayList<Integer> connectionsOfNode = adjacencyList.get(origine);
 			for (int destination = 0; destination < connectionsOfNode.size(); destination++) {
 				if (origine < destination) {
@@ -173,21 +170,18 @@ public class Graph {
 
 	/**
 	 * Méthode trouvant tous les cycles possibles à paritir d'une liste d'arrêts.
-	 * 
-	 * @param listOfEdges liste d'arrêts
-	 * @return Tous les cycles possibles
 	 */
 	public void findAllPossibleCycles() {
-		int start_node, node1, node2;
+		int startNode, node1, node2;
 		for (int i = 0; i < edges.size(); i++) {
 			ArrayList<Integer> path = new ArrayList<Integer>();
-			start_node = edges.get(i).getOrigine();
-			node1 = start_node;
+			startNode = edges.get(i).getOrigine();
+			node1 = startNode;
 			node2 = edges.get(i).getDestination();
 			path.add(node1);
 			path.add(node2);
 
-			explore(start_node, node1, node2, path);
+			explore(startNode, node1, node2, path);
 		}
 	}
 
@@ -196,7 +190,7 @@ public class Graph {
 	*/
 	public void findCyclesForAnalysis() {
 		int nbEdges = this.edges.size();
-		int nbNodes = this.V;
+		int nbNodes = this.v;
 		int nbCyclesToAnalyze = nbEdges-nbNodes+1;
 		System.out.println("Nombre d'arrêts : " + nbEdges);
 		System.out.println("Nombre de noeuds : " + nbNodes);
@@ -245,7 +239,6 @@ public class Graph {
 	 * @param node1       Noeud d'origine
 	 * @param node2       Noeud connecté au noeud d'origine
 	 * @param path        Chemin actuel
-	 * @param listOfEdges Liste d'arrêts
 	 */
 	// Cette méthode aurait pu être implémentée sans utiliser la récursivité (avec des piles par exemple). Cependant, elle est plus simple à comprendre (et à coder) avec la récursivité.
 	public void explore(int start_node, int node1, int node2, ArrayList<Integer> path) {
@@ -292,23 +285,23 @@ public class Graph {
 	 * @param node1 Noeud d'origine
 	 * @param node2 Noeud connecté au noeud d'origine
 	 * @param path  Chemin actuel
-	 * @return
+	 * @return Liste des chemins possibles
 	 */
 	private ArrayList<Edge> findAllPathsToMoveFromNode(int node1, int node2, ArrayList<Integer> path) {
 		Edge currentEdge;
-		ArrayList<Edge> paths_to_move = new ArrayList<Edge>();
+		ArrayList<Edge> pathsToMove = new ArrayList<Edge>();
 		for (int i = 0; i < edges.size(); i++) {
 			currentEdge = edges.get(i);
 			if (currentEdge.getOrigine() != node1 && currentEdge.getDestination() != node1) {
 				if ((currentEdge.getOrigine() == node2)) {
-					paths_to_move.add(currentEdge);
+					pathsToMove.add(currentEdge);
 				}
 				if ((currentEdge.getDestination() == node2)) { // Graphe non orienté
-					paths_to_move.add(new Edge(currentEdge.getDestination(), currentEdge.getOrigine()));
+					pathsToMove.add(new Edge(currentEdge.getDestination(), currentEdge.getOrigine()));
 				}
 			}
 		}
-		return paths_to_move;
+		return pathsToMove;
 	}
 
 	/**
@@ -345,6 +338,9 @@ public class Graph {
 		printArrayListOfArrayList(cycles);
 	}
 
+	/**
+	 * Méthode affichant les cycles du graphe trouvés (qu'on analyse).
+	 */
 	public void printCyclesForAnalysis() {
 		System.out.println("Cycles à analyser: ");
 		for (ArrayList<Integer> cycle : cyclesForAnalysis) {
@@ -359,7 +355,7 @@ public class Graph {
 		}
 	}
 	/**
-	 * Méthode affichant la liste d'arrêts du graphe.
+	 * Méthode affichant la liste d'arêtes du graphe.
 	 */
 	public void printListOfEdges() {
 		System.out.print("Liste d'arrêts : ");
@@ -370,7 +366,8 @@ public class Graph {
 	}
 
 	/**
-	 * Méthode affichant la liste d'arrêts du graphe.
+	 * Méthode affichant la liste d'arêtes d'un graphe.
+	 * @param edges La liste d'arêtes
 	 */
 	public void printListOfEdges(List<Edge> edges) {
 		System.out.print("Liste d'arrêts (C) : ");
@@ -385,7 +382,7 @@ public class Graph {
 	public void generateAdjacencyMatrixOfCycles() {
 		adjacencyMatrixOfCycles = new ArrayList<int[][]>();
 		for (ArrayList<Integer> cycle : cyclesForAnalysis) {
-			int[][] adjacencyMatrix = new int[this.V][this.V];
+			int[][] adjacencyMatrix = new int[this.v][this.v];
 			for (int i = 0; i < cycle.size(); i++) {
 				int node1 = cycle.get(i);
 				int node2 = cycle.get((i + 1) % cycle.size());
@@ -421,15 +418,15 @@ public class Graph {
 	 */
 	public static  int[][] matrixMultiplication(int[][] matrix_a, int[][] matrix_b) {
 		try{
-			int[][] matrix_c = new int[matrix_a.length][matrix_b[0].length];
+			int[][] matrixC = new int[matrix_a.length][matrix_b[0].length];
 			for (int i = 0; i < matrix_a.length; i++) {
 				for (int j = 0; j < matrix_b[0].length; j++) {
 					for (int k = 0; k < matrix_a[0].length; k++) {
-						matrix_c[i][j] += matrix_a[i][k] * matrix_b[k][j];
+						matrixC[i][j] += matrix_a[i][k] * matrix_b[k][j];
 					}
 				}
 			}
-			return matrix_c;
+			return matrixC;
 		} catch (Exception e) {
 			System.out.println("Erreur dans la multiplication matricielle!");
 			return null;
@@ -439,7 +436,7 @@ public class Graph {
 	 * Méthode ajoutant une résistance entre deux noeuds.
 	 * @param node1 Le premier noeud
 	 * @param node2 Le deuxième noeud
-	 * @param resistance
+	 * @param resistance La résistance
 	 */
 	public void addResistance(int node1, int node2, double resistance) {
 		resistanceMatrix[node1][node2] = resistance;
@@ -477,7 +474,6 @@ public class Graph {
 
 	/**
 	 * Méthode générant les équations de Kirchhoff.
-	 * @return La matrice des équations de Kirchhoff
 	 */
 	public void generateKirchhofEquations() {
 		int nbCycles = cyclesForAnalysis.size();
@@ -750,6 +746,11 @@ public class Graph {
 		}
 	}
 
+	/**
+	 * Méthod qui effectue retourne la liste des arêtes d'un cycle.
+	 * @param cycle Le cycle dont on veut les arêtes.
+	 * @return La liste des arêtes du cycle.
+	 */
 	public List<Edge> getEdgesFromCycle(ArrayList<Integer> cycle) {
 		List<Edge> edges = new ArrayList<Edge>();
 		for (int i = 0; i < cycle.size(); i++) {
@@ -763,6 +764,12 @@ public class Graph {
 		return edges;
 	}
 
+	/**
+	 * Méthode qui détermine si une liste d'arêtes contient toutes les arêtes d'une autre liste d'arêtes.
+	 * @param edges1 La liste d'arêtes 1.
+	 * @param edges2 La liste d'arêtes 2.
+	 * @return true si la liste d'arêtes 1 contient toutes les arêtes de la liste d'arêtes 2, false sinon.
+	 */
 	public boolean listOfEdgesContainsAll(List<Edge> edges1, List<Edge> edges2) {
 		for (Edge e2 : edges2) {
 			if (!edges1.contains(e2)) {
