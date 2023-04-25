@@ -198,7 +198,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		classeTemps = new Temps(1);
 		menuFinJeu = new MenuFinJeu();
-
 		iconeErreur = new ImageIcon(OutilsImage.lireImageEtRedimensionner("erreurenabled.png", 80, 80));
 		iconeErreurDisabled = new ImageIcon(OutilsImage.lireImageEtRedimensionner("erreurdisabled.png", 80, 80));
 		pointDeSelection = new Ellipse2D.Double(0 - 2.5d, 0 - 2.5d, 5, 5);

@@ -1,5 +1,6 @@
 package outils;
 import java.awt.Image;
+import java.awt.Toolkit;
 import java.io.IOException;
 import java.net.URL;
 
@@ -18,7 +19,7 @@ import javax.swing.JOptionPane;
  */
 
 public class OutilsImage {
-
+	
 	/**
 	 * Lit le fichier d'image donne en parametre et retourne
 	 * un objet Image correspondant
@@ -41,8 +42,7 @@ public class OutilsImage {
 		}
 		return(img);
 	}//fin methode
-	
-	
+
 	/**
 	 * Lit le fichier d'image donne en parametre, redimensionne
 	 * l'image en appliquant le meme facteur de redimensionnement en largeur et en hauteur
