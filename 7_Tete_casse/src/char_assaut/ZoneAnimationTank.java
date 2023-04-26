@@ -79,7 +79,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	/** L'intervalle de temps */
 	private double deltaT = 0.015;
 	/** Indique si c'est la première fois que l'animation est exécutée. */
-	private boolean premiereFois = true;
+	private boolean premiereFois ;
 	/** Largeur du composant en mètres */
 	private double largeurDuComposantEnMetres = 100;
 	/** Facteur de mise à l'échelle utilisé lors du dessin. */
@@ -1246,6 +1246,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			barreDeVieEtBouclierJoueur.setPixelsParMetre(pixelsParMetre);
 			barreDeVieEtBouclierEnnemi.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
+			donnesTank.setPremiereFois(premiereFois);
 			amelioApparition();
 			reini();
 		} // fin si
@@ -1884,6 +1885,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Liangchen Liu
 	private void chargerLesDonnees() {
 		if (modeTriche) {
+			premiereFois = donnesTank.isPremiereFois();
 			xTank = donnesTank.getXTank();
 			yTank = donnesTank.getYTank();
 			x1 = donnesTank.getX1();
@@ -1963,6 +1965,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					pixelsParMetre);
 
 		} else {
+			premiereFois = donnesTank.isPremiereFois();
 			xTank = donnesTank.getXTank();
 			yTank = donnesTank.getYTank();
 			x1 = donnesTank.getX1();

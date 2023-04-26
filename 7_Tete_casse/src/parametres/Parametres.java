@@ -229,6 +229,8 @@ public class Parametres extends JPanel {
 			return;
 		} // fin try/catch
 		try {
+			// JOptionPane.showMessageDialog(null, "path" + pathDeFichierMusique);
+			// JOptionPane.showMessageDialog(null, "objet" + objetFichier);
 			audioStrMus = AudioSystem.getAudioInputStream(objetFichier);
 			leClipMusique = AudioSystem.getClip();
 			leClipMusique.open(audioStrMus);
