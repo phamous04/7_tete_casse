@@ -127,7 +127,6 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 			g2dPrive.setColor(Color.BLACK);
 			g2dPrive.draw(cercleOriginine);
 			g2dPrive.draw(cercleDestination);
-			// test
 		}
 	}
 

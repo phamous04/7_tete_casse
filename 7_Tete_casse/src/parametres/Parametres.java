@@ -215,24 +215,35 @@ public class Parametres extends JPanel {
 	 */
 	// Caroline Houle
 	private void chargerMusique() {
-		new Thread(new Runnable() {
-			public void run() {
-				try {
-					audioStrMus = AudioSystem.getAudioInputStream(getClass().getClassLoader().getResource(NOM_FICHIER_MUSIQUE));
-					leClipMusique = AudioSystem.getClip();
-					leClipMusique.open(audioStrMus);
 
-					// ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
-					FloatControl volume = (FloatControl) leClipMusique.getControl(FloatControl.Type.MASTER_GAIN);
-					volume.setValue(20f * (float) Math.log10((float) volumeEntre0Et1));
-
-				} catch (Exception e) {
-					JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
-					e.printStackTrace();
-					return;
-				} // fin try/catch
+		try {
+			// si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque
+			// (consomme du temps)
+			if (audioStrMus == null) {
+				pathDeFichierMusique = getClass().getClassLoader().getResource(NOM_FICHIER_MUSIQUE).getFile();
+				objetFichier = new File(pathDeFichierMusique);
 			}
-		}).start();
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
+			e.printStackTrace();
+			return;
+		} // fin try/catch
+		try {
+			// JOptionPane.showMessageDialog(null, "path" + pathDeFichierMusique);
+			// JOptionPane.showMessageDialog(null, "objet" + objetFichier);
+			audioStrMus = AudioSystem.getAudioInputStream(objetFichier);
+			leClipMusique = AudioSystem.getClip();
+			leClipMusique.open(audioStrMus);
+
+			// ces 2 lignes sont necessaires seulement si on souhaite gerer le volume
+			FloatControl volume = (FloatControl) leClipMusique.getControl(FloatControl.Type.MASTER_GAIN);
+			volume.setValue(20f * (float) Math.log10((float) volumeEntre0Et1));
+
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
+			e.printStackTrace();
+			return;
+		} // fin try/catch
 	}// fin methode
 
 	/**
