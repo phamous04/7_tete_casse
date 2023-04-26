@@ -350,7 +350,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private Mine mine;
 
 	/** Nombre de poissons */
-	private int nbPoisson = 7;
+	private int nbPoisson = 10;
 	/** Nombre de mines */
 	private int nbMine = 4;
 	/** Rectangle blanc pour cacher le dépassement dans le zone des données */

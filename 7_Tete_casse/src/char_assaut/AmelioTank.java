@@ -20,7 +20,7 @@ public class AmelioTank {
 	private int hauteur;
 	private TypeAmelioration typeAmelioration;
 	private RoundRectangle2D.Double rectangle;
-	private final int arc = 15;
+	private final int ARC = 15;
 	private Image image = null;
 	private Area aireAmelio;
 
@@ -48,7 +48,7 @@ public class AmelioTank {
 	 * Créer la géométrie de l'amélioration
 	 */
 	private void creerLaGeometrie() {
-		rectangle = new RoundRectangle2D.Double(this.x, this.y, this.largeur, this.hauteur, this.arc, this.arc);
+		rectangle = new RoundRectangle2D.Double(this.x, this.y, this.largeur, this.hauteur, this.ARC, this.ARC);
 	}// fin méthode
 
 	/**
@@ -59,21 +59,20 @@ public class AmelioTank {
 	 */
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
-		aireAmelio = new Area(rectangle);	
+		aireAmelio = new Area(rectangle);
 		g2dCopie.draw(rectangle);
 		g2dCopie.drawImage(image, x, y, null);
 	}// fin méthode
-	
+
 	public boolean estTouche(Area aireBoulet) {
-		boolean estTouche=false;
+		boolean estTouche = false;
 		aireBoulet.intersect(aireAmelio);
 		if (!aireBoulet.isEmpty()) {
-			estTouche=true;
+			estTouche = true;
 		}
 		return estTouche;
 	}
 
-	
 	/**
 	 * Retourne la valeur de la position en x de l'amélioration
 	 * 
