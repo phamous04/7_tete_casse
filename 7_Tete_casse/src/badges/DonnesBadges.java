@@ -9,7 +9,12 @@ import java.io.Serializable;
  */
 public class DonnesBadges implements Serializable{
 
-    private boolean badgeSurvolerTitreBadge2 = false;
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
+	private boolean badgeSurvolerTitreBadge2 = false;
 
     private boolean badgeOuvrirClassement3 = false;
 

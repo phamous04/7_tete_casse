@@ -30,6 +30,11 @@ import outils.OutilsImage;
  */
 public class MenuPrincipale extends JPanel {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	/** Instance de la classe chargerLesFichiers */
 	private GestionnaireDesDonnes chargerLesFichiers;
 

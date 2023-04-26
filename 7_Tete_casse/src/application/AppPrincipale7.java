@@ -42,6 +42,10 @@ import selecteur_niveau.SelecteurDeNiveau;
  * 
  */
 public class AppPrincipale7 extends JFrame {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	/** Instance du menu principale */
 	private MenuPrincipale menuAccueil;
 	/** Instance du menu de sélecteur de niveaux */

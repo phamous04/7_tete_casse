@@ -4,11 +4,8 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
-import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
-import java.awt.geom.Rectangle2D.Double;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +25,10 @@ import outils.Utils;
  */
 public class Fil implements Dessinable, Serializable, Selectionnable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	final protected Color PLACEMENT_COLOR = new Color(0,0,0,100);
 	final protected Color SELECTION_COLOR = new Color(127,255,212); 
 	final protected Color HOVER_COLOR = new Color(108,180,238,180);

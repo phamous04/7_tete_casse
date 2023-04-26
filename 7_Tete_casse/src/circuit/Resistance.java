@@ -3,16 +3,13 @@ package circuit;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.awt.Point;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Line2D;
-import java.awt.geom.Path2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
-import interfaces.Selectionnable;
 import outils.Utils;
 
 /**
@@ -25,6 +22,10 @@ import outils.Utils;
  */
 public class Resistance extends Fil {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private final double PI = Math.PI;
 	private final double PISUR2 = PI/2;
 	protected Point pointDeRotation;

@@ -24,6 +24,10 @@ import outils.OutilsImage;
  */
 public class InterfaceCircuit extends JPanel {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	protected JButton btnSuppComp;
 	protected JButton btnReinitialiser;
 	protected JButton btnSauvegarder;

@@ -22,6 +22,10 @@ import interfaces.Selectionnable;
 */
 public class Node implements Serializable,Dessinable,Selectionnable{
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private final Color COULEUR = new Color(169,169,169);
 	private final Color COULEUR_SELECTION = new Color(200,200,200);
 

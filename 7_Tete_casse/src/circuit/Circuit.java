@@ -58,19 +58,14 @@ import outils.Utils;
  */
 public class Circuit extends InterfaceCircuit implements Runnable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	/** Le Path2D.Double pour la grille en x */
 	private Path2D.Double gridX;
 	/** Le Path2D.Double pour la grille en y */
 	private Path2D.Double gridY;
-
-	/** Valeur par défaut de x minimum */
-	private final double DEFAUT_X_MIN = -10;
-	/** Valeur par défaut de x maximum */
-	private final double DEFAUT_X_MAX = 10;
-	/** Valeur par défaut de y minimum */
-	private final double DEFAUT_Y_MIN = -10;
-	/** Valeur par défaut de y maximum */
-	private final double DEFAUT_Y_MAX = 10;
 	/** Position X d'un nouveau résisteur */
 	private int posXRes = 150;
 	/** Position y d'un nouveau résisteur */

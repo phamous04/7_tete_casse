@@ -3,7 +3,6 @@
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Image;
 import java.awt.Point;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
@@ -20,6 +19,10 @@ import outils.Utils;
  */
 public class Source extends Fil {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	/** Position en x de la source */
 	private int x;
 	/** Position en y de la source */
