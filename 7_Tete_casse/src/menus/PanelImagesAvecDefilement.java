@@ -159,7 +159,10 @@ public class PanelImagesAvecDefilement extends JPanel {
 			return(true);
 		
 	}
-	
+	/**
+	* Méthode de dessin
+	* @param g Contexte graphique
+	*/
 	@Override
 	public void paintComponent(Graphics g) {
 		if (pasDeSize) {

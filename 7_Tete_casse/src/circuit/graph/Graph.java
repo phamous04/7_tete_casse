@@ -240,8 +240,8 @@ public class Graph {
 	 * @param node2       Noeud connecté au noeud d'origine
 	 * @param path        Chemin actuel
 	 */
-	// Cette méthode aurait pu être implémentée sans utiliser la récursivité (avec des piles par exemple). Cependant, elle est plus simple à comprendre (et à coder) avec la récursivité.
 	public void explore(int start_node, int node1, int node2, ArrayList<Integer> path) {
+		// Cette méthode aurait pu être implémentée sans utiliser la récursivité (avec des piles par exemple). Cependant, elle est plus simple à comprendre (et à coder) avec la récursivité.
 		ArrayList<Edge> paths = findAllPathsToMoveFromNode(node1, node2, path);
 		int numberOfPaths = paths.size();
 		if (numberOfPaths == 0) { // "Dead end", on retourne au noeud précédent.

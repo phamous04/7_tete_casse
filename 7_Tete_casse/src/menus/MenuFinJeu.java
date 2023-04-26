@@ -247,11 +247,11 @@ public class MenuFinJeu extends JFrame {
 		}
 		contentPane.repaint();
 	}
-
+	// Tin Pham
 	public JButton getBtnSuivant() {
 		return btnSuivant;
 	}
-
+	// Tin Pham
 	public void setBtnSuivant(JButton btnSuivant) {
 		this.btnSuivant = btnSuivant;
 	}
@@ -266,9 +266,8 @@ public class MenuFinJeu extends JFrame {
 		this.PCS.addPropertyChangeListener(listener);
 
 	}
-
+	// Tin Pham
 	public JLabel getMessageLabel() {
 		return lblMessage;
 	}
-	
 }// Fin classe

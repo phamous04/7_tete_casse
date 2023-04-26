@@ -13,7 +13,7 @@ public class ProjectileATester extends Objet {
 	 * @param position Position de la projectile
 	 * @param vitesse  Vitesse initial de la projectile
 	 * @param acceleration	Accélération intial de la projectile
-	 * @param sommeDesForce Somme des forces appliqués sur la projectile
+	 * @param sommeDesForces Somme des forces appliqués sur la projectile
 	 * @param masse Masse de la projectile
 	 * @param dt Différence de temps entre les incrémentations
 	 */
