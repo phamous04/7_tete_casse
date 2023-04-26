@@ -37,6 +37,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import application.AppPrincipale7;
 import application.Temps;
 import circuit.graph.Edge;
 import circuit.graph.Graph;
@@ -45,6 +46,7 @@ import classements.InformationEssais;
 import menus.MenuFinJeu;
 import outils.OutilsImage;
 import outils.Utils;
+import outils.VerticalLabelUI;
 
 /**
  * 
@@ -112,7 +114,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private Graph graph;
 	private JToggleButton tglbtnSource;
 	private Fil composantEnAjout = null;
-	private JToggleButton tglbtnRes1;
+	private JToggleButton tglbtnRes;
 	private Fil composantSelectionne = null;
 	private JToggleButton tglbtnFil;
 	private double resistance = 2;
@@ -130,8 +132,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private ImageIcon iconeErreurDisabled;
 	private JButton btnErreur;
 	private String messageErreur = "";
-	public static Font interBlack;
 	private MenuFinJeu menuFinJeu;
+	private ImageIcon iconeFil;
+	private ImageIcon iconeRes;
+	private ImageIcon iconeSource;
+	private ImageIcon iconeAmpoule;
 
 	/**
 	 * Crée le panneau.
@@ -140,14 +145,12 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Tin Pham
 	public Circuit() throws FontFormatException {
-
-		try {
-			interBlack = Font.createFont(Font.TRUETYPE_FONT,
-					Circuit.class.getClassLoader().getResourceAsStream(("Inter-Black.ttf")));
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-
+		
+		iconeFil = new ImageIcon(OutilsImage.lireImage("fil.png"));
+		iconeRes = new ImageIcon(OutilsImage.lireImage("resicone.png"));
+		iconeSource = new ImageIcon(OutilsImage.lireImage("sourceicone.png"));
+		iconeAmpoule = new ImageIcon(OutilsImage.lireImage("amp.png"));
+		
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		classeTemps = new Temps(1);
 		menuFinJeu = new MenuFinJeu();
@@ -161,10 +164,24 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				deleteSelected();
 			}
 		});
-		tglbtnRes1 = new JToggleButton("Résisteur");
-		tglbtnRes1.addChangeListener(new ChangeListener() {
+		tglbtnRes = new JToggleButton("");
+		tglbtnRes.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				tglbtnRes.setIcon(null);
+				tglbtnRes.setText("Résisteur");
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				tglbtnRes.setText("");
+				tglbtnRes.setIcon(iconeRes);
+			}
+		});
+		tglbtnRes.setIcon(iconeRes);
+		tglbtnRes.setFont(AppPrincipale7.interBold.deriveFont(11f));
+		tglbtnRes.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
-				if (tglbtnRes1.isSelected() && composantEnAjout == null) {
+				if (tglbtnRes.isSelected() && composantEnAjout == null) {
 					tglbtnFil.setSelected(false);
 					cancelWireCreation();
 					System.out.println("Pos X res = " + posXRes);
@@ -177,10 +194,24 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				focus();
 			}
 		});
-		tglbtnRes1.setBounds(591, 514, 249, 186);
-		add(tglbtnRes1);
+		tglbtnRes.setBounds(581, 514, 249, 186);
+		add(tglbtnRes);
 
-		tglbtnFil = new JToggleButton("Fil");
+		tglbtnFil = new JToggleButton("");
+		tglbtnFil.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				tglbtnFil.setIcon(null);
+				tglbtnFil.setText("Fil");
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				tglbtnFil.setText("");
+				tglbtnFil.setIcon(iconeFil);
+			}
+		});
+		tglbtnFil.setIcon(iconeFil);
+		tglbtnFil.setFont(AppPrincipale7.interBold.deriveFont(11f));
 		tglbtnFil.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				if (!tglbtnFil.isSelected()) {
@@ -200,11 +231,25 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		lblTimer = new JLabel();
 		lblTimer.setBounds(1192, 13, 249, 21);
-		lblTimer.setFont(new Font("Tahoma", Font.BOLD, 12));
+		lblTimer.setFont(AppPrincipale7.interBold.deriveFont(12f));
 		lblTimer.setText("Temps écoulé : " + tempsEcoule + " s");
 		add(lblTimer);
 
-		tglbtnAmpoule = new JToggleButton("Ampoule (2Ω)");
+		tglbtnAmpoule = new JToggleButton("");
+		tglbtnAmpoule.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				tglbtnAmpoule.setIcon(null);
+				tglbtnAmpoule.setText("Ampoule");
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				tglbtnAmpoule.setText("");
+				tglbtnAmpoule.setIcon(iconeAmpoule);
+			}
+		});
+		tglbtnAmpoule.setIcon(iconeAmpoule);
+		tglbtnAmpoule.setFont(AppPrincipale7.interBold.deriveFont(11f));
 		tglbtnAmpoule.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				if (tglbtnAmpoule.isSelected() && composantEnAjout == null) {
@@ -222,7 +267,21 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		tglbtnAmpoule.setBounds(1033, 514, 239, 186);
 		add(tglbtnAmpoule);
 
-		tglbtnSource = new JToggleButton("Source");
+		tglbtnSource = new JToggleButton("");
+		tglbtnSource.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				tglbtnSource.setIcon(null);
+				tglbtnSource.setText("Source");
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				tglbtnSource.setText("");
+				tglbtnSource.setIcon(iconeSource);
+			}
+		});
+		tglbtnSource.setIcon(iconeSource);
+		tglbtnSource.setFont(AppPrincipale7.interBold.deriveFont(11f));
 		tglbtnSource.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				if (tglbtnSource.isSelected() && composantEnAjout == null) {
@@ -242,6 +301,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		add(tglbtnSource);
 
 		spinnerElectromotance = new JSpinner();
+		spinnerElectromotance.setFont(AppPrincipale7.interBold.deriveFont(11f));
 		spinnerElectromotance.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				if (composantSelectionne instanceof Source) {
@@ -258,10 +318,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		spinnerElectromotance.setModel(new SpinnerNumberModel(Double.valueOf(10), Double.valueOf(0.1),
 				Double.valueOf(100), Double.valueOf(0.1)));
 		spinnerElectromotance.setToolTipText("Electromotance de la source (V)");
-		spinnerElectromotance.setBounds(393, 531, 188, 170);
+		spinnerElectromotance.setBounds(410, 514, 161, 187);
 		add(spinnerElectromotance);
 
 		spinnerResistance = new JSpinner();
+		spinnerResistance.setFont(AppPrincipale7.interBold.deriveFont(11f));
 		spinnerResistance.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				if ((composantSelectionne instanceof Resistance)) {
@@ -278,7 +339,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		spinnerResistance.setModel(new SpinnerNumberModel(Double.valueOf(2), Double.valueOf(0.1), Double.valueOf(100),
 				Double.valueOf(0.1)));
 		spinnerResistance.setToolTipText("Résistance du résisteur (Ω)");
-		spinnerResistance.setBounds(850, 531, 173, 170);
+		spinnerResistance.setBounds(858, 514, 161, 187);
 		add(spinnerResistance);
 
 		btnErreur = new JButton("");
@@ -298,15 +359,19 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		add(btnErreur);
 
 		JLabel lblResistance = new JLabel("Résistance du résisteur (ohms)");
+		lblResistance.setFont(AppPrincipale7.interBold.deriveFont(11f));
 		lblResistance.setVerticalAlignment(SwingConstants.TOP);
+		lblResistance.setUI(new VerticalLabelUI(false));
 		lblResistance.setHorizontalAlignment(SwingConstants.CENTER);
-		lblResistance.setBounds(850, 514, 173, 32);
+		lblResistance.setBounds(840, 514, 13, 186);
 		add(lblResistance);
 
-		JLabel lblElectromotance = new JLabel("Electromotance de la source (volts)");
+		JLabel lblElectromotance = new JLabel("Electromotance (source - volts)");
+		lblElectromotance.setFont(AppPrincipale7.interBold.deriveFont(11f));
+		lblElectromotance.setUI(new VerticalLabelUI(false));
 		lblElectromotance.setVerticalAlignment(SwingConstants.TOP);
 		lblElectromotance.setHorizontalAlignment(SwingConstants.CENTER);
-		lblElectromotance.setBounds(393, 514, 188, 32);
+		lblElectromotance.setBounds(393, 514, 14, 186);
 		add(lblElectromotance);
 
 		addMouseMotionListener(new MouseMotionAdapter() {
@@ -377,8 +442,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					if (isComponentInOtherComponent(composantSelectionne) && pointDrag != null) {
 						composantSelectionne.setX((int) pointDrag.getX());
 						composantSelectionne.setY((int) pointDrag.getY());
-						errorMessage(
-								"Vous ne pouvez pas glisser un composant sur un autre! Rappel connectez les composants bout à bout.");
+						errorMessage("Vous ne pouvez pas glisser un composant sur un autre! Rappel connectez les composants bout à bout.");
 					}
 					simulerLeCircuit();
 				}
@@ -426,7 +490,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	public void paintComponent(Graphics g) {
 		donnesCircuit = GestionnaireDesDonnes.getInstance().getDonnesCircuit();
 		chargerLesDonnees();
-
 		super.paintComponent(g);
 		Graphics2D g2d = (Graphics2D) g;
 
@@ -504,7 +567,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Liangchen Liu
 	private void chargerLesDonnees() {
 		fils = donnesCircuit.getFils();
-
 	}
 
 	/**
@@ -518,14 +580,16 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 				arreter();
 				resetNodesOfWires();
-
+				resetCurrents();
+				
 				donnesCircuit.setFils(fils);
 				donnesCircuit.setTempsEcoule(tempsEcoule);
 
 				GestionnaireDesDonnes.getInstance().setNiveau(1);
 				GestionnaireDesDonnes.getInstance().setDonnesCircuit(donnesCircuit);
 				GestionnaireDesDonnes.getInstance().sauvegarder();
-
+				
+				simulerLeCircuit();
 				focus();
 			}// fin méthode
 		});// fin listener
@@ -625,8 +689,8 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		for (Fil fil : fils) {
 			if (fil.isPointInside(pointDeSelectionPrecedent)) {
-				errorMessage(
-						"Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout!");
+				errorMessage("Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout! Si vous voulez"
+						+ "sélectionner un composant, désélectionnez le bouton fil.");
 				if (clicks > 1) {
 					cancelWireCreation();
 				}
@@ -895,8 +959,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				circuitFerme = true;
 			}
 		} catch (IndexOutOfBoundsException e) {
-			JOptionPane.showMessageDialog(null, "Le circuit est vide. Ajoutez des fils et complétez le circuit!",
-					"Erreur", JOptionPane.ERROR_MESSAGE);
+			messageErreur = "Votre circuit est vide. Ajoutez des fils et complétez votre circuit!";
 		}
 	}
 
@@ -1205,7 +1268,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 			fils.remove(composantEnAjout);
 			composantEnAjout = null;
 			tglbtnSource.setSelected(false);
-			tglbtnRes1.setSelected(false);
+			tglbtnRes.setSelected(false);
 			repaint();
 		}
 	}
@@ -1295,7 +1358,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Ismaïl Boukari
 	public void unselectAllTglButtons() {
 		tglbtnSource.setSelected(false);
-		tglbtnRes1.setSelected(false);
+		tglbtnRes.setSelected(false);
 		tglbtnFil.setSelected(false);
 		tglbtnAmpoule.setSelected(false);
 	}
@@ -1306,7 +1369,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Ismaïl Boukari
 	public void disableAllTglButtons() {
 		tglbtnSource.setEnabled(false);
-		tglbtnRes1.setEnabled(false);
+		tglbtnRes.setEnabled(false);
 		tglbtnFil.setEnabled(false);
 		tglbtnAmpoule.setEnabled(false);
 	}
@@ -1317,7 +1380,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	// Ismaïl Boukari
 	public void enableAllButtons() {
 		tglbtnSource.setEnabled(true);
-		tglbtnRes1.setEnabled(true);
+		tglbtnRes.setEnabled(true);
 		tglbtnFil.setEnabled(true);
 		tglbtnAmpoule.setEnabled(true);
 		spinnerElectromotance.setEnabled(true);

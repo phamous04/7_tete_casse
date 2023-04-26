@@ -46,7 +46,7 @@ public class DonnesCircuit implements Serializable {
     }
 
     public void setFils(ArrayList<Fil> fils) {
-        this.fils = fils;
+        this.fils = new ArrayList<Fil>(fils);
     }
 
 

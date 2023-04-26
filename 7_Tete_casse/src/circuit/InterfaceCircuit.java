@@ -42,21 +42,7 @@ public class InterfaceCircuit extends JPanel {
 	private JButton btnAide;
 	private JButton btnInformations;
 	private JButton btnReturn;
-	private String instructions = "Bonjour, voici notre jeu de circuit. Vous \n"
-			+ "pouvez créer n'importe quel circuit en série en connectant \n"
-			+ "les fils bout à bout (n'essayez pas de créer un circuit"
-			+ "parallèle ou de dessiner un fil dans un fil).\n"
-			+ "Vous pouvez ajouter des résisteurs et les déplacer (assurez \n"
-			+ "vous que le bouton fil n'est pas sélectioné \n"
-			+ "afin de déplacer les résisteurs). Vous pouvez aussi supprimer \n"
-			+ "un résisteur en le déplaçant sur la poubelle. \n"
-			+ "Vous pouvez appuyer sur le bouton 'SIMULER LE CIRCUIT' quand \n"
-			+ "vous aurez fini Toutefois, il se peut que vous \n"
-			+ "auriez à appuyer sur le bouton 'SIMULER LE CIRCUIT' deux fois pour \n"
-			+ "que ça marche (bug) (après la suppression d'un résisteur).\n"
-			+ "de créer votre circuit. Gardez un oeil sur la console. Vous pouvez \n"
-			+ "faire afficher le courant et la tension d'un noeud \n"
-			+ "en bougeant la souris sur celui-ci. Amusez-vous bien! \n";
+	private String instructions = "";
 	private String indice = "Le but du jeu est d'alimenter une ampoule. Toutefois, le nombre d'étoiles gagnées dépend de la complexité de votre circuit."
 	+ "Plus il y a des mailles, plus vous gagnez d'étoiles! Qu'est-ce qu'une maille? Une maille est une boucle fermé qui ne passe pas deux fois par la même branche (ou fil).";
 	/**
@@ -167,14 +153,21 @@ public class InterfaceCircuit extends JPanel {
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-						new String[] { "Instructions/Circuit/page1.jpg", "Instructions/Circuit/page2.jpg" });
+						new String[] { "Instructions/Circuit/page1.jpg", "Instructions/Circuit/page2.jpg", "Instructions/Circuit/page3.jpg", "Instructions/Circuit/page4.jpg" });
 				fenetreAideInstructions.setVisible(true);
 				focus();
 	            }// fin méthode
 	        });// fin listener
 	}// fin méthode
-
-
+	/**
+	 * Ouvre la fenêtre d'instruction
+	 */
+	public void instruction() {
+		FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
+				new String[] { "Instructions/Circuit/page1.jpg", "Instructions/Circuit/page2.jpg", "Instructions/Circuit/page3.jpg", "Instructions/Circuit/page4.jpg" });
+		fenetreAideInstructions.setVisible(true);
+		focus();
+	}
 	/**
 	 * Méthode pour ouvrir une fenêtre d'indices lors du clic sur le bouton
 	 */

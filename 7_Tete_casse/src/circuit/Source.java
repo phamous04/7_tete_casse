@@ -7,6 +7,7 @@ import java.awt.Point;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
+import application.AppPrincipale7;
 import outils.Utils;
 
 /**
@@ -172,7 +173,7 @@ public class Source extends Fil {
 		if (survole) {
 			Graphics2D g2dPrive = (Graphics2D) g.create();
 			g2dPrive.setColor(COULEUR_DONNEES);
-			g2dPrive.setFont(Circuit.interBlack.deriveFont(15f));
+			g2dPrive.setFont(AppPrincipale7.interBlack.deriveFont(15f));
 			g2dPrive.drawString("ε = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
 		}
 	}

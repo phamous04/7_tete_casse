@@ -3,11 +3,13 @@ package application;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.EventQueue;
+import java.awt.Font;
 import java.awt.FontFormatException;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
+import java.io.IOException;
 
 import javax.swing.JFrame;
 import javax.swing.UIManager;
@@ -85,16 +87,26 @@ public class AppPrincipale7 extends JFrame {
 	private FenetreGraphiques fenetreGraphiques;
 
 	private Apropos aPropos;
-
+	public static Font interBlack;
+	public static Font interBold;
 	private Rectangle dimensions;
 
 	/**
 	 * Lancer l'application.
 	 * 
 	 * @param args Arguments de la ligne de commande
+	 * @throws FontFormatException 
 	 */
 	// Ismaïl Boukari
-	public static void main(String[] args) {
+	public static void main(String[] args) throws FontFormatException {
+		try {
+			interBlack = Font.createFont(Font.TRUETYPE_FONT,
+					AppPrincipale7.class.getClassLoader().getResourceAsStream(("Inter-Black.ttf")));
+			interBold = Font.createFont(Font.TRUETYPE_FONT,
+					AppPrincipale7.class.getClassLoader().getResourceAsStream(("Inter-Bold.ttf")));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {

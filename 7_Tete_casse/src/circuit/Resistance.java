@@ -10,6 +10,7 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
+import application.AppPrincipale7;
 import outils.Utils;
 
 /**
@@ -187,7 +188,7 @@ public class Resistance extends Fil {
 		if (survole) {
 			Graphics2D g2dPrive = (Graphics2D) g.create();
 			g2dPrive.setColor(COULEUR_DONNEES);
-			g2dPrive.setFont(Circuit.interBlack.deriveFont(15f));
+			g2dPrive.setFont(AppPrincipale7.interBlack.deriveFont(15f));
 			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
 			g2dPrive.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-30));
 			g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohms(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-45));

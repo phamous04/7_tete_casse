@@ -10,6 +10,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import application.AppPrincipale7;
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
 import outils.Utils;
@@ -183,7 +184,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		if (survole) {
 			Graphics2D g2dCopie = (Graphics2D) g.create();
 			g2dCopie.setColor(COULEUR_DONNEES);
-			g2dCopie.setFont(Circuit.interBlack.deriveFont(15f));
+			g2dCopie.setFont(AppPrincipale7.interBlack.deriveFont(15f));
 			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
 		}
 	}
