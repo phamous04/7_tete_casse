@@ -23,7 +23,7 @@ public class ImageMine {
 	/** Hauteur de l'image */
 	private double hauteur;
 	/** L'image du bateau */
-	private static Image image = null;
+	private static Image image;
 	/** Lien de l'image */
 	private URL lienImage;
 	/** Pixel par mètre */

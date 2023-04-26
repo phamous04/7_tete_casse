@@ -16,13 +16,23 @@ public class DonnesPeche implements Serializable {
 	private double temps = 0;
 	/** Le nombre de tours fait avec le widget */
 	private int nbTours;
-
+	/** Boolean pour savoir si le mode triche est activé ou non */
 	private boolean modeTriche = false;
 
+	/**
+	 * Retourne le booléan du mode triche
+	 * 
+	 * @return Le booléan modeTriche
+	 */
 	public boolean isModeTriche() {
 		return modeTriche;
 	}
 
+	/**
+	 * Modifie la valeur du booléan
+	 * 
+	 * @param modeTriche Booléan qui regarde si le mode triche est activé ou non
+	 */
 	public void setModeTriche(boolean modeTriche) {
 		this.modeTriche = modeTriche;
 	}
