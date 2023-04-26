@@ -220,6 +220,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private BouletCanonNormal bouletCanonEparpillePetit;
 	private BouletCanonNormal bouletCanonEparpilleMoyen;
 	private BouletCanonNormal bouletCanonEparpilleGrand;
+	private SVector3d ajustEparpPetit = new SVector3d(1, 0, 0);
+	private SVector3d ajustEparpGrand = new SVector3d(-1, 0, 0);
 	private boolean arretTirEparpPetit = false;
 	private boolean arretTirEparpMoyen = false;
 	private boolean arretTirEparpGrand = false;
@@ -238,7 +240,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private boolean tourJoueur = true;
 	private boolean tourFini = false;
 	private int nbTourDepuisTouche = 0;
-	private final int NB_DEGAT_INIT = 10;
+	private final int NB_DEGAT_INIT = 15;
 	private int nbDegatJoueur = NB_DEGAT_INIT;
 	private int nbDegatEnnemi = NB_DEGAT_INIT;
 
@@ -436,8 +438,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				if (tirNormalSelectionne)
 					bouletCanonNormal.setVitesse(vitesse);
 				if (tirEparpilleSelectionne) {
-					bouletCanonEparpillePetit.setVitesse(vitesse);
-					bouletCanonEparpilleGrand.setVitesse(vitesse);
+					bouletCanonEparpillePetit.setVitesse(vitesse.add(ajustEparpPetit));
+					bouletCanonEparpilleGrand.setVitesse(vitesse.add(ajustEparpGrand));
 					bouletCanonEparpilleMoyen.setVitesse(vitesse);
 				}
 				trajectoireProjectile = new TrajectoireProjectile(xTank, yTank, -angleTir, gravite, vitesseInit,
@@ -1185,9 +1187,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				yPointDeVieEnnemi, xBouclierEnnemi, yBouclierEnnemi, largeurBarreVieBouclier, pixelsParMetre);
 
 		bouletCanonEparpilleGrand = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces,
-				masseJoueur + 2, deltaT, diametre + 0.1, angleTir, vitesseInit, pixelsParMetre);
+				masseJoueur , deltaT, diametre + 0.1, angleTir, vitesseInit, pixelsParMetre);
 		bouletCanonEparpillePetit = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces,
-				masseJoueur - 2, deltaT, diametre - 0.1, angleTir, vitesseInit, pixelsParMetre);
+				masseJoueur , deltaT, diametre - 0.1, angleTir, vitesseInit, pixelsParMetre);
 		bouletCanonEparpilleMoyen = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masseJoueur,
 				deltaT, diametre, angleTir, vitesseInit, pixelsParMetre);
 
@@ -1207,7 +1209,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	@Override
 	public void paintComponent(Graphics g) {
 		donnesTank = GestionnaireDesDonnes.getInstance().getDonnesTank();
+		if(nbPointDeVieEnnemi>0){
 		chargerLesDonnees();
+		}
 
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
@@ -1242,7 +1246,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			amelioApparition();
 			reini();
 		} // fin si
-		chargerLesDonnees();
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
 		char_assaut.dessiner(g2d);
@@ -1339,16 +1342,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-					case "temps":
-						lblTemps.setText("" + evt.getNewValue());
+						case "temps":
+							lblTemps.setText("" + evt.getNewValue());
 
-						break;
+							break;
 
-					case "tempsEcoule":
+						case "tempsEcoule":
 
-						tempsEcoule = (long) evt.getNewValue();
+							tempsEcoule = (long) evt.getNewValue();
 
-						break;
+							break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -1372,80 +1375,82 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void deplacementChar(KeyEvent e) {
 		int code = e.getKeyCode();
 		switch (code) {
-		case KeyEvent.VK_RIGHT:
+			case KeyEvent.VK_RIGHT:
 
-			if ((x2 + deplacement) < largeurDuComposantEnMetres && carburantJoueur > 0) {
-				x1 += deplacement;
-				x2 += deplacement;
-				trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
-						pixelsParMetre);
+				if ((x2 + deplacement) < largeurDuComposantEnMetres && carburantJoueur > 0) {
+					x1 += deplacement;
+					x2 += deplacement;
+					trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
+							pixelsParMetre);
 
-				xPointDeVieJoueur = xTank;
-				yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
-				xBouclierJoueur = xTank;
-				yBouclierJoueur = yTank - espaceEntreTankEtBarre;
-				barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
-						xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur, largeurBarreVieBouclier,
-						pixelsParMetre);
-				donnesTank.setX1(x1);
-				donnesTank.setX2(x2);
-				donnesTank.setxPointDeVieJoueur(xPointDeVieJoueur);
-				donnesTank.setyPointDeVieJoueur(yPointDeVieJoueur);
-				donnesTank.setxBouclierJoueur(xBouclierJoueur);
-				donnesTank.setyBouclierJoueur(yBouclierJoueur);
+					xPointDeVieJoueur = xTank;
+					yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
+					xBouclierJoueur = xTank;
+					yBouclierJoueur = yTank - espaceEntreTankEtBarre;
+					barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
+							xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur,
+							largeurBarreVieBouclier,
+							pixelsParMetre);
+					donnesTank.setX1(x1);
+					donnesTank.setX2(x2);
+					donnesTank.setxPointDeVieJoueur(xPointDeVieJoueur);
+					donnesTank.setyPointDeVieJoueur(yPointDeVieJoueur);
+					donnesTank.setxBouclierJoueur(xBouclierJoueur);
+					donnesTank.setyBouclierJoueur(yBouclierJoueur);
 
-				firePropertyChange("x1", null, x1);
-				firePropertyChange("x2", null, x2);
-				gereurCarburant();
-				amelioTouche();
-			} // fin si
-			break;
-		case KeyEvent.VK_LEFT:
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
+					gereurCarburant();
+					amelioTouche();
+				} // fin si
+				break;
+			case KeyEvent.VK_LEFT:
 
-			if ((x1 - deplacement) > 0 && carburantJoueur > 0) {
-				x1 -= deplacement;
-				x2 -= deplacement;
+				if ((x1 - deplacement) > 0 && carburantJoueur > 0) {
+					x1 -= deplacement;
+					x2 -= deplacement;
 
-				trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
-						pixelsParMetre);
-				xPointDeVieJoueur = xTank;
-				yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
-				xBouclierJoueur = xTank;
-				yBouclierJoueur = yTank - espaceEntreTankEtBarre;
-				barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
-						xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur, largeurBarreVieBouclier,
-						pixelsParMetre);
-				donnesTank.setX1(x1);
-				donnesTank.setX2(x2);
-				donnesTank.setX1(x1);
-				donnesTank.setX2(x2);
-				donnesTank.setxPointDeVieJoueur(xPointDeVieJoueur);
-				donnesTank.setyPointDeVieJoueur(yPointDeVieJoueur);
-				donnesTank.setxBouclierJoueur(xBouclierJoueur);
-				donnesTank.setyBouclierJoueur(yBouclierJoueur);
+					trajectoireProjectile = new TrajectoireProjectile(x1, yTank, -angleTir, gravite, vitesseInit,
+							pixelsParMetre);
+					xPointDeVieJoueur = xTank;
+					yPointDeVieJoueur = yTank - espaceEntreTankEtBarre;
+					xBouclierJoueur = xTank;
+					yBouclierJoueur = yTank - espaceEntreTankEtBarre;
+					barreDeVieEtBouclierJoueur = new BarreDeVieEtBouclier(nbPointDeVieJoueur, nbBouclierJoueur,
+							xPointDeVieJoueur, yPointDeVieJoueur, xBouclierJoueur, yBouclierJoueur,
+							largeurBarreVieBouclier,
+							pixelsParMetre);
+					donnesTank.setX1(x1);
+					donnesTank.setX2(x2);
+					donnesTank.setX1(x1);
+					donnesTank.setX2(x2);
+					donnesTank.setxPointDeVieJoueur(xPointDeVieJoueur);
+					donnesTank.setyPointDeVieJoueur(yPointDeVieJoueur);
+					donnesTank.setxBouclierJoueur(xBouclierJoueur);
+					donnesTank.setyBouclierJoueur(yBouclierJoueur);
 
-				firePropertyChange("x1", null, x1);
-				firePropertyChange("x2", null, x2);
+					firePropertyChange("x1", null, x1);
+					firePropertyChange("x2", null, x2);
 
-				gereurCarburant();
-				amelioTouche();
+					gereurCarburant();
+					amelioTouche();
 
-			} // fin si
-			break;
-		case KeyEvent.VK_UP:
+				} // fin si
+				break;
+			case KeyEvent.VK_UP:
 
-			changerAngleTirHaut();
-			break;
-		case KeyEvent.VK_DOWN:
-			changerAngleTirBas();
-			break;
-		case KeyEvent.VK_SPACE:
-			if (tourJoueur || (tirEparpilleSelectionne && nbTirEparp != 0)
-					|| (tirRebondSelectionne && nbTirRebond != 0)) {
-				etatTire = true;
-				spnVitesse.setEnabled(false);
-				demarrer();
-			} // fin si
+				changerAngleTirHaut();
+				break;
+			case KeyEvent.VK_DOWN:
+				changerAngleTirBas();
+				break;
+			case KeyEvent.VK_SPACE:
+				if (tourJoueur || (tirEparpilleSelectionne && nbTirEparp != 0)
+						|| (tirRebondSelectionne && nbTirRebond != 0)) {
+					etatTire = true;
+					spnVitesse.setEnabled(false);
+					demarrer();
+				} // fin si
 
 		}// fin switch
 	}// fin méthode
@@ -1465,8 +1470,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if (tirNormalSelectionne)
 				bouletCanonNormal.setVitesse(vitesse);
 			if (tirEparpilleSelectionne) {
-				bouletCanonEparpillePetit.setVitesse(vitesse);
-				bouletCanonEparpilleGrand.setVitesse(vitesse);
+				bouletCanonEparpillePetit.setVitesse(vitesse.add(ajustEparpPetit));
+				bouletCanonEparpilleGrand.setVitesse(vitesse.add(ajustEparpGrand));
 				bouletCanonEparpilleMoyen.setVitesse(vitesse);
 			}
 			if (tirRebondSelectionne) {
@@ -1480,8 +1485,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if (tirNormalSelectionne)
 				bouletCanonNormal.setVitesse(vitesse);
 			if (tirEparpilleSelectionne) {
-				bouletCanonEparpillePetit.setVitesse(vitesse);
-				bouletCanonEparpilleGrand.setVitesse(vitesse);
+				bouletCanonEparpillePetit.setVitesse(vitesse.add(ajustEparpPetit));
+				bouletCanonEparpilleGrand.setVitesse(vitesse.add(ajustEparpGrand));
 				bouletCanonEparpilleMoyen.setVitesse(vitesse);
 			}
 			if (tirRebondSelectionne) {
@@ -1508,8 +1513,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if (tirNormalSelectionne)
 				bouletCanonNormal.setVitesse(vitesse);
 			if (tirEparpilleSelectionne) {
-				bouletCanonEparpillePetit.setVitesse(vitesse);
-				bouletCanonEparpilleGrand.setVitesse(vitesse);
+				bouletCanonEparpillePetit.setVitesse(vitesse.add(ajustEparpPetit));
+				bouletCanonEparpilleGrand.setVitesse(vitesse.add(ajustEparpGrand));
 				bouletCanonEparpilleMoyen.setVitesse(vitesse);
 			}
 			if (tirRebondSelectionne) {
@@ -1524,8 +1529,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			if (tirNormalSelectionne)
 				bouletCanonNormal.setVitesse(vitesse);
 			if (tirEparpilleSelectionne) {
-				bouletCanonEparpillePetit.setVitesse(vitesse);
-				bouletCanonEparpilleGrand.setVitesse(vitesse);
+				bouletCanonEparpillePetit.setVitesse(vitesse.add(ajustEparpPetit));
+				bouletCanonEparpilleGrand.setVitesse(vitesse.add(ajustEparpGrand));
 				bouletCanonEparpilleMoyen.setVitesse(vitesse);
 			}
 			if (tirRebondSelectionne) {
@@ -1581,7 +1586,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		tempsTotal += deltaT;
 		if (tourJoueur && tirNormalSelectionne) {
 			bouletCanonNormal.avancerUnPas(deltaT);
-			System.out.println("sommesDesForces: " + bouletCanonNormal.getSommeDesForce());
 		}
 		if (tourJoueur && tirEparpilleSelectionne) {
 			if (!arretTirEparpGrand)
@@ -1914,18 +1918,18 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				}
 
 				switch (donnesTank.getTypePlaneteTerrain()) {
-				case TERRE:
-					cboTypeTerrain.setSelectedIndex(0);
-					break;
-				case MARS:
-					cboTypeTerrain.setSelectedIndex(1);
-					break;
-				case MERCURE:
-					cboTypeTerrain.setSelectedIndex(2);
-					break;
-				case LUNE:
-					cboTypeTerrain.setSelectedIndex(3);
-					break;
+					case TERRE:
+						cboTypeTerrain.setSelectedIndex(0);
+						break;
+					case MARS:
+						cboTypeTerrain.setSelectedIndex(1);
+						break;
+					case MERCURE:
+						cboTypeTerrain.setSelectedIndex(2);
+						break;
+					case LUNE:
+						cboTypeTerrain.setSelectedIndex(3);
+						break;
 
 				}
 
@@ -1993,18 +1997,18 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				}
 
 				switch (donnesTank.getTypePlaneteTerrain()) {
-				case TERRE:
-					cboTypeTerrain.setSelectedIndex(0);
-					break;
-				case MARS:
-					cboTypeTerrain.setSelectedIndex(1);
-					break;
-				case MERCURE:
-					cboTypeTerrain.setSelectedIndex(2);
-					break;
-				case LUNE:
-					cboTypeTerrain.setSelectedIndex(3);
-					break;
+					case TERRE:
+						cboTypeTerrain.setSelectedIndex(0);
+						break;
+					case MARS:
+						cboTypeTerrain.setSelectedIndex(1);
+						break;
+					case MERCURE:
+						cboTypeTerrain.setSelectedIndex(2);
+						break;
+					case LUNE:
+						cboTypeTerrain.setSelectedIndex(3);
+						break;
 
 				}
 
@@ -2047,6 +2051,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				"<html><font color='black'><center>" + char_ennemi.positionToString() + "</center></font></html>");
 		lblNbRestantTirRebond.setText("Nombre restant de tir rebondissant:" + nbTirRebond);
 		lblNbRestantTirEparpille.setText("Nombre restant de tir éparpillé:" + nbTirEparp);
+		lblPointDeVieEnnemi.setText("Point de Vie Ennemi: " + nbPointDeVieEnnemi);
+		lblBouclierEnnemi.setText("Point de bouclier Ennemi:" + nbBouclierEnnemi);
 
 		if (tirNormalSelectionne) {
 			panelDonneTirRebond.setVisible(false);
@@ -2185,42 +2191,42 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
 
 				switch (cboTypeTerrain.getSelectedIndex()) {
-				case 0:
-					donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
-					break;
+					case 0:
+						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
+						break;
 
-				case 1:
-					donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
+					case 1:
+						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
 
-					break;
-				case 2:
-					donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
+						break;
+					case 2:
+						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
 
-					break;
-				case 3:
-					donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
+						break;
+					case 3:
+						donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
 
-					break;
+						break;
 
 				}
 
 				switch (cboTypeTirs.getSelectedIndex()) {
-				case 0:
-					donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-					donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-					donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
-					break;
+					case 0:
+						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+						break;
 
-				case 1:
-					donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-					donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-					donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
-					break;
-				case 2:
-					donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-					donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-					donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
-					break;
+					case 1:
+						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+						break;
+					case 2:
+						donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+						donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+						donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+						break;
 				}
 
 				GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
@@ -2621,41 +2627,41 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Par Michel Vuu
 	private void typeTerrainSelectionne() {
 		switch (cboTypeTerrain.getSelectedIndex()) {
-		case (0):
-			terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
-			terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
-			donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
+			case (0):
+				terrain.setTypeDeTerrain(TypePlaneteTerrain.TERRE);
+				terrain.setGravite(TypePlaneteTerrain.TERRE.getGravite());
+				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.TERRE);
 
-			gravite = TypePlaneteTerrain.TERRE.getGravite();
+				gravite = TypePlaneteTerrain.TERRE.getGravite();
 
-			repaint();
-			break;
+				repaint();
+				break;
 
-		case (1):
-			terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
-			terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
-			donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
+			case (1):
+				terrain.setTypeDeTerrain(TypePlaneteTerrain.MARS);
+				terrain.setGravite(TypePlaneteTerrain.MARS.getGravite());
+				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MARS);
 
-			gravite = TypePlaneteTerrain.MARS.getGravite();
-			bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
-			repaint();
-			break;
-		case (2):
-			terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
-			terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
-			donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
+				gravite = TypePlaneteTerrain.MARS.getGravite();
+				bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
+				repaint();
+				break;
+			case (2):
+				terrain.setTypeDeTerrain(TypePlaneteTerrain.MERCURE);
+				terrain.setGravite(TypePlaneteTerrain.MERCURE.getGravite());
+				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.MERCURE);
 
-			gravite = TypePlaneteTerrain.MERCURE.getGravite();
-			repaint();
-			break;
-		case (3):
-			terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
-			terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
-			donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
+				gravite = TypePlaneteTerrain.MERCURE.getGravite();
+				repaint();
+				break;
+			case (3):
+				terrain.setTypeDeTerrain(TypePlaneteTerrain.LUNE);
+				terrain.setGravite(TypePlaneteTerrain.LUNE.getGravite());
+				donnesTank.setTypePlaneteTerrain(TypePlaneteTerrain.LUNE);
 
-			gravite = TypePlaneteTerrain.LUNE.getGravite();
-			repaint();
-			break;
+				gravite = TypePlaneteTerrain.LUNE.getGravite();
+				repaint();
+				break;
 		}// fin switch
 		if (tirNormalSelectionne) {
 			bouletCanonNormal.setSommeDesForce(new SVector3d(0, gravite * masseJoueur, 0));
@@ -3006,7 +3012,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		if (!aireEparpPetitTerrain.isEmpty() || bouletCanonEparpillePetit.getPosition().getX() > 100) {
 			vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 					((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-			bouletCanonEparpillePetit.setVitesse(vitesse);
+			bouletCanonEparpillePetit.setVitesse(vitesse.add(ajustEparpPetit));
 			bouletCanonEparpillePetit.setPosition(new SVector3d(char_assaut.getX(), char_assaut.getY(), 0));
 			bouletCanonEparpillePetit.dessiner(g2d);
 			arretTirEparpPetit = true;
@@ -3038,7 +3044,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		if (!aireEparpGrandTerrain.isEmpty() || bouletCanonEparpilleGrand.getPosition().getX() > xMaxSeparator) {
 			vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 					((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-			bouletCanonEparpilleGrand.setVitesse(vitesse);
+			bouletCanonEparpilleGrand.setVitesse(vitesse.add(ajustEparpGrand));
 			bouletCanonEparpilleGrand.setPosition(new SVector3d(char_assaut.getX(), char_assaut.getY(), 0));
 			bouletCanonEparpilleGrand.dessiner(g2d);
 			arretTirEparpGrand = true;
@@ -3053,7 +3059,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		if (!aireEparpPetitVersTank.isEmpty()) {
 			vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
 					((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-			bouletCanonEparpillePetit.setVitesse(vitesse);
+			bouletCanonEparpillePetit.setVitesse(vitesse.add(ajustEparpPetit));
 			bouletCanonEparpillePetit.setPosition(new SVector3d(char_assaut.getX(), char_assaut.getY(), 0));
 			bouletCanonEparpillePetit.dessiner(g2d);
 			arretTirEparpPetit = true;
@@ -3210,7 +3216,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		SVector3d vitesseBoulet = bouletCanonRebond.getVitesse();
 		double vitesseBouletNormale = vitesseBoulet.dot(normalP1p2);
 		SVector3d vitesseRebond = vitesseBoulet.substract((normalP1p2.multiply(vitesseBouletNormale * 2)));
-		if (bouletCanonRebond.getPosition().getX() >= xMaxSeparator || bouletCanonRebond.getPosition().getX() <= 0) {
+		if (bouletCanonRebond.getPosition().getX() >= 100 || bouletCanonRebond.getPosition().getX() <= 0) {
 			vitesseRebond = new SVector3d(vitesseBoulet.getX() * -1, vitesseBoulet.getY(), 0);
 		}
 		return vitesseRebond;
@@ -3293,17 +3299,16 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Jason Yin
 	private void gereurDegatEnnemi() {
 		if (nbBouclierEnnemi > 0) {
-			nbBouclierEnnemi -= nbDegatJoueur;
+			nbBouclierEnnemi -= calculDegatJoueur();
 		} else if (nbPointDeVieEnnemi > 0 && nbBouclierEnnemi == 0) {
-			nbPointDeVieEnnemi -= nbDegatJoueur;
-		} else if (nbPointDeVieEnnemi == 0) {
+			nbPointDeVieEnnemi -= calculDegatJoueur();
+		} else if (nbPointDeVieEnnemi <= 0) {
 			System.out.println("Vous avez gagné");
-			nbPointDeVieEnnemi = 0;
 			victoire();
 
 			ajouterDonnesClassementsEtBadges();
 		}
-
+		System.out.println("nb HP:"+ nbPointDeVieEnnemi);
 		donnesTank.setNbPointDeVieEnnemi(nbPointDeVieEnnemi);
 		donnesTank.setNbBouclierEnnemi(nbBouclierEnnemi);
 		barreDeVieEtBouclierEnnemi = new BarreDeVieEtBouclier(nbPointDeVieEnnemi, nbBouclierEnnemi, xPointDeVieEnnemi,
@@ -3322,7 +3327,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			nbBouclierJoueur -= nbDegatEnnemi;
 		} else if (nbPointDeVieJoueur > 0 && nbBouclierJoueur == 0) {
 			nbPointDeVieJoueur -= nbDegatEnnemi;
-		} else if (nbPointDeVieJoueur == 0) {
+		} else if (nbPointDeVieJoueur <= 0) {
 			nbPointDeVieJoueur = 0;
 			System.out.println("Vous avez perdu");
 			defaite();
@@ -3335,6 +3340,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		// donnesTank.setNbPVJoueur(nbPointDeVieJoueur);
 		lblPointDeVieJoueur.setText("Point de Vie Joueur: " + nbPointDeVieJoueur);
 		lblBouclierJoueur.setText("Point de bouclier:" + nbBouclierJoueur);
+	}
+
+	private int calculDegatJoueur(){
+		int degatSelonMasse = nbDegatJoueur+((int)(2*masseJoueur));
+		return degatSelonMasse;
 	}
 
 	/**
@@ -3353,26 +3363,38 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGtank8(true);
 
 		if (Math.round(tempsEcoule / 1000000000.0) <= 120) {
-			System.out.println("3 étoiles");
-			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(3);
-			menuFinJeu.getBtnSuivant().setEnabled(true);
-			menuFinJeu.majEtoilesAffiches(4);
+			if (GestionnaireDesDonnes.getInstance().getDonnesTank().isModeTriche() == false) {
+				System.out.println("3 étoiles");
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(3);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(4);
+
+			}
 
 		} else if (Math.round(tempsEcoule / 1000000000.0) <= 180 && Math.round(tempsEcoule / 1000000000.0) > 120) {
-			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(2);
-			menuFinJeu.getBtnSuivant().setEnabled(true);
-			menuFinJeu.majEtoilesAffiches(4);
+			if (GestionnaireDesDonnes.getInstance().getDonnesTank().isModeTriche() == false) {
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(2);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(4);
+
+			}
 
 		} else if (Math.round(tempsEcoule / 1000000000.0) <= 240 && Math.round(tempsEcoule / 1000000000.0) > 180) {
-			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(1);
-			menuFinJeu.getBtnSuivant().setEnabled(true);
-			menuFinJeu.majEtoilesAffiches(4);
+			if (GestionnaireDesDonnes.getInstance().getDonnesTank().isModeTriche() == false) {
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(1);
+				menuFinJeu.getBtnSuivant().setEnabled(true);
+				menuFinJeu.majEtoilesAffiches(4);
+
+			}
 
 		} else {
-			GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
-			menuFinJeu.getBtnSuivant().setEnabled(false);
-			menuFinJeu.majEtoilesAffiches(4);
-			menuFinJeu.getMessageLabel().setVisible(true);
+			if (GestionnaireDesDonnes.getInstance().getDonnesTank().isModeTriche() == false) {
+				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesTank(0);
+				menuFinJeu.getBtnSuivant().setEnabled(false);
+				menuFinJeu.majEtoilesAffiches(4);
+				menuFinJeu.getMessageLabel().setVisible(true);
+
+			}
 
 		}
 	}
@@ -3399,23 +3421,23 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-				case "return":
-					firePropertyChange("selecNiveau", 0, 1);
-					menuFinJeu.setVisible(false);
+					case "return":
+						firePropertyChange("selecNiveau", 0, 1);
+						menuFinJeu.setVisible(false);
 
-					break;
+						break;
 
-				case "recommencer":
-					reini();
-					classeTemps.demarrer();
-					menuFinJeu.setVisible(false);
-					break;
+					case "recommencer":
+						reini();
+						classeTemps.demarrer();
+						menuFinJeu.setVisible(false);
+						break;
 
-				case "suivant":
-					firePropertyChange("selecNiveau", 0, 1);
-					menuFinJeu.setVisible(false);
+					case "suivant":
+						firePropertyChange("selecNiveau", 0, 1);
+						menuFinJeu.setVisible(false);
 
-					break;
+						break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -3514,45 +3536,47 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	// Par Michel Vuu
 	private void typeDeTirSelectionne() {
 		switch (cboTypeTirs.getSelectedIndex()) {
-		case (0):
-			tirNormalSelectionne = true;
-			tirRebondSelectionne = false;
-			tirEparpilleSelectionne = false;
-			vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-					((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-			bouletCanonNormal.setVitesse(vitesse);
+			case (0):
+				tirNormalSelectionne = true;
+				tirRebondSelectionne = false;
+				tirEparpilleSelectionne = false;
+				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+				bouletCanonNormal.setVitesse(vitesse);
 
-			donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-			donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-			donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
 
-			break;
-		case (1):
-			tirNormalSelectionne = false;
-			tirRebondSelectionne = true;
-			tirEparpilleSelectionne = false;
-			vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-					((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-			bouletCanonNormal.setVitesse(vitesse);
+				break;
+			case (1):
+				tirNormalSelectionne = false;
+				tirRebondSelectionne = true;
+				tirEparpilleSelectionne = false;
+				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+				bouletCanonRebond.setVitesse(vitesse);
 
-			donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-			donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-			donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
 
-			break;
-		case (2):
-			tirNormalSelectionne = false;
-			tirRebondSelectionne = false;
-			tirEparpilleSelectionne = true;
-			vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
-					((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
-			bouletCanonNormal.setVitesse(vitesse);
+				break;
+			case (2):
+				tirNormalSelectionne = false;
+				tirRebondSelectionne = false;
+				tirEparpilleSelectionne = true;
+				vitesse = new SVector3d(((Math.cos(angleTir * Math.PI / 180)) * vitesseInit),
+						((Math.sin(angleTir * Math.PI / 180)) * vitesseInit * -1), 0);
+				bouletCanonEparpilleGrand.setVitesse(vitesse.add(ajustEparpGrand));
+				bouletCanonEparpilleMoyen.setVitesse(vitesse);
+				bouletCanonEparpillePetit.setVitesse(vitesse.add(ajustEparpPetit));
 
-			donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
-			donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
-			donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
+				donnesTank.setTirNormalSelectionne(tirNormalSelectionne);
+				donnesTank.setTirRebondSelectionne(tirRebondSelectionne);
+				donnesTank.setTirEparpilleSelectionne(tirEparpilleSelectionne);
 
-			break;
+				break;
 		}
 		// fin switch
 	}// fin méthode

@@ -146,10 +146,6 @@ public class Resistance extends Fil {
 				for (Line2D line: lines) {
 					g2dPrive.draw(mat.createTransformedShape(line));
 				}
-				g2dPrive.setColor(Color.GREEN);
-				g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
-				g2dPrive.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-35));
-				g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohms(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-45));
 			}
 
 			g2dPrive.setColor(Color.black);
@@ -157,17 +153,43 @@ public class Resistance extends Fil {
 			for (Line2D line: lines) {
 				g2dPrive.draw(mat.createTransformedShape(line));
 			}
-			if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
-				cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
-				cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
-				g2dPrive.setColor(COULEUR_CERCLE);
-				g2dPrive.fill(cercleOriginine);
-				g2dPrive.fill(cercleDestination);
-				g2dPrive.setStroke(new BasicStroke(2));
-				g2dPrive.setColor(Color.BLACK);
-				g2dPrive.draw(cercleOriginine);
-				g2dPrive.draw(cercleDestination);
-			}
+		}
+	}
+
+	/**
+	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance.
+	 * @param g Contexte graphique
+	 */
+	@Override
+	public void dessinerCerclesExtremites(Graphics2D g) {
+		if (origine != null && destination != null && (survole||selectionne)) {
+			Graphics2D g2dPrive = (Graphics2D) g.create();
+			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
+			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
+			g2dPrive.setColor(COULEUR_CERCLE);
+			g2dPrive.fill(cercleOriginine);
+			g2dPrive.fill(cercleDestination);
+			g2dPrive.setStroke(new BasicStroke(2));
+			g2dPrive.setColor(Color.BLACK);
+			g2dPrive.draw(cercleOriginine);
+			g2dPrive.draw(cercleDestination);
+		}
+	}
+
+	/**
+	 * Cette méthode dessine les données scientifiques de la résistance.
+	 * @param g Contexte graphique
+	 */
+	// Ismaïl Boukari
+	@Override
+	public void dessinerDonnesScientifiques(Graphics2D g) {
+		if (survole) {
+			Graphics2D g2dPrive = (Graphics2D) g.create();
+			g2dPrive.setColor(COULEUR_DONNEES);
+			g2dPrive.setFont(Circuit.interBlack.deriveFont(15f));
+			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+			g2dPrive.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-30));
+			g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohms(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-45));
 		}
 	}
 

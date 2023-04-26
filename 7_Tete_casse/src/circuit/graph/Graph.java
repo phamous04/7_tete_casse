@@ -522,7 +522,7 @@ public class Graph {
 
 			}
 		}
-		printEquationsSystem(equations);
+		Utils.printEquationsSystem(equations);
 	}
 
 	/**
@@ -531,7 +531,7 @@ public class Graph {
 	private void removeEmptyLines() {
 		cyclesVidesIndex.clear();
 		System.out.println("Equations avant suppression des lignes vides:");
-		printEquationsSystem(equations);
+		Utils.printEquationsSystem(equations);
 		for (double[] equation: equations) {
 			boolean ligneVide = true;
 			for (int i = 0; i<equation.length; i++) {
@@ -560,7 +560,7 @@ public class Graph {
 			}
 		}
 		System.out.println("Equations après suppression des lignes vides:");
-		printEquationsSystem(equations);
+		Utils.printEquationsSystem(equations);
 	}
 
 	/**
@@ -617,44 +617,6 @@ public class Graph {
 			}
 		}
 	}
-
-	/**
-   * M�thode qui effectue l'affichage du syst�me d'�quation du circuit.
-   * 
-   * @param equations Le syst�me d'�quation.
-   */
-  private static void printEquationsSystem(List<double[]> equations)
-  {
-    // Faire l'it�ration des �quations.
-    for(double[] eq : equations)
-    {
-      // Faire l'it�ration des coefficients.
-      for(int i = 0; i < eq.length; i++)
-      {    
-        // Affichage du 1ier param�tre.
-        if(i == 0)
-          if(eq[i] >= 0)
-            System.out.print(eq[i] +" I" + (i+1) + "  ");
-          else
-            System.out.print("- " + Math.abs(eq[i]) +" I" + (i+1) + "  ");
-        // Affichage du 2i�me au (N-1)i�me param�tre.
-        else
-          if(i != eq.length-1)
-            if(eq[i] >= 0)
-              System.out.print(" + " + eq[i] + " I" + (i+1) + "  ");
-            else
-              System.out.print(" - " + Math.abs(eq[i]) + " I" + (i+1) + "  ");
-          // Affichage du Ni�me param�tre.
-          else
-            if(eq[i] >= 0)
-              System.out.print(" + " + eq[i] + " = 0");
-            else
-              System.out.print(" - " + Math.abs(eq[i]) + " = 0");
-      }
-      System.out.println();
-      System.out.println();
-    }
-  }
 
   /**
    * Méthode qui effectue l'affichage de la matrice de branches communes.
@@ -778,7 +740,6 @@ public class Graph {
 		}
 		return true;
 	}
-
 	public double[][] getCurrentMatrix() {
 		return currentMatrix;
 	}
