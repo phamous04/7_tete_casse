@@ -15,6 +15,15 @@ public class DonnesCircuit implements Serializable {
 
     private long tempsEcoule = 0;
     private double temps = 0;
+    private boolean modeTriche = false;
+
+    public boolean isModeTriche() {
+        return modeTriche;
+    }
+
+    public void setModeTriche(boolean modeTriche) {
+        this.modeTriche = modeTriche;
+    }
 
     public double getTemps() {
         return temps;
@@ -37,7 +46,7 @@ public class DonnesCircuit implements Serializable {
     }
 
     public void setFils(ArrayList<Fil> fils) {
-        this.fils = fils;
+        this.fils = new ArrayList<Fil>(fils);
     }
 
 

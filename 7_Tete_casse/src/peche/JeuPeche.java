@@ -12,31 +12,34 @@ import javax.swing.border.EmptyBorder;
  * @author Michel Vuu
  *
  */
-public class Jeu_Peche extends JFrame {
-
+public class JeuPeche extends JFrame {
+	/** Le panneau qui contient le jeu de pêche */
 	private JPanel contentPane;
+	/** La zone d'animation du jeu de pêche */
 	private Peche peche;
 
 	/**
 	 * Lance l'application.
+	 * 
+	 * @param args L'argument
 	 */
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					Jeu_Peche frame = new Jeu_Peche();
+					JeuPeche frame = new JeuPeche();
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
 			}
 		});
-	}//fin méthode
+	}// fin méthode
 
 	/**
 	 * Création du cadre.
 	 */
-	public Jeu_Peche() {
+	public JeuPeche() {
 		peche = new Peche();
 
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

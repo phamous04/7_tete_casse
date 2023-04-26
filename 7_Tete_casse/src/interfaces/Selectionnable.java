@@ -17,6 +17,7 @@ public interface Selectionnable {
 	 * 
 	 * @param xPix Coordonnée en x du point (exprimé en pixels) 
 	 * @param yPix Coordonnée en y du point (exprimé en pixels)
+	 * @return true si l'objet contient le point, false sinon
 	 */
 	public boolean contient(double xPix, double yPix);
 	

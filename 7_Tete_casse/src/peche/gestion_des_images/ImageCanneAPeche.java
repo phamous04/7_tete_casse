@@ -14,12 +14,19 @@ import javax.imageio.ImageIO;
  *
  */
 public class ImageCanneAPeche {
+	/** Position en x de l'image */
 	private double x;
+	/** Position en y de l'image */
 	private double y;
+	/** Largeur de l'image */
 	private double largeur;
+	/** Hauteur de l'image */
 	private double hauteur;
-	private Image image;
+	/** L'image du bateau */
+	private Image image = null;
+	/** Lien de l'image */
 	private URL lienImage;
+	/** Pixel par mètre */
 	private double pixelsParMetre;
 
 	/**
@@ -72,32 +79,36 @@ public class ImageCanneAPeche {
 	}// fin méthode
 
 	/**
+	 * Retourne la position en x de la canne à pêche
 	 * 
-	 * @return
+	 * @return La position en x de la canne à pêche
 	 */
 	public double getX() {
 		return x;
 	}// fin méthode
 
 	/**
+	 * Modifie la valeur de la position en x de la canne à pêche
 	 * 
-	 * @param x
+	 * @param x Position de la canne à pêche en x
 	 */
 	public void setX(double x) {
 		this.x = x;
 	}// fin méthode
 
 	/**
+	 * Retourne la position en y de la canne à pêche
 	 * 
-	 * @return
+	 * @return La position en y de la canne à pêche
 	 */
 	public double getY() {
 		return y;
 	}// fin méthode
 
 	/**
+	 * Modifie la valeur de la position en y de la canne à pêche
 	 * 
-	 * @param y
+	 * @param y Position de la canne à pêche en y
 	 */
 
 	public void setY(double y) {
@@ -105,48 +116,54 @@ public class ImageCanneAPeche {
 	}// fin méthode
 
 	/**
+	 * Retourne la largeur de la canne à pêche
 	 * 
-	 * @return
+	 * @return La largeur de la canne à pêche
 	 */
 	public double getLargeur() {
 		return largeur;
 	}// fin méthode
 
 	/**
+	 * Modifie la valeur de la largeur de la canne à pêche
 	 * 
-	 * @param largeur
+	 * @param largeur Largeur de la canne à pêche
 	 */
 	public void setLargeur(double largeur) {
 		this.largeur = largeur;
 	}// fin méthode
 
 	/**
+	 * Retourne la hauteur de la canne à pêche
 	 * 
-	 * @return
+	 * @return La hauteur de la canne à pêche
 	 */
 	public double getHauteur() {
 		return hauteur;
 	}// fin méthode
 
 	/**
+	 * Modifie la valeur de la hauteur de la canne à pêche
 	 * 
-	 * @param hauteur
+	 * @param hauteur hauteur de la canne à pêche
 	 */
 	public void setHauteur(double hauteur) {
 		this.hauteur = hauteur;
 	}// fin méthode
 
 	/**
+	 * Retourne le pixel par mètre
 	 * 
-	 * @return
+	 * @return Le pixel par mètre
 	 */
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
 
 	/**
+	 * Modifie le pixel par mètre
 	 * 
-	 * @param pixelsParMetre
+	 * @param pixelsParMetre Pixel par mètre
 	 */
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;

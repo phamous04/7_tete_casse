@@ -1,10 +1,7 @@
 package circuit.graph;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import circuit.kirchhof.SMatrix;
 
 /**
  * Classe testant les implémentations de la classe Graph.

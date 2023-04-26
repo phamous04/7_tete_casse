@@ -4,15 +4,13 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
-import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
-import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
-import java.awt.geom.Rectangle2D.Double;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import application.AppPrincipale7;
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
 import outils.Utils;
@@ -28,19 +26,24 @@ import outils.Utils;
  */
 public class Fil implements Dessinable, Serializable, Selectionnable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	final protected Color PLACEMENT_COLOR = new Color(0,0,0,100);
 	final protected Color SELECTION_COLOR = new Color(127,255,212); 
 	final protected Color HOVER_COLOR = new Color(108,180,238,180);
 	final protected Color CURRENT_COLOR = new Color(255,255,0);
 	final protected Color COULEUR_CERCLE = new Color(169,169,169);
-
+	final protected Color COULEUR_DONNEES = new Color(168,0,255);
+	
 	protected Ellipse2D.Double cercleOriginine;
 	protected Ellipse2D.Double cercleDestination;
 	protected Point origine;
 	protected Point destination;
 	protected Node origineNode;
 	protected Node destinationNode;
-	protected final double rayon = 10;
+	protected final double RAYON = 10;
 	protected boolean enPlacement = true;
 	protected boolean survole = false;
 	protected boolean selectionne = false;
@@ -81,10 +84,10 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 	/**
 	 * Crée un nouveau fil avec les coordonnées des extrémités, le courant et le potentiel donnés.
-	 * @param x1 La coordonnée x de l'extrémité de départ du fil.
-	 * @param y1 La coordonnée y de l'extrémité de départ du fil.
-	 * @param x2 La coordonnée x de l'extrémité d'arrivée du fil.
-	 * @param y2 La coordonnée y de l'extrémité d'arrivée du fil.
+	 * @param x La coordonnée x du fil.
+	 * @param y La coordonnée y du fil.
+	 * @param width La largeur du fil.
+	 * @param height La hauteur du fil.
 	 * @param courant Le courant traversant le fil.
 	 * @param potentiel Le potentiel électrique du fil.
 	 */
@@ -103,8 +106,8 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	
 	/**
 	 * Crée un nouveau fil à partir d'un fil déjà créé (copie)
-	 * @param fil
-	 */
+	 * @param fil Le fil à copier.
+	 */ 
 	// Ismaïl Boukari
 	public Fil(Fil fil) {
 		this.x = fil.getX();
@@ -131,9 +134,10 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 	/**
 	 * Cette méthode dessine le fil. Elle prend en paramètre un objet "Graphics2D".
+	 * @param g2d Le contexte graphique.
 	 */
-	@Override
 	// Tin Pham
+	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		if (selectionne) {
@@ -142,10 +146,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		} else if (survole) {
 			g2dCopie.setColor(HOVER_COLOR);
 			g2dCopie.fill(rectangleDeSelection);
-			g2dCopie.setColor(Color.RED);
-			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", potentiel) + " volt(s)", (int)(x+width/2-15), (int)(y+height/2-15));
-			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
-			
 		} 
 		if (enPlacement) {
 			g2dCopie.setColor(PLACEMENT_COLOR);
@@ -154,19 +154,40 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 			g2dCopie.setColor(Color.BLACK);
 		}
 		g2dCopie.fill(fil);
-		if (origine != null && destination != null && survole) { // Je veux que les cercles apparaissent au dessus du fil.
-			cercleOriginine.setFrame(origine.getX()-rayon/2, origine.getY()-rayon/2, rayon, rayon);
-			cercleDestination.setFrame(destination.getX()-rayon/2, destination.getY()-rayon/2, rayon, rayon);
-			g2dCopie.setColor(COULEUR_CERCLE);
-			g2dCopie.fill(cercleOriginine);
-			g2dCopie.fill(cercleDestination);
-			g2dCopie.setStroke(new BasicStroke(2));
-			g2dCopie.setColor(Color.BLACK);
-			g2dCopie.draw(cercleOriginine);
-			g2dCopie.draw(cercleDestination);
-		}
 	}//Fin méthode
+	
+	/**
+	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance.
+	 * @param g Contexte graphique
+	 */
+	public void dessinerCerclesExtremites(Graphics2D g) {
+		if (origine != null && destination != null && (survole||selectionne)) {
+			Graphics2D g2dPrive = (Graphics2D) g.create();
+			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
+			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
+			g2dPrive.setColor(COULEUR_CERCLE);
+			g2dPrive.fill(cercleOriginine);
+			g2dPrive.fill(cercleDestination);
+			g2dPrive.setStroke(new BasicStroke(2));
+			g2dPrive.setColor(Color.BLACK);
+			g2dPrive.draw(cercleOriginine);
+			g2dPrive.draw(cercleDestination);
+		}
+	}
 
+	/**
+	 * Cette méthode dessine les données scientifiques du fil.
+	 * @param g Le contexte graphique.
+	 */
+	// Ismaïl Boukari
+	public void dessinerDonnesScientifiques(Graphics2D g) {
+		if (survole) {
+			Graphics2D g2dCopie = (Graphics2D) g.create();
+			g2dCopie.setColor(COULEUR_DONNEES);
+			g2dCopie.setFont(AppPrincipale7.interBlack.deriveFont(15f));
+			g2dCopie.drawString("I = " + String.format("%." + 3 + "f", courant) + " ampère(s)", (int)(x+width/2-15), (int)(y+height/2-35));
+		}
+	}
 	/**
 	 * Cette méthode dessine le courant dans le fil.
 	 * @param g2d Contexte graphique
@@ -228,9 +249,12 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 *
 	 * Cette méthode retourne si le fil contient le point (xPix, yPix). Elle prend
 	 * en paramètre les coordonnées du point en pixels.
+	 * @param xPix Coordonnée x du point en pixels
+	 * @param yPix Coordonnée y du point en pixels
+	 * @return boolean Vrai si le fil contient le point, faux sinon.
 	 */
-	@Override
 	// Tin Pham
+	@Override
 	public boolean contient(double xPix, double yPix) {
 		return fil.contains(xPix, yPix);
 	}//Fin méthode
@@ -368,12 +392,17 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		this.survole = filSurvole;
 	}
 	
-
+	/**
+	 * Méthode qui effectue la rotation d'un composant de 90 degrés dans le sens des aiguilles d'une montre.
+	 */
 	// Ismaïl Boukari
 	public void rotate90Deg() {
 		// Les fils ne seront pas tournés.
 	}
 	
+	/**
+	 * Méthode qui effectue la rotation d'un composant de 90 degrés dans le sens inverse des aiguilles d'une montre.
+	 */
 	// Ismaïl Boukari
 	public void rotateMinus90Deg() {
 		// Les fils ne seront pas tournés.
@@ -398,8 +427,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		try {
 			int dx = (int) (destination.getX() - origine.getX());
 			int dy = (int) (destination.getY() - origine.getY());
-
-			System.out.println(" (GENERATION DE POINTS POSITION) dx: " + dx + ", dy: " + dy);
 			pointsPosition.add(origine);
 			
 			if (dx>25) {
@@ -442,7 +469,6 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		int dx = (int) (destinationNode.getPosition().getX() - origineNode.getPosition().getX());
 		int dy = (int) (destinationNode.getPosition().getY() - origineNode.getPosition().getY());
 
-		System.out.println(" (GENERATION DE POINTS) dx: " + dx + ", dy: " + dy);
 		points.add(origine);
 
 		if (dx>25) {
@@ -488,9 +514,9 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	/**
 	 * Cette effectue une étape de l'animation du courant du fil.
 	 */
-	// wow :o
 	// Ismaïl Boukari
 	public void currentAnimationStep() {
+		// wow :o
 		if (points.size()>0) {
 			int dx = (int) (destinationNode.getPosition().getX() - origineNode.getPosition().getX());
 			int dy = (int) (destinationNode.getPosition().getY() - origineNode.getPosition().getY());
@@ -561,7 +587,10 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 
 	/**
 	 * Cette méthode permet de savoir si un point est dans le fil.
+	 * @param p le point à tester
+	 * @return true si le point est dans le fil, false sinon
 	 */
+	// Ismaïl Boukari
 	public boolean isPointInside(Point p) {
 		for (int i = 1; i < pointsPosition.size()-1; i++) {
 			if (p.equals(pointsPosition.get(i))) {
@@ -571,24 +600,13 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 		return false;
 	}
 
+	// Ismaïl Boukari
 	public List<Point> getPoints() {
 		return points;
 	}
 
-	// public Point getOrigineReference() {
-	// 	return origineReference;
-	// }
-
-	// public void setOrigineReference(Point origineReference) {
-	// 	this.origineReference = origineReference;
-	// }
-
-	// public Point getDestinationReference() {
-	// 	return destinationReference;
-	// }
-
-	// public void setDestinationReference(Point destinationReference) {
-	// 	this.destinationReference = destinationReference;
-	// }
-
+	// Ismaïl Boukari
+	public List<Point> getPositionPoints() {
+		return pointsPosition;
+	} 
 }

@@ -28,20 +28,25 @@ import moteurPhysique.SVector3d;
  */
 public class FlecheVectorielle implements Dessinable {
 
-	// Position initiale de l'origine de la fl�che en x et en y
+	/** Position initiale de l'origine de la fl�che en x et en y */
 	private double x1, y1;
-	// Positon finale de la t�te de la fl�che en x et en y
+	/** Positon finale de la t�te de la fl�che en x et en y */
 	private double x2, y2;
-	// Objets de type Line2D.Double repr�sentant le corps de la fl�che(ligne) et la
-	// t�te de la fl�che
+	/**
+	 * Objets de type Line2D.Double repr�sentant le corps de la fl�che(ligne) et la
+	 * tête de la flèche
+	 */
 	private Line2D.Double corps, traitDeTete; // geometrie necessaire
-	// Angle initiale entre les deux droites formant la pointe de la fl�che
+	/** Angle initiale entre les deux droites formant la pointe de la flèche */
 	private double angleTete = 30; // en degres, angle par defaut entre les deux segments formant la tete de fleche
-	// Longeur des traits servants � faire la pointe de la fl�che
-	private double longueurTraitDeTete = 0.01; // longueur par defaut des segments formant la tete
-	// Convertion de pixels en m�tres
+	/** Longeur des traits servants à faire la pointe de la flèche */
+	private double longueurTraitDeTete = 0.01;
+	/**
+	 * Longueur par defaut des segments formant la tete. Convertion de pixels en
+	 * mètres
+	 */
 	private double pixelsParMetre = 1;
-	
+	/** Couleur de la flèche */
 	private Color couleurFleche;
 
 	/**
@@ -79,6 +84,12 @@ public class FlecheVectorielle implements Dessinable {
 		creerLaGeometrie();
 	}
 
+	/**
+	 * Méthode qui s'occupe à faire en sorte que c'est le point d'origine
+	 * 
+	 * @param x Le x de la flèche
+	 * @param y Le y de la flèche
+	 */
 	public void setOrigine(double x, double y) {
 		this.x1 = x;
 		this.y1 = y;
@@ -124,7 +135,7 @@ public class FlecheVectorielle implements Dessinable {
 		g2dCopie.draw(mat.createTransformedShape(traitDeTete)); // un des deux traits qui formeront la tete de la fleche
 		mat.rotate(Math.toRadians(-(angleTete)), x2, y2);
 		g2dCopie.draw(mat.createTransformedShape(traitDeTete)); // deuxieme trait qui formeront la tete de la fleche
-			
+
 	}// fin
 
 	/**
@@ -191,9 +202,13 @@ public class FlecheVectorielle implements Dessinable {
 		this.pixelsParMetre = pixelsParMetre;
 	}
 
+	/**
+	 * Modifie la couleur de la flèche et récreer la flèche avec la nouvelle couleur
+	 * 
+	 * @param couleurFleche La couleur de la flèche
+	 */
 	public void setCouleurFleche(Color couleurFleche) {
 		this.couleurFleche = couleurFleche;
 	}
-	
 
 }

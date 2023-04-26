@@ -10,13 +10,13 @@ import moteurPhysique.SVector3d;
  */
 public class ObjetEau {
 	/** Vecteur position */
-	SVector3d position;
+	private SVector3d position;
 	/** Vecteur vitesse initial */
-	SVector3d vitesseInit;
+	private SVector3d vitesseInit;
 	/** Masse des objets attirables */
-	double masse;
+	private double masse;
 	/** Charge des objets attirables */
-	double charge;
+	private double charge;
 
 	/**
 	 * Constructeur

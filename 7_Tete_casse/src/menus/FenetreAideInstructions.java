@@ -29,6 +29,7 @@ public class FenetreAideInstructions extends JFrame {
 
 	/**
 	 * Constructeur: cr�e une fen�tre qui inclut une instance d'image avec d�filement
+	 * @param tableauImages le tableau des images
 	 */
 	public FenetreAideInstructions(String tableauImages[]) {
 		setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);

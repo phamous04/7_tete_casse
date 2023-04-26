@@ -30,6 +30,10 @@ import javax.swing.border.EtchedBorder;
  */
 public class Badges extends JPanel {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private JButton btnReturn;
 	private ImageIcon iconeReturn;
 	private JLabel lblTitreBadges;

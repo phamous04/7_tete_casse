@@ -10,7 +10,6 @@ import javax.imageio.ImageIO;
 /**
  * Classe qui représente le signe des plaques
  * 
- * @author Michel Vuu
  * @author Liangchen Liu
  *
  */
@@ -39,7 +38,6 @@ public class ImageBut {
 	 * @param hauteur Hauteur du l'image
 	 * @param image   Le chemin d'accès à l'image
 	 */
-	// Michel Vuu
 	public ImageBut(double x, double y, double largeur, double hauteur, URL image) {
 		this.x = x;
 		this.y = y;
@@ -50,6 +48,10 @@ public class ImageBut {
 		creerLaGeometrie();
 	}// fin constructeur
 
+	/**
+	 * Permet de créer la géométrie de l'image
+	 */
+	// Liangchen Liu
 	private void creerLaGeometrie() {
 		image = null;
 		try {

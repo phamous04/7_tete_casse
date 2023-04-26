@@ -68,9 +68,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		bouletTransfo=mat.createTransformedShape(boulet);
 		aireBoulet= new Area(bouletTransfo);
-		//System.out.println(pixelsParMetre);
 		g2dPrive.setColor(Color.CYAN );
-		//g2dPrive.fill(boulet);
 		g2dPrive.fill(bouletTransfo);
 	}//fin de méthode
 

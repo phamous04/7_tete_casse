@@ -30,6 +30,11 @@ import outils.OutilsImage;
  */
 public class MenuPrincipale extends JPanel {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	/** Instance de la classe chargerLesFichiers */
 	private GestionnaireDesDonnes chargerLesFichiers;
 
@@ -97,36 +102,37 @@ public class MenuPrincipale extends JPanel {
 	private void initialiserLesComposants() {
 		setLayout(null);
 
-		titreMenuPrincipal = new JLabel("Tête-Cassée");
+		titreMenuPrincipal = new JLabel("");
+		titreMenuPrincipal.setIcon(new ImageIcon(OutilsImage.lireImage("logotitre.png")));
 		titreMenuPrincipal.setForeground(new Color(10, 10, 10));
 		titreMenuPrincipal.setHorizontalAlignment(SwingConstants.CENTER);
 		titreMenuPrincipal.setFont(new Font("Arial Black", Font.PLAIN, 65));
-		titreMenuPrincipal.setBounds(1300 / 2 - largeurTitreMenuPrincipal / 2, posYTitreMenuPrincipal,
-				largeurTitreMenuPrincipal, hauteurTitreMenuPrincipal);
+		titreMenuPrincipal.setBounds(421, -52,
+				459, 468);
 		add(titreMenuPrincipal);
 
 		btnNouvellePartie = new JButton("Jouer");
 		btnNouvellePartie.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
+				btnNouvellePartie.setSelected(false);
 				nouvellePartie();
-
 			}// fin méthode
 		});// fin listener
 		btnNouvellePartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnNouvellePartie.setBounds(335, 250, largeurBoutons, hauteurBoutons);
+		btnNouvellePartie.setBounds(335, 324, largeurBoutons, hauteurBoutons);
 		add(btnNouvellePartie);
 
 		btnContinuerPartie = new JButton("Charger une sauvegarde");
 		btnContinuerPartie.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
+				btnContinuerPartie.setSelected(false);
 				continuerPartie();
-
 			}// fin méthode
 		});// fin listener
 		btnContinuerPartie.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnContinuerPartie.setBounds(670, 250, largeurBoutons,
+		btnContinuerPartie.setBounds(670, 324, largeurBoutons,
 				hauteurBoutons);
 		add(btnContinuerPartie);
 
@@ -134,6 +140,7 @@ public class MenuPrincipale extends JPanel {
 		btnClassement.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
+				btnClassement.setSelected(false);
 				classement();
 			}// fin méthode
 		});// fin listener
@@ -146,6 +153,7 @@ public class MenuPrincipale extends JPanel {
 		btnBadges.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mousePressed(MouseEvent e) {
+				btnBadges.setSelected(false);
 				badges();
 			}// fin méthode
 		});// fin listener
@@ -173,22 +181,24 @@ public class MenuPrincipale extends JPanel {
 		btnApropos = new JButton("À propos");
 		btnApropos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				btnApropos.setSelected(false);
 				aPropos();
 				requestFocusInWindow();
 			}
 		});
 		btnApropos.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnApropos.setBounds(335, 580, 300, 75);
+		btnApropos.setBounds(335, 496, 300, 75);
 		add(btnApropos);
 
 		btnAide = new JButton("Aide");
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				fenetreAideInstructions();
+				btnAide.setSelected(false);
 			}
 		});
 		btnAide.setFont(new Font("Tahoma", Font.PLAIN, 20));
-		btnAide.setBounds(670, 580, 300, 75);
+		btnAide.setBounds(670, 496, 300, 75);
 		add(btnAide);
 
 	}// fin méthode
