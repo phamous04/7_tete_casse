@@ -93,7 +93,6 @@ public class AppPrincipale7 extends JFrame {
 
 	/**
 	 * Lancer l'application.
-	 * 
 	 * @param args Arguments de la ligne de commande
 	 * @throws FontFormatException 
 	 */
