@@ -39,6 +39,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	private transient Image ampouleHover = null;
 	private transient Image ampouleSelec = null;
 	private transient Image ampouleAlume = null;
+	private transient boolean imageNonInitialisees = false;
 	private AffineTransform mat;
 
 	/**
@@ -75,12 +76,15 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
-		
-		this.ampoule = OutilsImage.lireImageEtRedimensionner("lightbulb.png", largeur, hauteur);
-		this.ampoulePlacing = OutilsImage.lireImageEtRedimensionner("lightbulbPlacing.png", largeur, hauteur);
-		this.ampouleHover = OutilsImage.lireImageEtRedimensionner("lightbulbHover.png", largeur, hauteur);
-		this.ampouleSelec = OutilsImage.lireImageEtRedimensionner("lightbulbSelect.png", largeur, hauteur);
-		this.ampouleAlume = OutilsImage.lireImageEtRedimensionner("lightbulbon.png", largeur, hauteur);
+		if (!imageNonInitialisees) {
+			System.out.print("SSSS");
+			this.ampoule = OutilsImage.lireImageEtRedimensionner("lightbulb.png", largeur, hauteur);
+			this.ampoulePlacing = OutilsImage.lireImageEtRedimensionner("lightbulbPlacing.png", largeur, hauteur);
+			this.ampouleHover = OutilsImage.lireImageEtRedimensionner("lightbulbHover.png", largeur, hauteur);
+			this.ampouleSelec = OutilsImage.lireImageEtRedimensionner("lightbulbSelect.png", largeur, hauteur);
+			this.ampouleAlume = OutilsImage.lireImageEtRedimensionner("lightbulbon.png", largeur, hauteur);
+			imageNonInitialisees = true;
+		}
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		mat = new AffineTransform();
 		mat.rotate(theta, pointDeRotation.x, pointDeRotation.y);
@@ -137,7 +141,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 			g2dPrive.setColor(COULEUR_DONNEES);
 			g2dPrive.setFont(AppPrincipale7.interBlack.deriveFont(15f));
 			g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohm(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
-			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-25));
 		}
 	}
 
