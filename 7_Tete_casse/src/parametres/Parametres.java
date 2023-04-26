@@ -135,11 +135,11 @@ public class Parametres extends JPanel {
 	 */
 	// Liangchen Liu
 	public void demarrerMusique() {
-		if (leClipMusique != null)
+		if (leClipMusique != null) {
 			leClipMusique.loop(Clip.LOOP_CONTINUOUSLY);
-		chargerMusique();
-		leClipMusique.start();
-
+			chargerMusique();
+			leClipMusique.start();
+		}
 	}
 
 	/**
@@ -229,6 +229,8 @@ public class Parametres extends JPanel {
 			return;
 		} // fin try/catch
 		try {
+			// JOptionPane.showMessageDialog(null, "path" + pathDeFichierMusique);
+			// JOptionPane.showMessageDialog(null, "objet" + objetFichier);
 			audioStrMus = AudioSystem.getAudioInputStream(objetFichier);
 			leClipMusique = AudioSystem.getClip();
 			leClipMusique.open(audioStrMus);
@@ -242,7 +244,6 @@ public class Parametres extends JPanel {
 			e.printStackTrace();
 			return;
 		} // fin try/catch
-
 	}// fin methode
 
 	/**

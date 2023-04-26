@@ -85,6 +85,16 @@ public class DonnesTank implements Serializable {
 	private int tirRebond = 5;
 	private int tirRebondT = 1000;
 
+	private boolean premiereFois = true;
+	
+	public boolean isPremiereFois() {
+		return premiereFois;
+	}
+
+	public void setPremiereFois(boolean premiereFois) {
+		this.premiereFois = premiereFois;
+	}
+
 	public int getTirRebond() {
 		return tirRebond;
 	}

@@ -1,5 +1,7 @@
 package moteurPhysique;
 
+import java.util.Iterator;
+
 import peche.Aimant;
 import peche.ObjetEau;
 
@@ -98,8 +100,20 @@ public class MoteurPhysiqueElecMag {
 		SVector3d posAimant = aimant.getPosition();
 		SVector3d posObjet = objet.getPosition();
 		
+		SVector3d rayon = new SVector3d();
+		rayon = posObjet.substract(posAimant);
+		
+		double moduleRayon = rayon.modulus();
+		
+		double forceElec = K * Math.abs(aimant.getCharge() * objet.getCharge()) * (1/Math.pow(moduleRayon, 2));
+		
+		
+		double angle = Math.atan2(rayon.getY(), rayon.getX());
+		
+		SVector3d force = new SVector3d(forceElec*Math.cos(angle), forceElec*Math.sin(angle), 0);
 
-		return posObjet.substract(posAimant).multiply(Math.pow(posObjet.substract(posAimant).modulus(), -3)).multiply(K * objet.getCharge() * aimant.getCharge());
+		return force;
+
 	}// fin méthode
 	
 	/**

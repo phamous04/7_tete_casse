@@ -396,6 +396,18 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double chargeTresor = -2;
 	/** La corde de la canne à pêche */
 	private Line2D.Double ligne;
+	
+	private double angleInit;
+	private double xDebut;
+	private double yDebut;
+	private double rayonArc;
+	private double deplacementSurArc;
+	private double tempsEntreImages;
+	private double angleArc;
+	private boolean monte = true;
+	private double xFin;
+	private double yFin;
+
 
 	/**
 	 * Création du panneau.
@@ -640,8 +652,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblEnXTresor.setBounds(1131, 260, 53, 14);
 		add(lblEnXTresor);
 
-		posAimant = new SVector3d(xCanne, yCanne, 0);
-
 		canne = new CanneAPeche(xCanne, yCanne, largeurCanne, hauteurCanne, pixelsParMetre);
 
 		barreElectrique = new BarreElectrique(xBarreElec, yBarreElec, largeurBarreElec, hauteurBarreElec,
@@ -659,7 +669,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		fleche = new FlecheAnimeForce(xFleche, yFleche, hauteurFleche, largeurFleche);
 
-		aimant = new Aimant(posAimant, chargeAimant);
+		aimant = new Aimant(posAimant, chargeAimant, largeurAimant, hauteurAimant, pixelsParMetre);
 
 		menuFinJeu = new MenuFinJeu();
 		menuFinJeuPropChange();
@@ -688,6 +698,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionMine();
 			positionTresor();
 			positionAimant();
+			aimant.setPixelsParMetre(pixelsParMetre);
 			premiereFois = false;
 
 		} // fin si
@@ -755,12 +766,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		} // fin si
 
 		flecheVecVitPoisson();
+		dessineAimant();
 
 		g2d.setColor(Color.white);
 		g2d.fill(max);
 
-		positionAimant();
-		dessineAimant();
+	//	positionAimant();
+		
 
 		ligneCanne();
 
@@ -964,6 +976,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
 		imageAimant.dessiner(g2d);
+		
+		aimant.dessiner(g2d);
 
 	}// fin méthode
 
@@ -973,7 +987,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void positionAimant() {
 		posAimant = new SVector3d(xInitial, yInitial, 0);
-		aimant = new Aimant(posAimant, chargeAimant);
+		//aimant = new Aimant(posAimant, chargeAimant, pixelsParMetre);
 	}// fin méthode
 
 	/**
@@ -1174,10 +1188,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			// mouvementFleche();
 
 			mouvementPoisson();
+			
+			//calculerUneIterationPhysique(deltaT);
 
 			// deplacerAimantSurArc();
 
-			// repaint();
+			repaint();
 
 			try {
 				Thread.sleep(tempsDuSleep);
@@ -1244,35 +1260,37 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void deplacerAimantSurArc() {
-		double angleInit = Math.toRadians(270);
+		angleInit = Math.toRadians(270);
 
-		double xDebut = xInitial;
-		double yDebut = yInitial;
+		xDebut = xInitial;
+		yDebut = yInitial;
 
-		double rayon = ligne.getY2() - ligne.getY1();
-		double deplacement = rayon * Math.toRadians(90);
+		rayonArc = ligne.getY2() - ligne.getY1();
+		deplacementSurArc = rayon * Math.toRadians(90);
 
-		double tempsEntreImages = deltaT / deplacement;
+		tempsEntreImages = deltaT / deplacementSurArc;
 
-		double angle = angleInit;
-		boolean monte = true;
+		angleArc = angleInit;
 
 		if (monte) {
-			angle += tempsEntreImages;
-			if (angle >= angleInit + Math.toRadians(90)) {
+			angleArc += tempsEntreImages;
+			if (angleArc >= angleInit + Math.toRadians(90)) {
 				monte = false;
 			} else {
-				angle -= tempsEntreImages;
-				if (angle <= angleInit) {
+				angleArc -= tempsEntreImages;
+				if (angleArc <= angleInit) {
 					monte = true;
 				} // fin si
 			} // fin sinon
 		} // fin si
 
-		double xFin = aimant.getPosition().getX() + rayon * Math.cos(angle);
-		double yFin = aimant.getPosition().getX() + rayon * Math.sin(angle);
-
+		xFin = aimant.getPosition().getX() + rayon * Math.cos(angle);
+		yFin = aimant.getPosition().getY() + rayon * Math.sin(angle);
+		
 		SVector3d positionFin = new SVector3d(xFin, yFin, 0);
+		
+		//System.out.println(positionFin);
+		//System.out.println(aimant.getPosition());
 
 		// System.out.println("Debut : " + xDebut +" , " +yDebut);
 		// System.out.println("Fin : " + xFin + " , " + yFin);

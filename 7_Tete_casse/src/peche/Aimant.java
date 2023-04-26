@@ -1,5 +1,8 @@
 package peche;
 
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
 import moteurPhysique.SVector3d;
@@ -26,6 +29,8 @@ public class Aimant {
 	private double largeur;
 	/** Hauteur de l'aimant */
 	private double hauteur;
+	
+	private double pixelsParMetre;
 
 	/**
 	 * Constructeur
@@ -33,10 +38,13 @@ public class Aimant {
 	 * @param position Vecteur position de l'aimant
 	 * @param charge   Charge électrique de l'aimant
 	 */
-	// Jason Yin
-	public Aimant(SVector3d position, double charge) {
+	//Tin Pham
+	public Aimant(SVector3d position, double charge, double largeur, double hauteur, double pixelsParMetre) {
 		this.position = position;
 		this.charge = charge;
+		this.largeur = largeur;
+		this.hauteur = hauteur;
+		this.pixelsParMetre = pixelsParMetre;
 		creerLaGeometrie();
 	}// fin constructeur
 
@@ -47,6 +55,20 @@ public class Aimant {
 	private void creerLaGeometrie() {
 		aimant = new Rectangle2D.Double(position.getX(), position.getY(), hauteur, largeur);
 	}
+	
+	/**
+	 * Permet de dessiner l'aimant, sur le contexte graphique passe en parametre.
+	 * 
+	 * @param g2d Le contexte graphique
+	 */
+	public void dessiner(Graphics2D g2d) {
+		Graphics2D g2dPrive = (Graphics2D) g2d.create();
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
+
+		g2dPrive.setColor(Color.red);
+		g2dPrive.draw(mat.createTransformedShape(aimant));
+	}// fin méthode
 
 	/**
 	 * Retourne le rectangle fantome
@@ -199,10 +221,32 @@ public class Aimant {
 	 * 
 	 * @param deplacement Le déplacement de l'aimant
 	 */
-	// Tin Pham
+	
+	/**
+	 * Retourne le pixel par metre
+	 * 
+	 * @return Le pixel par metre
+	 */
+	public double getPixelsParMetre() {
+		return pixelsParMetre;
+	}// fin méthode
+
+	/**
+	 * Modifie la valeur du pixel par metre et recreer le poisson avec le nouveau
+	 * pixel par metre
+	 * 
+	 * @param pixelsParMetre Le pixel par metre
+	 */
+	public void setPixelsParMetre(double pixelsParMetre) {
+		this.pixelsParMetre = pixelsParMetre;
+	}// fin méthode
+	
+	
+	//Tin Pham
 	public void deplacement(double deplacement) {
 		y = position.getY();
 		this.y += deplacement;
 		position = new SVector3d(position.getX(), y, 0);
 	}// fin methode
+	
 }// fin classe
