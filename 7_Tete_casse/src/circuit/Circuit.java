@@ -467,7 +467,6 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		sauv();
 		btnReini();
 		menuFinJeuPropChange();
-
 	} // Fin constructeur
 
 	/**

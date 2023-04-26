@@ -160,9 +160,9 @@ public class InterfaceCircuit extends JPanel {
 	        });// fin listener
 	}// fin méthode
 	/**
-	 * Ouvre la fenêtre d'instruction
+	 * Ouvre la fenêtre d'instructions
 	 */
-	public void instruction() {
+	public void instructions() {
 		FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
 				new String[] { "Instructions/Circuit/page1.jpg", "Instructions/Circuit/page2.jpg", "Instructions/Circuit/page3.jpg", "Instructions/Circuit/page4.jpg" });
 		fenetreAideInstructions.setVisible(true);

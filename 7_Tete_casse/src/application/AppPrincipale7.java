@@ -394,9 +394,8 @@ public class AppPrincipale7 extends JFrame {
 					setContentPane(circuit);
 					circuit.setVisible(true);
 					circuit.requestFocusInWindow();
-
 					circuit.calculerTempsEcoule(true);
-
+					circuit.instructions();
 					break;
 
 				case "curling":
