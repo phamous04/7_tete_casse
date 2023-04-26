@@ -1,5 +1,6 @@
 package char_assaut;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Shape;
@@ -26,6 +27,8 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	private double vitesseInit;
 	private Area aireBoulet;
 	private Shape bouletTransfo;
+	private double facteurRedim = 0.5;
+	private double tailleTeteFleche = 0.4;
 
 	/**
 	 * Crée un boulet de canon normal
@@ -70,6 +73,31 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		aireBoulet= new Area(bouletTransfo);
 		g2dPrive.setColor(Color.CYAN );
 		g2dPrive.fill(bouletTransfo);
+
+		/*FlecheVectorielle flecheVitBouletTotal = new FlecheVectorielle(position.getX() + diametre /2,position.getY() + diametre / 2, vitesse);
+		g2dPrive.setStroke(new BasicStroke(2));
+		flecheVitBouletTotal.setCouleurFleche(Color.red);
+		flecheVitBouletTotal.redimensionneCorps(facteurRedim);
+		flecheVitBouletTotal.setAngleTete(90);
+		flecheVitBouletTotal.setLongueurTraitDeTete(tailleTeteFleche);
+		flecheVitBouletTotal.setPixelsParMetre(pixelsParMetre);
+
+		FlecheVectorielle flecheVitBouletX = new FlecheVectorielle(position.getX() + diametre /2,position.getY() + diametre / 2,
+				new SVector3d(vitesse.getX(), 0, 0));
+		flecheVitBouletX.setCouleurFleche(Color.BLUE);
+		flecheVitBouletX.redimensionneCorps(facteurRedim);
+		flecheVitBouletX.setAngleTete(90);
+		flecheVitBouletX.setLongueurTraitDeTete(tailleTeteFleche);
+		flecheVitBouletX.setPixelsParMetre(pixelsParMetre);
+
+		FlecheVectorielle flecheVitBouletY = new FlecheVectorielle(position.getX() + diametre /2,position.getY() + diametre / 2,
+				new SVector3d(0, vitesse.getY(), 0));
+		flecheVitBouletY.setCouleurFleche(Color.GREEN);
+		flecheVitBouletY.redimensionneCorps(facteurRedim);
+		flecheVitBouletY.setAngleTete(90);
+		flecheVitBouletY.setLongueurTraitDeTete(tailleTeteFleche);
+		flecheVitBouletY.setPixelsParMetre(pixelsParMetre);
+		*/
 	}//fin de méthode
 
 	/**
@@ -81,7 +109,6 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		RK4.step(this,deltaT);
 		creerLaGeometrie();
 	}//fin méthode
-	
 	
 	public SVector3d getPosition() {
 		return position;
