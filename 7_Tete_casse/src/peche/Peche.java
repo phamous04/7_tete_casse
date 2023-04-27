@@ -772,8 +772,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		// positionAimant();
 
 		if (clicks == 1) {
-			//mouvementHameconVertical();
-			mouvementHameconHorizontal();
+			mouvementHameconVertical();
+
 		} // fin si
 
 		if (clicks == 2) {
