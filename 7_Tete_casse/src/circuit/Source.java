@@ -144,12 +144,12 @@ public class Source extends Fil {
 
 
 	/**
-	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance.
+	 * Cette méthode permet de dessiner les cercles aux extrémités de la source.
 	 * @param g Contexte graphique
 	 */
 	@Override
 	public void dessinerCerclesExtremites(Graphics2D g) {
-		if (origine != null && destination != null && (survole||selectionne)) {
+		if (origine != null && destination != null && (survole||selectionne) && !enPlacement) {
 			Graphics2D g2dPrive = (Graphics2D) g.create();
 			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
 			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);

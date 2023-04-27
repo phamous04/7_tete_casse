@@ -35,7 +35,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	final protected Color HOVER_COLOR = new Color(108,180,238,180);
 	final protected Color CURRENT_COLOR = new Color(255,255,0);
 	final protected Color COULEUR_CERCLE = new Color(169,169,169);
-	final protected Color COULEUR_DONNEES = new Color(168,0,255);
+	final protected Color COULEUR_DONNEES = new Color(168,50,255);
 	
 	protected Ellipse2D.Double cercleOriginine;
 	protected Ellipse2D.Double cercleDestination;
@@ -157,11 +157,11 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	}//Fin méthode
 	
 	/**
-	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance.
+	 * Cette méthode permet de dessiner les cercles aux extrémités du fil.
 	 * @param g Contexte graphique
 	 */
 	public void dessinerCerclesExtremites(Graphics2D g) {
-		if (origine != null && destination != null && (survole||selectionne)) {
+		if (origine != null && destination != null && (survole||selectionne) && !enPlacement) {
 			Graphics2D g2dPrive = (Graphics2D) g.create();
 			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
 			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);

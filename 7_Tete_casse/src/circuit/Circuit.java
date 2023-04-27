@@ -140,11 +140,9 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 	/**
 	 * Crée le panneau.
-	 * 
-	 * @throws FontFormatException
 	 */
 	// Tin Pham
-	public Circuit() throws FontFormatException {
+	public Circuit() {
 		
 		iconeFil = new ImageIcon(OutilsImage.lireImage("fil.png"));
 		iconeRes = new ImageIcon(OutilsImage.lireImage("resicone.png"));
@@ -396,14 +394,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				gestionDeLAffichageDuVoltageEtCourant(e);
 				gestionMouseMoved();
 				gestionMouseMovedComposant();
-				for (int i = 0; i < fils.size(); i++) {
-					if (fils.get(i).contient(e.getX(), e.getY()) && clicks == 0) {
-						fils.get(i).setSurvole(true);
-						break;
-					} else {
-						fils.get(i).setSurvole(false);
-					}
-				}
+				mouseMovedFilSurvole(e);
 				repaint();
 			}
 		});
@@ -982,6 +973,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		graph.printArrayCurrents();
 		graph.generateCurrentMatrix();
 		graph.printCurrentMatrix();
+
 		double maxCourrant = Utils.findHighestValue(graph.getCurrentMatrix());
 		System.out.println("Max courrant : " + maxCourrant);
 		for (Fil wire : fils) {
@@ -1001,67 +993,84 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		}
 
 		Queue<Node> nodesToVisit = new LinkedList<Node>();
-		List<Node> visitedNodes = new ArrayList<Node>();
-		Node currentNode = listOfNodes.get(0);
+		List<Edge> visitedEdges = new ArrayList<Edge>();
+		Node currentNode = null;
+		for (Fil wire : fils) {
+			if (wire instanceof Source) {
+				currentNode = wire.getOrigineNode();
+				break;
+			}
+		}
+		if (currentNode == null) {
+			currentNode = listOfNodes.get(0);
+		}
 		nodesToVisit.add(currentNode);
 
 		while (!nodesToVisit.isEmpty()) {
 			currentNode = nodesToVisit.remove();
-			visitedNodes.add(currentNode);
+			// visitedNodes.add(currentNode);
 			for (Node neighbour : currentNode.getNeighbours()) {
-				if (!visitedNodes.contains(neighbour)) {
-					nodesToVisit.add(neighbour);
-					System.out
-							.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
-									+ neighbour.getNumber());
+				int node1 = listOfNodes.indexOf(currentNode);
+				int node2 = listOfNodes.indexOf(neighbour);
+				Edge edge = new Edge(node1, node2);
+				if (!visitedEdges.contains(edge)) {
 					for (Fil wire : fils) {
 						if (wire.getOrigineNode().equals(currentNode) && wire.getDestinationNode().equals(neighbour)) {
-							if (Resistance.class.isInstance(wire)) {
+							if (wire instanceof Resistance) {
 								double resistance = ((Resistance) wire).getResistance();
 								neighbour.setVoltage(currentNode.getVoltage() - resistance * wire.getCourant());
-							} else if (Source.class.isInstance(wire)) {
+								nodesToVisit.add(neighbour);
+								visitedEdges.add(edge);
+								if (Utils.almostEqual(0, neighbour.getVoltage(), 0.00001d)) {
+									neighbour.setVoltage(0);
+								} 
+							} else if (wire instanceof Source) {
 								double electromotance = ((Source) wire).getPotentiel();
 								if (wire.getOrigine().equals(currentNode.getPosition())) {
 									neighbour.setVoltage(currentNode.getVoltage() + electromotance);
 								} else {
 									neighbour.setVoltage(currentNode.getVoltage() - electromotance);
 								}
-								System.out.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
-										+ neighbour.getNumber());
-								System.out.println("Electromotance = " + electromotance);
+								if (Utils.almostEqual(0, neighbour.getVoltage(), 0.00001d)) {
+									neighbour.setVoltage(0);
+								}
+								nodesToVisit.add(neighbour);
+								visitedEdges.add(edge);
 								currentNode.addNdVisited(neighbour);
 							} else {
-								System.out.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
-										+ neighbour.getNumber());
-								System.out.println("Vi = " + neighbour.getVoltage());
-								neighbour.setVoltage(neighbour.getVoltage() + currentNode.getVoltage());
-								System.out.println("Vf = " + neighbour.getVoltage());
+								if (neighbour.getVoltage() < currentNode.getVoltage()) {
+									neighbour.setVoltage(currentNode.getVoltage());
+									System.out.println("Vf = " + neighbour.getVoltage());
+									nodesToVisit.add(neighbour);
+									visitedEdges.add(edge);
+								} 
 							}
-						} else if (wire.getOrigineNode().equals(neighbour)
-								&& wire.getDestinationNode().equals(currentNode)) {
-							if (Resistance.class.isInstance(wire)) {
+						} else if (wire.getOrigineNode().equals(neighbour) && wire.getDestinationNode().equals(currentNode)) {
+							if (wire instanceof Resistance) {
 								// double resistance = ((Resistance) wire).getResistanceType().getResistance();
 								// neighbour.setVoltage(currentNode.getVoltage() + resistance *
 								// wire.getCourant());
-							} else if (Source.class.isInstance(wire)) {
+							} else if (wire instanceof Source) {
 								double electromotance = ((Source) wire).getPotentiel();
 								if (wire.getOrigine().equals(neighbour.getPosition())) {
-
+									
 									neighbour.setVoltage(currentNode.getVoltage() - electromotance);
 								} else {
 									neighbour.setVoltage(currentNode.getVoltage() + electromotance);
 								}
-								System.out.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
-										+ neighbour.getNumber());
-								System.out.println("2Electromotance = " + electromotance);
+								if (Utils.almostEqual(0, neighbour.getVoltage(), 0.00001d)) {
+									neighbour.setVoltage(0);
+								}
+								nodesToVisit.add(neighbour);
+									visitedEdges.add(edge);
 								currentNode.addNdVisited(neighbour);
-
 							} else {
-								System.out.println("Noeud courant : " + currentNode.getNumber() + " | Noeud voisin : "
-										+ neighbour.getNumber());
-								System.out.println("Vi = " + neighbour.getVoltage());
-								neighbour.setVoltage(neighbour.getVoltage() + currentNode.getVoltage());
-								System.out.println("Vf = " + neighbour.getVoltage());
+								if (neighbour.getVoltage() < currentNode.getVoltage()) {
+									neighbour.setVoltage(currentNode.getVoltage());
+									System.out.println("Vf = " + neighbour.getVoltage());
+									nodesToVisit.add(neighbour);
+									visitedEdges.add(edge);
+								}
 							}
 						}
 					}
@@ -1227,9 +1236,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Ismaïl Boukari
 	public void gestionMousePressed(MouseEvent e) {
+		boolean filTrouve = false;
 		if (e.getButton() == MouseEvent.BUTTON1) {
 			for (Fil fil : fils) {
-				if (fil.contient(e.getX(), e.getY())) {
+				if (fil.contient(e.getX(), e.getY()) && !filTrouve) {
 					fil.setSelectionne(true);
 					composantSelectionne = fil;
 					if (composantSelectionne instanceof Ampoule) {
@@ -1246,13 +1256,15 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 						disableAllTglButtons();
 						spinnerResistance.setEnabled(false);
 					}
-					break;
+					filTrouve = true;
 				} else {
 					fil.setSelectionne(false);
 					enableAllButtons();
 					spinnerElectromotance.setEnabled(true);
 					spinnerResistance.setEnabled(true);
-					composantSelectionne = null;
+					if (!filTrouve) {
+						composantSelectionne = null;
+					}
 				}
 			}
 		}
@@ -1575,6 +1587,22 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	public void resetCurrents() {
 		for (Fil fil : fils) {
 			fil.setCourant(0);
+		}
+	}
+
+	/**
+	 * Méthode qui gère les événements "mouseMoved" de la souris (pour le survol des fil).
+	 * @param e L'événement de la souris.
+	 */
+	public void mouseMovedFilSurvole(MouseEvent e) {
+		boolean filTrouve = false;
+		for (int i = 0; i < fils.size(); i++) {
+			if (fils.get(i).contient(e.getX(), e.getY()) && clicks == 0 && !filTrouve) {
+				fils.get(i).setSurvole(true);
+				filTrouve = true;
+			} else {
+				fils.get(i).setSurvole(false);
+			}
 		}
 	}
 }

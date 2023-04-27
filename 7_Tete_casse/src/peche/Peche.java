@@ -30,6 +30,7 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import application.AppPrincipale7;
 import application.Temps;
 import classements.DonnesClassements;
 import classements.InformationEssais;
@@ -624,7 +625,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblTemps = new JLabel();
 		lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
 		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
-		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
+        lblTemps.setFont(AppPrincipale7.interBold.deriveFont(12f));
 		lblTemps.setBounds(852, 8, 249, 21);
 		add(lblTemps);
 
@@ -876,11 +877,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 				btnAide.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent arg0) {
-						FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-								new String[] { "Instructions/Peche/page1.png", "Instructions/Peche/page1.png" });
-
-						fenetreAideInstructions.setVisible(true);
-
+						instructions();
+						requestFocusInWindow();
 					}// fin méthode
 				});// fin listener
 
@@ -888,7 +886,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		});// fin listener
 
 	}// fin méthode
+	
+	/**
+	 * Ouvre la fenêtre d'instructions
+	 */
+	// Liangchen Liu
+	public void instructions() {
+		FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
+				new String[] { "Instructions/Peche/page1.png", "Instructions/Peche/page1.png" });
 
+		fenetreAideInstructions.setVisible(true);
+	}
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */

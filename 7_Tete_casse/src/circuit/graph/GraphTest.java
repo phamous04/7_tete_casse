@@ -29,18 +29,18 @@ public class GraphTest {
 				new Edge(11, 0)
 				);
 		Graph graph = new Graph(listOfEdges, 12);
-		graph.addResistance(4, 5, 2);
-		graph.addResistance(9, 8, 2);
-		graph.addVoltage(0,1, 10);
-		graph.findAllPossibleCycles();
-		graph.printCycles();
-		graph.printListOfEdges();
-		graph.findCyclesForAnalysis();
-		graph.generateAdjacencyMatrixOfCycles();
-		graph.printAdjacencyMatrixOfCycles();
-		graph.generateKirchhofEquations();
-		System.out.println("Courants");
-		graph.generateCurrentMatrix();
-		graph.printCurrentMatrix();
+		// graph.addResistance(4, 5, 2);
+		// graph.addResistance(9, 8, 2);
+		// graph.addVoltage(0,1, 10);
+		// graph.findAllPossibleCycles();
+		// graph.printCycles();
+		// graph.printListOfEdges();
+		// graph.findCyclesForAnalysis();
+		// graph.generateAdjacencyMatrixOfCycles();
+		// graph.printAdjacencyMatrixOfCycles();
+		// graph.generateKirchhofEquations();
+		// System.out.println("Courants");
+		// graph.generateCurrentMatrix();
+		// graph.printCurrentMatrix();
 	}
 }

@@ -41,6 +41,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import application.AppPrincipale7;
 import application.Temps;
 import classements.DonnesClassements;
 import classements.InformationEssais;
@@ -1396,17 +1397,25 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
     private void aide() {
         btnAide.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-                        new String[] { "Instructions/Curling/page1.jpeg", "Instructions/Curling/page2.jpeg",
-                                "Instructions/Curling/page3.jpeg", "Instructions/Curling/page4.jpeg",
-                                "Instructions/Curling/page5.jpeg" });
-                fenetreAideInstructions.setVisible(true);
-
+            	instructions();
+            	requestFocusInWindow();
             }// fin méthode
         });// fin listener
 
     }// fin méthode
-
+    
+    /**
+	 * Ouvre la fenêtre d'instructions
+	 */
+	// Liangchen Liu
+	public void instructions() {
+		FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
+                new String[] { "Instructions/Curling/page1.jpeg", "Instructions/Curling/page2.jpeg",
+                        "Instructions/Curling/page3.jpeg", "Instructions/Curling/page4.jpeg",
+                        "Instructions/Curling/page5.jpeg" });
+        fenetreAideInstructions.setVisible(true);
+	}
+	
     /**
      * Méthode pour ouvrir le menu d'instructions au professeur avec lors du clic
      * sur le bouton
@@ -1773,7 +1782,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
         add(lblChargeParticule);
 
         lblTemps = new JLabel();
-        lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
+        lblTemps.setFont(AppPrincipale7.interBold.deriveFont(12f));
         lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
         lblTemps.setBounds(852, 8, 249, 21);
         lblTemps.setText(tempsEcoule + "");

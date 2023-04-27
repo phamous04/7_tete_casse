@@ -34,7 +34,7 @@ public class Graph {
 	 */
 	private List<ArrayList<Integer>> cyclesForAnalysis = new ArrayList<ArrayList<Integer>>();
 	/**
-	 * Liste des arrêtes
+	 * Liste des arrêtes du graphe
 	 */
 	private List<Edge> edges = new ArrayList<Edge>();
 	/**
@@ -42,7 +42,7 @@ public class Graph {
 	 */
 	private int v;
 	/**
-	 * Liste d'ajacence
+	 * Liste d'ajacence du graphe
 	 */
 	private List<ArrayList<Integer>> adjacencyList;
 	/**
@@ -740,6 +740,7 @@ public class Graph {
 		}
 		return true;
 	}
+
 	public double[][] getCurrentMatrix() {
 		return currentMatrix;
 	}

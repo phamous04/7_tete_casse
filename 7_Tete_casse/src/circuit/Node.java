@@ -9,6 +9,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import application.AppPrincipale7;
 import interfaces.Dessinable;
 import interfaces.Selectionnable;
 
@@ -28,6 +29,7 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 	private static final long serialVersionUID = 1L;
 	private final Color COULEUR = new Color(169,169,169);
 	private final Color COULEUR_SELECTION = new Color(200,200,200);
+	private final Color COULEUR_DONNEES = new Color(127,200,212);
 
 	private double voltage = 0; 
 	private double courant;
@@ -63,8 +65,9 @@ public class Node implements Serializable,Dessinable,Selectionnable{
 		g2dCopie.setColor(Color.BLUE);
 		
 		if (afficherVoltage) {
-			g2dCopie.drawString("V = " + voltage, (int)position.getX()-15, (int)position.getY()-15);
-			g2dCopie.drawString("Nmb = " + number, (int)position.getX()-15, (int)position.getY()-35);
+			g2dCopie.setColor(COULEUR_DONNEES);
+			g2dCopie.setFont(AppPrincipale7.interBlack.deriveFont(15f));
+			g2dCopie.drawString("V = " + String.format("%." + 3 + "f", voltage) + " volt(s)", (int)position.getX()-15, (int)position.getY()-15);
 			g2dCopie.setColor(COULEUR_SELECTION);
 			g2dCopie.fill(cercle);
 		} else {

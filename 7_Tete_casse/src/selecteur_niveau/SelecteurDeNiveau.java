@@ -224,18 +224,26 @@ public class SelecteurDeNiveau extends JPanel {
 	 * Méthode initialisant les images
 	 */
 	public void initialiserLesImages() {
-		imageTankNonSelectionne = OutilsImage.lireImage("selecteur_de_niveau/tank.png");
-		imageTankSelectionne = OutilsImage.lireImage("selecteur_de_niveau/tankselected.png");
-		imageLevelLocked = OutilsImage.lireImage("selecteur_de_niveau/lockedlevel.png");
-		imageLevelLockedSelected = OutilsImage.lireImage("selecteur_de_niveau/lockedlevelselected.png");
 		
-		imageTank = imageTankNonSelectionne;
-		imageCircuit =  OutilsImage.lireImage("selecteur_de_niveau/circuit.png");;
-		imageCurling =  OutilsImage.lireImage("selecteur_de_niveau/curling.png");;
-		imagePeche =  OutilsImage.lireImage("selecteur_de_niveau/peche.png");;
+		imageTank = OutilsImage.lireImage("selecteur_de_niveau/Tank/tank0.png");
+		imageCircuit =  OutilsImage.lireImage("selecteur_de_niveau/Circuit/circuit0.png");;
+		imageCurling =  OutilsImage.lireImage("selecteur_de_niveau/Curling/curling0.png");;
+		imagePeche =  OutilsImage.lireImage("selecteur_de_niveau/Poisson/poisson0.png");;
 		
 
 	}//fin methode
+	
+	/**
+	 * Actualise l'affichage des étoiles sur les niveaux.
+	 */
+	public void actualiserLesEtoiles() {
+		donneesEtoiles = GestionnaireDesDonnes.getInstance().getDonnesEtoiles();
+		imageTank = OutilsImage.lireImage("selecteur_de_niveau/Tank/tank"+donneesEtoiles.getNbEtoilesTank()+".png");
+		imageCircuit =  OutilsImage.lireImage("selecteur_de_niveau/Circuit/circuit"+donneesEtoiles.getNbEtoilesCircuit()+".png");;
+		imageCurling =  OutilsImage.lireImage("selecteur_de_niveau/Curling/curling"+donneesEtoiles.getNbEtoilesCurling()+".png");;
+		imagePeche =  OutilsImage.lireImage("selecteur_de_niveau/Poisson/poisson"+donneesEtoiles.getNbEtoilesPeche()+".png");;
+		repaint();
+	}
 	
 	/**
 	 * Méthode ajoutant les écouteurs de souris
