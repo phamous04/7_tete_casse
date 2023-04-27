@@ -478,7 +478,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		addMouseListener(new MouseAdapter() {
 			@Override
-			public void mouseClicked(MouseEvent e) {
+			public void mousePressed(MouseEvent e) {
 
 				clicks++;
 			}// fin méthode
@@ -1290,7 +1290,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		aimant.setY(yTemp += deplacement * direction);
 		ligneCanne();
-
 		repaint();
 	}
 
