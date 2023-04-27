@@ -7,7 +7,6 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
 import interfaces.Dessinable;
-import javafx.geometry.Pos;
 
 /**
  * Classe qui dessine la barre de vie et de bouclier
