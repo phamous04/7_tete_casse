@@ -160,6 +160,7 @@ public class Fil implements Dessinable, Serializable, Selectionnable {
 	 * Cette méthode permet de dessiner les cercles aux extrémités du fil.
 	 * @param g Contexte graphique
 	 */
+	// Ismaïl Boukari
 	public void dessinerCerclesExtremites(Graphics2D g) {
 		if (origine != null && destination != null && (survole||selectionne) && !enPlacement) {
 			Graphics2D g2dPrive = (Graphics2D) g.create();

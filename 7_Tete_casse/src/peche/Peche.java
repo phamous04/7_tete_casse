@@ -1301,7 +1301,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * redessine l'interface graphique.
 	 */
 	// Tin Pham
-	private void mouvementHameconVertical(double direction) {
+	private void mouvementHameconVertical() {
 		double deplacement = 0.001;
 		double yTemp = aimant.getY();
 
@@ -1309,17 +1309,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		ligneCanne();
 		repaint();
 	}
-
-	// Tin Pham
-	private void mouvementHameconHorizontal() {
-		double deplacement = 0.02;
-		double xTemp = aimant.getX();
-
-		aimant.setX(xTemp += deplacement);
-
-		repaint();
-
-	}// fin méthode
 
 	/**
 	 * Calcule une itération physique en utilisant les lois de l'électromagnétisme
