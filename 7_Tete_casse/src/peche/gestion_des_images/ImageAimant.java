@@ -24,7 +24,7 @@ public class ImageAimant {
 	/** Hauteur de l'aimant */
 	private double hauteur;
 	/** L'image de l'aimant */
-	private Image image;
+	private static Image image;
 	/** Le lien vers l'image de l'aimant */
 	private URL lienImage;
 	/** Pixel par mètre */
@@ -55,9 +55,10 @@ public class ImageAimant {
 	 * Créer l'image de l'aimant
 	 */
 	private void creerLaGeometrie() {
-		image = null;
 		try {
-			image = ImageIO.read(lienImage);
+			if (image == null) {
+				image = ImageIO.read(lienImage);
+			}
 		} // fin try
 		catch (Exception e) {
 			System.out.println("Erreur pendant la lecture du fichier d'image");

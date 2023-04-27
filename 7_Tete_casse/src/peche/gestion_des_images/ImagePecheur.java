@@ -23,7 +23,7 @@ public class ImagePecheur {
 	/** Hauteur de l'image */
 	private double hauteur;
 	/** L'image du bateau */
-	private Image image = null;
+	private static Image image;
 	/** Lien de l'image */
 	private URL lienImage;
 	/** Pixel par mètre */
@@ -52,9 +52,11 @@ public class ImagePecheur {
 	 * Créer l'image du pêcheur
 	 */
 	private void creerLaGeometrie() {
-		image = null;
+
 		try {
-			image = ImageIO.read(lienImage);
+			if (image == null) {
+				image = ImageIO.read(lienImage);
+			}
 		} catch (Exception e) {
 			System.out.println("Erreur pendant la lecture du fichier d'image");
 
