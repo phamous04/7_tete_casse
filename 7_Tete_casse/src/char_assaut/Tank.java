@@ -291,6 +291,10 @@ public class Tank implements Dessinable, Serializable {
 	public void setAireTank(Area aireTank) {
 		this.aireTank = aireTank;
 	}
+	/**
+	 * Retourne la valeur de la position en x et y du char d'assaut sous forme de chaines de caractères
+	 * @return La chaine de caractères de la position en x et y du char d'assaut
+	 */
 	public String positionToString() {
 		return String.format("[%.2f",x)+" , "+String.format("%.2f]",y);
 	}

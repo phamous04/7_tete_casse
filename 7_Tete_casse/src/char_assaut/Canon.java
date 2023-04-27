@@ -52,7 +52,7 @@ public class Canon implements Dessinable {
 	/**
 	 * Calcul l'angle de tir en radian
 	 * 
-	 * @return
+	 * @return l'angle de tir en radian
 	 */
 	private double calculPositionCanon() {
 		return angle * (Math.PI / 180);
