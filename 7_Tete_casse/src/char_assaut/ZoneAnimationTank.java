@@ -1256,9 +1256,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			donnesTank.setPremiereFois(premiereFois);
 			amelioApparition();
 			reini();
-			if(modeTriche){
 			chargerLesDonnees();
-			}
 		} // fin si
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
@@ -1780,7 +1778,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Liangchen Liu
 	private void chargerLesDonnees() {
-		if (modeTriche) {
+		if (!modeTriche) {
 			premiereFois = donnesTank.isPremiereFois();
 			xTank = donnesTank.getXTank();
 			yTank = donnesTank.getYTank();
@@ -2261,9 +2259,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 				reini();
-				if(modeTriche){
+
 				chargerLesDonnees();
-				}
+
 
 			}// fin méthode
 		});// fin listener
@@ -3411,9 +3409,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 				case "recommencer":
 					reini();
-					if(modeTriche){
+
 						chargerLesDonnees();
-					}
 					classeTemps.demarrer();
 					menuFinJeu.setVisible(false);
 					break;
@@ -3505,7 +3502,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 						pixelsParMetre);
 				repaint();
 			}
-			if(modeTriche)
 			chargerLesDonnees();
 		}
 
