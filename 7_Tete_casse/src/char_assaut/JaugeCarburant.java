@@ -10,9 +10,14 @@ import java.util.NavigableMap;
 
 import interfaces.Dessinable;
 
+/**
+ * Classe qui crée un objet de type jauge de carburant pour le char d'assaut
+ * @author Jason Yin
+ */
 public class JaugeCarburant implements Dessinable{
 	
 	private int nbCarburant;
+	private int nbCarburantMax;
 	private int xJauge;
 	private int yJauge;
     private int tailleCadre = 110;
@@ -20,17 +25,32 @@ public class JaugeCarburant implements Dessinable{
     private Rectangle2D cadre;
     private Rectangle2D barreJauge;
 	
-	public JaugeCarburant(int nbCarburant, int xJauge, int yJauge) {
+	/**
+	 * Crée une jauge de carburant
+	 * @param nbCarburant Nombre de carburant restant
+	 * @param xJauge Position en x de la jauge
+	 * @param yJauge Position en y de la jauge
+	 * @param nbCarburantMax Nombre de carburant maximum
+	 */
+	public JaugeCarburant(int nbCarburant, int xJauge, int yJauge, int nbCarburantMax) {
 		this.nbCarburant=nbCarburant;
 		this.xJauge=xJauge;
 		this.yJauge=yJauge;
+		this.nbCarburantMax=nbCarburantMax;
         creerLaGeometrie();
 	}
+	/**
+	 * Créer la géométrie de la jauge de carburant
+	 */
 	private void creerLaGeometrie() {
 		cadre=new Rectangle2D.Double(xJauge, yJauge, tailleCadre,tailleCadre );
         barreJauge=new Rectangle2D.Double(xJauge, yJauge+15, largeurBarre, tailleCadre-15);
 	}
 
+	/**
+	 * Permet de dessiner la jauge de carburant
+	 * @param g2d contexte graphique
+	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie=(Graphics2D) g2d.create();
@@ -51,9 +71,12 @@ public class JaugeCarburant implements Dessinable{
         g2dCopie.fill(mat.createTransformedShape(barreJauge));
 		
 	}
-
+	/**
+	 * Calcule l'angle de rotation de la jauge
+	 * @return L'angle de rotation de la jauge
+	 */
     private double calculAngleRotationPourJauge(){
-        double carbSurPercent = 100*nbCarburant/75;
+        double carbSurPercent = 100*nbCarburant/nbCarburantMax;
         double angle = 90-(carbSurPercent*90/100);
         return Math.toRadians(angle);
     }
@@ -74,6 +97,12 @@ public class JaugeCarburant implements Dessinable{
 	}
 	public void setyJauge(int yJauge) {
 		this.yJauge = yJauge;
+	}
+	public int getNbCarburantMax() {
+		return nbCarburantMax;
+	}
+	public void setNbCarburantMax(int nbCarburantMax) {
+		this.nbCarburantMax = nbCarburantMax;
 	}
     
 }

@@ -394,9 +394,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double chargeTresor = -200;
 	/** La corde de la canne à pêche */
 	private Line2D.Double ligne;
-	
+
 	private SVector3d posTresor;
-	
+
 	private SVector3d vitesseTresor;
 
 	private double angleInit;
@@ -679,7 +679,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		aimant = new Aimant(posAimant, chargeAimant, largeurAimant, hauteurAimant, pixelsParMetre);
 
 		ligne = new Line2D.Double(xInitCorde, yInitCorde, aimant.getX() + largeurAimant / 2, aimant.getY());
-	
+
 		menuFinJeu = new MenuFinJeu();
 		menuFinJeuPropChange();
 
@@ -749,7 +749,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		fleche.dessiner(g2d);
 
 		imageCanne.dessiner(g2d);
-		imageTresor.dessiner(g2d);
 		imageBateau.dessiner(g2d);
 		imagePecheur.dessiner(g2d);
 
@@ -786,15 +785,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.white);
 		g2d.fill(max);
 
+
+		
 		
 		if (clicks == 1) {
 			mouvementFleche();
-			
+
 		} // fin si
-		
-		if(clicks == 2) {
+
+		if (clicks == 2) {
 			forceSelectionner();
-			
+
 		} // fin si
 
 		AffineTransform mat = new AffineTransform();
@@ -820,16 +821,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-						case "temps":
-							lblTemps.setText("" + evt.getNewValue());
+					case "temps":
+						lblTemps.setText("" + evt.getNewValue());
 
-							break;
+						break;
 
-						case "tempsEcoule":
+					case "tempsEcoule":
 
-							tempsEcoule = (long) evt.getNewValue();
+						tempsEcoule = (long) evt.getNewValue();
 
-							break;
+						break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -995,7 +996,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
-	
 	private void ligneBouge(double angleArc, double vitesseArc) {
 
 		if (angleArc < MIN_ANGLE || angleArc > MAX_ANGLE) {
@@ -1022,8 +1022,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void dessineAimant() {
 
-		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant,
-				lienImageAimant);
+		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant, lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
 		imageAimant.dessiner(g2d);
 
@@ -1162,10 +1161,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			maxXTresor = 7.5;
 			rangeXTresor = maxXTresor - minXTresor + 1;
 			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
-			
-			posTresor = new SVector3d(randXTresor, yTresor, 0);
+
+			posTresor = new SVector3d(xInitial, yTresor, 0);
 			vitesseTresor = new SVector3d(0, 0, 0);
-			
+
 			tresor = new Tresor(posTresor, vitesseTresor, largeurTresor, hauteurTresor, masseTresor, chargeTresor,
 					pixelsParMetre);
 
@@ -1188,7 +1187,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Michel Vuu
 	private void dessineTresor() {
-		imageTresor = new ImageTresor(tresor.getX(), yTresor, largeurTresor, hauteurTresor, lienImageTresor);
+		imageTresor = new ImageTresor(xInitial, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 		imageTresor.setPixelsParMetre(pixelsParMetre);
 		imageTresor.dessiner(g2d);
 	}// fin méthode
@@ -1245,11 +1244,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			calculerUneIterationPhysique(deltaT);
 			System.out.println("calcul");
 			}
+			
 
-			// deplacerAimantSurArc();
-			
 			tempsPoisson();
-			
+
 			repaint();
 
 			try {
@@ -1284,11 +1282,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	/**
 	 * Effectue un mouvement vertical de l'hameçon en augmentant sa position sur
-	 * l'axe des ordonnées.
-	 * Met à jour la position de l'aimant en conséquence et redessine l'interface
-	 * graphique.
+	 * l'axe des ordonnées. Met à jour la position de l'aimant en conséquence et
+	 * redessine l'interface graphique.
+	 * 
+	 * @param direction La direction du déplacement
 	 */
-	//Tin Pham
+	// Tin Pham
 	private void mouvementHameconVertical(double direction) {
 		double deplacement = 0.001;
 		double yTemp = aimant.getY();
@@ -1298,6 +1297,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		repaint();
 	}
 
+	/**
+	 * Effectue un mouvement horizontale de l'hameçon en augmentant sa position sur
+	 * l'axe des ordonnées. Met à jour la position de l'aimant en conséquence et
+	 * redessine l'interface graphique.
+	 * 
+	 */
 	// Tin Pham
 	private void mouvementHameconHorizontal() {
 		double deplacement = 0.02;
@@ -1320,27 +1325,26 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		SVector3d forceP, accelP, vitP, posP;
 		SVector3d forceM, accelM, vitM, posM;
 		SVector3d forceT, accelT, vitT, posT;
-		
-	/*	for (Poisson poisson : poissonRandom) {
-			forceP = MoteurPhysiqueElecMag.calculForceElectrique(aimant, poisson);
-			accelP = MoteurPhysiqueElecMag.calculAcceleration(forceP, aimant, poisson);
-			vitP = MoteurPhysiqueElecMag.calculVitesse(deltaT, poisson.getVitesse(), accelP);
-			posP = MoteurPhysiqueElecMag.calculPosition(deltaT, poisson.getPosition(), vitP);
 
-			poisson.setVitesse(vitP);
-			poisson.setPosition(posP);
-		} // fin pour
-		for (Mine mine : mineRandom) {
-
-			forceM = MoteurPhysiqueElecMag.calculForceElectrique(aimant, mine);
-			accelM = MoteurPhysiqueElecMag.calculAcceleration(forceM, aimant, mine);
-			vitM = MoteurPhysiqueElecMag.calculVitesse(deltaT, mine.getVitesse(), accelM);
-			posM = MoteurPhysiqueElecMag.calculPosition(deltaT, mine.getPosition(), vitM);
-
-			mine.setPosition(posM);
-			lblValeurForceEMineX.setText(forceM.getX() + "N");
-		} // fin pour
-		*/
+		/*
+		 * for (Poisson poisson : poissonRandom) { forceP =
+		 * MoteurPhysiqueElecMag.calculForceElectrique(aimant, poisson); accelP =
+		 * MoteurPhysiqueElecMag.calculAcceleration(forceP, aimant, poisson); vitP =
+		 * MoteurPhysiqueElecMag.calculVitesse(deltaT, poisson.getVitesse(), accelP);
+		 * posP = MoteurPhysiqueElecMag.calculPosition(deltaT, poisson.getPosition(),
+		 * vitP);
+		 * 
+		 * poisson.setVitesse(vitP); poisson.setPosition(posP); } // fin pour for (Mine
+		 * mine : mineRandom) {
+		 * 
+		 * forceM = MoteurPhysiqueElecMag.calculForceElectrique(aimant, mine); accelM =
+		 * MoteurPhysiqueElecMag.calculAcceleration(forceM, aimant, mine); vitM =
+		 * MoteurPhysiqueElecMag.calculVitesse(deltaT, mine.getVitesse(), accelM); posM
+		 * = MoteurPhysiqueElecMag.calculPosition(deltaT, mine.getPosition(), vitM);
+		 * 
+		 * mine.setPosition(posM); lblValeurForceEMineX.setText(forceM.getX() + "N"); }
+		 * // fin pour
+		 */
 		forceT = MoteurPhysiqueElecMag.calculForceElectrique(aimant, tresor);
 		accelT = MoteurPhysiqueElecMag.calculAcceleration(forceT, aimant, tresor);
 		vitT = MoteurPhysiqueElecMag.calculVitesse(deltaT, tresor.getVitesseInit(), accelT);
@@ -1350,6 +1354,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		System.out.println("Accel : " +accelT);
 		System.out.println("Vitesse : " +vitT);
 		System.out.println("Position : " +posT);
+
 		tresor.setPosition(posT);
 
 	}// fin méthode
@@ -1422,7 +1427,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			Area poissonFantome = new Area();
 			poissonFantome.intersect(hook);
 			if (!poissonFantome.isEmpty()) {
-				poissonRandom.remove(poisson);
 				contact = true;
 				break;
 			} // fin si
@@ -1454,7 +1458,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Déplace l'aimant d'une distance donnée et met à jour sa position sur l'axe
 	 * des ordonnées.
 	 * 
-	 * @param dAngle deplacement La distance de déplacement de l'aimant.
+	 * @param angle deplacement La distance de déplacement de l'aimant.
 	 */
 	// Tin Pham
 	private void deplacementFilEtAimant(double angle) {
@@ -1581,24 +1585,30 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "return":
-						firePropertyChange("selecNiveau", 0, 1);
-						menuFinJeu.setVisible(false);
+				case "return":
+					firePropertyChange("selecNiveau", 0, 1);
+					menuFinJeu.setVisible(false);
 
-						break;
+					break;
 
-					case "recommencer":
-						reini();
-						classeTemps.demarrer();
-						menuFinJeu.setVisible(false);
-						break;
+				case "recommencer":
+					reini();
+					classeTemps.demarrer();
+					menuFinJeu.setVisible(false);
+					break;
 
-					case "suivant":
+				case "suivant":
+					if (GestionnaireDesDonnes.getInstance().getDonnesEtoiles().getNbEtoilesPeche()>=3) {
 						firePropertyChange("suivant", 0, 1);
 						menuFinJeu.setVisible(false);
-
-						break;
-
+					} else {
+							JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles pour passez au prochain jeu...", "Erreur",JOptionPane.ERROR_MESSAGE);
+					}
+					break;
+				case "continuer":
+					JOptionPane.showMessageDialog(null,"Vous voulez rejouer à ce jeu? Appuyez sur le bouton 'recommencer'!" , "Info",
+							JOptionPane.INFORMATION_MESSAGE);
+					break;	
 				}// fin switch
 			}// fin propertyChange
 		});

@@ -105,29 +105,60 @@ public class Mine extends ObjetEau implements Dessinable {
 		this.position = position;
 	}// fin methode
 
+	/**
+	 * Retourne la masse de la mine
+	 * 
+	 * @return La masse de la mine
+	 */
 	public double getMasse() {
 		return masse;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la masse de l'aimant
+	 * 
+	 * @param masse Masse de l'aimant
+	 * 
+	 */
 	public void setMasse(double masse) {
 		this.masse = masse;
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la charge de la mine
+	 * 
+	 * @return La charge de la mine
+	 */
 	public double getCharge() {
 		return charge;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la charge de la mine
+	 * 
+	 * @param charge Charge de la mine
+	 */
 	public void setCharge(double charge) {
 		this.charge = charge;
-	}
+	}// fin méthode
 
+	/**
+	 * Retourne la vitesse de la mine
+	 * 
+	 * @return La vitesse de la mine
+	 */
 	public SVector3d getVitesse() {
 		return vitesse;
-	}
+	}// fin méthode
 
+	/**
+	 * Modifie la vitesse de la mine
+	 * 
+	 * @param vitesse La vitesse de la mine
+	 */
 	public void setVitesse(SVector3d vitesse) {
 		this.vitesse = vitesse;
-	}
+	}// fin méthode
 
 	/**
 	 * Retourne la valeur de la position en x de l'obstacle sous eau
