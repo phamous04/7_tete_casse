@@ -43,6 +43,7 @@ public class MenuFinJeu extends JFrame {
 	private Rectangle dimensions;
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	private JLabel lblMessage;
+	private JButton btnCont;
 	/**
 	 * Constructeur de la scène.
 	 */
@@ -70,7 +71,7 @@ public class MenuFinJeu extends JFrame {
 				recommencer();
 			}
 		});
-		btnRecommencer.setBounds(getWidth()/2-largeurBouton/2, 220, largeurBouton, largeurBouton);
+		btnRecommencer.setBounds(148, 220, largeurBouton, largeurBouton);
 		iconeReinitialiser = new ImageIcon(OutilsImage.lireImageEtRedimensionner("reinitialiser.png", 45, 45));
 		btnRecommencer.setIcon(iconeReinitialiser);
 		btnRecommencer.setBackground(TRANSPARENT_COLOR);
@@ -85,7 +86,7 @@ public class MenuFinJeu extends JFrame {
 				retour();
 			}
 		});
-		btnReturn.setBounds(btnRecommencer.getX()-largeurBouton-10, 220, largeurBouton, largeurBouton);
+		btnReturn.setBounds(93, 220, largeurBouton, largeurBouton);
 		iconeReturn = new ImageIcon(OutilsImage.lireImageEtRedimensionner("returndark.png", 46, 46));
 		btnReturn.setIcon(iconeReturn);
 		btnReturn.setBackground(TRANSPARENT_COLOR);
@@ -100,7 +101,7 @@ public class MenuFinJeu extends JFrame {
 				suivant();
 			}
 		});
-		btnSuivant.setBounds(btnRecommencer.getX()+largeurBouton+10, 220, largeurBouton, largeurBouton);
+		btnSuivant.setBounds(203, 220, largeurBouton, largeurBouton);
 		iconeFleche = new ImageIcon(OutilsImage.lireImageEtRedimensionner("Flèche.png", 45, 45));
 		btnSuivant.setIcon(iconeFleche);
 		btnSuivant.setBackground(TRANSPARENT_COLOR);
@@ -111,6 +112,20 @@ public class MenuFinJeu extends JFrame {
 		lblMessage.setHorizontalAlignment(SwingConstants.CENTER);
 		lblMessage.setBounds(243, 350, 397, 14);
 		contentPane.add(lblMessage);
+		
+		btnCont = new JButton("");
+		btnCont.setIcon(new ImageIcon(OutilsImage.lireImageEtRedimensionner("continuer.png", 45, 45)));
+		btnCont.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				PCS.firePropertyChange("continuer", -1, 1);
+			}
+		});
+		btnCont.setToolTipText("Continuer de jouer au jeu");
+		btnCont.setOpaque(false);
+		btnCont.setBorder(null);
+		btnCont.setBackground(new Color(0, 0, 0, 0));
+		btnCont.setBounds(258, 220, 45, 45);
+		contentPane.add(btnCont);
 
 	}// Fin constructeur
 
@@ -140,7 +155,14 @@ public class MenuFinJeu extends JFrame {
 		PCS.firePropertyChange("suivant", -1, 1);
 
 	}
-
+	
+	/**
+	 * Méthode qui permet de continuer de jouer au jeu
+	 */
+	private void continuer() {
+		PCS.firePropertyChange("continuer", -1, 1);
+	}
+	
 	/**
 	 * Méthode qui permet de mettre à jour les étoiles affichées.
 	 * 

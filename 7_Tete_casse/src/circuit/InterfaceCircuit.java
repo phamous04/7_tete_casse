@@ -42,7 +42,6 @@ public class InterfaceCircuit extends JPanel {
 	private JButton btnAide;
 	private JButton btnInformations;
 	private JButton btnReturn;
-	private String instructions = "";
 	private String indice = "Le but du jeu est d'alimenter une ampoule. Toutefois, le nombre d'étoiles gagnées dépend de la complexité de votre circuit."
 	+ "Plus il y a des mailles, plus vous gagnez d'étoiles! Qu'est-ce qu'une maille? Une maille est une boucle fermé qui ne passe pas deux fois par la même branche (ou fil).";
 	/**
@@ -50,16 +49,6 @@ public class InterfaceCircuit extends JPanel {
 	 */
 	// Liangchen Liu
 	public InterfaceCircuit() {
-		addKeyListener(new KeyAdapter() {
-
-			@Override
-			public void keyPressed(KeyEvent e) {
-				if (e.getKeyCode() == KeyEvent.VK_P) {
-					JOptionPane.showMessageDialog(null, instructions, "Fonctionnalités présentes",
-							JOptionPane.INFORMATION_MESSAGE);
-				} // fin if
-			}// fin méthode
-		});// fin listener
 		setLayout(null);
 
 		separatorVerticale = new JSeparator();
