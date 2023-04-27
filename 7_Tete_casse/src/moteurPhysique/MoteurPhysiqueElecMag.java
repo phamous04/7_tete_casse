@@ -97,7 +97,7 @@ public class MoteurPhysiqueElecMag {
 	// Tin Pham
 	public static SVector3d calculForceElectrique(Aimant aimant, ObjetEau objet) {
 
-		SVector3d posAimant = aimant.getPosition();
+		/*SVector3d posAimant = aimant.getPosition();
 		SVector3d posObjet = objet.getPosition();
 
 		SVector3d rayon = new SVector3d();
@@ -114,7 +114,14 @@ public class MoteurPhysiqueElecMag {
 
 		SVector3d force = new SVector3d(sign * forceElec * Math.cos(angle), sign * forceElec * Math.sin(angle), 0);
 
-		return force;
+		return force;*/
+		
+		SVector3d rayon = objet.getPosition().substract(aimant.getPosition());
+		
+		double m = rayon.modulus();
+		double m3 = m*m*m;
+		
+		return rayon.multiply(K * aimant.getCharge() * objet.getCharge() / m3);
 
 	}// fin méthode
 
