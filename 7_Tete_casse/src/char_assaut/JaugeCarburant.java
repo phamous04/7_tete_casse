@@ -31,6 +31,7 @@ public class JaugeCarburant implements Dessinable{
 	 * @param nbCarburant Nombre de carburant restant
 	 * @param xJauge Position en x de la jauge
 	 * @param yJauge Position en y de la jauge
+	 * @param nbCarburantMax Nombre de carburant maximum
 	 */
 	public JaugeCarburant(int nbCarburant, int xJauge, int yJauge, int nbCarburantMax) {
 		this.nbCarburant=nbCarburant;
