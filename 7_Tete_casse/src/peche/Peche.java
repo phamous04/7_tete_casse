@@ -458,7 +458,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
 
-						//deplacementFilEtAimant(deltaAngle * rayon);
+						// deplacementFilEtAimant(deltaAngle * rayon);
 						// System.out.println("Delta angle : " + deltaAngle);
 						// System.out.println("Position : " + aimant.getX() + " , " + aimant.getY());
 
@@ -620,7 +620,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		lblTemps = new JLabel();
 		lblTemps.setText("Temps écoulé : " + tempsEcoule + " s");
 		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
-        lblTemps.setFont(AppPrincipale7.interBold.deriveFont(12f));
+		lblTemps.setFont(AppPrincipale7.interBold.deriveFont(12f));
 		lblTemps.setBounds(852, 8, 249, 21);
 		add(lblTemps);
 
@@ -668,7 +668,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		aimant = new Aimant(posAimant, chargeAimant, largeurAimant, hauteurAimant, pixelsParMetre);
 
 		ligne = new Line2D.Double(xInitCorde, yInitCorde, aimant.getX() + largeurAimant / 2, aimant.getY());
-		
+	
 		menuFinJeu = new MenuFinJeu();
 		menuFinJeuPropChange();
 
@@ -692,7 +692,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 			max = new Rectangle2D.Double(xMaxSeparator, 0, getWidth() - xMaxSeparator, yMaxSeperatorMetres * 100);
 			eau = new Rectangle2D.Double(0, 165, xMaxSeparator, 398);
-			
+
 			positionPoisson();
 			positionMine();
 			positionTresor();
@@ -815,16 +815,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-					case "temps":
-						lblTemps.setText("" + evt.getNewValue());
+						case "temps":
+							lblTemps.setText("" + evt.getNewValue());
 
-						break;
+							break;
 
-					case "tempsEcoule":
+						case "tempsEcoule":
 
-						tempsEcoule = (long) evt.getNewValue();
+							tempsEcoule = (long) evt.getNewValue();
 
-						break;
+							break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -900,7 +900,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		});// fin listener
 
 	}// fin méthode
-	
+
 	/**
 	 * Ouvre la fenêtre d'instructions
 	 */
@@ -911,6 +911,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		fenetreAideInstructions.setVisible(true);
 	}
+
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */
@@ -1014,7 +1015,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void dessineAimant() {
-		
+
 		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant,
 				lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
@@ -1230,6 +1231,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			mouvementPoisson();
 
+
 			if(clicks == 1) {
 				//deplacementFilEtAimant(angle);
 				//deplacerAimantSurArc();
@@ -1237,6 +1239,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			
 			if(clicks == 3) {
 			calculerUneIterationPhysique(deltaT);
+
 			}
 
 			// deplacerAimantSurArc();
@@ -1273,29 +1276,34 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		repaint();
 
 	}// fin méthode
-	
+
 	/**
-	 * Effectue un mouvement vertical de l'hameçon en augmentant sa position sur l'axe des ordonnées.
-	 * Met à jour la position de l'aimant en conséquence et redessine l'interface graphique.
+	 * Effectue un mouvement vertical de l'hameçon en augmentant sa position sur
+	 * l'axe des ordonnées.
+	 * Met à jour la position de l'aimant en conséquence et redessine l'interface
+	 * graphique.
 	 */
 	//Tin Pham
 	private void mouvementHameconVertical(double direction) {
 		double deplacement = 0.02;
 		double yTemp = aimant.getY();
-		
+
 		aimant.setY(yTemp += deplacement * direction);
 		ligneCanne();
-		
+
+		aimant.setY(yTemp += deplacement);
+
+
 		repaint();
 	}
-	
-	//Tin Pham
+
+	// Tin Pham
 	private void mouvementHameconHorizontal() {
 		double deplacement = 0.02;
 		double xTemp = aimant.getX();
-		
+
 		aimant.setX(xTemp += deplacement);
-		
+
 		repaint();
 
 	}// fin méthode
@@ -1328,7 +1336,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			mine.setPosition(posM);
 			lblValeurForceEMineX.setText(forceM.getX() + "N");
 		} // fin pour
-		
+
 	}// fin méthode
 
 	/**
@@ -1441,9 +1449,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			deplacement = 0.05;
 		} // fin si
 		aimant.deplacement(deplacement);
-		
+
 		ligne.setLine(xInitCorde, yInitCorde, xFin, aimant.getY());
-		
+
 	}// fin méthode
 
 	/**
@@ -1503,7 +1511,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				System.out.println("3 étoiles");
 				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(3);
 				menuFinJeu.getBtnSuivant().setEnabled(true);
-				menuFinJeu.majEtoilesAffiches(2);
+				menuFinJeu.majEtoilesAffiches(3);
 
 			}
 
@@ -1511,7 +1519,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			if (GestionnaireDesDonnes.getInstance().getDonnesPeche().isModeTriche() == false) {
 				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(2);
 				menuFinJeu.getBtnSuivant().setEnabled(true);
-				menuFinJeu.majEtoilesAffiches(2);
+				menuFinJeu.majEtoilesAffiches(3);
 
 			}
 
@@ -1519,7 +1527,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			if (GestionnaireDesDonnes.getInstance().getDonnesPeche().isModeTriche() == false) {
 				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(1);
 				menuFinJeu.getBtnSuivant().setEnabled(true);
-				menuFinJeu.majEtoilesAffiches(2);
+				menuFinJeu.majEtoilesAffiches(3);
 
 			}
 
@@ -1527,7 +1535,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			if (GestionnaireDesDonnes.getInstance().getDonnesPeche().isModeTriche() == false) {
 				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesPeche(0);
 				menuFinJeu.getBtnSuivant().setEnabled(false);
-				menuFinJeu.majEtoilesAffiches(2);
+				menuFinJeu.majEtoilesAffiches(3);
 
 			}
 
@@ -1555,23 +1563,23 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-				case "return":
-					firePropertyChange("selecNiveau", 0, 1);
-					menuFinJeu.setVisible(false);
+					case "return":
+						firePropertyChange("selecNiveau", 0, 1);
+						menuFinJeu.setVisible(false);
 
-					break;
+						break;
 
-				case "recommencer":
-					reini();
-					classeTemps.demarrer();
-					menuFinJeu.setVisible(false);
-					break;
+					case "recommencer":
+						reini();
+						classeTemps.demarrer();
+						menuFinJeu.setVisible(false);
+						break;
 
-				case "suivant":
-					firePropertyChange("suivant", 0, 1);
-					menuFinJeu.setVisible(false);
+					case "suivant":
+						firePropertyChange("suivant", 0, 1);
+						menuFinJeu.setVisible(false);
 
-					break;
+						break;
 
 				}// fin switch
 			}// fin propertyChange
@@ -1611,5 +1619,5 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		} // fin si
 	}// fin méthode
-	
+
 }// fin classe
