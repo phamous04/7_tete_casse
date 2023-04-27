@@ -39,8 +39,6 @@ public class Poisson extends ObjetEau implements Dessinable {
 	private SVector3d vitesse;
 	/** Vitesse initiale du poisson sous forme de vecteur */
 	private SVector3d vitesseInit;
-	/** Booléan qui vérifie s'il a été dessiné ou non */
-	private boolean dessinee;
 
 	/**
 	 * Constructeur
@@ -64,7 +62,6 @@ public class Poisson extends ObjetEau implements Dessinable {
 		this.hauteur = hauteur;
 		this.masse = masse;
 		this.pixelsParMetre = pixelsParMetre;
-		this.dessinee = false;
 		creerLaGeometrie();
 	}// fin constructeur
 
@@ -109,6 +106,7 @@ public class Poisson extends ObjetEau implements Dessinable {
 		this.position = position;
 	}// fin methode
 
+	
 	/**
 	 * Retourne le x du poisson
 	 * 
@@ -279,24 +277,6 @@ public class Poisson extends ObjetEau implements Dessinable {
 	 */
 	public void setPoisson(Rectangle2D.Double poisson) {
 		this.poisson = poisson;
-	}// fin méthode
-
-	/**
-	 * Retourne la valeur du booléan
-	 * 
-	 * @return Le boolean qui dit s'il est dessiné
-	 */
-	public boolean isDessinee() {
-		return dessinee;
-	}// fin méthode
-
-	/**
-	 * Modifie s'il est dessiné ou non
-	 * 
-	 * @param dessinee Booléan
-	 */
-	public void setDessinee(boolean dessinee) {
-		this.dessinee = dessinee;
 	}// fin méthode
 
 	/**

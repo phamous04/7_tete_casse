@@ -6,6 +6,9 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -47,7 +50,7 @@ public class Parametres extends JPanel {
 	private JButton btnRetour;
 	private Clip leClipMusique = null;
 
-	private final String NOM_FICHIER_MUSIQUE = "musique.wav";
+	private final String MUSIQUE_FICHIER = "musique.wav";
 	private AudioInputStream audioStrMus;
 	private String pathDeFichierMusique = null;
 	private File objetFichier = null;
@@ -135,11 +138,11 @@ public class Parametres extends JPanel {
 	 */
 	// Liangchen Liu
 	public void demarrerMusique() {
-		if (leClipMusique != null)
-			leClipMusique.loop(Clip.LOOP_CONTINUOUSLY);
 		chargerMusique();
-		leClipMusique.start();
-
+		if (leClipMusique != null) {
+			leClipMusique.start();
+			leClipMusique.loop(Clip.LOOP_CONTINUOUSLY);
+		}
 	}
 
 	/**
@@ -147,10 +150,10 @@ public class Parametres extends JPanel {
 	 */
 	// Liangchen Liu
 	private void continuerMusique() {
-		if (leClipMusique != null)
+		if (leClipMusique != null) {
 			leClipMusique.loop(Clip.LOOP_CONTINUOUSLY);
-		leClipMusique.start();
-
+			leClipMusique.start();
+		}
 	}
 
 	/**
@@ -215,13 +218,22 @@ public class Parametres extends JPanel {
 	 */
 	// Caroline Houle
 	private void chargerMusique() {
-
 		try {
+
 			// si ce n'est pas la premiere fois, on evite de reacceder au fichier sur disque
 			// (consomme du temps)
 			if (audioStrMus == null) {
-				pathDeFichierMusique = getClass().getClassLoader().getResource(NOM_FICHIER_MUSIQUE).getFile();
-				objetFichier = new File(pathDeFichierMusique);
+				URL pathDeFichierMusique = getClass().getClassLoader().getResource(MUSIQUE_FICHIER);
+				if (pathDeFichierMusique == null) {
+					JOptionPane.showMessageDialog(null,	"Fichier de son introuvable: " + MUSIQUE_FICHIER);
+				} else {
+					try {
+						audioStrMus = AudioSystem.getAudioInputStream(pathDeFichierMusique);
+					} 
+					catch (IOException e) {
+						System.out.println("Erreur de lecture du fichier de son: " + MUSIQUE_FICHIER);
+					}
+				}
 			}
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(null, "Incapable d'ouvrir le fichier de son ");
@@ -229,7 +241,6 @@ public class Parametres extends JPanel {
 			return;
 		} // fin try/catch
 		try {
-			audioStrMus = AudioSystem.getAudioInputStream(objetFichier);
 			leClipMusique = AudioSystem.getClip();
 			leClipMusique.open(audioStrMus);
 
@@ -238,11 +249,10 @@ public class Parametres extends JPanel {
 			volume.setValue(20f * (float) Math.log10((float) volumeEntre0Et1));
 
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + NOM_FICHIER_MUSIQUE);
+			JOptionPane.showMessageDialog(null, "Probl�me � la cr�ation du clip (son)! " + MUSIQUE_FICHIER);
 			e.printStackTrace();
 			return;
 		} // fin try/catch
-
 	}// fin methode
 
 	/**
@@ -269,7 +279,6 @@ public class Parametres extends JPanel {
 			GestionnaireDesDonnes.getInstance().getDonnesTank().setModeTriche(false);
 			GestionnaireDesDonnes.getInstance().getDonnesCircuit().setModeTriche(false);
 			GestionnaireDesDonnes.getInstance().getDonnesPeche().setModeTriche(false);
-
 
 		}
 

@@ -51,8 +51,8 @@ public class Mine extends ObjetEau implements Dessinable {
 	 * @param charge         La charge de l'obstacle sous eau
 	 * @param pixelsParMetre Le pixel par metre
 	 */
-	public Mine(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse,
-			double charge, double pixelsParMetre) {
+	public Mine(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse, double charge,
+			double pixelsParMetre) {
 		super(position, vitesse, masse, charge);
 		this.position = position;
 		this.vitesse = vitesse;
@@ -104,6 +104,30 @@ public class Mine extends ObjetEau implements Dessinable {
 	public void setPosition(SVector3d position) {
 		this.position = position;
 	}// fin methode
+
+	public double getMasse() {
+		return masse;
+	}
+
+	public void setMasse(double masse) {
+		this.masse = masse;
+	}
+
+	public double getCharge() {
+		return charge;
+	}
+
+	public void setCharge(double charge) {
+		this.charge = charge;
+	}
+
+	public SVector3d getVitesse() {
+		return vitesse;
+	}
+
+	public void setVitesse(SVector3d vitesse) {
+		this.vitesse = vitesse;
+	}
 
 	/**
 	 * Retourne la valeur de la position en x de l'obstacle sous eau

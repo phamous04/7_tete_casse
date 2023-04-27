@@ -39,6 +39,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	private transient Image ampouleHover = null;
 	private transient Image ampouleSelec = null;
 	private transient Image ampouleAlume = null;
+	private transient boolean pasPremiereFois = false;
 	private AffineTransform mat;
 
 	/**
@@ -75,12 +76,14 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
-		
-		this.ampoule = OutilsImage.lireImageEtRedimensionner("lightbulb.png", largeur, hauteur);
-		this.ampoulePlacing = OutilsImage.lireImageEtRedimensionner("lightbulbPlacing.png", largeur, hauteur);
-		this.ampouleHover = OutilsImage.lireImageEtRedimensionner("lightbulbHover.png", largeur, hauteur);
-		this.ampouleSelec = OutilsImage.lireImageEtRedimensionner("lightbulbSelect.png", largeur, hauteur);
-		this.ampouleAlume = OutilsImage.lireImageEtRedimensionner("lightbulbon.png", largeur, hauteur);
+		if (!pasPremiereFois) {
+			this.ampoule = OutilsImage.lireImageEtRedimensionner("lightbulb.png", largeur, hauteur);
+			this.ampoulePlacing = OutilsImage.lireImageEtRedimensionner("lightbulbPlacing.png", largeur, hauteur);
+			this.ampouleHover = OutilsImage.lireImageEtRedimensionner("lightbulbHover.png", largeur, hauteur);
+			this.ampouleSelec = OutilsImage.lireImageEtRedimensionner("lightbulbSelect.png", largeur, hauteur);
+			this.ampouleAlume = OutilsImage.lireImageEtRedimensionner("lightbulbon.png", largeur, hauteur);
+			pasPremiereFois = true;
+		}
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		mat = new AffineTransform();
 		mat.rotate(theta, pointDeRotation.x, pointDeRotation.y);
@@ -107,12 +110,12 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	}// fin méthode
 
 	/**
-	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance.
+	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance (ampoule).
 	 * @param g Contexte graphique
 	 */
 	@Override
 	public void dessinerCerclesExtremites(Graphics2D g) {
-		if (origine != null && destination != null && (survole||selectionne)) {
+		if (origine != null && destination != null && (survole||selectionne) && !enPlacement) {
 			Graphics2D g2dPrive = (Graphics2D) g.create();
 			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
 			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
@@ -137,7 +140,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 			g2dPrive.setColor(COULEUR_DONNEES);
 			g2dPrive.setFont(AppPrincipale7.interBlack.deriveFont(15f));
 			g2dPrive.drawString("R = " + String.format("%." + 3 + "f", resistance) + " ohm(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
-			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-15));
+			g2dPrive.drawString("dV = " + String.format("%." + 3 + "f", courant*getResistance()) + " volt(s)", (int)(x+largeur/2-15), (int)(y+hauteur/2-25));
 		}
 	}
 
@@ -241,7 +244,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * en paramètre les coordonnées du point en pixels.
 	 * @param xPix la coordonnée x du point en pixels
 	 * @param yPix la coordonnée y du point en pixels
-	 * @return true si le fil contient le point (xPix, yPix), false sinon
+	 * @return true si le fil (ampoule) contient le point (xPix, yPix), false sinon
 	 */
 	@Override
 	public boolean contient(double xPix, double yPix) {
@@ -250,4 +253,42 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 		return matContient.createTransformedShape(resFantome).contains(xPix, yPix);
 	}// Fin méthode
 
+
+	/**
+	 * Méthode qui effectue la rotation d'un composant de 90 degrés dans le sens des aiguilles d'une montre.
+	 */
+	// Ismaïl Boukari
+	@Override
+	public void rotate90Deg() {
+		if (Utils.almostEqual(theta,2*PI, 0.01f)) {
+			theta = PISUR2;
+		}
+		else {
+			theta += PISUR2;
+		}
+		setX(x); 
+		setY(y);
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
+	}
+	
+	/**
+	 * Méthode qui effectue la rotation d'un composant de 90 degrés dans le sens inverse des aiguilles d'une montre.
+	 */
+	// Ismaïl Boukari
+	@Override
+	public void rotateMinus90Deg() {
+		if (Utils.almostEqual(theta,-2*PI, 0.01f)) {
+			theta = -PISUR2;
+		}
+		else {
+			theta -= PISUR2;
+		}
+		setX(x);
+		setY(y);
+		if (!enPlacement) {
+			generatePositionPoints();
+		}
+	}
 }// fin classe
