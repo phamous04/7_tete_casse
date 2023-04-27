@@ -139,8 +139,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Hauteur du bateau */
 	private double hauteurBateau = 1.3;
 
-	/** Position de l'aimant */
-	private SVector3d posAimant = new SVector3d(xCanne, yCanne, 0);
+	
 	/** Charge de l'aimant */
 	private double chargeAimant = 3;
 	/** Largeur de l'aimant */
@@ -155,6 +154,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double xInitCorde = xCanne + largeurCanne - largeurAimant + 0.07;
 	/** Position initial en y du bout de la ligne de la canne */
 	private double yInitCorde = yCanne + 0.05;
+	/** Position de l'aimant */
+	private SVector3d posAimant = new SVector3d(xInitial, yInitial, 0);
 
 	/** Instructions */
 	private String instructions = "- L'objectif du jeu: Pêcher le trésor afin de gagner le jeu.\n "
@@ -478,13 +479,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			@Override
 			public void mouseClicked(MouseEvent e) {
 
-				// gestionClicSourisDemarrerArreter();
-
 				clicks++;
-
-				if (clicks > 2) {
-					clicks = 0;
-				} // fin si
 			}// fin méthode
 
 			@Override
@@ -776,11 +771,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		ligneCanne();
 
-		if (clicks < 2) {
-			deplacerAimantSurArc();
+		if (clicks == 1) {
+			//mouvementHameconVertical();
+			mouvementHameconHorizontal();
 		} // fin si
 
-		if (clicks >= 2) {
+		if (clicks == 2) {
 			mouvementFleche();
 
 		}
@@ -861,6 +857,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Liangchen Liu
 	public void reini() {
 		classeTemps.reiniTemps();
+		aimant.setPosition(posAimant);
+		clicks = 0;
 		GestionnaireDesDonnes.getInstance().setDonnesPeche(donnesPeche);
 
 		repaint();
@@ -972,12 +970,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void dessineAimant() {
-		imageAimant = new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
+		
+		
+		
+		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant,
 				lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
 		imageAimant.dessiner(g2d);
-		
-		aimant.dessiner(g2d);
+
 
 	}// fin méthode
 
@@ -995,7 +995,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void ligneCanne() {
-		ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2, posAimant.getY());
+		ligne = new Line2D.Double(xInitCorde, yInitCorde, aimant.getX() + largeurAimant / 2, aimant.getY());
 
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
@@ -1185,13 +1185,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		while (enCoursDAnimation) {
 
-			// mouvementFleche();
-
 			mouvementPoisson();
-			
-			//calculerUneIterationPhysique(deltaT);
-
-			// deplacerAimantSurArc();
+			if(clicks == 3) {
+			calculerUneIterationPhysique(deltaT);
+			}
 
 			repaint();
 
@@ -1221,6 +1218,28 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			direction = 1;
 		} // fin si
 		fleche.setX(xTemp += direction * deplacement * vitesse);
+		repaint();
+
+	}// fin méthode
+	
+	private void mouvementHameconVertical() {
+		double deplacement = 0.05;
+		double yTemp = aimant.getY();
+		
+		aimant.setY(yTemp += deplacement);
+		
+		
+		repaint();
+	}
+	
+	
+	// Tin Pham
+	private void mouvementHameconHorizontal() {
+		double deplacement = 0.02;
+		double xTemp = aimant.getX();
+		
+		aimant.setX(xTemp += deplacement);
+		
 		repaint();
 
 	}// fin méthode
@@ -1254,51 +1273,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}// fin méthode
 
-	/**
-	 * Déplace l'aimant le long de l'arc défini par la ligne, en faisant un quart de
-	 * tour.
-	 */
-	// Tin Pham
-	private void deplacerAimantSurArc() {
-		angleInit = Math.toRadians(270);
-
-		xDebut = xInitial;
-		yDebut = yInitial;
-
-		rayonArc = ligne.getY2() - ligne.getY1();
-		deplacementSurArc = rayon * Math.toRadians(90);
-
-		tempsEntreImages = deltaT / deplacementSurArc;
-
-		angleArc = angleInit;
-
-		if (monte) {
-			angleArc += tempsEntreImages;
-			if (angleArc >= angleInit + Math.toRadians(90)) {
-				monte = false;
-			} else {
-				angleArc -= tempsEntreImages;
-				if (angleArc <= angleInit) {
-					monte = true;
-				} // fin si
-			} // fin sinon
-		} // fin si
-
-		xFin = aimant.getPosition().getX() + rayon * Math.cos(angle);
-		yFin = aimant.getPosition().getY() + rayon * Math.sin(angle);
-		
-		SVector3d positionFin = new SVector3d(xFin, yFin, 0);
-		
-		//System.out.println(positionFin);
-		//System.out.println(aimant.getPosition());
-
-		// System.out.println("Debut : " + xDebut +" , " +yDebut);
-		// System.out.println("Fin : " + xFin + " , " + yFin);
-
-		aimant.setPosition(positionFin);
-		repaint();
-
-	}// fin méthode
 
 	/**
 	 * Gère l'action lorsqu'un clic de souris est effectué sur le bouton de
