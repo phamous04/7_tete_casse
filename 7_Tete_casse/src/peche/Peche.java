@@ -1288,7 +1288,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * @param direction La direction du déplacement
 	 */
 	// Tin Pham
-	private void mouvementHameconVertical(double direction) {
+	private void mouvementHameconVertical() {
 		double deplacement = 0.001;
 		double yTemp = aimant.getY();
 

@@ -19,6 +19,7 @@ import outils.Utils;
  * hérite de la classe Fil et implémente l'interface Dessinable et Serializable.
  * 
  * @author Tin Pham
+ * @author Ismaïl Boukari
  *
  */
 public class Ampoule extends Resistance implements Dessinable, Serializable {
@@ -48,6 +49,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * @param x         la coordonnée x du coin supérieur gauche de l'ampoule
 	 * @param y         la coordonnée y du coin supérieur gauche de l'ampoule
 	 */
+	// Tin Pham
 	public Ampoule(int x, int y) {
 		super();
 		this.x = x;
@@ -65,6 +67,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	/**
 	 * Génère la géométrie de l'ampoule.
 	 */
+	// Ismaïl Boukari
 	@Override
 	public void creerLaGeometrie() {
 		this.resFantome = new Rectangle2D.Double(this.x, this.y+10, 50, 30);
@@ -74,6 +77,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * Méthode pour dessiner l'ampoule électrique.
 	 * @param g2d le contexte graphique
 	 */
+	// Tin Pham
 	@Override
 	public void dessiner(Graphics2D g2d) {
 		if (!pasPremiereFois) {
@@ -113,6 +117,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * Cette méthode permet de dessiner les cercles aux extrémités de la résistance (ampoule).
 	 * @param g Contexte graphique
 	 */
+	// Ismaïl Boukari
 	@Override
 	public void dessinerCerclesExtremites(Graphics2D g) {
 		if (origine != null && destination != null && (survole||selectionne) && !enPlacement) {
@@ -133,6 +138,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * Méthode pour dessiner les données scientifiques de l'ampoule.
 	 * @param g le contexte graphique
 	 */
+	// Ismaïl Boukari
 	@Override
 	public void dessinerDonnesScientifiques(Graphics2D g) {
 		if (survole) {
@@ -149,6 +155,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * 
 	 * @return la coordonnée y de l'ampoule
 	 */
+	// Tin Pham
 	public int getY() {
 		return y;
 
@@ -160,6 +167,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * @param y la nouvelle coordonnée y de l'angle supérieur gauche de la
 	 *          résistance
 	 */
+	// Ismaïl Boukari
 	public void setY(int y) {
 		this.y = y;
 		pointDeRotation.y = y + hauteur / 2;
@@ -172,7 +180,8 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 			generatePositionPoints();
 		}
 	}// Fin méthode
-	
+
+	// Ismaïl Boukari
 	@Override
 	public int getX() {
 		return x;
@@ -184,6 +193,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * @param x la nouvelle coordonnée x de l'angle supérieur gauche de la
 	 *          résistance
 	 */
+	// Ismaïl Boukari
 	public void setX(int x) {
 		this.x = x;
 		pointDeRotation.x = x + largeur / 2;
@@ -203,6 +213,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * 
 	 * @return la largeur de l'ampoule
 	 */
+	// Tin Pham
 	public int getLargeur() {
 		return largeur;
 
@@ -213,6 +224,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * 
 	 * @param largeur la nouvelle largeur de l'ampoule
 	 */
+	// Tin Pham
 	public void setLargeur(int largeur) {
 		this.largeur = largeur;
 
@@ -223,6 +235,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * 
 	 * @return hauteur la hauteur de l'ampoule
 	 */
+	// Ismaïl Boukari
 	public int getHauteur() {
 		return hauteur;
 
@@ -233,6 +246,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * 
 	 * @param hauteur la nouvelle hauteur de l'ampoule
 	 */
+	// Ismaïl Boukari
 	public void setHauteur(int hauteur) {
 		this.hauteur = hauteur;
 
@@ -246,6 +260,7 @@ public class Ampoule extends Resistance implements Dessinable, Serializable {
 	 * @param yPix la coordonnée y du point en pixels
 	 * @return true si le fil (ampoule) contient le point (xPix, yPix), false sinon
 	 */
+	// Ismaïl Boukari
 	@Override
 	public boolean contient(double xPix, double yPix) {
 		AffineTransform matContient = new AffineTransform();

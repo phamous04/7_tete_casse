@@ -56,6 +56,8 @@ public class VerticalLabelUI extends BasicLabelUI {
 
     /**
      *  La méthode de dessin
+     *  @param g Le contexte graphique
+     *  @param c Le composant
      */
     @Override
     public void paint(Graphics g, JComponent c) {
