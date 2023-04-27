@@ -1208,7 +1208,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		bouletCanonRebond = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masseJoueur, deltaT,
 				diametre, angleTir, vitesseInit, pixelsParMetre);
 
-		jaugeCarburant = new JaugeCarburant(carburantJoueur,205,570);
+		jaugeCarburant = new JaugeCarburant(carburantJoueur,205,570,CARBURANT_INIT);
 		menuFinJeuPropChange();
 		repaint();
 	}// fin constructeur
@@ -1256,7 +1256,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			donnesTank.setPremiereFois(premiereFois);
 			amelioApparition();
 			reini();
-			//chargerLesDonnees();
+			chargerLesDonnees();
 		} // fin si
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
@@ -2248,7 +2248,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		GestionnaireDesDonnes.getInstance().setDonnesTank(donnesTank);
 		repaint();
 		requestFocusInWindow();
-
 	}
 
 	/**
@@ -2260,6 +2259,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 				reini();
+				chargerLesDonnees();
 
 			}// fin méthode
 		});// fin listener
@@ -2759,6 +2759,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 						carburantJoueur = CARBURANT_INIT + carburantBonusJoueur;
 						donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
 						amelioDessine = false;
+						jaugeCarburant.setNbCarburant(carburantJoueur);
+						jaugeCarburant.setNbCarburantMax(carburantJoueur);
+
 						System.out.println("carburant touché");
 					}
 				} else if (tirEparpilleSelectionne) {
@@ -2768,6 +2771,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 						carburantJoueur = CARBURANT_INIT + carburantBonusJoueur;
 						donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
 						amelioDessine = false;
+						jaugeCarburant.setNbCarburant(carburantJoueur);
+						jaugeCarburant.setNbCarburantMax(carburantJoueur);
 						System.out.println("carburant touché");
 					}
 				} else if (tirRebondSelectionne) {
@@ -2776,6 +2781,8 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 						carburantJoueur = CARBURANT_INIT + carburantBonusJoueur;
 						donnesTank.setCarburantBonusJoueur(carburantBonusJoueur);
 						amelioDessine = false;
+						jaugeCarburant.setNbCarburant(carburantJoueur);
+						jaugeCarburant.setNbCarburantMax(carburantJoueur);
 						System.out.println("carburant touché");
 					}
 				}
@@ -2869,6 +2876,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				tireFini = true;
 				cboTypeTirs
 			.setModel(new DefaultComboBoxModel(new String[] { ("Tir normal"+" (\u221e x)"), ("Tir rebondissant"+" ("+nbTirRebond+"x)"), ("Tir éparpillé"+" ("+nbTirEparp+"x)") }));
+				cboTypeTirs.setSelectedIndex(0);
 				bouletCanonNormal.setEtatTire(etatTire);
 				nbTourDepuisTouche += 1;
 				arreter();
@@ -2892,6 +2900,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				nbTourDepuisTouche = 0;
 				cboTypeTirs
 			.setModel(new DefaultComboBoxModel(new String[] { ("Tir normal"+" (\u221e x)"), ("Tir rebondissant"+" ("+nbTirRebond+"x)"), ("Tir éparpillé"+" ("+nbTirEparp+"x)") }));
+				cboTypeTirs.setSelectedIndex(0);
 				bouletCanonNormal.setEtatTire(etatTire);
 				arreter();
 				repaint();
@@ -3034,6 +3043,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonEparpilleGrand.setEtatTire(etatTire);
 			cboTypeTirs
 			.setModel(new DefaultComboBoxModel(new String[] { ("Tir normal"+" (\u221e x)"), ("Tir rebondissant"+" ("+nbTirRebond+"x)"), ("Tir éparpillé"+" ("+nbTirEparp+"x)") }));
+			cboTypeTirs.setSelectedIndex(2);
 			if (nbTirEparp > 0) {
 				nbTirEparp -= 1;
 			} else {
@@ -3098,6 +3108,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 				bouletCanonRebond.setEtatTire(etatTire);
 				cboTypeTirs
 			.setModel(new DefaultComboBoxModel(new String[] { ("Tir normal"+" (\u221e x)"), ("Tir rebondissant"+" ("+nbTirRebond+"x)"), ("Tir éparpillé"+" ("+nbTirEparp+"x)") }));
+				cboTypeTirs.setSelectedIndex(1);
 				nbTourDepuisTouche += 1;
 				arreter();
 				repaint();
@@ -3127,6 +3138,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			bouletCanonRebond.setEtatTire(etatTire);
 			cboTypeTirs
 			.setModel(new DefaultComboBoxModel(new String[] { ("Tir normal"+" (\u221e x)"), ("Tir rebondissant"+" ("+nbTirRebond+"x)"), ("Tir éparpillé"+" ("+nbTirEparp+"x)") }));
+			cboTypeTirs.setSelectedIndex(1);
 			arreter();
 			repaint();
 			if (!aireBouletVersLeTank.isEmpty()) {
@@ -3395,6 +3407,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 				case "recommencer":
 					reini();
+					if(modeTriche){
+						chargerLesDonnees();
+					}
 					classeTemps.demarrer();
 					menuFinJeu.setVisible(false);
 					break;
