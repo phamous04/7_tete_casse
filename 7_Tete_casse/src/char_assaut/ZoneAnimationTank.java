@@ -1208,7 +1208,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		bouletCanonRebond = new BouletCanonNormal(posTank, vitesse, acceleration, sommeDesForces, masseJoueur, deltaT,
 				diametre, angleTir, vitesseInit, pixelsParMetre);
 
-		jaugeCarburant = new JaugeCarburant(carburantJoueur,205,570,CARBURANT_INIT);
+		jaugeCarburant = new JaugeCarburant(carburantJoueur,205,570,carburantJoueur);
 		menuFinJeuPropChange();
 		repaint();
 	}// fin constructeur
