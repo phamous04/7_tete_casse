@@ -24,9 +24,9 @@ public class CanneAPeche implements Dessinable {
 	private double largeur;
 	/** Hauteur de la canne à pêche */
 	private double hauteur;
-	/** Le pixel par mètre*/
+	/** Le pixel par mètre */
 	private double pixelsParMetre;
-	/** Rectangle fantôme*/
+	/** Rectangle fantôme */
 	private Rectangle2D.Double canne;
 
 	/**
