@@ -10,6 +10,7 @@ import java.awt.geom.Rectangle2D;
 import org.w3c.dom.css.Rect;
 
 import interfaces.Dessinable;
+import moteurPhysique.SVector3d;
 import outils.OutilsImage;
 
 /**
@@ -18,7 +19,7 @@ import outils.OutilsImage;
  * @author Michel Vuu
  *
  */
-public class Tresor implements Dessinable {
+public class Tresor extends ObjetEau implements Dessinable {
 	/** Position du trésor en x */
 	private double x;
 	/** Position du trésor en y */
@@ -35,6 +36,10 @@ public class Tresor implements Dessinable {
 	private double charge;
 	/** Masse du trésor */
 	private double masse;
+	
+	private SVector3d position;
+	
+	private SVector3d vitesse;
 
 	/**
 	 * Constructeur
@@ -47,16 +52,15 @@ public class Tresor implements Dessinable {
 	 * @param charge         Charge du trésor
 	 * @param pixelsParMetre Pixel par metre
 	 */
-	public Tresor(double x, double y, double largeur, double hauteur, double masse, double charge,
+	public Tresor(SVector3d position, SVector3d vitesse, double largeur, double hauteur, double masse, double charge,
 			double pixelsParMetre) {
-		this.x = x;
-		this.y = y;
+		super(position, vitesse, masse, charge);
+		this.position = position;
+		this.vitesse = vitesse;
 		this.largeur = largeur;
 		this.hauteur = hauteur;
 		this.masse = masse;
-		this.charge = charge;
 		this.pixelsParMetre = pixelsParMetre;
-
 		creerLaGeometrie();
 	}// fin constructeur
 
