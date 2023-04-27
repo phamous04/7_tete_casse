@@ -33,6 +33,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
 import GestionDesFichiers.GestionnaireDesDonnes;
+import application.AppPrincipale7;
 import application.Temps;
 import classements.DonnesClassements;
 import classements.InformationEssais;
@@ -545,7 +546,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 		add(lblBouclierEnnemi);
 
 		lblTemps = new JLabel();
-		lblTemps.setFont(new Font("Tahoma", Font.PLAIN, 20));
+        lblTemps.setFont(AppPrincipale7.interBold.deriveFont(12f));
 		lblTemps.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblTemps.setBounds(852, 20, 249, 21);
 		lblTemps.setText("" + tempsEcoule);
@@ -2374,15 +2375,23 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	private void aide() {
 		btnAide.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(new String[] {
-						"Instructions/Tank/page1.jpg", "Instructions/Tank/page2.jpg", "Instructions/Tank/page3.jpg" });
-				fenetreAideInstructions.setVisible(true);
-
+				instructions();
+            	requestFocusInWindow();
 			}// fin méthode
 		});// fin listener
 
 	}// fin méthode
-
+	
+	/**
+	 * Ouvre la fenêtre d'instructions
+	 */
+	// Liangchen Liu
+	public void instructions() {
+		FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(new String[] {
+				"Instructions/Tank/page1.jpg", "Instructions/Tank/page2.jpg", "Instructions/Tank/page3.jpg" });
+		fenetreAideInstructions.setVisible(true);
+	}
+	
 	/**
 	 * Méthode pour ouvrir le menu avec des instructions lors du clic sur le bouton
 	 */

@@ -27,8 +27,8 @@ public class Resistance extends Fil {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	private final double PI = Math.PI;
-	private final double PISUR2 = PI/2;
+	protected final double PI = Math.PI;
+	protected final double PISUR2 = PI/2;
 	protected Point pointDeRotation;
 	protected Rectangle2D.Double resFantome;
 	protected double theta = 0;
@@ -164,7 +164,7 @@ public class Resistance extends Fil {
 	 */
 	@Override
 	public void dessinerCerclesExtremites(Graphics2D g) {
-		if (origine != null && destination != null && (survole||selectionne)) {
+		if (origine != null && destination != null && (survole||selectionne)&& !enPlacement) {
 			Graphics2D g2dPrive = (Graphics2D) g.create();
 			cercleOriginine.setFrame(origine.getX()-RAYON/2, origine.getY()-RAYON/2, RAYON, RAYON);
 			cercleDestination.setFrame(destination.getX()-RAYON/2, destination.getY()-RAYON/2, RAYON, RAYON);
@@ -313,7 +313,6 @@ public class Resistance extends Fil {
 		return matContient.createTransformedShape(resFantome).contains(xPix, yPix);
 	}//Fin méthode
 	
-
 	
 	/**
 	 * Méthode qui effectue la rotation d'un composant de 90 degrés dans le sens des aiguilles d'une montre.
@@ -327,10 +326,8 @@ public class Resistance extends Fil {
 		else {
 			theta += PISUR2;
 		}
-		origine.setLocation(x+25,y+50);
-		destination.setLocation(x+25,y);
-		Utils.rotatePoint(origine, pointDeRotation, theta);
-		Utils.rotatePoint(destination, pointDeRotation, theta);
+		setX(x); 
+		setY(y);
 		if (!enPlacement) {
 			generatePositionPoints();
 		}
@@ -348,10 +345,8 @@ public class Resistance extends Fil {
 		else {
 			theta -= PISUR2;
 		}
-		origine.setLocation(x+25,y+50);
-		destination.setLocation(x+25,y);
-		Utils.rotatePoint(origine, pointDeRotation, theta);
-		Utils.rotatePoint(destination, pointDeRotation, theta);
+		setX(x);
+		setY(y);
 		if (!enPlacement) {
 			generatePositionPoints();
 		}

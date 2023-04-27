@@ -90,11 +90,18 @@ public class AppPrincipale7 extends JFrame {
 	public static Font interBlack;
 	public static Font interBold;
 	private Rectangle dimensions;
+	private boolean premiereFoisInstructionCircuit = true;
+	private boolean premiereFoisInstructionCurling = true;
+	private boolean premiereFoisInstructionPeche = true;
+	private boolean premiereFoisInstructionTank = true;
 
+
+
+	
 	/**
 	 * Lancer l'application.
 	 * @param args Arguments de la ligne de commande
-	 * @throws FontFormatException 
+	 * @throws FontFormatException Si la police n'est pas valide
 	 */
 	// Ismaïl Boukari
 	public static void main(String[] args) throws FontFormatException {
@@ -161,11 +168,8 @@ public class AppPrincipale7 extends JFrame {
 		curling = new ZoneAnimationCurling();
 		curling.setBounds(dimensions);
 
-		try {
-			circuit = new Circuit();
-		} catch (FontFormatException e) {
-			e.printStackTrace();
-		}
+		circuit = new Circuit();
+	
 		circuit.setBounds(dimensions);
 
 		peche = new Peche();
@@ -283,8 +287,8 @@ public class AppPrincipale7 extends JFrame {
 					setContentPane(circuit);
 					circuit.setVisible(true);
 					circuit.requestFocusInWindow();
-
 					circuit.calculerTempsEcoule(true);
+					
 					break;
 
 				case "curling":
@@ -386,7 +390,7 @@ public class AppPrincipale7 extends JFrame {
 					setContentPane(menuAccueil);
 					menuAccueil.setVisible(true);
 					menuAccueil.requestFocusInWindow();
-
+					
 					break;
 
 				case "circuit":
@@ -394,8 +398,11 @@ public class AppPrincipale7 extends JFrame {
 					setContentPane(circuit);
 					circuit.setVisible(true);
 					circuit.requestFocusInWindow();
+					if (premiereFoisInstructionCircuit) {
+						circuit.instructions();
+						premiereFoisInstructionCircuit = false;
+					}
 					circuit.calculerTempsEcoule(true);
-					circuit.instructions();
 					break;
 
 				case "curling":
@@ -404,8 +411,11 @@ public class AppPrincipale7 extends JFrame {
 					setContentPane(curling);
 					curling.requestFocusInWindow();
 
+					if (premiereFoisInstructionCurling) {
+						curling.instructions();
+						premiereFoisInstructionCurling = false;
+					}
 					curling.calculerTempsEcoule(true);
-
 					break;
 
 				case "peche":
@@ -414,9 +424,14 @@ public class AppPrincipale7 extends JFrame {
 					setContentPane(peche);
 					peche.requestFocusInWindow();
 
-					peche.calculerTempsEcoule(true);
 					peche.demarrer();
-
+					
+					if (premiereFoisInstructionPeche) {
+						peche.instructions();
+						premiereFoisInstructionPeche = false;
+					}
+					peche.calculerTempsEcoule(true);
+					
 					break;
 
 				case "tank":
@@ -425,8 +440,12 @@ public class AppPrincipale7 extends JFrame {
 					setContentPane(tank);
 					tank.requestFocusInWindow();
 
-					tank.calculerTempsEcoule(true);
 					tank.setConditionCbo(true);
+					if (premiereFoisInstructionTank) {
+						tank.instructions();
+						premiereFoisInstructionTank = false;
+					}
+					tank.calculerTempsEcoule(true);
 					break;
 
 				}// fin switch
@@ -494,7 +513,7 @@ public class AppPrincipale7 extends JFrame {
 					peche.calculerTempsEcoule(false);
 					peche.reini();
 					peche.arreter();
-
+					selecNiveau.actualiserLesEtoiles();
 					break;
 
 				case "suivant":
@@ -532,7 +551,7 @@ public class AppPrincipale7 extends JFrame {
 
 					tank.calculerTempsEcoule(false);
 					tank.reini();
-
+					selecNiveau.actualiserLesEtoiles();
 					break;
 
 				}// fin switch
@@ -558,7 +577,7 @@ public class AppPrincipale7 extends JFrame {
 					curling.reini();
 
 					curling.calculerTempsEcoule(false);
-
+					selecNiveau.actualiserLesEtoiles();
 					if (curling.getFenetreGraphiques() != null) {
 						curling.getFenetreGraphiques().setVisible(false);
 
@@ -601,7 +620,7 @@ public class AppPrincipale7 extends JFrame {
 					selecNiveau.requestFocusInWindow();
 
 					circuit.calculerTempsEcoule(false);
-
+					selecNiveau.actualiserLesEtoiles();
 					circuit.reini();
 					break;
 
