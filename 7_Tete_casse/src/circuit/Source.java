@@ -147,6 +147,7 @@ public class Source extends Fil {
 	 * Cette méthode permet de dessiner les cercles aux extrémités de la source.
 	 * @param g Contexte graphique
 	 */
+	// Ismaïl Boukari
 	@Override
 	public void dessinerCerclesExtremites(Graphics2D g) {
 		if (origine != null && destination != null && (survole||selectionne) && !enPlacement) {

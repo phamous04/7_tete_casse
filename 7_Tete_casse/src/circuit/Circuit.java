@@ -1633,6 +1633,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 * Méthode qui gère les événements "mouseMoved" de la souris (pour le survol des fil).
 	 * @param e L'événement de la souris.
 	 */
+	// Ismaïl Boukari
 	public void mouseMovedFilSurvole(MouseEvent e) {
 		boolean filTrouve = false;
 		for (int i = 0; i < fils.size(); i++) {

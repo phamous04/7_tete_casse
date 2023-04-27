@@ -159,6 +159,7 @@ public class MenuFinJeu extends JFrame {
 	/**
 	 * Méthode qui permet de continuer de jouer au jeu
 	 */
+	// Liangchen Liu
 	private void continuer() {
 		PCS.firePropertyChange("continuer", -1, 1);
 	}
