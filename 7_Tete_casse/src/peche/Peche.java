@@ -142,7 +142,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Position de l'aimant */
 	private SVector3d posAimant = new SVector3d(xCanne, yCanne, 0);
 	/** Charge de l'aimant */
-	private double chargeAimant = 3;
+	private double chargeAimant = 3e-6;
 	/** Largeur de l'aimant */
 	private double largeurAimant = 0.2;
 	/** Hauteur de l'aimant */
@@ -370,7 +370,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Vitesse d'un poisson */
 	private SVector3d vitesse;
 	/** Charge d'un poisson */
-	private double chargePoisson = -0.9;
+	private double chargePoisson = -0.9e-6;
 	/** Position d'une mine */
 	private SVector3d posMine;
 	/** Vitesse d'une mine */
@@ -378,7 +378,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Masse d'une mine */
 	private double masseMine = 12;
 	/** Charge d'une mine */
-	private double chargeMine = -1.8;
+	private double chargeMine = -1.8e-6;
 
 	/** Taille de fenetre */
 	private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -393,10 +393,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** La masse du trésor */
 	private double masseTresor = 34;
 	/** La charge du trésor */
-	private double chargeTresor = -2;
+	private double chargeTresor = -2e-6;
 	/** La corde de la canne à pêche */
 	private Line2D.Double ligne;
-	
+
 	private double angleInit;
 	private double xDebut;
 	private double yDebut;
@@ -408,6 +408,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double xFin;
 	private double yFin;
 
+	private static final int MIN_ANGLE = 30;
+	private static final int MAX_ANGLE = 150;
 
 	/**
 	 * Création du panneau.
@@ -456,8 +458,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
 
+						ligneBouge(deltaAngle, vitesse.getY());
 						deplacementFilEtAimant(deltaAngle * rayon);
-						System.out.println("Delta angle : " + deltaAngle);
+						// System.out.println("Delta angle : " + deltaAngle);
 						// System.out.println("Position : " + aimant.getX() + " , " + aimant.getY());
 
 					} else {
@@ -694,6 +697,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			hauteurDuComposantEnMetres = getHeight() / pixelsParMetre;
 			max = new Rectangle2D.Double(xMaxSeparator, 0, getWidth() - xMaxSeparator, yMaxSeperatorMetres * 100);
 			eau = new Rectangle2D.Double(0, 165, xMaxSeparator, 398);
+			ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2, posAimant.getY());
 			positionPoisson();
 			positionMine();
 			positionTresor();
@@ -771,10 +775,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.white);
 		g2d.fill(max);
 
-	//	positionAimant();
-		
-
-		ligneCanne();
+		// positionAimant();
 
 		if (clicks < 2) {
 			deplacerAimantSurArc();
@@ -782,13 +783,15 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		if (clicks >= 2) {
 			mouvementFleche();
+			forceSelectionner();
+		} // fin si
 
-		}
+		AffineTransform mat = new AffineTransform();
+		mat.scale(pixelsParMetre, pixelsParMetre);
 
-	}
-
-	// fin si
-	// fin méthode
+		g2d.setColor(Color.black);
+		g2d.draw(mat.createTransformedShape(ligne));
+	}// fin méthode
 
 	/**
 	 * Méthode qui permet de calculer le temps écoulé
@@ -967,6 +970,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
+	private void ligneBouge(double angle, double vitesse) {
+		if (angle < MIN_ANGLE || angle > MAX_ANGLE) {
+			direction = -direction;
+		}
+		angle += direction * vitesse;
+
+		double length = Math.sqrt(Math.pow(xFin - xInitCorde, 2) + Math.pow(yFin - yInitCorde, 2));
+		double xFin = xInitCorde + (int) Math.cos(Math.toRadians(angle) * length);
+		double yFin = yInitCorde + (int) Math.sin(Math.toRadians(angle) * length);
+
+		ligne.setLine(xInitCorde, yInitCorde, posAimant.getX(), yFin);
+	}
+
 	/**
 	 * Méthode qui s'occupe à dessiner l'aimant
 	 */
@@ -975,9 +991,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		imageAimant = new ImageAimant(posAimant.getX(), posAimant.getY(), largeurAimant, hauteurAimant,
 				lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
+
 		imageAimant.dessiner(g2d);
-		
-		aimant.dessiner(g2d);
 
 	}// fin méthode
 
@@ -987,21 +1002,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void positionAimant() {
 		posAimant = new SVector3d(xInitial, yInitial, 0);
-		//aimant = new Aimant(posAimant, chargeAimant, pixelsParMetre);
-	}// fin méthode
 
-	/**
-	 * Méthode qui s'occupe de dessiner la ligne de la canne à peche
-	 */
-	// Tin Pham
-	private void ligneCanne() {
-		ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2, posAimant.getY());
-
-		AffineTransform mat = new AffineTransform();
-		mat.scale(pixelsParMetre, pixelsParMetre);
-
-		g2d.setColor(Color.black);
-		g2d.draw(mat.createTransformedShape(ligne));
+		aimant.setPixelsParMetre(pixelsParMetre);
+		aimant.dessiner(g2d);
 	}// fin méthode
 
 	/**
@@ -1185,13 +1188,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		while (enCoursDAnimation) {
 
-			// mouvementFleche();
-
 			mouvementPoisson();
-			
-			//calculerUneIterationPhysique(deltaT);
+
+			// calculerUneIterationPhysique(deltaT);
 
 			// deplacerAimantSurArc();
+
+			deplacementFilEtAimant(angle);
 
 			repaint();
 
@@ -1212,7 +1215,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void mouvementFleche() {
 		double deplacement = 0.55;
-		double vitesse = 20;
+		double vitesse = 15;
 		double xTemp = fleche.getX();
 
 		if ((fleche.getX() + largeurFleche / 2) >= (barreElectrique.getX() + largeurBarreElec)) {
@@ -1233,23 +1236,25 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void calculerUneIterationPhysique(double deltaT) {
+		SVector3d forceP, accelP, vitP, posP;
+		SVector3d forceM, accelM, vitM, posM;
 		for (Poisson poisson : poissonRandom) {
-			SVector3d force = MoteurPhysiqueElecMag.calculForceElectrique(aimant, poisson);
-			SVector3d accel = MoteurPhysiqueElecMag.calculAcceleration(force, aimant, poisson);
-			SVector3d vit = MoteurPhysiqueElecMag.calculVitesse(deltaT, poisson.getVitesseInit(), accel);
-			SVector3d pos = MoteurPhysiqueElecMag.calculPosition(deltaT, poisson.getPosition(), vit);
+			forceP = MoteurPhysiqueElecMag.calculForceElectrique(aimant, poisson);
+			accelP = MoteurPhysiqueElecMag.calculAcceleration(forceP, aimant, poisson);
+			vitP = MoteurPhysiqueElecMag.calculVitesse(deltaT, poisson.getVitesse(), accelP);
+			posP = MoteurPhysiqueElecMag.calculPosition(deltaT, poisson.getPosition(), vitP);
 
-			poisson.setPosition(pos);
+			poisson.setPosition(posP);
 		} // fin pour
 		for (Mine mine : mineRandom) {
 
-			SVector3d force = MoteurPhysiqueElecMag.calculForceElectrique(aimant, mine);
-			SVector3d accel = MoteurPhysiqueElecMag.calculAcceleration(force, aimant, mine);
-			SVector3d vit = MoteurPhysiqueElecMag.calculVitesse(deltaT, mine.getVitesseInit(), accel);
-			SVector3d pos = MoteurPhysiqueElecMag.calculPosition(deltaT, mine.getPosition(), vit);
+			forceM = MoteurPhysiqueElecMag.calculForceElectrique(aimant, mine);
+			accelM = MoteurPhysiqueElecMag.calculAcceleration(forceM, aimant, mine);
+			vitM = MoteurPhysiqueElecMag.calculVitesse(deltaT, mine.getVitesse(), accelM);
+			posM = MoteurPhysiqueElecMag.calculPosition(deltaT, mine.getPosition(), vitM);
 
-			mine.setPosition(pos);
-
+			mine.setPosition(posM);
+			System.out.println(posM);
 		} // fin pour
 
 	}// fin méthode
@@ -1262,6 +1267,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private void deplacerAimantSurArc() {
 		angleInit = Math.toRadians(270);
 
+		double length = Math.sqrt(Math.pow(xFin - xInitCorde, 2) + Math.pow(yFin - yInitCorde, 2));
 		xDebut = xInitial;
 		yDebut = yInitial;
 
@@ -1284,16 +1290,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			} // fin sinon
 		} // fin si
 
-		xFin = aimant.getPosition().getX() + rayon * Math.cos(angle);
-		yFin = aimant.getPosition().getY() + rayon * Math.sin(angle);
-		
-		SVector3d positionFin = new SVector3d(xFin, yFin, 0);
-		
-		//System.out.println(positionFin);
-		//System.out.println(aimant.getPosition());
+		xFin = xInitCorde + (int) Math.cos(Math.toRadians(angle) * length);
+		yFin = yInitCorde + (int) Math.sin(Math.toRadians(angle) * length);
 
-		// System.out.println("Debut : " + xDebut +" , " +yDebut);
-		// System.out.println("Fin : " + xFin + " , " + yFin);
+		SVector3d positionFin = new SVector3d(xFin, yFin, 0);
 
 		aimant.setPosition(positionFin);
 		repaint();
@@ -1361,18 +1361,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * @param dAngle deplacement La distance de déplacement de l'aimant.
 	 */
 	// Tin Pham
-	private void deplacementFilEtAimant(double dAngle) {
+	private void deplacementFilEtAimant(double angle) {
 
 		double deplacement;
 
-		if (dAngle < -1) {
+		if (angle > 0) {
 			deplacement = 0.05;
 		} else {
 			deplacement = -0.05;
 		} // fin si
 		aimant.deplacement(deplacement);
-
-		System.out.println("Position y : " + aimant.getY());
 
 		repaint();
 	}// fin méthode
@@ -1518,4 +1516,29 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		});
 
 	}// fin méthode
+
+	/**
+	 * Méthode qui se charge de modifier la charge de l'aimant dépendant de la
+	 * couleur sur lequel l'utilisateur attérit
+	 */
+	// Michel Vuu
+	private void forceSelectionner() {
+		if (fleche.getX() > xBarreElec && fleche.getX() < xBarreElec + ((largeurBarreElec / 5))
+				|| fleche.getX() > (xBarreElec + largeurBarreElec) - (largeurBarreElec / 5)
+						&& fleche.getX() < (xBarreElec + largeurBarreElec)) {
+			aimant.setCharge(18e-4);
+		} // fin si
+		if (fleche.getX() > (xBarreElec + (largeurBarreElec / 5))
+				&& fleche.getX() < (xBarreElec + (2 * (largeurBarreElec / 5)))
+				|| fleche.getX() > xBarreElec + (3 * (largeurBarreElec / 5))
+						&& fleche.getX() < xBarreElec + largeurBarreElec - (largeurBarreElec / 5)) {
+			aimant.setCharge(7e-5);
+		} // fin si
+		if (fleche.getX() > xBarreElec + (2 * (largeurBarreElec / 5))
+				&& fleche.getX() < xBarreElec + (3 * (largeurBarreElec / 5))) {
+			aimant.setCharge(5e-6);
+
+		} // fin si
+	}// fin méthode
+
 }// fin classe
