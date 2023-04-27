@@ -140,7 +140,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private double hauteurBateau = 1.3;
 
 	/** Charge de l'aimant */
-	private double chargeAimant = 3e-6;
+	private double chargeAimant = 0;
 	/** Largeur de l'aimant */
 	private double largeurAimant = 0.2;
 	/** Hauteur de l'aimant */
@@ -667,7 +667,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		aimant = new Aimant(posAimant, chargeAimant, largeurAimant, hauteurAimant, pixelsParMetre);
 
-		ligne = new Line2D.Double(xInitCorde, yInitCorde, posAimant.getX() + largeurAimant / 2, posAimant.getY());
+		ligne = new Line2D.Double(xInitCorde, yInitCorde, aimant.getX() + largeurAimant / 2, aimant.getY());
 		
 		menuFinJeu = new MenuFinJeu();
 		menuFinJeuPropChange();
@@ -770,17 +770,31 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.white);
 		g2d.fill(max);
 
-		// positionAimant();
-
-		if (clicks == 1) {
-			mouvementHameconVertical();
-
-		} // fin si
-
+		
 		if (clicks == 2) {
-			mouvementFleche();
-			forceSelectionner();
+			mouvementHameconVertical(1);
+			if(aimant.getY() > hauteurDuComposantEnMetres-1.8) {
+				clicks++;
+			}
+
 		} // fin si
+
+		if (clicks == 4) {
+			mouvementFleche();
+			
+		} // fin si
+		
+		if(clicks == 5) {
+			forceSelectionner();
+			
+		} // fin si
+		
+		if(clicks == 6) {
+			mouvementHameconVertical(-1);
+			if(aimant.getY() < yInitial) {
+				clicks++;
+			}
+		}
 
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
@@ -1216,14 +1230,18 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			mouvementPoisson();
 
+			if(clicks == 1) {
+				//deplacementFilEtAimant(angle);
+				//deplacerAimantSurArc();
+				}
+			
 			if(clicks == 3) {
 			calculerUneIterationPhysique(deltaT);
 			}
 
 			// deplacerAimantSurArc();
 
-			deplacementFilEtAimant(angle);
-
+			
 			repaint();
 
 			try {
@@ -1261,12 +1279,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Met à jour la position de l'aimant en conséquence et redessine l'interface graphique.
 	 */
 	//Tin Pham
-	private void mouvementHameconVertical() {
-		double deplacement = 0.05;
+	private void mouvementHameconVertical(double direction) {
+		double deplacement = 0.02;
 		double yTemp = aimant.getY();
 		
-		aimant.setY(yTemp += deplacement);
-		
+		aimant.setY(yTemp += deplacement * direction);
+		ligneCanne();
 		
 		repaint();
 	}
