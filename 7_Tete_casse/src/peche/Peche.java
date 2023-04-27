@@ -668,7 +668,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		aimant = new Aimant(posAimant, chargeAimant, largeurAimant, hauteurAimant, pixelsParMetre);
 
 		ligne = new Line2D.Double(xInitCorde, yInitCorde, aimant.getX() + largeurAimant / 2, aimant.getY());
-	
+
 		menuFinJeu = new MenuFinJeu();
 		menuFinJeuPropChange();
 
@@ -770,10 +770,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.white);
 		g2d.fill(max);
 
-		
 		if (clicks == 2) {
 			mouvementHameconVertical(1);
-			if(aimant.getY() > hauteurDuComposantEnMetres - 1.8) {
+			if (aimant.getY() > hauteurDuComposantEnMetres - 1.8) {
 				clicks++;
 			}
 
@@ -781,17 +780,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		if (clicks == 4) {
 			mouvementFleche();
-			
+
 		} // fin si
-		
-		if(clicks == 5) {
+
+		if (clicks == 5) {
 			forceSelectionner();
-			
+
 		} // fin si
-		
-		if(clicks == 6) {
+
+		if (clicks == 6) {
 			mouvementHameconVertical(-1);
-			if(aimant.getY() < yInitial) {
+			if (aimant.getY() < yInitial) {
 				clicks++;
 			}
 		}
@@ -818,16 +817,16 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			classeTemps.addPropertyChangeListener(new PropertyChangeListener() {
 				public void propertyChange(PropertyChangeEvent evt) {
 					switch (evt.getPropertyName()) {
-						case "temps":
-							lblTemps.setText("" + evt.getNewValue());
+					case "temps":
+						lblTemps.setText("" + evt.getNewValue());
 
-							break;
+						break;
 
-						case "tempsEcoule":
+					case "tempsEcoule":
 
-							tempsEcoule = (long) evt.getNewValue();
+						tempsEcoule = (long) evt.getNewValue();
 
-							break;
+						break;
 
 					}// fin switch
 				}// fin propertyChange
@@ -1019,8 +1018,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void dessineAimant() {
 
-		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant,
-				lienImageAimant);
+		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant, lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
 		imageAimant.dessiner(g2d);
 
@@ -1234,21 +1232,20 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			mouvementPoisson();
 
+			if (clicks == 1) {
+				// deplacementFilEtAimant(angle);
+				// deplacerAimantSurArc();
+			}
 
-			if(clicks == 1) {
-				//deplacementFilEtAimant(angle);
-				//deplacerAimantSurArc();
-				}
-			
-			if(clicks == 3) {
-			//calculerUneIterationPhysique(deltaT);
+			if (clicks == 3) {
+				// calculerUneIterationPhysique(deltaT);
 
 			}
 
 			// deplacerAimantSurArc();
-			
+
 			tempsPoisson();
-			
+
 			repaint();
 
 			try {
@@ -1283,11 +1280,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	/**
 	 * Effectue un mouvement vertical de l'hameçon en augmentant sa position sur
-	 * l'axe des ordonnées.
-	 * Met à jour la position de l'aimant en conséquence et redessine l'interface
-	 * graphique.
+	 * l'axe des ordonnées. Met à jour la position de l'aimant en conséquence et
+	 * redessine l'interface graphique.
 	 */
-	//Tin Pham
+	// Tin Pham
 	private void mouvementHameconVertical(double direction) {
 		double deplacement = 0.02;
 		double yTemp = aimant.getY();
@@ -1407,7 +1403,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			Area poissonFantome = new Area();
 			poissonFantome.intersect(hook);
 			if (!poissonFantome.isEmpty()) {
-				poissonRandom.remove(poisson);
 				contact = true;
 				break;
 			} // fin si
@@ -1564,23 +1559,23 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		menuFinJeu.addPropertyChangeListener(new PropertyChangeListener() {
 			public void propertyChange(PropertyChangeEvent evt) {
 				switch (evt.getPropertyName()) {
-					case "return":
-						firePropertyChange("selecNiveau", 0, 1);
-						menuFinJeu.setVisible(false);
+				case "return":
+					firePropertyChange("selecNiveau", 0, 1);
+					menuFinJeu.setVisible(false);
 
-						break;
+					break;
 
-					case "recommencer":
-						reini();
-						classeTemps.demarrer();
-						menuFinJeu.setVisible(false);
-						break;
+				case "recommencer":
+					reini();
+					classeTemps.demarrer();
+					menuFinJeu.setVisible(false);
+					break;
 
-					case "suivant":
-						firePropertyChange("suivant", 0, 1);
-						menuFinJeu.setVisible(false);
+				case "suivant":
+					firePropertyChange("suivant", 0, 1);
+					menuFinJeu.setVisible(false);
 
-						break;
+					break;
 
 				}// fin switch
 			}// fin propertyChange
