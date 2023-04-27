@@ -178,19 +178,26 @@ public class MenuFinJeu extends JFrame {
 				switch (nbEtoilesCircuit) {
 					case 0:
 						contentPane.setNbEtoiles(0);
+						btnSuivant.setEnabled(false);
+
 						break;
 
 					case 1:
 						contentPane.setNbEtoiles(1);
+						btnSuivant.setEnabled(false);
 
 						break;
 
 					case 2:
 						contentPane.setNbEtoiles(2);
+						btnSuivant.setEnabled(true);
+
 						break;
 					
 					case 3:
 						contentPane.setNbEtoiles(3);
+						btnSuivant.setEnabled(true);
+
 						break;
 				}
 
@@ -202,19 +209,25 @@ public class MenuFinJeu extends JFrame {
 				switch (nbEtoilesCurling) {
 					case 0:
 						contentPane.setNbEtoiles(1);
+						btnSuivant.setEnabled(false);
 
 						break;
 					case 1:
 						contentPane.setNbEtoiles(1);
+						btnSuivant.setEnabled(false);
 
 						break;
 
 					case 2:
 						contentPane.setNbEtoiles(2);
+						btnSuivant.setEnabled(true);
+
 						break;
 					
 					case 3:
 						contentPane.setNbEtoiles(3);
+						btnSuivant.setEnabled(true);
+
 						break;
 				}
 
@@ -226,19 +239,26 @@ public class MenuFinJeu extends JFrame {
 				switch (nbEtoilesPeche) {
 					case 0:
 						contentPane.setNbEtoiles(1);
+						btnSuivant.setEnabled(false);
 
 						break;
 					case 1:
 						contentPane.setNbEtoiles(1);
+						btnSuivant.setEnabled(false);
 
 						break;
 
 					case 2:
 						contentPane.setNbEtoiles(2);
+						btnSuivant.setEnabled(true);
+
+
 						break;
 					
 					case 3:
 						contentPane.setNbEtoiles(3);
+						btnSuivant.setEnabled(true);
+
 						break;
 				}
 
@@ -250,30 +270,37 @@ public class MenuFinJeu extends JFrame {
 				switch (nbEtoilesTank) {
 					case 0:
 						contentPane.setNbEtoiles(1);
+						btnSuivant.setEnabled(false);
 
 						break;
 					case 1:
 						contentPane.setNbEtoiles(1);
-
+						btnSuivant.setEnabled(false);
 						break;
 
 					case 2:
 						contentPane.setNbEtoiles(2);
+						btnSuivant.setEnabled(true);
+
+
 						break;
 					
 					case 3:
 						contentPane.setNbEtoiles(3);
+						btnSuivant.setEnabled(true);
 						break;
 				}
 				break;
 		}
 		contentPane.repaint();
 	}
-	// Tin Pham
+
+	// Tin Pham
 	public JButton getBtnSuivant() {
 		return btnSuivant;
 	}
-	// Tin Pham
+
+	// Tin Pham
 	public void setBtnSuivant(JButton btnSuivant) {
 		this.btnSuivant = btnSuivant;
 	}
@@ -288,7 +315,8 @@ public class MenuFinJeu extends JFrame {
 		this.PCS.addPropertyChangeListener(listener);
 
 	}
-	// Tin Pham
+
+	// Tin Pham
 	public JLabel getMessageLabel() {
 		return lblMessage;
 	}
