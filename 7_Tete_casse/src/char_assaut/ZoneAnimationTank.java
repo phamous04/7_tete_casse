@@ -1256,7 +1256,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			donnesTank.setPremiereFois(premiereFois);
 			amelioApparition();
 			reini();
+			if(modeTriche){
 			chargerLesDonnees();
+			}
 		} // fin si
 		terrain.dessiner(g2d);
 		adjustTankOnCurve();
@@ -2259,7 +2261,9 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 				reini();
+				if(modeTriche){
 				chargerLesDonnees();
+				}
 
 			}// fin méthode
 		});// fin listener
@@ -3497,6 +3501,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 						pixelsParMetre);
 				repaint();
 			}
+			if(modeTriche)
 			chargerLesDonnees();
 		}
 

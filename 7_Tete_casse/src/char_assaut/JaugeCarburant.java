@@ -12,9 +12,8 @@ import interfaces.Dessinable;
 
 /**
  * Classe qui crée un objet de type jauge de carburant pour le char d'assaut
+ * @author Jason Yin
  */
-//Jason Yin
-
 public class JaugeCarburant implements Dessinable{
 	
 	private int nbCarburant;
@@ -41,7 +40,7 @@ public class JaugeCarburant implements Dessinable{
         creerLaGeometrie();
 	}
 	/**
-	 * Modifie le nombre de carburant restant
+	 * Créer la géométrie de la jauge de carburant
 	 */
 	private void creerLaGeometrie() {
 		cadre=new Rectangle2D.Double(xJauge, yJauge, tailleCadre,tailleCadre );
@@ -49,8 +48,8 @@ public class JaugeCarburant implements Dessinable{
 	}
 
 	/**
-	 * Modifie le nombre de carburant restant
-	 * @param nbCarburant Nombre de carburant restant
+	 * Permet de dessiner la jauge de carburant
+	 * @param g2d contexte graphique
 	 */
 	@Override
 	public void dessiner(Graphics2D g2d) {
