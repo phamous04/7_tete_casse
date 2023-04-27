@@ -737,7 +737,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		fleche.dessiner(g2d);
 
 		imageCanne.dessiner(g2d);
-		imageTresor.dessiner(g2d);
 		imageBateau.dessiner(g2d);
 		imagePecheur.dessiner(g2d);
 
@@ -1162,7 +1161,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			rangeXTresor = maxXTresor - minXTresor + 1;
 			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
 
-			posTresor = new SVector3d(randXTresor, yTresor, 0);
+			posTresor = new SVector3d(xInitial, yTresor, 0);
 			vitesseTresor = new SVector3d(0, 0, 0);
 
 			tresor = new Tresor(posTresor, vitesseTresor, largeurTresor, hauteurTresor, masseTresor, chargeTresor,
@@ -1187,7 +1186,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Michel Vuu
 	private void dessineTresor() {
-		imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
+		imageTresor = new ImageTresor(xInitial, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 		imageTresor.setPixelsParMetre(pixelsParMetre);
 		imageTresor.dessiner(g2d);
 	}// fin méthode
@@ -1299,6 +1298,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Effectue un mouvement vertical de l'hameçon en augmentant sa position sur
 	 * l'axe des ordonnées. Met à jour la position de l'aimant en conséquence et
 	 * redessine l'interface graphique.
+	 * 
+	 * @param direction La direction du déplacement
 	 */
 	// Tin Pham
 	private void mouvementHameconVertical() {
@@ -1309,6 +1310,23 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		ligneCanne();
 		repaint();
 	}
+
+	/**
+	 * Effectue un mouvement horizontale de l'hameçon en augmentant sa position sur
+	 * l'axe des ordonnées. Met à jour la position de l'aimant en conséquence et
+	 * redessine l'interface graphique.
+	 * 
+	 */
+	// Tin Pham
+	private void mouvementHameconHorizontal() {
+		double deplacement = 0.02;
+		double xTemp = aimant.getX();
+
+		aimant.setX(xTemp += deplacement);
+
+		repaint();
+
+	}// fin méthode
 
 	/**
 	 * Calcule une itération physique en utilisant les lois de l'électromagnétisme
@@ -1449,7 +1467,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Déplace l'aimant d'une distance donnée et met à jour sa position sur l'axe
 	 * des ordonnées.
 	 * 
-	 * @param dAngle deplacement La distance de déplacement de l'aimant.
+	 * @param angle deplacement La distance de déplacement de l'aimant.
 	 */
 	// Tin Pham
 	private void deplacementFilEtAimant(double angle) {
