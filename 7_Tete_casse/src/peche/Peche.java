@@ -773,7 +773,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		
 		if (clicks == 2) {
 			mouvementHameconVertical(1);
-			if(aimant.getY() > hauteurDuComposantEnMetres-1.8) {
+			if(aimant.getY() > hauteurDuComposantEnMetres - 1.8) {
 				clicks++;
 			}
 
@@ -1290,9 +1290,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		aimant.setY(yTemp += deplacement * direction);
 		ligneCanne();
-
-		aimant.setY(yTemp += deplacement);
-
 
 		repaint();
 	}
