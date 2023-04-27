@@ -1605,11 +1605,17 @@ public class Peche extends InterfaceGenerale implements Runnable {
 					break;
 
 				case "suivant":
-					firePropertyChange("suivant", 0, 1);
-					menuFinJeu.setVisible(false);
-
+					if (GestionnaireDesDonnes.getInstance().getDonnesEtoiles().getNbEtoilesPeche()>=3) {
+						firePropertyChange("suivant", 0, 1);
+						menuFinJeu.setVisible(false);
+					} else {
+							JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles pour passez au prochain jeu...", "Erreur",JOptionPane.ERROR_MESSAGE);
+					}
 					break;
-
+				case "continuer":
+					JOptionPane.showMessageDialog(null,"Vous voulez rejouer à ce jeu? Appuyez sur le bouton 'recommencer'!" , "Info",
+							JOptionPane.INFORMATION_MESSAGE);
+					break;	
 				}// fin switch
 			}// fin propertyChange
 		});

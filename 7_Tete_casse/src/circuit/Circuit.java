@@ -137,7 +137,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private ImageIcon iconeRes;
 	private ImageIcon iconeSource;
 	private ImageIcon iconeAmpoule;
-
+	private int nbEtoiles = 0;
 	/**
 	 * Crée le panneau.
 	 */
@@ -680,7 +680,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		for (Fil fil : fils) {
 			if (fil.isPointInside(pointDeSelectionPrecedent)) {
 				errorMessage("Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout! Si vous voulez"
-						+ "sélectionner un composant, désélectionnez le bouton fil.");
+						+ " sélectionner un composant, désélectionnez le bouton fil.");
 				if (clicks > 1) {
 					cancelWireCreation();
 				}
@@ -712,6 +712,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
 					getLastCreatedWire().generatePositionPoints();
 					getLastCreatedWire().setEnPlacement(false);
+					if (isComponentInOtherComponent(getLastCreatedWire())) {
+						errorMessage("Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout! Si vous voulez"
+						+ " sélectionner un composant, désélectionnez le bouton fil.");
+						deleteLastCreatedWire();
+					}
 					try {
 						simulerLeCircuit();
 					} catch (Exception e) {
@@ -735,6 +740,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
 					getLastCreatedWire().generatePositionPoints();
 					getLastCreatedWire().setEnPlacement(false);
+					if (isComponentInOtherComponent(getLastCreatedWire())) {
+						errorMessage("Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout! Si vous voulez"
+						+ " sélectionner un composant, désélectionnez le bouton fil.");
+						deleteLastCreatedWire();
+					}
 					try {
 						simulerLeCircuit();
 					} catch (Exception e) {
@@ -762,6 +772,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
 					getLastCreatedWire().generatePositionPoints();
 					getLastCreatedWire().setEnPlacement(false);
+					if (isComponentInOtherComponent(getLastCreatedWire())) {
+						errorMessage("Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout! Si vous voulez"
+						+ " sélectionner un composant, désélectionnez le bouton fil.");
+						deleteLastCreatedWire();
+					}
 					try {
 						simulerLeCircuit();
 					} catch (Exception e) {
@@ -785,6 +800,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					System.out.println("Destination: " + getLastCreatedWire().getDestination().toString());
 					getLastCreatedWire().generatePositionPoints();
 					getLastCreatedWire().setEnPlacement(false);
+					if (isComponentInOtherComponent(getLastCreatedWire())) {
+						errorMessage("Un fil (ou un autre composant) existe déjà à cet endroit, il faut connecter les fils (ou composants) bout à bout! Si vous voulez"
+						+ " sélectionner un composant, désélectionnez le bouton fil.");
+						deleteLastCreatedWire();
+					}
 					try {
 						simulerLeCircuit();
 					} catch (Exception e) {
@@ -1478,43 +1498,48 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	 */
 	// Liangchen Liu
 	private void victoireClassementBadge() {
-		menuFinJeu.setVisible(true);
-		classeTemps.arreter();
 		int nbCycles = graph.getCyclesForAnalysis().size();
-
-		DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
-		ArrayList<InformationEssais> tempCircuit = donnesClassements.getCircuitArrayList();
-		tempCircuit.add(new InformationEssais("Circuit", clicks, Math.round(tempsEcoule / 1000000000.0)));
-		GestionnaireDesDonnes.getInstance().getDonnesClassements().setCircuitArrayList(tempCircuit);
-
-		GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGciruit5(true);
-
-		if (nbCycles >= 3) {
-			if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
-				System.out.println("3 étoiles");
-				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
-				menuFinJeu.getBtnSuivant().setEnabled(true);
-				menuFinJeu.majEtoilesAffiches(1);
-
+		if (nbCycles>nbEtoiles && nbEtoiles<3) {
+			menuFinJeu.setVisible(true);
+			nbEtoiles = nbCycles;
+			if (nbEtoiles >3) {
+				nbEtoiles = 3;
 			}
+			classeTemps.arreter();
 
-		} else if (nbCycles == 2) {
-			if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
-				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(2);
-				menuFinJeu.getBtnSuivant().setEnabled(true);
-				menuFinJeu.majEtoilesAffiches(1);
+			DonnesClassements donnesClassements = GestionnaireDesDonnes.getInstance().getDonnesClassements();
+			ArrayList<InformationEssais> tempCircuit = donnesClassements.getCircuitArrayList();
+			tempCircuit.add(new InformationEssais("Circuit", clicks, Math.round(tempsEcoule / 1000000000.0)));
+			GestionnaireDesDonnes.getInstance().getDonnesClassements().setCircuitArrayList(tempCircuit);
 
-			}
+			GestionnaireDesDonnes.getInstance().getDonnesBadges().setBadgeGciruit5(true);
 
-		} else {
-			if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
-				GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(1);
-				menuFinJeu.getBtnSuivant().setEnabled(true);
-				menuFinJeu.majEtoilesAffiches(1);
+			if (nbCycles >= 3) {
+				if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
+					System.out.println("3 étoiles");
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(3);
+					menuFinJeu.getBtnSuivant().setEnabled(true);
+					menuFinJeu.majEtoilesAffiches(1);
 
+				}
+
+			} else if (nbCycles == 2) {
+				if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(2);
+					menuFinJeu.getBtnSuivant().setEnabled(true);
+					menuFinJeu.majEtoilesAffiches(1);
+
+				}
+
+			} else {
+				if (GestionnaireDesDonnes.getInstance().getDonnesCircuit().isModeTriche() == false) {
+					GestionnaireDesDonnes.getInstance().getDonnesEtoiles().setNbEtoilesCircuit(1);
+					menuFinJeu.getBtnSuivant().setEnabled(true);
+					menuFinJeu.majEtoilesAffiches(1);
+
+				}
 			}
 		}
-
 	}
 
 	/**
@@ -1538,9 +1563,17 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 						break;
 
 					case "suivant":
-						firePropertyChange("suivant", 0, 1);
+						if (nbEtoiles>=3) {
+							firePropertyChange("suivant", 0, 1);
+							menuFinJeu.setVisible(false);
+						} else {
+								JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles pour passez au prochain jeu...", "Erreur",JOptionPane.ERROR_MESSAGE);
+						}
+						break;
+					case "continuer":
 						menuFinJeu.setVisible(false);
-
+						focus();
+						classeTemps.demarrer();
 						break;
 
 				}// fin switch
@@ -1570,6 +1603,12 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 		for (Fil wire : fils) {
 			if (wire.equals(fil)) {
 				continue;
+			}
+			if(wire.getDestination()!= null && wire.getOrigine()!=null) {
+				if (wire.getDestination().equals(fil.getOrigine()) && wire.getOrigine().equals(fil.getDestination())
+					|| wire.getDestination().equals(fil.getDestination())&& wire.getOrigine().equals(fil.getOrigine())) {
+					return true;
+				} 
 			}
 			for (Point point : points) {
 				if (wire.isPointInside(point)) {

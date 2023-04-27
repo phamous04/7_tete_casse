@@ -270,7 +270,7 @@ public class SelecteurDeNiveau extends JPanel {
 					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles...", "Erreur",JOptionPane.ERROR_MESSAGE);
 				}//fin if	
 				if (rectangleTank.contient(e.getX(), e.getY())) {
-					if (nbEtoiles >= 9) {
+					if (nbEtoiles >= 6) {
 						firePropertyChange("tank",1,-1);
 					} else
 					JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles...", "Erreur",JOptionPane.ERROR_MESSAGE);
