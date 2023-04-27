@@ -3,6 +3,7 @@ package peche;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 
 /**
@@ -70,6 +71,12 @@ public class BarreElectrique {
 		g2dPrive.setColor(Color.green);
 		g2dPrive.fillRect((int) (x + (2 * (largeur / 5))), (int) y, (int) largeur / 5, (int) hauteur);
 
+	}
+	
+	public Area aireBarre() {
+		Area barre = new Area(rect);
+		
+		return new Area(barre);
 	}
 
 	/**
