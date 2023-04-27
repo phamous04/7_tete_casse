@@ -29,16 +29,19 @@ public class Aimant {
 	private double largeur;
 	/** Hauteur de l'aimant */
 	private double hauteur;
-	
+	/** Pixel par mètre */
 	private double pixelsParMetre;
 
 	/**
 	 * Constructeur
 	 * 
-	 * @param position Vecteur position de l'aimant
-	 * @param charge   Charge électrique de l'aimant
+	 * @param position       Vecteur position de l'aimant
+	 * @param charge         Charge électrique de l'aimant
+	 * @param largeur        Largeur de l'aimant
+	 * @param hauteur        Hauteur de l'aimant
+	 * @param pixelsParMetre Pixel par mètre
 	 */
-	//Tin Pham
+	// Tin Pham
 	public Aimant(SVector3d position, double charge, double largeur, double hauteur, double pixelsParMetre) {
 		this.position = position;
 		this.charge = charge;
@@ -55,12 +58,13 @@ public class Aimant {
 	private void creerLaGeometrie() {
 		aimant = new Rectangle2D.Double(position.getX(), position.getY(), hauteur, largeur);
 	}
-	
+
 	/**
 	 * Permet de dessiner l'aimant, sur le contexte graphique passe en parametre.
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
+	// Tin Pham
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
@@ -217,16 +221,11 @@ public class Aimant {
 	}// fin méthode
 
 	/**
-	 * Modifie la valeur de la position en appliquant un déplacement vertical
-	 * 
-	 * @param deplacement Le déplacement de l'aimant
-	 */
-	
-	/**
 	 * Retourne le pixel par metre
 	 * 
 	 * @return Le pixel par metre
 	 */
+	// Tin Pham
 	public double getPixelsParMetre() {
 		return pixelsParMetre;
 	}// fin méthode
@@ -237,16 +236,21 @@ public class Aimant {
 	 * 
 	 * @param pixelsParMetre Le pixel par metre
 	 */
+	// Tin Pham
 	public void setPixelsParMetre(double pixelsParMetre) {
 		this.pixelsParMetre = pixelsParMetre;
 	}// fin méthode
-	
-	
-	//Tin Pham
+
+	/**
+	 * Méthode qui s'occupe de faire le déplacement de l'aimant
+	 * 
+	 * @param deplacement Déplacement de l'aimant
+	 */
+	// Tin Pham
 	public void deplacement(double deplacement) {
 		y = position.getY();
 		this.y += deplacement;
 		position = new SVector3d(position.getX(), y, 0);
 	}// fin methode
-	
+
 }// fin classe
