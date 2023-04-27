@@ -3497,6 +3497,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 						pixelsParMetre);
 				repaint();
 			}
+			chargerLesDonnees();
 		}
 
 		if (tourFini) {
