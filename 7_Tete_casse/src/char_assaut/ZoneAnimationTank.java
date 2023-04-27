@@ -3469,7 +3469,11 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 					menuFinJeu.setVisible(false);
 
 					break;
-
+				case "continuer":
+					JOptionPane.showMessageDialog(null,"Vous voulez rejouer à ce jeu? Appuyez sur le bouton 'recommencer'!" , "Info",
+							JOptionPane.INFORMATION_MESSAGE);
+					requestFocusInWindow();
+					break;
 				}// fin switch
 			}// fin propertyChange
 		});
