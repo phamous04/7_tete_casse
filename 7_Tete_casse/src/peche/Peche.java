@@ -458,7 +458,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 						angleTotal += deltaAngle;
 						tour += deltaAngle * rayon;
 
-						// deplacementFilEtAimant(deltaAngle * rayon);
+						deplacementFilEtAimant(deltaAngle * rayon);
 						// System.out.println("Delta angle : " + deltaAngle);
 						// System.out.println("Position : " + aimant.getX() + " , " + aimant.getY());
 
@@ -794,6 +794,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			if(aimant.getY() < yInitial) {
 				clicks++;
 			}
+		}
+		if (clicks > 6) {
+			clicks = 0;
 		}
 
 		AffineTransform mat = new AffineTransform();
@@ -1238,12 +1241,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				}
 			
 			if(clicks == 3) {
-			calculerUneIterationPhysique(deltaT);
+			//calculerUneIterationPhysique(deltaT);
 
 			}
 
 			// deplacerAimantSurArc();
-
+			
+			tempsPoisson();
 			
 			repaint();
 
@@ -1403,6 +1407,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			Area poissonFantome = new Area();
 			poissonFantome.intersect(hook);
 			if (!poissonFantome.isEmpty()) {
+				poissonRandom.remove(poisson);
 				contact = true;
 				break;
 			} // fin si
@@ -1439,14 +1444,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Tin Pham
 	private void deplacementFilEtAimant(double angle) {
 		double deplacement;
-		if (angle > 0) {
+		if (angle < 0) {
 			deplacement = -0.05;
 		} else {
 			deplacement = 0.05;
 		} // fin si
 		aimant.deplacement(deplacement);
 
-		ligne.setLine(xInitCorde, yInitCorde, xFin, aimant.getY());
+		ligne.setLine(xInitCorde, yInitCorde, aimant.getX() + 0.06, aimant.getY() + 0.01);
 
 	}// fin méthode
 
