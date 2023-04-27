@@ -1248,6 +1248,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 	}// fin méthode
 	
+	/**
+	 * Effectue un mouvement vertical de l'hameçon en augmentant sa position sur l'axe des ordonnées.
+	 * Met à jour la position de l'aimant en conséquence et redessine l'interface graphique.
+	 */
+	//Tin Pham
 	private void mouvementHameconVertical() {
 		double deplacement = 0.05;
 		double yTemp = aimant.getY();
@@ -1258,8 +1263,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		repaint();
 	}
 	
-	
-	// Tin Pham
+	//Tin Pham
 	private void mouvementHameconHorizontal() {
 		double deplacement = 0.02;
 		double xTemp = aimant.getX();
