@@ -17,7 +17,6 @@ public class BouletDeCanon extends Objet{
 	 * @param acceleration Accélération du boulet de canon
 	 * @param sommeDesForce Somme des forces appliquées du boulet de canon
 	 * @param masse Masse du boulet de canon
-	 * @param dt Différence de temps entre les incrémentations de la simulation
 	 */
 	public BouletDeCanon(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
 			double masse) {

@@ -51,6 +51,7 @@ public class Terrain implements Serializable {
 	 *                                 faire le terrain courbé
 	 * @param gravite                  La gravité appartenant au terrain
 	 * @param pixelsParMetre
+	 * @param pixelsParMetre           Le facteur de mise à l'échelle utilisé lors
 	 */
 	public Terrain(double xMin, double xMax, double y, int nbSegmentsPourApproximer, double gravite,
 			double pixelsParMetre) {

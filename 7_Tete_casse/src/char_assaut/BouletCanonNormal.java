@@ -42,10 +42,10 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 	 * @param acceleration Accélération du boulet de canon
 	 * @param sommeDesForce Somme des forces appliquées du boulet de canon
 	 * @param masse Masse du boulet de canon
-	 * @param dt Différence de temps entre les incrémentations de la simulation
 	 * @param diametre Diametre du boulet de canon
 	 * @param angle Angle de tir du canon
 	 * @param vitesseInit Vitesse de tir initial du boulet de canon
+	 * @param pixelsParMetre Facteur de conversion entre les pixels et les mètres
 	 */
 	public BouletCanonNormal(SVector3d position, SVector3d vitesse, SVector3d acceleration, SVector3d sommeDesForce,
 			double masse, double dt, double diametre, double angle, double vitesseInit,double pixelsParMetre) {
@@ -76,7 +76,6 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		mat.scale(pixelsParMetre, pixelsParMetre);
 		bouletTransfo=mat.createTransformedShape(boulet);
 		aireBoulet= new Area(bouletTransfo);
-		g2dPrive.setColor(Color.CYAN );
 		g2dPrive.fill(bouletTransfo);
 
 		FlecheVectorielle flecheVitBouletTotal = new FlecheVectorielle(position.getX() + diametre /2,position.getY() + diametre / 2, vitesse);
@@ -136,7 +135,7 @@ public class BouletCanonNormal extends BouletDeCanon implements Dessinable {
 		position.getY() + diametre / 2, sommeDesForces);
 
 		flecheForce.setCouleurFleche(Color.BLACK);
-		flecheForce.redimensionneCorps(0.1);
+		flecheForce.redimensionneCorps(facteurRedim/2);
 		flecheForce.setAngleTete(90);
 		flecheForce.setLongueurTraitDeTete(tailleTeteFleche);
 		flecheForce.setPixelsParMetre(pixelsParMetre);
