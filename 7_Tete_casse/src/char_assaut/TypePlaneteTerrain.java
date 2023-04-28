@@ -2,7 +2,7 @@ package char_assaut;
 
 /**
  * L'énumération TypePlaneteTerrain représente différents types de terrain.
- * Chaque type de terrain a un nom de planète et une gravité associé.
+ * Chaque type de  terrain a un nom de planète et une gravité associé.
  * 
  * @author Michel Vuu
  *
