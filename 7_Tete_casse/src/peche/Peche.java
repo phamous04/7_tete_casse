@@ -1170,7 +1170,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Michel Vuu
 	private void dessineTresor() {
-		imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
+		imageTresor = new ImageTresor(xInitial, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 		imageTresor.setPixelsParMetre(pixelsParMetre);
 		imageTresor.dessiner(g2d);
 	}// fin méthode
@@ -1456,6 +1456,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		if (!tresorAire.isEmpty()) {
 			gagne = true;
+			System.out.println("collision");
 			victoire();
 		} // fin si
 	}// fin méthode
