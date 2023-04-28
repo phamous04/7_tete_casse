@@ -222,6 +222,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 					if (composantSelectionne !=null) {
 						int i = fils.indexOf(composantSelectionne);
 						fils.get(i).setSelectionne(false);
+						composantSelectionne = null;
 					}
 					filSelec = true;
 				}
