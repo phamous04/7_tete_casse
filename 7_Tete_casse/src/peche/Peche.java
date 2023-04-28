@@ -749,6 +749,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		fleche.dessiner(g2d);
 
 		imageCanne.dessiner(g2d);
+		imageTresor.dessiner(g2d);
 		imageBateau.dessiner(g2d);
 		imagePecheur.dessiner(g2d);
 
@@ -998,26 +999,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		return echelle;
 	}// fin méthode
 
-	private void ligneBouge(double angleArc, double vitesseArc) {
-
-		if (angleArc < MIN_ANGLE || angleArc > MAX_ANGLE) {
-			direction = -direction;
-		}
-		angleArc += direction * vitesseArc;
-
-		double length = Math.sqrt(Math.pow(xFin - xInitCorde, 2) + Math.pow(yFin - yInitCorde, 2));
-		double xFin = xInitCorde + (int) Math.cos(Math.toRadians(angle) * length);
-		double yFin = yInitCorde + (int) Math.sin(Math.toRadians(angle) * length);
-
-		SVector3d positionFin = new SVector3d(xFin, yFin, 0);
-		ligne.setLine(xInitCorde, yInitCorde, xFin, yFin);
-		aimant.setPosition(positionFin);
-		imageAimant.setX(xFin);
-		imageAimant.setY(yFin);
-		repaint();
-		demarrer();
-	}
-
 	/**
 	 * Méthode qui s'occupe à dessiner l'aimant
 	 */
@@ -1164,7 +1145,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			rangeXTresor = maxXTresor - minXTresor + 1;
 			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
 
-			posTresor = new SVector3d(xInitial, yTresor, 0);
+			posTresor = new SVector3d(randXTresor, yTresor, 0);
 			vitesseTresor = new SVector3d(0, 0, 0);
 
 			tresor = new Tresor(posTresor, vitesseTresor, largeurTresor, hauteurTresor, masseTresor, chargeTresor,
@@ -1189,7 +1170,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Michel Vuu
 	private void dessineTresor() {
-		imageTresor = new ImageTresor(xInitial, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
+		imageTresor = new ImageTresor(randXTresor, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 		imageTresor.setPixelsParMetre(pixelsParMetre);
 		imageTresor.dessiner(g2d);
 	}// fin méthode
@@ -1288,8 +1269,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 * Effectue un mouvement vertical de l'hameçon en augmentant sa position sur
 	 * l'axe des ordonnées. Met à jour la position de l'aimant en conséquence et
 	 * redessine l'interface graphique.
-	 * 
-	 * @param direction La direction du déplacement
 	 */
 	// Tin Pham
 	private void mouvementHameconVertical() {
@@ -1300,23 +1279,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		ligneCanne();
 		repaint();
 	}
-
-	/**
-	 * Effectue un mouvement horizontale de l'hameçon en augmentant sa position sur
-	 * l'axe des ordonnées. Met à jour la position de l'aimant en conséquence et
-	 * redessine l'interface graphique.
-	 * 
-	 */
-	// Tin Pham
-	private void mouvementHameconHorizontal() {
-		double deplacement = 0.02;
-		double xTemp = aimant.getX();
-
-		aimant.setX(xTemp += deplacement);
-
-		repaint();
-
-	}// fin méthode
 
 	/**
 	 * Calcule une itération physique en utilisant les lois de l'électromagnétisme

@@ -43,9 +43,8 @@ public class Tresor extends ObjetEau implements Dessinable {
 
 	/**
 	 * Constructeur
-	 * 
-	 * @param x              Position du trésor en x
-	 * @param y              Position du trésor en y
+	 * @param position 	    Position du trésor
+	 * @param vitesse        Vitesse du trésor
 	 * @param largeur        Largeur du trésor
 	 * @param hauteur        Hauteur du trésor
 	 * @param masse          Masse du trésor

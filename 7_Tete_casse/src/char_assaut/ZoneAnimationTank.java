@@ -1225,7 +1225,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 		super.paintComponent(g);
 		g2d = (Graphics2D) g;
-
 		g2d.setColor(Color.black);
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
@@ -1778,7 +1777,7 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 	 */
 	// Liangchen Liu
 	private void chargerLesDonnees() {
-		if (!modeTriche) {
+		if (!donnesTank.isModeTriche()) {
 			premiereFois = donnesTank.isPremiereFois();
 			xTank = donnesTank.getXTank();
 			yTank = donnesTank.getYTank();
@@ -2259,10 +2258,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 			@Override
 			public void actionPerformed(java.awt.event.ActionEvent arg0) {
 				reini();
-
-				chargerLesDonnees();
-
-
 			}// fin méthode
 		});// fin listener
 
@@ -3409,8 +3404,6 @@ public class ZoneAnimationTank extends InterfaceGenerale implements Runnable {
 
 				case "recommencer":
 					reini();
-
-						chargerLesDonnees();
 					classeTemps.demarrer();
 					menuFinJeu.setVisible(false);
 					break;
