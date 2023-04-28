@@ -219,6 +219,10 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 						clicks = 0;
 					}
 				} else {
+					if (composantSelectionne !=null) {
+						int i = fils.indexOf(composantSelectionne);
+						fils.get(i).setSelectionne(false);
+					}
 					filSelec = true;
 				}
 				focus();
@@ -409,7 +413,11 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				} else {
 					if (filSelec) {
 						clicks++;
-						creationFilAuPointDeSelection();
+						try {
+							creationFilAuPointDeSelection();
+						} catch (Exception e1){
+							System.out.println("Erreur");
+						}
 						repaint();
 					} else {
 						gestionMousePressed(e);
