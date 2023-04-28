@@ -807,6 +807,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		System.out.println("Aimant : "+aimant.getPosition());
 		System.out.println("Tresor : "+tresor.getPosition());
 		
+		win();
+		
 	}// fin méthode
 
 	/**
@@ -1244,6 +1246,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			calculerUneIterationPhysique(deltaT);
 			System.out.println("calcul");
 			}
+			
+			win();
 			
 
 			tempsPoisson();
