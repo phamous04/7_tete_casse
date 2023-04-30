@@ -1992,6 +1992,7 @@ public class ZoneAnimationCurling extends InterfaceGenerale implements Runnable 
 
         btnGraphiques.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                fenetreGraphiques.reini();
                 fenetreGraphiques.setVisible(true);
 
             }

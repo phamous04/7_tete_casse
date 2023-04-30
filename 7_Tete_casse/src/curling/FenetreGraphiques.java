@@ -104,4 +104,17 @@ public class FenetreGraphiques extends JFrame {
 		graphiquesAccY.repaint();
 
 	}
+
+	public void reini(){
+		graphiqueVitX.reini();
+		graphiquesAccX.reini();
+		graphiqueVitY.reini();
+		graphiquesAccY.reini();
+
+		graphiqueVitX.repaint();
+		graphiquesAccX.repaint();
+		graphiqueVitY.repaint();
+		graphiquesAccY.repaint();
+
+	}
 }

@@ -178,6 +178,13 @@ public class Graphiques extends JPanel {
 
 	}// fin constructeur
 
+	public void reini(){
+		points.clear();
+		temps = 0;
+		posY = 0;
+
+	}
+
 	/**
 	 * Permet de dessiner les éléments sur le contexte graphique qui passe en
 	 * parametre.
