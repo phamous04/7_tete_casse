@@ -9,7 +9,7 @@ import javax.swing.border.EmptyBorder;
 /**
  * Fenêtre des graphiques
  * 
- * @author Liangchen
+ * @author Liangchen Liu
  */
 public class FenetreGraphiques extends JFrame {
 
@@ -105,6 +105,9 @@ public class FenetreGraphiques extends JFrame {
 
 	}
 
+	/**
+	 * Réinitialisation des graphiques
+	 */
 	public void reini(){
 		graphiqueVitX.reini();
 		graphiquesAccX.reini();
