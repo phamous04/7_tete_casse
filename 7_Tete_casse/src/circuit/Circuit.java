@@ -1,5 +1,6 @@
 package circuit;
 
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontFormatException;
@@ -19,6 +20,7 @@ import java.awt.geom.Path2D;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -80,7 +82,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	/** Position y du séparateur horizontal */
 	private int yMaxSeperator = 500;
 	/** Espacement d'un cellule */
-	private int cellSpacing;
+	private int cellSpacing =25;
 	/** Cercle associé au point de sélection */
 	private Ellipse2D.Double pointDeSelection;
 	/** Point de sélection */
@@ -138,12 +140,22 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 	private ImageIcon iconeSource;
 	private ImageIcon iconeAmpoule;
 	private int nbEtoiles = 0;
+	private Path2D.Double p;
 	/**
 	 * Crée le panneau.
 	 */
 	// Tin Pham
 	public Circuit() {
 		
+		
+		p = new Path2D.Double();
+		p.moveTo(0, 0);
+		p.lineTo(0, 5);
+		p.moveTo(0,5);
+		p.lineTo(cellSpacing, 5);
+		p.moveTo(cellSpacing, 5);
+		p.lineTo(cellSpacing, 0);
+
 		iconeFil = new ImageIcon(OutilsImage.lireImage("fil.png"));
 		iconeRes = new ImageIcon(OutilsImage.lireImage("resicone.png"));
 		iconeSource = new ImageIcon(OutilsImage.lireImage("sourceicone.png"));
@@ -523,6 +535,7 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 
 		g2d.setColor(Color.WHITE);
 		g2d.fillRect(0, yMaxSeperator + 1, getWidth(), getHeight() - yMaxSeperator + 1);
+		dessinEchelle(g);
 	} // Fin méthode
 
 	/**
@@ -1653,5 +1666,20 @@ public class Circuit extends InterfaceCircuit implements Runnable {
 				fils.get(i).setSurvole(false);
 			}
 		}
+	}
+	
+	/**
+	 * Dessine l'échelle
+	 * @param g le contexte graphique
+	 */
+	// Ismaïl Boukari
+	public void dessinEchelle(Graphics g) {
+		Graphics2D g2d = (Graphics2D) g.create();
+		g2d.translate(xMaxSeperator-cellSpacing-35, yMaxSeperator-115);
+		g2d.setStroke(new BasicStroke(2));
+		g2d.setColor(Color.black);
+		g2d.draw(p);
+		g2d.setFont(AppPrincipale7.interBlack.deriveFont(10f));
+		g2d.drawString("25 px", 0, -5);
 	}
 }
