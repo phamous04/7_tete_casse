@@ -995,11 +995,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void dessineAimant() {
-
 		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant, lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
 		imageAimant.dessiner(g2d);
-
+		aimant.dessiner(g2d);
 	}// fin méthode
 
 	/**
@@ -1430,6 +1429,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		ligne.setLine(xInitCorde, yInitCorde, aimant.getX() + 0.06, aimant.getY() + 0.01);
 
+		repaint();
 	}// fin méthode
 
 	/**
