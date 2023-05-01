@@ -484,14 +484,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			@Override
 			public void mousePressed(MouseEvent e) {
 
-				if(barreElectrique.aireBarre().contains(e.getPoint())) {
+				if (barreElectrique.aireBarre().contains(e.getPoint())) {
 					clicks++;
-				}//Fin si
-				
-				if(clicks == 3) {
+				} // Fin si
+
+				if (clicks == 3) {
 					clicks = 0;
-				}//Fin si
-				
+				} // Fin si
+
 			}// fin méthode
 
 			@Override
@@ -706,14 +706,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			positionPoisson();
 			positionMine();
-			//positionTresor();
+			positionTresor();
 			positionAimant();
 			aimant.setPixelsParMetre(pixelsParMetre);
-			
-			posTresor = new SVector3d(aimant.getX(), yTresor, 0);
-			tresor = new Tresor(posTresor, vitesseTresor, largeurTresor, hauteurTresor, masseTresor, chargeTresor, pixelsParMetre);
-			tresor.setPixelsParMetre(pixelsParMetre);
-			
 			premiereFois = false;
 
 		} // fin si
@@ -749,7 +744,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		fleche.dessiner(g2d);
 
 		imageCanne.dessiner(g2d);
-		imageTresor.dessiner(g2d);
 		imageBateau.dessiner(g2d);
 		imagePecheur.dessiner(g2d);
 
@@ -786,9 +780,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.white);
 		g2d.fill(max);
 
-
-		
-		
 		if (clicks == 1) {
 			mouvementFleche();
 
@@ -804,12 +795,12 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		g2d.setColor(Color.black);
 		g2d.draw(mat.createTransformedShape(ligne));
-		
-		System.out.println("Aimant : "+aimant.getPosition());
-		System.out.println("Tresor : "+tresor.getPosition());
-		
+
+		System.out.println("Aimant : " + aimant.getPosition());
+		System.out.println("Tresor : " + tresor.getPosition());
+
 		win();
-		
+
 	}// fin méthode
 
 	/**
@@ -916,7 +907,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	// Liangchen Liu
 	public void instructions() {
 		FenetreAideInstructions fenetreAideInstructions = new FenetreAideInstructions(
-				new String[] { "Instructions/Peche/page1.png", "Instructions/Peche/page1.png" });
+				new String[] { "Instructions/Peche/page1.png", "Instructions/Peche/page2.png" });
 
 		fenetreAideInstructions.setVisible(true);
 	}
@@ -1145,7 +1136,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			rangeXTresor = maxXTresor - minXTresor + 1;
 			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
 
-			posTresor = new SVector3d(randXTresor, yTresor, 0);
+			posTresor = new SVector3d(xInitial, yTresor, 0);
 			vitesseTresor = new SVector3d(0, 0, 0);
 
 			tresor = new Tresor(posTresor, vitesseTresor, largeurTresor, hauteurTresor, masseTresor, chargeTresor,
@@ -1161,7 +1152,9 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			if (!collision) {
 				estValide = true;
+
 			} // fin si
+
 		} // fin while
 	}// fin méthode
 
@@ -1172,6 +1165,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private void dessineTresor() {
 		imageTresor = new ImageTresor(xInitial, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 		imageTresor.setPixelsParMetre(pixelsParMetre);
+		tresor.setPixelsParMetre(pixelsParMetre);
+		tresor.dessiner(g2d);
 		imageTresor.dessiner(g2d);
 	}// fin méthode
 
@@ -1222,14 +1217,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 			mouvementPoisson();
 
-
-			if(clicks == 2) {
-			calculerUneIterationPhysique(deltaT);
-			System.out.println("calcul");
+			if (clicks == 2) {
+				// calculerUneIterationPhysique(deltaT);
+				System.out.println("calcul");
 			}
-			
-			win();
-			
 
 			tempsPoisson();
 
@@ -1272,7 +1263,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void mouvementHameconVertical() {
-		double deplacement = 0.001;
+		double deplacement = 0.003;
 		double yTemp = aimant.getY();
 
 		aimant.setY(yTemp += deplacement * direction);
@@ -1315,13 +1306,13 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		accelT = MoteurPhysiqueElecMag.calculAcceleration(forceT, aimant, tresor);
 		vitT = MoteurPhysiqueElecMag.calculVitesse(deltaT, tresor.getVitesseInit(), accelT);
 		posT = MoteurPhysiqueElecMag.calculPosition(deltaT, tresor.getPosition(), vitT);
-		
-		System.out.println("Force : " +forceT);
-		System.out.println("Accel : " +accelT);
-		System.out.println("Vitesse : " +vitT);
-		System.out.println("Position : " +posT);
 
-		tresor.setPosition(posT);
+		System.out.println("Force : " + forceT);
+		System.out.println("Accel : " + accelT);
+		System.out.println("Vitesse : " + vitT);
+		System.out.println("Position : " + posT);
+
+		// tresor.setPosition(posT);
 
 	}// fin méthode
 
@@ -1428,15 +1419,14 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void deplacementFilEtAimant(double angle) {
-		double deplacement = 0.001;
-		
+		double deplacement = 0.008;
+
 		if (angle < 0) {
-			deplacement = -0.001;
+			deplacement = -0.008;
 		} else {
-			deplacement = 0.001;
+			deplacement = 0.008;
 		} // fin si
 		aimant.deplacement(deplacement);
-		
 
 		ligne.setLine(xInitCorde, yInitCorde, aimant.getX() + 0.06, aimant.getY() + 0.01);
 
@@ -1565,17 +1555,20 @@ public class Peche extends InterfaceGenerale implements Runnable {
 					break;
 
 				case "suivant":
-					if (GestionnaireDesDonnes.getInstance().getDonnesEtoiles().getNbEtoilesPeche()>=3) {
+					if (GestionnaireDesDonnes.getInstance().getDonnesEtoiles().getNbEtoilesPeche() >= 3) {
 						firePropertyChange("suivant", 0, 1);
 						menuFinJeu.setVisible(false);
 					} else {
-							JOptionPane.showMessageDialog(null, "Oops.. On dirait que vous n'avez pas assez d'étoiles pour passez au prochain jeu...", "Erreur",JOptionPane.ERROR_MESSAGE);
+						JOptionPane.showMessageDialog(null,
+								"Oops.. On dirait que vous n'avez pas assez d'étoiles pour passez au prochain jeu...",
+								"Erreur", JOptionPane.ERROR_MESSAGE);
 					}
 					break;
 				case "continuer":
-					JOptionPane.showMessageDialog(null,"Vous voulez rejouer à ce jeu? Appuyez sur le bouton 'recommencer'!" , "Info",
+					JOptionPane.showMessageDialog(null,
+							"Vous voulez rejouer à ce jeu? Appuyez sur le bouton 'recommencer'!", "Info",
 							JOptionPane.INFORMATION_MESSAGE);
-					break;	
+					break;
 				}// fin switch
 			}// fin propertyChange
 		});

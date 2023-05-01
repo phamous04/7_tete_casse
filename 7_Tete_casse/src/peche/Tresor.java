@@ -36,14 +36,15 @@ public class Tresor extends ObjetEau implements Dessinable {
 	private double charge;
 	/** Masse du trésor */
 	private double masse;
-	
+
 	private SVector3d position;
-	
+
 	private SVector3d vitesse;
 
 	/**
 	 * Constructeur
-	 * @param position 	    Position du trésor
+	 * 
+	 * @param position       Position du trésor
 	 * @param vitesse        Vitesse du trésor
 	 * @param largeur        Largeur du trésor
 	 * @param hauteur        Hauteur du trésor
@@ -67,7 +68,7 @@ public class Tresor extends ObjetEau implements Dessinable {
 	 * Créer le trésor
 	 */
 	private void creerLaGeometrie() {
-		tresor = new Rectangle2D.Double(x, y, largeur, hauteur);
+		tresor = new Rectangle2D.Double(position.getX(), position.getY(), largeur, hauteur);
 
 	}
 
