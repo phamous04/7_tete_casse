@@ -2,6 +2,7 @@ package peche;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.Shape;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
@@ -34,6 +35,8 @@ public class Aimant {
 	private double pixelsParMetre;
 	/** Aire de l'aimant */
 	private Area aimantAire;
+	/** Aire de l'aimant après avoit subit des transformations */
+	private Shape aimantTransfo;
 
 	/**
 	 * Constructeur
@@ -70,10 +73,11 @@ public class Aimant {
 	// Tin Pham
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
-		aimantAire = new Area(aimant);
+
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
-
+		aimantTransfo = mat.createTransformedShape(aimant);
+		aimantAire = new Area(aimantTransfo);
 		g2dPrive.setColor(Color.red);
 		g2dPrive.draw(mat.createTransformedShape(aimant));
 	}// fin méthode
@@ -96,7 +100,6 @@ public class Aimant {
 
 	}// fin méthode
 
-	
 	/**
 	 * Retourne le rectangle fantome
 	 * 
@@ -274,7 +277,7 @@ public class Aimant {
 		y = position.getY();
 		this.y += deplacement;
 		position = new SVector3d(position.getX(), y, 0);
-		
+
 	}// fin methode
 
 }// fin classe
