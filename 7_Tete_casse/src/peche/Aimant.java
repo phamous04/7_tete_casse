@@ -32,8 +32,9 @@ public class Aimant {
 	private double hauteur;
 	/** Pixel par mètre */
 	private double pixelsParMetre;
+	/** Aire de l'aimant */
+	private Area aimantAire;
 
-	private Area aimantAire = new Area();
 	/**
 	 * Constructeur
 	 * 
@@ -69,11 +70,30 @@ public class Aimant {
 	// Tin Pham
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
+		aimantAire = new Area(aimant);
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
 
 		g2dPrive.setColor(Color.red);
 		g2dPrive.draw(mat.createTransformedShape(aimant));
+	}// fin méthode
+
+	/**
+	 * Retourne si l'hameçon est en contact avec le trésor
+	 * 
+	 * @param tresorAire L'aire du trésor
+	 * @return Si l'hameçon est en contact avec le trésor
+	 */
+	// Michel Vuu
+	public boolean contact(Area tresorAire) {
+		boolean enContact = false;
+		tresorAire.intersect(aimantAire);
+		if (!tresorAire.isEmpty()) {
+			enContact = true;
+		} // fin si
+
+		return enContact;
+
 	}// fin méthode
 
 	/**

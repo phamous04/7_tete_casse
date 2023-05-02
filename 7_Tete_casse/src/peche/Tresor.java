@@ -4,7 +4,9 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Shape;
 import java.awt.geom.AffineTransform;
+import java.awt.geom.Area;
 import java.awt.geom.Rectangle2D;
 
 import org.w3c.dom.css.Rect;
@@ -36,10 +38,14 @@ public class Tresor extends ObjetEau implements Dessinable {
 	private double charge;
 	/** Masse du trésor */
 	private double masse;
-
+	/** Position du trésor */
 	private SVector3d position;
-
+	/** Vitesse du trésor */
 	private SVector3d vitesse;
+	/** Aire du trésor */
+	private Area aireTresor;
+	/** Aire du trésor qui a subit des transformations */
+	private Shape tresorTransfo;
 
 	/**
 	 * Constructeur
@@ -81,8 +87,28 @@ public class Tresor extends ObjetEau implements Dessinable {
 		Graphics2D g2dPrive = (Graphics2D) g2d.create();
 		AffineTransform mat = new AffineTransform();
 		mat.scale(pixelsParMetre, pixelsParMetre);
+		tresorTransfo = mat.createTransformedShape(tresor);
+		Area aireTresor = new Area(tresorTransfo);
 		g2dPrive.draw(mat.createTransformedShape(tresor));
 
+	}// fin méthode
+
+	/**
+	 * Retourne l'aire du trésor
+	 * 
+	 * @return L'aire du trésor
+	 */
+	public Area getAireTresor() {
+		return aireTresor;
+	}// fin méthode
+
+	/**
+	 * Modifie l'aire du trésor
+	 * 
+	 * @param aireTresor L'aire du trésor
+	 */
+	public void setAireTresor(Area aireTresor) {
+		this.aireTresor = aireTresor;
 	}// fin méthode
 
 	/**

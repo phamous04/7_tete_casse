@@ -676,7 +676,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		fleche = new FlecheAnimeForce(xFleche, yFleche, hauteurFleche, largeurFleche);
 
-		aimant = new Aimant(posAimant, chargeAimant, largeurAimant, hauteurAimant, pixelsParMetre);
+		aimant = new Aimant(posAimant, chargeAimant, hauteurAimant, largeurAimant, pixelsParMetre);
 
 		ligne = new Line2D.Double(xInitCorde, yInitCorde, aimant.getX() + largeurAimant / 2, aimant.getY());
 
@@ -796,10 +796,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		g2d.setColor(Color.black);
 		g2d.draw(mat.createTransformedShape(ligne));
 
-		System.out.println("Aimant : " + aimant.getPosition());
-		System.out.println("Tresor : " + tresor.getPosition());
-
-		win();
+		// System.out.println("Aimant : " + aimant.getPosition());
+		// System.out.println("Tresor : " + tresor.getPosition());
 
 	}// fin méthode
 
@@ -1221,7 +1219,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 				System.out.println("calcul");
 			}
 
-			tempsPoisson();
+			// tempsPoisson();
 
 			repaint();
 
@@ -1438,14 +1436,8 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Michel Vuu
 	private void win() {
-		Area tresorAire = new Area(tresor.getTresor());
-		Area hook = new Area(aimant.getAimant());
-		boolean gagne = false;
-
-		tresorAire.intersect(hook);
-
-		if (!tresorAire.isEmpty()) {
-			gagne = true;
+		Area aireTresor = tresor.getAireTresor();
+		if (aimant.contact(aireTresor)) {
 			System.out.println("collision");
 			victoire();
 		} // fin si
