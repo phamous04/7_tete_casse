@@ -34,7 +34,7 @@ public class AmelioTank {
 	 * @param typeAmelioration Le type de l'amélioration
 	 * @param image            Le chemin à l'accès de l'image de l'amélioration
 	 */
-	//Michel Vuu
+	// Michel Vuu
 	public AmelioTank(int x, int y, int largeur, int hauteur, TypeAmelioration typeAmelioration, String image) {
 		this.x = x;
 		this.y = y;
@@ -48,7 +48,7 @@ public class AmelioTank {
 	/**
 	 * Créer la géométrie de l'amélioration
 	 */
-	//Michel Vuu
+	// Michel Vuu
 	private void creerLaGeometrie() {
 		rectangle = new RoundRectangle2D.Double(this.x, this.y, this.largeur, this.hauteur, this.ARC, this.ARC);
 	}// fin méthode
@@ -59,7 +59,7 @@ public class AmelioTank {
 	 * 
 	 * @param g2d Le contexte graphique
 	 */
-	//Michel Vuu
+	// Michel Vuu
 	public void dessiner(Graphics2D g2d) {
 		Graphics2D g2dCopie = (Graphics2D) g2d.create();
 		aireAmelio = new Area(rectangle);
@@ -69,10 +69,11 @@ public class AmelioTank {
 
 	/**
 	 * Retourne si l'amélioration est touché par un boulet
+	 * 
 	 * @param aireBoulet L'aire du boulet qui est tiré
 	 * @return Si l'amélioration est touché par un boulet
 	 */
-	//Jason Yin
+	// Jason Yin
 	public boolean estTouche(Area aireBoulet) {
 		boolean estTouche = false;
 		aireBoulet.intersect(aireAmelio);

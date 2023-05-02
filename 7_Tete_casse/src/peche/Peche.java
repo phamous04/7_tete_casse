@@ -996,7 +996,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant, lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
 		imageAimant.dessiner(g2d);
-		aimant.dessiner(g2d);
+		//aimant.dessiner(g2d);
 	}// fin méthode
 
 	/**
@@ -1128,10 +1128,10 @@ public class Peche extends InterfaceGenerale implements Runnable {
 
 		boolean estValide = false;
 		while (!estValide) {
-			minXTresor = 3.5;
-			maxXTresor = 7.5;
-			rangeXTresor = maxXTresor - minXTresor + 1;
-			randXTresor = (Math.random() * rangeXTresor) + minXTresor;
+			// minXTresor = 3.5;
+			// maxXTresor = 7.5;
+			// rangeXTresor = maxXTresor - minXTresor + 1;
+			// randXTresor = (Math.random() * rangeXTresor) + minXTresor;
 
 			posTresor = new SVector3d(xInitial, yTresor, 0);
 			vitesseTresor = new SVector3d(0, 0, 0);
@@ -1162,8 +1162,6 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private void dessineTresor() {
 		imageTresor = new ImageTresor(xInitial, yTresor, largeurTresor, hauteurTresor, lienImageTresor);
 		imageTresor.setPixelsParMetre(pixelsParMetre);
-		tresor.setPixelsParMetre(pixelsParMetre);
-		tresor.dessiner(g2d);
 		imageTresor.dessiner(g2d);
 	}// fin méthode
 
