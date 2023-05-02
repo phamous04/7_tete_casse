@@ -96,6 +96,7 @@ public class Aimant {
 
 	}// fin méthode
 
+	
 	/**
 	 * Retourne le rectangle fantome
 	 * 
@@ -273,6 +274,7 @@ public class Aimant {
 		y = position.getY();
 		this.y += deplacement;
 		position = new SVector3d(position.getX(), y, 0);
+		
 	}// fin methode
 
 }// fin classe

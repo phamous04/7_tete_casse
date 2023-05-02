@@ -154,7 +154,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Position initial en y du bout de la ligne de la canne */
 	private double yInitCorde = yCanne + 0.05;
 	/** Position de l'aimant */
-	private SVector3d posAimant = new SVector3d(xInitial, yInitial, 0);
+	private SVector3d posAimant = new SVector3d(xInitial, yTresor, 0);
 
 	/** Instructions */
 	private String instructions = "- L'objectif du jeu: Pêcher le trésor afin de gagner le jeu.\n "
@@ -414,6 +414,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private static final int MAX_ANGLE = 135;
 
 	private double vitesseArc = 10;
+	private double deplacement = 0.008;
 
 	/**
 	 * Création du panneau.
@@ -707,8 +708,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 			positionPoisson();
 			positionMine();
 			positionTresor();
-			positionAimant();
-			aimant.setPixelsParMetre(pixelsParMetre);
+			// positionAimant();
 			premiereFois = false;
 
 		} // fin si
@@ -995,8 +995,11 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	private void dessineAimant() {
 		imageAimant = new ImageAimant(aimant.getX(), aimant.getY(), largeurAimant, hauteurAimant, lienImageAimant);
 		imageAimant.setPixelsParMetre(pixelsParMetre);
+		aimant.setPixelsParMetre(pixelsParMetre);
+		aimant.dessiner(g2d);
 		imageAimant.dessiner(g2d);
-		//aimant.dessiner(g2d);
+
+		// aimant.dessiner(g2d);
 	}// fin méthode
 
 	/**
@@ -1414,13 +1417,19 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	 */
 	// Tin Pham
 	private void deplacementFilEtAimant(double angle) {
-		double deplacement = 0.008;
 
 		if (angle < 0) {
 			deplacement = -0.008;
 		} else {
 			deplacement = 0.008;
 		} // fin si
+		if(aimant.getY() + hauteurAimant > yMaxSeperatorMetres) {
+			aimant.setY(yMaxSeperatorMetres-hauteurAimant);
+		}
+		if(aimant.getY() < yInitial) {
+			aimant.setY(yInitial);
+		}
+		
 		aimant.deplacement(deplacement);
 
 		ligne.setLine(xInitCorde, yInitCorde, aimant.getX() + 0.06, aimant.getY() + 0.01);
