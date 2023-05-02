@@ -154,7 +154,7 @@ public class Peche extends InterfaceGenerale implements Runnable {
 	/** Position initial en y du bout de la ligne de la canne */
 	private double yInitCorde = yCanne + 0.05;
 	/** Position de l'aimant */
-	private SVector3d posAimant = new SVector3d(xInitial, yTresor, 0);
+	private SVector3d posAimant = new SVector3d(xInitial, yInitial, 0);
 
 	/** Instructions */
 	private String instructions = "- L'objectif du jeu: Pêcher le trésor afin de gagner le jeu.\n "
